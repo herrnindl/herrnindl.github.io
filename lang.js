@@ -50,7 +50,12 @@
     "updated by itself with every change. the colours are the chapter of the day.": "aktualisiert sich bei jeder änderung selbst. die farben sind das kapitel des tages.",
     "stats.": "statistik."
   };
-  var R = [[/^STREAK (\d+)$/, "SERIE $1"], [/^(\d+) TRIES$/, "$1 VERSUCHE"], [/^(\d+) RIGHT$/, "$1 RICHTIG"], [/^BEST (\d+)$/, "BESTWERT $1"]];
+  var R = [[/^(\d+) dots so far\. yours is the one with the ring\. the next one tomorrow\.$/, "$1 punkte bisher. deiner ist der mit dem ring. der nächste morgen."],
+           [/^(\d+) dots so far\. yours is the one with the ring\.$/, "$1 punkte bisher. deiner ist der mit dem ring."],
+           [/^1 dot so far\. yours is the one with the ring\.( the next one tomorrow\.)?$/, "1 punkt bisher. deiner ist der mit dem ring."],
+           [/^(\d+) dots so far\.$/, "$1 punkte bisher."], [/^1 dot so far\.$/, "1 punkt bisher."],
+           [/^no dots yet\. be the first\.$/, "noch keine punkte. sei die erste person."],
+           [/^STREAK (\d+)$/, "SERIE $1"], [/^(\d+) TRIES$/, "$1 VERSUCHE"], [/^(\d+) RIGHT$/, "$1 RICHTIG"], [/^BEST (\d+)$/, "BESTWERT $1"]];
   var SKIP = "script, style, textarea, input, .story, [data-notr], .site-lang";
   var orig = new WeakMap();
   function fix(n) { tr(n); if (window.mnLink) window.mnLink(n); }

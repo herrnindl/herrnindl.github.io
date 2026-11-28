@@ -67,9 +67,12 @@ function draw() {
   const w = $("wall"); w.textContent = "";
   list.forEach((d, k) => { const i = el("i"); i.style.background = d.c; i.style.animationDelay = Math.min(k, 60) * 12 + "ms"; if (mine && d.t === mine) i.className = "me"; w.append(i); });
   $("count").textContent = list.length === 0 ? "no dots yet. be the first." : list.length === 1 ? "1 dot so far." : list.length + " dots so far.";
-  /* your dot is still on the wall: no second one today */
-  $("form").hidden = !!(mine && list.some(d => d.t === mine));
-  if ($("form").hidden) $("count").textContent += " yours is the one with the ring.";
+  /* your dot stays on the wall with its ring. A new one is possible every day:
+     the form only hides on the day you left one (the same day the wall counts, in UTC) */
+  const day = t => new Date(t).toISOString().slice(0, 10);
+  const mineOn = !!(mine && list.some(d => d.t === mine));
+  $("form").hidden = mineOn && day(mine) === day(Date.now());
+  if (mineOn) $("count").textContent += $("form").hidden ? " yours is the one with the ring. the next one tomorrow." : " yours is the one with the ring.";
 }
 function choose(c) {
   pick = c; paint(c);

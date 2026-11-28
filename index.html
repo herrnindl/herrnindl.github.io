@@ -193,6 +193,10 @@ a.view { text-decoration: none; display: inline-block; }
 .sheet .big { font-weight: 800; font-size: clamp(80px, 22vw, 180px); letter-spacing: -.06em; line-height: .85; opacity: .9; }
 .sheet .txt { margin: 16px 0 24px; font-size: 17px; white-space: pre-line; opacity: .85; }
 .sheet .imgs { display: grid; gap: 10px; }
+.snav { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 999px; background: var(--sbg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--sfg) 30%, transparent), 0 6px 20px rgba(0,0,0,.12); z-index: 2; }
+.snav button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.snav button:hover { background: color-mix(in srgb, var(--sfg) 10%, transparent); }
+.snav span { min-width: 4.2em; text-align: center; font-size: 12px; letter-spacing: .12em; font-variant-numeric: tabular-nums; opacity: .75; }
 .sheet .imgs button { padding: 0; border: 0; background: none; display: block; }
 .sheet .imgs img { width: 100%; display: block; border-radius: 3px; }
 
@@ -595,7 +599,7 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 /* the chapter's highlight: a big round cover under the chapter name, like on the profile */
 .hlring { display: flex; align-items: center; gap: 16px; margin: 22px 0 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .hlr { position: relative; flex: none; width: 96px; height: 96px; border-radius: 50%; padding: 5px; }
-.hlr::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(currentColor 0 12deg, transparent 12deg 15deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); animation: hlspin 14s linear infinite; }
+.hlr::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(var(--hl, currentColor) 0 12deg, transparent 12deg 15deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); animation: hlspin 14s linear infinite; }
 .hlr img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid var(--bg); background: var(--bg); }
 .hlt { display: grid; gap: 1px; }
 .hlt b { font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
@@ -838,6 +842,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 
 /* about portrait */
 .aboutpic { margin: 0; display: grid; gap: 6px; max-width: 420px; }
+.aboutpic img { transition: transform .4s ease; } .aboutpic img:hover { transform: scale(1.01); }
 .aboutpic img { width: 100%; height: auto; border-radius: 3px; display: block; background: var(--line); }
 .aboutpic figcaption { font-size: 12px; letter-spacing: .14em; color: var(--soft); }
 @media (min-width: 900px) {
@@ -1521,6 +1526,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
     <p class="txt" id="sText"></p>
     <div class="imgs" id="sImgs"></div>
     <div id="sExtra"></div>
+    <div class="snav" id="sNav" hidden><button type="button" id="sPrev" aria-label="previous">‹</button><span id="sPos" data-notr></span><button type="button" id="sNext" aria-label="next">›</button></div>
   </div>
 </div>
 
@@ -1697,6 +1703,7 @@ function renderCard() {
     const old = $("hlRing"); if (old) old.remove();
     if (H.length) {
       const b = el("button", "hlring"), r = el("span", "hlr"), im = el("img"), tx = el("span", "hlt");
+      b.style.setProperty("--hl", c.fg);   /* the ring in the chapter's own colour, fixed: currentColor caught the fading page colour on reload */
       b.type = "button"; b.id = "hlRing"; b.setAttribute("aria-label", "watch the " + c.label + " highlight, " + H.length + " stories");
       const still = H.filter(x => !x.video && !x.plain), pool = still.length ? still : H.filter(x => x.thumb || x.poster || !x.video);
       const srcOf = x => x.thumb || x.poster || x.src, rnd = () => pool[Math.floor(Math.random() * pool.length)] || H[0];
@@ -2642,7 +2649,7 @@ function setTile(s, extra) {
   if (s.cover && /\.(mp4|webm)$/i.test(s.cover)) s = Object.assign({}, s, { cover: "thumbs/" + s.cover.replace(/\.\w+$/, "-poster.webp") });   /* video: show its first frame */
   if (s.cover) { const img = el("img"); setImg(img, s, "(max-width: 600px) 50vw, 25vw"); img.alt = s.title || s.caption || ""; b.append(img); }
   b._s = s; if (extra) extra(b, s);
-  b.onclick = () => openSet(s);
+  b.onclick = () => { const nb = b.parentElement ? [...b.parentElement.children].map(x => x._s).filter(Boolean) : null; openSet(s, nb && nb.length > 1 ? nb : null); };
   return b;
 }
 
@@ -3107,7 +3114,7 @@ function updateHash() {
 function select(id) { view = "colours"; filter = id; updateHash(); render(); }
 document.querySelectorAll(".view:not(.vjump)").forEach(v => v.onclick = e => { if (v.dataset.view === view || (v.dataset.view === "colours" && view === "colours" && filter === "all")) return; swap(() => { view = v.dataset.view; if (view === "colours") filter = "all"; updateHash(); render(); }, e); v.scrollIntoView({ inline: "nearest", block: "nearest" }); });
 $("home").onclick = e => { e.preventDefault(); if (view === "colours" && filter === "all") { window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); return; } swap(() => select("all"), e); };
-window.addEventListener("hashchange", () => {
+window.addEventListener("hashchange", () => { if (!$("sheet").hidden) closeSet();
   const h = location.hash.slice(1);
   if (h === "lock") {
     try { localStorage.removeItem("mn-key"); } catch (e) {}
@@ -3132,7 +3139,13 @@ function igText(box, text) {
   });
   return box;
 }
-function openSet(s) {
+/* a post, recap or entry opened from a row or grid knows its neighbours: ‹ › at the bottom, arrow keys, swipe */
+let sheetList = [], sheetIdx = -1;
+function sheetGo(d) { if (sheetList.length < 2) return; const k = (sheetIdx + d + sheetList.length) % sheetList.length; openSet(sheetList[k], sheetList); }
+function openSet(s, nb) {
+  if (nb) { sheetList = nb; sheetIdx = nb.indexOf(s); } else { sheetList = []; sheetIdx = -1; }
+  const nav = $("sNav"); nav.hidden = sheetList.length < 2 || sheetIdx < 0;
+  if (!nav.hidden) $("sPos").textContent = (sheetIdx + 1) + " / " + sheetList.length;
   const c = byId[s.chapter] || ALL;
   const sh = $("sheet");
   sh.style.setProperty("--sbg", c.bg); sh.style.setProperty("--sfg", c.fg);
@@ -3158,6 +3171,13 @@ function openSet(s) {
 }
 function closeSet() { document.querySelectorAll("#sheet video").forEach(v => v.pause()); $("sheet").hidden = true; document.body.style.overflow = ""; }
 $("sClose").onclick = closeSet;
+$("sPrev").onclick = () => sheetGo(-1); $("sNext").onclick = () => sheetGo(1);
+document.addEventListener("keydown", e => { if ($("sheet").hidden || !$("lb").hidden || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === "ArrowRight") sheetGo(1); if (e.key === "ArrowLeft") sheetGo(-1); if (e.key === "Escape") closeSet(); });
+{ let sx = null, sy = 0; const sh = $("sheet");
+  sh.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  sh.addEventListener("touchend", e => { if (sx == null || !$("lb").hidden) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) sheetGo(dx < 0 ? 1 : -1); }, { passive: true }); }
 
 function open(arr, i, from) {
   const wasHidden = $("lb").hidden;
@@ -3544,6 +3564,12 @@ function trNode(n) {
   n._out = n.nodeValue;
   if (window.mnLink) mnLink(n);     /* brands → their site, chapter names → a box in their colour (autolink.js) */
 }
+/* about: the portrait opens like every other photo, inside its chapter */
+{ const ap = document.querySelector(".aboutpic img");
+  if (ap) { ap.style.cursor = "zoom-in"; ap.tabIndex = 0; ap.setAttribute("role", "button");
+    const go = () => { const key = "250223-Studioportrait-alpindis.at-0292-Bearbeitet", p = photos.find(x => x.src.includes(key));
+      if (!p) return; const L = photos.filter(x => x.chapter === p.chapter); open(L, L.indexOf(p), ap); };
+    ap.onclick = go; ap.onkeydown = e => { if (e.key === "Enter") go(); }; } }
 window.mnGoChapter = id => { if (!byId[id]) return; if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); window.scrollTo({ top: 0 }); };
 function trTree(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) trNode(n); }
 function trFaq() {
