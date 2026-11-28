@@ -83,6 +83,18 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
 
 .card { padding-block: clamp(44px, 8vw, 88px) clamp(28px, 5vw, 56px); }
 .dates { font-size: 12px; letter-spacing: .28em; color: var(--soft); margin-bottom: 10px; min-height: 1em; }
+/* the start page opens with a photo of me: on the phone above "my life", on a big screen to the right of it */
+.cardhero { margin: 0 0 26px; }
+.cardhero button { display: block; width: 100%; padding: 0; border: 0; border-radius: 3px; overflow: hidden; aspect-ratio: 4 / 5; max-height: 64vh; background: var(--line); cursor: zoom-in; }
+.cardhero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; transition: transform .6s ease, opacity .4s ease; }
+.cardhero img:not([src]) { opacity: 0; }
+.cardhero button:hover img { transform: scale(1.015); }
+.card:has(.cardhero:not([hidden])) { padding-top: 14px; }
+@media (min-width: 900px) {
+  .card:has(.cardhero:not([hidden])) { position: relative; padding-top: clamp(44px, 8vw, 88px); min-height: calc(min(32vw, 420px) * 1.25 + 40px); }
+  .cardhero { position: absolute; right: 0; top: 28px; width: min(32vw, 420px); margin: 0; }
+  .cardhero button { max-height: none; }
+}
 .card h1 { margin: 0; font-weight: 800; font-size: clamp(56px, 13vw, 132px); line-height: .9; letter-spacing: -.055em; text-wrap: balance; }
 .card h1 .dot { color: inherit; }
 .line { margin: 10px 0 0; font-size: clamp(20px, 3.4vw, 30px); letter-spacing: -.02em; }
@@ -839,6 +851,11 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 /* scroll hint: rows that scroll sideways fade out at the edge */
 .views, .chips { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
 .views.end, .chips.end { -webkit-mask-image: none; mask-image: none; }
+/* phone: every tab in view, no sideways scrolling: two neat rows of three */
+@media (max-width: 700px) {
+  .views { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 26px; row-gap: 4px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .views .view { justify-self: start; }
+}
 
 /* about portrait */
 .aboutpic { margin: 0; display: grid; gap: 6px; max-width: 420px; }
@@ -1163,6 +1180,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
   <nav class="subnav moresub" id="moreSub" aria-label="more" hidden></nav>
 
   <section class="card" aria-live="polite">
+    <figure class="cardhero" id="cardHero" hidden><button type="button" aria-label="open the photo"><img alt="Markus Nindl" decoding="async"></button></figure>
     <div class="dates" id="dates"></div>
     <h1 id="title"></h1>
     <p class="line" id="line"></p>
@@ -1658,6 +1676,12 @@ function renderCard() {
   const title = $("title"), meta = $("meta");
   title.textContent = ""; meta.textContent = ""; $("dates").textContent = ""; $("player").textContent = "";
   { const r = $("hlRing"); if (r) r.remove(); }
+  { const h = $("cardHero"), on = view === "colours" && filter === "all"; h.hidden = !on;
+    const first = on && photos.filter(p => p.sel).sort((a, b) => a.sel - b.sel)[0];
+    if (first) { const im = h.querySelector("img"), btn = h.querySelector("button");
+      if (im.dataset.for !== first.src) { im.dataset.for = first.src; im.loading = "eager"; im.fetchPriority = "high"; facePos(im, first);
+        im.srcset = (first.thumb && first.thumb2) ? first.thumb + " 600w, " + first.thumb2 + " 1200w" : ""; im.sizes = "(max-width: 900px) 100vw, 420px"; im.src = first.thumb2 || first.src; }
+      btn.onclick = () => { const sel = photos.filter(p => p.sel).sort((a, b) => a.sel - b.sel); open(sel, 0, im); }; } }
   const dot = () => el("span", "dot", ".");
   if (view === "recaps") { setTheme(ALL); title.append("recaps", dot()); $("line").textContent = "month by month."; return; }
   if (view === "posts") { setTheme(ALL); title.append("posts", dot()); $("line").textContent = "straight from the grid."; return; }
@@ -2005,7 +2029,7 @@ function renderSubnav() {
 /* selected: the best photos open the start page (order from photos/selected.txt) */
 function renderSelected() {
   const box = $("sel"), g = $("selGrid"), show = view === "colours" && filter === "all";
-  const sel = photos.filter(p => p.sel).sort((a, b) => a.sel - b.sel);
+  const selAll = photos.filter(p => p.sel).sort((a, b) => a.sel - b.sel), sel = selAll.slice(1);   /* the first one is already at the top, next to "my life" */
   /* before the photo list has arrived, hold the space so nothing below jumps */
   if (show && !photos.length) { box.hidden = false; if (g.dataset.n !== "skel") { g.dataset.n = "skel"; g.textContent = ""; for (let i = 0; i < 13; i++) { const d = el("div", i === 0 ? "hero skel" : "skel"); d.setAttribute("aria-hidden", "true"); g.append(d); } } return; }
   box.hidden = !show || !sel.length; if (box.hidden || g.dataset.n === String(sel.length)) return;
@@ -2015,7 +2039,7 @@ function renderSelected() {
     setImg(img, p, i === 0 ? "(max-width: 1000px) 100vw, 50vw" : "(max-width: 700px) 50vw, 25vw"); img.alt = byId[p.chapter].label + " photo";
     if (i === 0) { img.loading = "eager"; img.fetchPriority = "high"; loadImg(img); }
     b.append(img, el("span", "num", String(i + 1).padStart(2, "0")));
-    b.onclick = () => open(sel, i, img); g.append(b);
+    b.onclick = () => open(selAll, i + 1, img); g.append(b);
   });
   const all = el("button", "all"); all.append(el("b", null, photos.filter(p => !p.video).length + ""), el("span", null, "ALL PHOTOS ↓"));
   all.onclick = () => $("wallHead").scrollIntoView({ behavior: calm() ? "auto" : "smooth" }); g.append(all);
@@ -3630,7 +3654,7 @@ function wirePress(press) {
 let loaded = false;
 function loadData() {
   if (loaded) return; loaded = true;
-  fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).then(d => { photos = d.filter(p => byId[p.chapter]); digitals = d.filter(p => p.chapter === "digitals"); mixed = shuffle(photos); render(); }).catch(() => {});
+  fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).then(d => { photos = d.filter(p => byId[p.chapter]); digitals = d.filter(p => p.chapter === "digitals"); mixed = shuffle(photos); render(); setTimeout(() => window.mnNudge && mnNudge(), 80); }).catch(() => {});
   fetch("sets.json", { cache: "no-cache" }).then(r => r.json()).then(d => { sets = { recaps: d.recaps || [], posts: d.posts || [], journal: d.journal || [], journal_lock: d.journal_lock || null, teasers: d.teasers || {}, trips: d.trips || [], highlights: d.highlights || {}, highlights_info: d.highlights_info || {}, press: d.press || {}, loaded: true }; if (!sets.journal_lock) JENTRIES = sets.journal.slice(); render(); jAuto(); wirePress(d.press || {}); }).catch(() => {});
 }
 if (document.documentElement.classList.contains("welcome")) {
@@ -3641,5 +3665,6 @@ if (document.documentElement.classList.contains("welcome")) {
 </script>
 <script src="egg.js?v=20261128d"></script>
 <script src="new.js?v=20261128c"></script>
+<script src="tapfix.js?v=20261128f"></script>
 </body>
 </html>

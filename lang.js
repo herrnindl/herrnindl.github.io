@@ -10,12 +10,12 @@
     /* made by MN. */
     "made by": "gemacht von", "made by MN.": "gemacht von MN.",
     "no template, no website builder.": "keine vorlage, kein baukasten.",
-    "every page, colour and game on this site is built by hand.": "jede seite, jede farbe und jedes spiel hier ist von hand gebaut.",
+    "every page, colour and game on this site is my idea and my design. the code is written together with ai, change by change.": "jede seite, jede farbe und jedes spiel hier ist meine idee und mein design. der code entsteht gemeinsam mit ki, änderung für änderung.",
     "THE SITE": "DIE SEITE", "11 chapters": "11 kapitel", ", each with its own colour, song and place.": ", jedes mit eigener farbe, eigenem lied und eigenem ort.",
     "games": "spiele", "made from my own photos.": "aus meinen eigenen fotos.", "a guestbook and a question box": "ein gästebuch und eine fragenbox",
     ", no account needed.": ", ohne konto.", "sedcard, cv and booking": "sedcard, lebenslauf und anfragen", "in one place.": "an einem ort.",
     "fast on every phone": "schnell auf jedem handy", ", and it updates itself when new photos come in.": ", und sie aktualisiert sich selbst, wenn neue fotos dazukommen.",
-    "designed and built by hand in pinzgau, 2026.": "von hand gestaltet und gebaut im pinzgau, 2026.",
+    "designed in pinzgau, coded with ai, 2026.": "gestaltet im pinzgau, programmiert mit ki, 2026.",
     /* links */
     "home.": "start.", "message me.": "schreib mir.", "INSTAGRAM DM": "INSTAGRAM-NACHRICHT", "support.": "unterstützen.", "booking.": "anfragen.",
     "wardrobe.": "outfits.", "glow up.": "glow-up.", "ask me.": "frag mich.", "leave a dot.": "gästebuch.", "MORE LINKS": "MEHR LINKS",
@@ -46,8 +46,8 @@
     "the spark": "der funke", "the fire": "das feuer",
     /* stats. */
     "the site in numbers.": "die seite in zahlen.", "every update is counted, every change is written down.": "jedes update wird gezählt, jede änderung aufgeschrieben.",
-    "THE SITE": "DIE SEITE", "UPDATES, DAY BY DAY": "UPDATES, TAG FÜR TAG", "WHAT'S ON IT": "WAS DRAUF IST", "WHAT CHANGED.": "WAS SICH GEÄNDERT HAT.",
-    "updated by itself with every change. the colours are the chapter of the day.": "aktualisiert sich bei jeder änderung selbst. die farben sind das kapitel des tages.",
+    "THE SITE": "DIE SEITE", "UPDATES, WEEK BY WEEK": "UPDATES, WOCHE FÜR WOCHE", "WHAT'S ON IT": "WAS DRAUF IST", "WHAT CHANGED.": "WAS SICH GEÄNDERT HAT.",
+    "an update is every time something on the site changed. counted since the first version on 10.11.2026.": "ein update ist jedes mal, wenn sich etwas auf der seite geändert hat. gezählt seit der ersten version am 10.11.2026.",
     "stats.": "statistik."
   };
   var R = [[/^(\d+) dots so far\. yours is the one with the ring\. the next one tomorrow\.$/, "$1 punkte bisher. deiner ist der mit dem ring. der nächste morgen."],

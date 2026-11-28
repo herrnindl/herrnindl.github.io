@@ -42,3 +42,9 @@ footer.mnf .eggnote { display: block; font-size: 11px; letter-spacing: .1em; opa
 .site-lang button { border: 0; background: none; color: var(--soft); font: inherit; font-size: 12px; line-height: 1; letter-spacing: .14em; padding: 6px 10px; border-radius: 999px; cursor: pointer; }
 .site-lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 header.mn-head .hright { display: flex; align-items: center; gap: 10px; }
+
+/* phone: every tab in view, no sideways scrolling: two neat rows of three (like the start page) */
+@media (max-width: 700px) {
+  nav.mn-views { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 26px; row-gap: 4px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  nav.mn-views a { justify-self: start; }
+}

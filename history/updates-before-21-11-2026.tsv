@@ -1,0 +1,174 @@
+# every update of the site from 10.11.2026 until the history was tidied up on 21.11.2026 (from the GitHub publish log)
+2026-11-10T16:55:29Z	Add files via upload (the first version)
+2026-11-10T16:59:08Z	Create deploy.yml
+2026-11-10T17:21:43Z	Add files via upload
+2026-11-10T17:26:31Z	Rename info.txt.txt to info.txt
+2026-11-10T18:01:39Z	Match the colour chapters video: wording, dates, places, colours
+2026-11-10T18:09:32Z	Host fonts on the site, add booking section
+2026-11-10T18:21:18Z	Add Impressum and Datenschutz pages
+2026-11-10T18:45:50Z	Add recaps and posts sections
+2026-11-10T18:52:21Z	Add about, press, links page and MN. icon
+2026-11-10T18:55:27Z	Add coming-soon page
+2026-11-10T18:58:57Z	Add #lock to show the coming-soon page again
+2026-11-10T19:02:07Z	Simplify coming-soon page
+2026-11-10T19:04:52Z	Coming-soon page: logo, dots, password, impressum only
+2026-11-10T19:06:36Z	Force browsers to load the updated legal page styles
+2026-11-10T19:08:20Z	Tidy line breaks on legal pages
+2026-11-10T19:09:55Z	Reword font and photo lines on legal pages
+2026-11-10T19:12:06Z	Addresses on their own lines in Datenschutz
+2026-11-10T19:13:46Z	Lowercase impressum and datenschutz labels
+2026-11-10T19:16:14Z	Teaser: no photos behind the lock, neutral preview, noindex
+2026-11-10T19:19:50Z	Centre coming-soon page on phones, no preview text
+2026-11-10T19:33:32Z	Coming-soon: centred group, impressum pinned to bottom
+2026-11-10T19:37:13Z	Same logo size on phone and desktop
+2026-11-10T19:43:01Z	Dots in highlight order, newest first
+2026-11-10T20:14:28Z	Add Cloudflare Web Analytics with opt-out for own devices
+2026-11-10T20:24:36Z	Add origin. photos
+2026-11-10T20:54:57Z	Press entries open article pages from press/ folders
+2026-11-10T21:06:22Z	Show recap cover as first image inside
+2026-11-10T21:12:07Z	Add press pages and recap covers 01-09/26
+2026-11-10T21:18:27Z	Add white lake shoot, baby blue (wekreat.studio), Platzhirsch photos
+2026-11-11T16:38:51Z	Add lavendel and navy blue photos
+2026-11-11T16:43:17Z	Credit Ronald Mitterer and Daniel Rieder
+2026-11-11T16:47:24Z	Add faq section
+2026-11-11T16:52:35Z	Update faq answers
+2026-11-11T16:57:34Z	Add four personal faq questions
+2026-11-11T17:12:00Z	Add measurements and sedcard PDF
+2026-11-11T17:25:42Z	Add Lebenslauf page, clothing size M
+2026-11-11T17:29:11Z	Make Lebenslauf findable: index it, add sitemap
+2026-11-11T17:29:21Z	Revert "Make Lebenslauf findable: index it, add sitemap"
+2026-11-11T17:30:18Z	Put lebenslauf and links behind the password
+2026-11-11T17:36:09Z	Own top sections for about, sedcard, lebenslauf, faq, booking
+2026-11-11T17:39:33Z	Section title dots in text colour
+2026-11-11T17:40:34Z	Lebenslauf: add Wildkogel Sundaze
+2026-11-11T17:43:26Z	Booking: German line
+2026-11-11T17:47:03Z	Animations, journal, soundtrack, now. and countdown
+2026-11-11T17:53:10Z	Smoother animations, grid previews, journal in one text file
+2026-11-11T18:06:12Z	Journal: first post
+2026-11-11T18:10:01Z	404 page and worked-with row
+2026-11-11T18:11:55Z	Brands row: shot wearing
+2026-11-11T18:13:03Z	Add s.Oliver to brands
+2026-11-11T18:27:09Z	Chapter songs
+2026-11-11T18:30:37Z	Spotify player on chapter pages (tap to load), Datenschutz update
+2026-11-11T18:45:17Z	Daisies: Justin Bieber
+2026-11-11T18:49:39Z	All chapter songs playable
+2026-11-11T18:58:28Z	Sound switch: chapter songs play automatically after one tap
+2026-11-11T19:03:14Z	Optimize: WebP previews in two sizes, own lazy loading, no layout jumps
+2026-11-11T19:08:57Z	white.: undressed by sombr
+2026-11-11T19:17:45Z	Model line, photo dates, social footer, scroll hints, tighter spacing
+2026-11-11T19:22:48Z	Distorted People
+2026-11-11T20:02:29Z	Swipe in viewer, next chapter link, about portrait, nicer empty chapters
+2026-11-12T04:14:23Z	Add signature to start page, about and sedcard
+2026-11-12T04:17:11Z	Add chapter grid and next. line to start page
+2026-11-12T10:51:02Z	Signature writes itself along its strokes
+2026-11-12T16:45:32Z	Chapters newest first; colours. in chapter colours
+2026-11-12T16:49:36Z	Red brush stroke behind colours.; journal without empty photo box; coloured dot on journal titles
+2026-11-12T16:52:05Z	Wilder brush stroke behind colours.
+2026-11-12T16:57:16Z	Brush swipe under colours. instead of behind
+2026-11-12T17:01:56Z	Back to plain coloured letters; reworked signature (N as high as M, same ending, dot over the first peak)
+2026-11-12T17:08:28Z	Signature: dot over the second peak, N ends before the long line
+2026-11-12T17:11:09Z	in colours. back to plain text colour
+2026-11-12T19:17:03Z	Timeline, chapter openings, booking form, easter egg, launch moment (from 01.01.2027), new signature on sedcard, launch preview image (not active yet)
+2026-11-12T19:26:05Z	Red tile spans two columns so the chapter grid has no gap
+2026-11-12T19:41:32Z	Add inspirations page with DAMN. -> MN. as the first card
+2026-11-12T19:45:03Z	Inspirations: the idea (DAMN.), the font (romans), the dot (Harry Styles)
+2026-11-12T19:52:19Z	Recaps: all 12 months, linked to their chapter; chapters show their recaps; posts tab appears with the first post
+2026-11-12T19:57:04Z	Recaps: 10-11 ember (11 dark), 12 red, 6+6 grid
+2026-11-12T20:14:32Z	Recaps: 10/26 belongs to ber, 11-12/26 to ember; colours stay ember, dark ember, red
+2026-11-12T20:27:22Z	Signature: hand-drawn end dot, i-dot to match
+2026-11-12T20:52:07Z	Colour burst greets returning visitors once per visit
+2026-11-12T21:30:03Z	About: numbers, photographers from credits, places, soundtrack; on this day; chapter quotes; share a chapter; home-screen app; guestbook (off until set up)
+2026-11-12T21:37:51Z	Start page shows every photo in a random order per visit
+2026-11-12T22:07:49Z	Full on: MN. wrapped 2026, the film, colour ticker, live shuffle, tilt and chapter-coloured lightbox
+2026-11-12T22:20:18Z	Award round: selected. first, menu of 6 with sub-menus, digitals, video clips, floating book, seen in, hover pairs, S/M/L
+2026-11-12T22:27:10Z	show more. deck that deals photos onto the wall, stable masonry, back-to-top colour dot
+2026-11-12T22:39:23Z	Award polish: zero layout shift, page transitions, numbered sections, keyboard and screen reader pass
+2026-11-12T22:43:31Z	Headlines in Bricolage Grotesque (self-hosted), sedcard and preview image updated
+2026-11-12T22:46:57Z	Signature dots: no overshoot, both dots identical
+2026-11-12T22:51:53Z	Chapter tiles without 'soon'; wrapped card plays a mini story in the chapter colours
+2026-11-12T23:00:38Z	Ticker becomes two crossing tapes: chapter colour blocks over a dark MN. tape
+2026-11-12T23:16:49Z	Table, one-at-a-time, zoom viewer, chapter rooms, booking rates, sound design, MN. backdrop, grain
+2026-11-12T23:26:58Z	Fix hidden hero photo on phones, MN. backdrop only behind photos, bigger tap targets
+2026-11-13T14:57:12Z	Book dot matches the word, chapter tape newest-first and reversed, links logo centred
+2026-11-13T15:01:42Z	Headings switch from Bricolage to Jost Bold everywhere
+2026-11-13T15:07:14Z	Inspirations: 04 Blonde by Frank Ocean
+2026-11-13T15:12:29Z	Chapter tape: no hairline gaps between blocks
+2026-11-13T17:30:16Z	Vanilla: 13 new photos; dates from file names when the photo has none
+2026-11-13T17:33:35Z	July shoot moves to vanilla II; Marla Pilz credited in vanilla
+2026-11-13T17:37:09Z	All new photos in vanilla II; July shoot credited to Ronald Mitterer
+2026-11-13T17:45:36Z	ber.: 20 photos (Ronald Mitterer, Marla Pilz)
+2026-11-13T17:53:54Z	Teasers: chapter strip (ber.) + inspirations 05 who's that?
+2026-11-13T17:57:12Z	Chapters show every photo at once; photographers take turns so every shoot shows up early
+2026-11-13T18:01:25Z	Walk through: scrolling works (snap was pulling it back)
+2026-11-13T18:14:08Z	Photo wall ends on one line; chapters open with their best 3 and mix their shoots evenly; screensaver shows only the best 3 per chapter
+2026-11-13T18:27:58Z	Chapter page: recaps and teasers in one edge-to-edge row; lavendel plays only Daisies
+2026-11-13T18:32:52Z	A chapter without its own song is quiet: switching to it stops the last song
+2026-11-13T18:36:43Z	Newest first everywhere: chapter recaps, teasers and wrapped covers
+2026-11-13T18:41:25Z	Every dot in the colour of its text; red out of the 2026 wrapped
+2026-11-13T19:25:07Z	Tape: vanilla. II with its space
+2026-11-13T20:36:40Z	Opening day 01.12.2026: lock screen counts down to it, then the site opens for everyone
+2026-11-13T21:38:19Z	Screensaver: room under the g and y; every chapter comes in its own way
+2026-11-13T21:45:53Z	Screensaver picks the photos where the chapter's colour is really there
+2026-11-13T22:03:22Z	Screensaver: each colour grows smoothly out of the dot after the last name
+2026-11-13T22:12:15Z	Screensaver: chapter handovers like the colour chapters film (dot, fade, blind, dim, tint, ber. → ember., ember. → red. with sparks)
+2026-11-14T11:09:15Z	Screensaver rebuilt for smoothness: transform/opacity only, photos preloaded, letters rise in, word morphs
+2026-11-14T11:19:47Z	Photo wall always ends even; lock screen without countdown; screensaver dot measured exactly
+2026-11-14T12:05:38Z	Sedcard with 2026 photos; table rows complete; journal dot, soundtrack logo, Presse line; screensaver photo holds still
+2026-11-14T13:13:57Z	play.: three chapter games and a hidden red. teaser, linked from the start page
+2026-11-14T13:22:57Z	play.: the daily dot and which chapter are you?
+2026-11-14T20:12:26Z	faces stay in view, five new pages, copyright line
+2026-11-14T20:21:02Z	booking en/de + photo, links page, inspirations, faq 10, journal counter, dots without names, address hidden from spam bots
+2026-11-14T20:44:06Z	second pass: booking photo height on phones, one-line menu on small pages, wardrobe shows outfits, wrapped label, cv press line, datenschutz: browser storage
+2026-11-15T12:24:36Z	wrapped: room under grey., one fact per line, dublin; no time capsule; Google can list the site from 01.12 (CV stays out)
+2026-11-15T12:42:06Z	launch day: red takeover on first visit from 01.12; lebenslauf: companies in their own colours
+2026-11-15T12:43:39Z	link preview image + description; faq: cut one sentence
+2026-11-15T12:59:15Z	wrapped: On Repeat playlist; link preview only from 01.12; lebenslauf: 4 more company colours; datenschutz: spotify in wrapped
+2026-11-15T13:04:21Z	lebenslauf: Chic and Weiszhaus colours from his own CV
+2026-11-15T13:08:59Z	link to the Wasserrettung Mittersill donation page (about + links)
+2026-11-15T13:19:37Z	leave a dot. and ask me. switched on (worker mn-dots), menu entry after book., datenschutz section
+2026-11-15T13:45:58Z	leave a dot. gets its own page, more. section, wrapped additions, brand + company links, inspirations fixes, booking photo, copyright name
+2026-11-15T14:47:53Z	Wardrobe: outfit stories and brand tags
+2026-11-15T14:50:16Z	Wardrobe: reword suit story
+2026-11-15T14:59:59Z	More: five small buttons; now. removed; wardrobe outfit cards; glow up preloads and one photo per shoot; support button in lebenslauf; Wasserrettung linked
+2026-11-15T17:39:27Z	Review pass: wrapped shoot count and photo variety, brtlwear photos grouped, Sundaze link in hero, MORE grid full width on desktop, README cleanup
+2026-11-15T18:47:18Z	Nav order, stretched chapter chips, logo font in wrapped, small pages sized like the main site, same five buttons everywhere, share only on sedcard, more links
+2026-11-15T18:51:05Z	Load the new extra.css on the small pages (cache refresh)
+2026-11-15T20:09:33Z	Links: message me under instagram, new last.fm and pinterest names, cocoburry label
+2026-11-15T20:24:42Z	Links: more links grouped by username, A-Z inside each group
+2026-11-15T23:35:25Z	Chapter route on the places map, red. countdown chip, song soon pill, made by nindl. page, 404 game link
+2026-11-17T02:03:51Z	Intro: dots sit exactly on the middle of the screen, last colour opens from the dots
+2026-11-17T02:08:39Z	made by nindl. is now a showcase, not an offer; 'worked with' renamed to 'so far'
+2026-11-17T02:18:03Z	Lebenslauf: short model CV (no birth date, jobs or schools), full CV on request
+2026-11-17T16:47:42Z	Add self-expiring preview. tag next to MN. logo; calm the '2 years of MN.' line on red
+2026-11-17T17:06:15Z	Hide red. until it's announced (everything saved on branch red-backup)
+2026-11-17T17:18:48Z	Half-launch polish: headings, glow up 1 per chapter, leave a dot, ask me, chapters 5+5, secret recaps
+2026-11-17T17:21:43Z	More space under page titles, ask me wrap, empty dot wall
+2026-11-17T17:27:08Z	Secret recap tiles without lines, hide test dot on start page, #fresh resets a device's own stats
+2026-11-17T19:12:14Z	Dark mode: vanilla on ink, follows the phone, toggle in the footer
+2026-11-17T19:13:48Z	Dark mode: keep ink buttons and cards visible
+2026-11-17T19:15:02Z	Dark mode on the small pages
+2026-11-17T19:15:54Z	Bump extra.js version
+2026-11-17T19:17:11Z	Dark mode on 404; 10 chapters on made by nindl.
+2026-11-17T19:18:12Z	Version dark.js
+2026-11-17T19:46:22Z	Dark password screen
+2026-11-19T17:27:23Z	Journal 02, recaps in rows of 3, more. tab with sub tabs, same menu and footer everywhere, wardrobe stories
+2026-11-19T17:28:18Z	Second password: 123
+2026-11-19T17:54:33Z	Journal: full text in the list, entry 02 polished
+2026-11-19T17:55:21Z	Journal 02 title: gta 6.
+2026-11-19T17:56:28Z	Journal: lines fill the full width
+2026-11-19T17:58:14Z	Journal 02: new line before 'while playing'
+2026-11-19T17:59:50Z	Journal 02: something similar
+2026-11-19T18:13:49Z	leave a dot. only under more.
+2026-11-20T00:07:33Z	Journal: hide entry 02 for now
+2026-11-20T02:16:01Z	Smaller photos, journal password, entry 03, new. marker, menu order, narrower recaps
+2026-11-20T02:31:02Z	more. last with recaps as sub tab, recaps centred, wardrobe titles with dots and new outfit names
+2026-11-20T02:34:22Z	Wardrobe: pullover, leather jacket, photographers linked
+2026-11-20T02:35:29Z	more. before leave a dot.; back-to-top circle with equal chapters
+2026-11-20T02:36:24Z	Journal: entry 02 back
+2026-11-20T02:38:10Z	Journal 03: new chapter ahead
+2026-11-20T02:40:23Z	Wardrobe: PHOTOS:
+2026-11-20T02:49:31Z	Journal lock only on journal, recaps sub tabs under the menu, 404 with menu and footer, zurück colour in dark mode
+2026-11-21T13:32:51Z	Site check: dots match text in dark mode, next. line expires, same button order, tab icon on legal pages
+2026-11-21T15:51:31Z	Text pass, sundaze dates, red. out of the public repo
+2026-11-21T16:00:15Z	wardrobe: stories for the sheriff, leather jacket, overshirt, black denim jacket; separate lavendel and navy blue stories; wekreat free shoot
+2026-11-21T16:18:10Z	wardrobe: white calvin klein shirt and denim jacket stories, Platzhirsch credit, Schmuddelwedda; bandanas without colours

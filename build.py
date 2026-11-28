@@ -435,6 +435,12 @@ def _git(*a):
     try: return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
     except Exception: return ""
 log = [l.split("|", 1) for l in _git("log", "--format=%aI|%s").splitlines() if "|" in l]
+# the first 11 days (10.–21.11.2026) were folded into one commit; their updates come from history/
+for fn in sorted(_glob.glob("history/updates-*.tsv")):
+    for line in open(fn, encoding="utf-8"):
+        if line.startswith("#") or "\t" not in line: continue
+        t, m = line.rstrip("\n").split("\t", 1)
+        log.append([t.replace("Z", "+00:00"), m])
 updates = sorted(((_dt.datetime.fromisoformat(t).astimezone(_dt.timezone(_dt.timedelta(hours=1))), m) for t, m in log), key=lambda x: x[0])
 per_day = {}
 for t, _ in updates:
