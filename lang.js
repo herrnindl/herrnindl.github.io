@@ -68,7 +68,7 @@
       b.onclick = function () { try { localStorage.setItem("mn-lang", l); localStorage.setItem("mn-bk-lang", l); } catch (e) {} location.reload(); };
       s.appendChild(b);
     });
-    h.insertBefore(s, h.firstChild);
+    var nm = h.querySelector(".name"); if (nm) nm.after(s); else h.insertBefore(s, h.firstChild);   /* after the name, like on the start page */
   }
   var go = function () {
     addSwitch();

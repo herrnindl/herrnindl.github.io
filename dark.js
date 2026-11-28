@@ -22,6 +22,7 @@
     "html.dark .gate input::placeholder{color:rgba(255,248,187,.4)}" +
     "html.dark .gate .msg,html.dark .gate .glinks,html.dark .gate .glinks a{color:rgba(255,248,187,.6)!important}" +
     "html.dark .gate .gdots i{box-shadow:inset 0 0 0 1px rgba(255,248,187,.3)}" +
+    ".darkbtn.icon{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:50%;text-decoration:none;font-size:15px;line-height:1;padding:0;color:inherit}" +
     ".darkbtn{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}";
   document.head.appendChild(css);
 
@@ -33,20 +34,28 @@
     html.classList.toggle("dark", on);
     themeColor();
     try { window.dispatchEvent(new Event("mn-dark")); } catch (e) {}
-    document.querySelectorAll(".darkbtn").forEach(function (b) { b.textContent = on ? "light mode." : "dark mode."; });
+    document.querySelectorAll(".darkbtn").forEach(function (b) {
+      if (b.classList.contains("icon")) { b.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>'; b.setAttribute("aria-label", on ? "light mode" : "dark mode"); b.title = on ? "light mode" : "dark mode"; b.setAttribute("aria-pressed", String(on)); }
+      else b.textContent = on ? "light mode." : "dark mode.";
+    });
   }
   window.mnDark = function () { return on; };
   apply();
   if (mq && mq.addEventListener) mq.addEventListener("change", function (e) { if (saved === null) { on = e.matches; apply(); } });
 
+  /* the switch sits in the header, next to the language and sound (a round icon, so nothing moves when it changes);
+     pages without that header keep it in the footer */
   function addButton() {
-    var f = document.querySelector("footer"); if (!f || f.querySelector(".darkbtn")) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "darkbtn";
+    if (document.querySelector(".darkbtn")) return;
+    var hr = document.querySelector(".hright"), f = document.querySelector("footer");
+    if (!hr && !f) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = hr ? "darkbtn icon" : "darkbtn";
     b.onclick = function () {
       on = !on; saved = on ? "1" : "0";
       try { localStorage.setItem(KEY, saved); } catch (e) {}
       apply();
     };
+    if (hr) { hr.appendChild(b); apply(); return; }
     var l = f.querySelector('a[href$="datenschutz.html"], a[href$="impressum.html"]');
     var row = l && l.parentElement !== f ? l.parentElement : f;
     if (row !== f) { row.appendChild(document.createTextNode(" · ")); row.appendChild(b); }

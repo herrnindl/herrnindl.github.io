@@ -468,3 +468,17 @@ if os.environ.get("GITHUB_ACTIONS") == "true" and datetime.datetime.now(datetime
                 + "".join("  <url><loc>%s</loc></url>\n" % u for u in public) + "</urlset>\n")
     print("launch: %d pages open for Google" % len(public))
 
+
+# ---- every publish: a fresh version on every script and style link ----
+# Browsers keep old copies of scripts; with a new ?v= after every change they always load the newest one.
+# Only on GitHub (the files in the repo stay as they are).
+if os.environ.get("GITHUB_ACTIONS") == "true":
+    _v = (os.environ.get("GITHUB_SHA") or "")[:8] or datetime.datetime.now().strftime("%Y%m%d%H%M")
+    for page in glob.glob("*.html"):
+        with open(page, encoding="utf-8") as f:
+            html = f.read()
+        new = re.sub(r'((?:src|href)="(?!https?:|//)[\w./-]+\.(?:js|css))(?:\?v=[^"]*)?"', lambda m: m.group(1) + "?v=" + _v + '"', html)
+        if new != html:
+            with open(page, "w", encoding="utf-8") as f:
+                f.write(new)
+    print("version:", _v)

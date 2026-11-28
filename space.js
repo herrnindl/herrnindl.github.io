@@ -1,54 +1,63 @@
-/* How sentences sit on the page, on every page (also for every new journal entry, faq answer or caption):
-   - two spaces after the end of a sentence ("like this.  next sentence"); the first one is a no-break space,
-     because a browser shows two normal spaces as one.
-   - short texts with two or three sentences (up to about 120 characters): every sentence on its own line,
-     so nothing like "…meines lebens. tipp / eine an" can happen.
-   - longer texts: a new sentence never starts with a lone word at the end of a line (its first two words stay together),
-     and the last line of a paragraph never holds a single word.
-   Not after a name with a dot (MN. red. baby blue. s.Oliver …), after numbers (01.01. – 31.12.) or in code.
-   Line breaks written in the text itself (journal entries) stay exactly as they are.
-   To switch the two spaces off everywhere: set ON to false. */
+/* How sentences sit on the page, on every page, desktop and phone, now and for every new text
+   (journal entries, faq answers, captions):
+   - one sentence, one line: every new sentence starts on a new line.
+   - a sentence that is longer than the line wraps, but never leaves a single word alone on the last line:
+     its last two words (three, if the third is a short word like "vor", "a", "the") stay together.
+   Not after a name with a dot (MN. red. baby blue. s.Oliver EST. …), after numbers (01.01. – 31.12.) or in code.
+   Line breaks written in the text itself (journal entries) stay exactly as they are. */
 (function () {
-  var ON = true, SHORT = 120;
+  var ON = true;
   var NB = " ", BR = "​\n";   /* BR: a line break this script added; the zero-width mark keeps it apart from line breaks in the text itself */
-  var NAMES = /(?:^|[\s(„"“'‘·])(MN|EST|origin|white|blue|lavendel|grey|vanilla|II|ber|ember|red|green|nindl|colours?|z|ca|bzw|usw|etc|e\.g|i\.e|s|vs|nr|st|no|tel)\.$/i;
+  var NAMES = /(?:^|[\s(„"“'‘·])(MN|EST|origin|white|blue|lavendel|grey|vanilla|II|ber|ember|red|green|nindl|z|ca|bzw|usw|etc|e\.g|i\.e|s|vs|nr|st|no|tel|stv|dr|mag|ing|inkl|ggf|evtl|vgl|bsp|abs|str|geb|jun|sen|mr|mrs|ms)\.$/i;
   var END = /([.!?…])( )(?=[\p{L}\p{N}„"“‘(])/gu;
   function isEnd(before, p) {
     if (/\d\.$/.test(before)) return false;
+    if (/(^|[^\p{L}])\p{Lu}{2,}[.!?]$/u.test(before) && !/MN\.$/.test(before)) return false;   /* SOON. TOMORROW. are words, not sentences */
     if (p === "." && NAMES.test(before)) return false;
     return true;
   }
-  /* lines: a line break between sentences; otherwise two spaces and the next two words held together */
-  function sp(t, lines) {
+  /* keep the end of a sentence together: "…eine an und schau hinein." never ends with "hinein." alone */
+  function glue(s) {
+    return s.replace(/(^|[^\S ])((?:[^\s]{1,3} )?)([^\s]{1,12}) ([^\s]{1,14}[.!?…:]["”)]?)(\s*)$/, function (m, a, short, w1, w2, tail) {
+      return a + (short ? short.replace(/ $/, NB) : "") + w1 + NB + w2 + tail;
+    });
+  }
+  function sp(t) {
     if (!ON || !t || t.indexOf(" ") < 0) return t;
-    var out = t.replace(END, function (m, p, s, i) { return isEnd(t.slice(0, i + 1), p) ? (lines ? p + BR : p + NB + " ") : m; });
-    return out.replace(/(  )([^\s]{1,9}) (?=\S)/g, function (m, a, w) { return a + w + NB; });
+    var parts = [], last = 0;
+    t.replace(END, function (m, p, s, i) { if (isEnd(t.slice(0, i + 1), p)) { parts.push(t.slice(last, i + 1)); last = i + 2; } return m; });
+    parts.push(t.slice(last));
+    var endRe = /[.!?\u2026:]["\u201d)]?\s*$/;
+    return parts.map(function (x) { return x.split("\n").map(function (y) { return endRe.test(y) && y.length > 18 ? glue(y) : y; }).join("\n"); }).join(BR);
   }
-  function unsp(t) { return t ? t.replace(/  /g, " ").replace(/​\n/g, " ").replace(/(\S) (?=\S)/g, "$1 ") : t; }
-  var SKIP = "script, style, textarea, input, code, pre, svg, [data-nosp], .site-lang, .views, .mn-views, nav";
+  function unsp(t) { return t ? t.replace(/​\n/g, " ").replace(/  /g, " ").replace(/([^\s ]) (?=[^\s ])/g, "$1 ") : t; }
+  var SKIP = "script, style, textarea, input, code, pre, svg, [data-nosp], .site-lang, .views, .mn-views, nav, h1, .chips, #chips, .tape, .ticker";
   function host(n) { var e = n.parentElement; while (e && e.parentElement && getComputedStyle(e).display === "inline") e = e.parentElement; return e; }
-  function shortHost(e) {
-    if (!e) return false;
-    var t = unsp(e.textContent || "").replace(/\s+/g, " ").trim();
-    return t.length <= SHORT && /[.!?…] \S/.test(t) && sp(t, true) !== t;
-  }
   function endsSentence(node) {   /* "<b>first sentence.</b> <span>second</span>": the space between two elements */
-    var p = node.previousSibling; if (!p || !node.nextSibling) return false;
-    var t = (p.textContent || "").replace(/\s+$/, "");
-    return /[.!?…]$/.test(t) && isEnd(t, t.slice(-1));
+    var p = node.previousSibling; if (!p || !node.nextSibling || p.nodeType !== 1) return false;
+    var t = unsp(p.textContent || "").replace(/\s+$/, "");
+    return /[.!?…]$/.test(t) && isEnd(t, t.slice(-1)) && getComputedStyle(p).display === "inline";
+  }
+  function prepare(h) {   /* the line breaks only show with white-space: pre-line; newlines from the page source become spaces there */
+    if (!h || h.dataset.spl) return;
+    var ws = getComputedStyle(h).whiteSpace;
+    if (/pre/.test(ws)) { h.dataset.spl = "keep"; return; }
+    h.dataset.spl = "set"; h.style.whiteSpace = "pre-line";
+    var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (/\n/.test(n.nodeValue.replace(/​\n/g, ""))) n.nodeValue = n.nodeValue.replace(/​\n/g, "\u0000").replace(/[ \t]*\n[ \t\n]*/g, " ").replace(/\u0000/g, BR);
   }
   function fix(n) {
     var el = n.parentElement; if (!el || el.closest(SKIP)) return;
     var v = n.nodeValue; if (!v) return;
-    var h = host(n), lines = shortHost(h);
-    if (lines && h.style.whiteSpace !== "pre-line") h.style.whiteSpace = "pre-line";
     var flat = unsp(v), out;
-    if (flat === " ") out = endsSentence(n) ? (lines ? BR : NB + " ") : " ";
-    else out = sp(flat, lines);
-    if (out !== v) n.nodeValue = out;
+    if (flat === " ") out = endsSentence(n) ? BR : " ";
+    else out = sp(flat);
+    if (out.indexOf(BR) >= 0) prepare(host(n));
+    if (out !== n.nodeValue) n.nodeValue = out;
   }
   function tree(root) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) fix(n); }
-  if (document.head) { var css = document.createElement("style"); css.textContent = "p, li, dd, figcaption, summary, .a, small { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }"; document.head.appendChild(css); }
+  /* every page: the same width whether a page scrolls or not (no jump when switching language), never sideways */
+  if (document.head && !document.getElementById("mn-base")) { var base = document.createElement("style"); base.id = "mn-base"; base.textContent = "html { scrollbar-gutter: stable; } html, body { overflow-x: clip; }"; document.head.appendChild(base); }
   window.mnSp = sp; window.mnUnsp = unsp; window.mnSpFix = fix;
   if (window.MN_SP_MANUAL) return;   /* the start page runs it together with the translation */
   var go = function () {

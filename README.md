@@ -41,3 +41,14 @@ Every story from the Instagram highlights, one folder per chapter (`highlights/v
 File names are the moment the story went up (`2026-04-15_144121.jpg`), so they sort by time and "on this day" knows their date.
 Updated on the 1st of every month from a fresh Instagram export; put the date in `highlights/info.txt` (`updated: 01.12.26`).
 Trips take their stories from here: `stories: vanilla 2026-04-15_144121 – 2026-04-23_173007` in the trip's info.txt.
+
+## Sedcard (sedcard/)
+
+`sedcard/index.html` is the sedcard as an A4 page (numbers, photos, colours).
+After a change, run `python3 make_sedcard.py`: it prints `sedcard-markus-nindl.pdf` (english),
+`sedcard-markus-nindl-de.pdf` (german) and `sedcard-preview.jpg`. The age updates itself.
+
+## Sentences (space.js)
+
+Every page: one sentence, one line. A sentence never leaves a single word alone on its last line.
+This works by itself for every new text (journal, faq, captions). Line breaks you type yourself stay.

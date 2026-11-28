@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="dark.js?v=5"></script>
+<script src="dark.js?v=20261128c"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MN.</title>
 <!--LAUNCH-PREVIEW link preview: build.py switches these on from 01.12.2026
@@ -27,10 +27,10 @@ LAUNCH-PREVIEW-->
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MN.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script src="analytics.js"></script>
-<script src="film.js?v=1"></script>
-<script src="mail.js" defer></script>
-<script>window.MN_SP_MANUAL = true;</script><script src="space.js"></script>
+<script src="analytics.js?v=20261128c"></script>
+<script src="film.js?v=20261128c"></script>
+<script src="mail.js?v=20261128c" defer></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261128c"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -629,7 +629,8 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .embed { position: relative; background: #1C1C14; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .reveal-btn { width: 100%; height: 100%; border: 0; padding: 18px; background: #1C1C14; color: #FFF8BB; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px; text-align: left; font: inherit; cursor: pointer; }
-.reveal-btn b { font-weight: 800; font-size: clamp(30px, 8vw, 54px); letter-spacing: -.05em; line-height: .9; }
+.embed { container-type: inline-size; }
+.reveal-btn b { font-weight: 800; font-size: clamp(26px, 12cqi, 54px); overflow-wrap: anywhere; letter-spacing: -.05em; line-height: .9; }
 .reveal-btn span { font-size: 12px; letter-spacing: .16em; opacity: .7; }
 .reveal-btn .singles { display: flex; flex-wrap: wrap; gap: 2px 14px; }
 .reveal-btn .singles i { font-style: normal; white-space: nowrap; }
@@ -654,7 +655,8 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .istory h3 { margin: 0; font-weight: 800; font-size: clamp(30px, 6vw, 48px); letter-spacing: -.05em; line-height: .95; }
 .istory h3 i { font-style: normal; color: inherit; }
 .typetile { position: relative; height: 380px; border-radius: 14px; overflow: hidden; background: #FFFFFF; color: #1C1C14; box-shadow: inset 0 0 0 1px rgba(28,28,20,.1); display: grid; place-items: center; box-sizing: border-box; }
-.typetile span { font-weight: 800; font-size: clamp(54px, 15vw, 120px); letter-spacing: -.045em; line-height: 1; }
+.typetile { container-type: inline-size; }
+.typetile span { font-weight: 800; font-size: clamp(40px, 24cqi, 120px); letter-spacing: -.045em; line-height: 1; }
 .typetile i { font-style: normal; color: inherit; }
 .typetile small, .typetile em { position: absolute; left: 0; right: 0; text-align: center; font-style: normal; font-size: 12px; letter-spacing: .24em; opacity: .55; }
 .typetile small { top: 20px; } .typetile em { bottom: 20px; font-weight: 800; letter-spacing: .12em; font-size: 14px; }
@@ -665,7 +667,7 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 /* 06: a plain highlights row (no content of hers), and vanilla. in bodoni */
 .hltile { height: 380px; border-radius: 14px; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 16px; background: #FFFFFF; color: #0F1419; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(28,28,20,.1); }
 .hltile .rings { display: flex; gap: 12px; }
-.hltile .rings i { width: 54px; height: 54px; border-radius: 50%; background: #FAF6E8; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px #D9D4C3; }
+.hltile .rings i { width: 54px; height: 54px; border-radius: 50%; background: #FFF8BB; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px #E6DC8A; }   /* her highlights: vanilla */
 .hltile b { font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
 .hltile small { font-size: 12px; letter-spacing: .24em; color: #8A8574; }
 .vantile { background: #FFF8BB; color: #1C1C14; }
@@ -933,19 +935,22 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 .mintro { margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: var(--soft); }
 .mintro b { color: var(--fg); font-weight: 800; }
 .moods .mrow { display: flex; flex-wrap: wrap; gap: 7px; }
-.moods button { display: inline-flex; align-items: center; gap: 8px; font: inherit; color: var(--fg); background: color-mix(in srgb, var(--c) 20%, transparent); border: 1px solid color-mix(in srgb, var(--c) 70%, var(--fg) 10%); border-radius: 999px; padding: 6px 13px 6px 7px; cursor: pointer; transition: transform .2s, background .2s; }
+.moods button { display: inline-flex; align-items: center; gap: 8px; font: inherit; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px 6px 7px; cursor: pointer; transition: transform .2s, background .2s; }
 .moods button:hover { transform: translateY(-2px); }
 .moods button i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
 .moods button .w { font: italic 500 16px/1 var(--serif); }
 .moods button small { font-size: 12px; opacity: .6; font-variant-numeric: tabular-nums; }
-.moods button.none { opacity: .7; }
+.moods button.none { opacity: 1; }   /* every mood equally visible, with or without entries */
 .moods button[aria-pressed="true"] { background: var(--c); color: var(--t); border-color: transparent; }
 .moods .mline { min-height: 3.4em; margin: 16px 0 0; }
 .moods .mline b { display: inline-block; font: italic 500 clamp(28px, 6vw, 40px)/1 var(--serif); text-decoration: underline; text-decoration-color: var(--mc); text-decoration-thickness: 5px; text-underline-offset: 6px; margin-right: 12px; }
 .moods .mline span { font-size: 16px; color: var(--soft); }
 .moods .mline small { display: block; margin-top: 6px; font-size: 13px; color: var(--soft); }
 .sheet.jsheet::before { content: attr(data-mood); position: fixed; right: -.04em; bottom: -.12em; font: italic 500 clamp(90px, 26vw, 260px)/1 var(--serif); color: var(--sfg); opacity: .1; pointer-events: none; white-space: nowrap; }
-.updnote { margin: 16px 0 0; max-width: 62ch; font-size: 14px; line-height: 1.6; color: var(--soft); }
+.updnote { margin: 16px 0 0; max-width: 100%; font-size: 14px; line-height: 1.6; color: var(--soft); }
+/* lebenslauf: several items under one heading, one per line */
+#lebenslauf .what .ln { display: block; }
+#lebenslauf .what b + b { display: block; }
 .explain { margin: 0 0 18px; font-size: clamp(16px, 2.2vw, 19px); line-height: 1.45; max-width: 34ch; color: var(--fg); }
 .jmood i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.14); }
 /* red. — its own chapter page, like ember. or ber.: what it is made of, the word, the twelve months */
@@ -1247,7 +1252,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
       <div class="wide"><dt>languages</dt><dd>german · english</dd></div>
       <div class="wide" id="skillsRow" hidden><dt>skills</dt><dd id="skills"></dd></div>
     </dl>
-    <span class="sedrow"><a class="sedcard" href="sedcard-markus-nindl.pdf" download>download sedcard. <small>PDF</small></a><button class="sedcard ghost" id="sedShare" type="button">share.</button></span>
+    <span class="sedrow"><a class="sedcard" href="sedcard-markus-nindl.pdf" download>download sedcard. <small data-notr>EN · PDF</small></a><a class="sedcard" href="sedcard-markus-nindl-de.pdf" download>download sedcard. <small data-notr>DE · PDF</small></a><button class="sedcard ghost" id="sedShare" type="button">share.</button></span>
     <a class="sedprev" href="sedcard-markus-nindl.pdf" target="_blank" rel="noopener"><img src="sedcard-preview.jpg" alt="Sedcard of Markus Nindl" loading="lazy"></a>
   </section>
 
@@ -1264,7 +1269,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
     <h2>Model &amp; MN.</h2>
     <div class="row"><div class="when">01/2025 – heute</div><div class="what"><b>MN.</b><span>Eigene Marke als Model und Creator</span></div></div>
     <div class="row"><div class="when">10/2026</div><div class="what"><b>Erster Catwalk</b><span>s.Oliver Modenschau bei INTERSPORT Harms, Neukirchen</span></div></div>
-    <div class="row"><div class="when">2024 – 2026</div><div class="what"><b>Presse</b><span>Platzhirsch (Mächtige Mähnen und Single des Monats, 2024 · Leserecho, 2025), Bezirkszeitung (2026)</span></div></div>
+    <div class="row"><div class="when">2024 – 2026</div><div class="what"><b>Presse</b><span class="ln">Platzhirsch · Mächtige Mähnen, 08/2024</span><span class="ln">Platzhirsch · Single des Monats, 11/2024</span><span class="ln">Platzhirsch · Leserecho, 02/2025</span><span class="ln">Bezirkszeitung · s.Oliver Modenschau, 11/2026</span></div></div>
     </div>
     <div class="cvsec">
     <h2>Berufserfahrung</h2>
@@ -1289,15 +1294,15 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
     </div>
     <div class="cvsec">
     <h2>Vereine</h2>
-    <div class="row"><div class="when">seit 11/2022</div><div class="what"><a class="co" style="--c:#0E478F;--t:#FFFFFF" href="https://sbg.owr.at/mittersill/" target="_blank" rel="noopener">Österreichische Wasserrettung, Ortsstelle Mittersill<i aria-hidden="true">↗</i></a><span>Fließwasserretter (FW&#8209;R), absolviert am 19.05.2024 · aktive Einsatzkraft seit 10.03.2024 · Retterschein, absolviert am 18.06.2023</span></div></div>
+    <div class="row"><div class="when">seit 11/2022</div><div class="what"><a class="co" style="--c:#0E478F;--t:#FFFFFF" href="https://sbg.owr.at/mittersill/" target="_blank" rel="noopener">Österreichische Wasserrettung, Ortsstelle Mittersill<i aria-hidden="true">↗</i></a><span class="ln">Fließwasserretter (FW&#8209;R), absolviert am 19.05.2024</span><span class="ln">aktive Einsatzkraft seit 10.03.2024</span><span class="ln">Retterschein, absolviert am 18.06.2023</span></div></div>
     <a class="donate" href="https://sbg.owr.at/mittersill/services/spenden/" target="_blank" rel="noopener"><span class="dtxt"><small>WASSERRETTUNG MITTERSILL</small><b>support them<i>.</i></b></span><em>donate →</em></a>
     <div class="row"><div class="when">2010 – 2016</div><div class="what"><a class="co" style="--c:#0DD5D5;--t:#1C1C14" href="https://www.taekwondo-bramberg.at/" target="_blank" rel="noopener">TaeKwonDo Club<i aria-hidden="true">↗</i></a><span>9. KUP · Bramberg am Wildkogel</span></div></div>
     </div>
     <div class="cvsec">
     <h2>Sprachen</h2>
-    <div class="row"><div class="when">Deutsch</div><div class="what"><b>Muttersprache</b></div></div>
-    <div class="row"><div class="when">Englisch</div><div class="what"><b>fließend</b></div></div>
-    <div class="row"><div class="when">Italienisch, Französisch</div><div class="what"><b>Grundkenntnisse</b></div></div>
+    <div class="row"><div class="when">Muttersprache</div><div class="what"><b>Deutsch</b></div></div>
+    <div class="row"><div class="when">fließend</div><div class="what"><b>Englisch</b></div></div>
+    <div class="row"><div class="when">Grundkenntnisse</div><div class="what"><b>Italienisch</b><b>Französisch</b></div></div>
     </div>
   </section>
 
@@ -1464,7 +1469,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
     <div class="bk">
     <div class="bkmain">
     <div class="bkhead"><div class="lang" role="group" aria-label="language"><button type="button" data-lang="en" aria-pressed="true">en</button><button type="button" data-lang="de" aria-pressed="false">de</button></div></div>
-    <p data-t="intro">Shootings, campaigns, fashion shows and collaborations. Just get in touch.</p>
+    <p data-t="intro">Shootings, campaigns, fashion shows and collaborations. Get in touch.</p>
     <div class="contacts">
       <a class="contact primary" href="#" data-mail><small>MAIL</small> <span>booking<span>@</span>herrnindl.com</span></a>
       <a class="contact" href="https://instagram.com/herrnindl" target="_blank" rel="noopener"><small>IG</small> @herrnindl</a>
@@ -2469,7 +2474,7 @@ const BOOKING = {
 const SKILLS = [];   /* e.g. "swimming", "skiing", "driving licence B" */
 /* booking in one language at a time; the choice is remembered */
 const BK_DE = {
-  intro: "Shootings, Kampagnen, Modenschauen und Kooperationen. Schreib mir einfach.",
+  intro: "Shootings, Kampagnen, Modenschauen und Kooperationen. Schreib mir.",
   what: "WAS", when: "WANN", where: "WO", name: "DEIN NAME", who: "DU BIST", use: "NUTZUNG", budget: "BUDGET", mood: "MOODBOARD", idea: "IDEE",
   send: "mail schreiben.", note: "öffnet deine mail-app, alles ist schon ausgefüllt.",
   available: "offen für buchungen",
@@ -3346,9 +3351,9 @@ function edgeFade(row) {
 }
 /* share the sedcard: the PDF itself where the phone can, otherwise the link */
 $("sedShare").onclick = async () => {
-  const btn = $("sedShare"), url = new URL("sedcard-markus-nindl.pdf", location.href).href;
+  const pdf = LANG === "de" ? "sedcard-markus-nindl-de.pdf" : "sedcard-markus-nindl.pdf", btn = $("sedShare"), url = new URL(pdf, location.href).href;
   try {
-    const file = new File([await (await fetch(url)).blob()], "sedcard-markus-nindl.pdf", { type: "application/pdf" });
+    const file = new File([await (await fetch(url)).blob()], pdf, { type: "application/pdf" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Markus Nindl · sedcard" }); return; }
     if (navigator.share) { await navigator.share({ title: "Markus Nindl · sedcard", url }); return; }
   } catch (e) { if (e && e.name === "AbortError") return; }
@@ -3505,12 +3510,18 @@ function trFaq() {
   });
   if (window.mnMail) window.mnMail();
 }
+/* the sedcard preview and its link follow the language */
+function sedLang() {
+  const a = document.querySelector(".sedprev"); if (!a) return;
+  a.href = LANG === "de" ? "sedcard-markus-nindl-de.pdf" : "sedcard-markus-nindl.pdf";
+  const im = a.querySelector("img"); if (im) { im.src = LANG === "de" ? "sedcard-preview-de.jpg" : "sedcard-preview.jpg"; im.alt = LANG === "de" ? "Sedcard von Markus Nindl" : "Sedcard of Markus Nindl"; }
+}
 function setLang(l) {
   LANG = l; try { localStorage.setItem("mn-lang", l); localStorage.setItem("mn-bk-lang", l); } catch (e) {}
   document.documentElement.lang = l;
   document.querySelectorAll(".site-lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
   bkLang = l; bkApply();
-  trFaq(); render(); trTree(document.body);
+  trFaq(); sedLang(); render(); trTree(document.body);
 }
 new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") trNode(m.target); else m.addedNodes.forEach(x => x.nodeType === 3 ? trNode(x) : x.nodeType === 1 && trTree(x)); }))
   .observe(document.body, { childList: true, subtree: true, characterData: true });
@@ -3518,7 +3529,7 @@ document.querySelectorAll(".site-lang button").forEach(b => b.onclick = () => se
 document.documentElement.lang = LANG;
 document.querySelectorAll(".site-lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === LANG)));
 bkLang = LANG; bkApply();
-trFaq(); trTree(document.body);
+trFaq(); sedLang(); trTree(document.body);
 
 render();
 /* Press entries with scans in press/<id>/ become tappable and open the pages. */
@@ -3556,6 +3567,6 @@ if (document.documentElement.classList.contains("welcome")) {
   setTimeout(() => unlockWave(() => { document.documentElement.classList.remove("locked", "welcome"); window.scrollTo(0, 0); render(); }), 650);
 } else if (!document.documentElement.classList.contains("locked")) { loadData(); }
 </script>
-<script src="new.js?v=3"></script>
+<script src="new.js?v=20261128c"></script>
 </body>
 </html>
