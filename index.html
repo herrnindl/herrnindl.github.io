@@ -30,6 +30,7 @@ LAUNCH-PREVIEW-->
 <script src="analytics.js"></script>
 <script src="film.js?v=1"></script>
 <script src="mail.js" defer></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -801,10 +802,11 @@ button.song { background: none; color: inherit; font: inherit; font-size: 13px; 
 }
 
 /* sound switch + mini player */
-.hright { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+.hright { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .sound { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; letter-spacing: .14em; color: var(--soft); }
-.site-lang { padding: 2px; align-self: center; }
-.site-lang button { font-size: 12px; padding: 4px 10px; min-height: 30px; }
+.site-lang { padding: 2px; }
+.site-lang button { font-size: 12px; line-height: 1; padding: 6px 10px; letter-spacing: .14em; }
+.hright .sound { line-height: 1; padding: 8px 12px; }   /* the language switch and sound: same height, one line */
 .sound b { font-weight: 800; color: var(--fg); letter-spacing: .06em; }
 .sound[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .sound[aria-pressed="true"] b { color: var(--bg); }
@@ -1106,7 +1108,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 <div class="wrap">
   <header>
     <a class="mark" href="#" id="home">MN.</a>
-    <span class="hright"><span class="name">M A R K U S&nbsp;&nbsp;N I N D L</span><span class="lang site-lang" role="group" aria-label="Sprache / language"><button type="button" data-l="de">de</button><button type="button" data-l="en">en</button></span><button class="sound" id="sound" aria-pressed="false" title="Music on or off">♪ music <b>off</b></button></span>
+    <span class="hright"><span class="name">M A R K U S&nbsp;&nbsp;N I N D L</span><span class="lang site-lang" role="group" aria-label="language / sprache"><button type="button" data-l="en">en</button><button type="button" data-l="de">de</button></span><button class="sound" id="sound" aria-pressed="false" title="Sound on or off">sound <b>off</b></button></span>
   </header>
 
   <nav class="views" aria-label="Sections">
@@ -2448,7 +2450,7 @@ const BK_DE = {
   ph: { bWhen: "datum oder monat", bWhere: "stadt oder ort", bName: "name · marke · @handle", bBudget: "rahmen oder tfp", bMood: "link (optional)", bIdea: "ein paar worte dazu" },
   opt: { "shooting": "shooting", "campaign": "kampagne", "fashion show": "modenschau", "collaboration": "kooperation", "something else": "etwas anderes", "a brand": "eine marke", "a photographer": "fotograf:in", "an agency": "eine agentur", "a magazine": "ein magazin", "someone else": "jemand anderes", "not sure yet": "noch offen", "social media": "social media", "website": "website", "print": "print", "campaign (all media)": "kampagne (alle medien)", "no commercial use (tfp)": "keine kommerzielle nutzung (tfp)" },
 };
-let bkLang = "en"; try { bkLang = localStorage.getItem("mn-bk-lang") || ((navigator.language || "").startsWith("de") ? "de" : "en"); } catch (e) {}
+let bkLang = "en"; try { bkLang = localStorage.getItem("mn-lang") === "de" ? "de" : "en"; } catch (e) {}
 const BK_EN = {};
 document.querySelectorAll("#booking [data-t]").forEach(n => BK_EN[n.dataset.t] = n.textContent);
 document.querySelectorAll("#bform [placeholder]").forEach(n => BK_EN["ph_" + n.id] = n.placeholder);
@@ -2928,17 +2930,17 @@ $("jlock").addEventListener("submit", async e => {
 /* moods: every journal entry has a mood. a mood is a colour from my life, with one word that works both ways:
    as a feeling ("that was a full circle. moment") and as a time ("the studio closing, full circle."). */
 const MOODS = {
-  origin:      { w: "roots.",       de: "Wurzeln.",       en: "the time before. who i was before anyone was watching.",        dl: "Die Zeit davor. Wer ich war, bevor jemand zugeschaut hat." },
-  white:       { w: "unknown.",     de: "Neuland.",       en: "trying something new, on ground i don't know yet.",           dl: "Etwas Neues wagen, auf unbekanntem Boden." },
-  "baby-blue": { w: "full circle.", de: "Kreislauf.",     en: "beginnings and endings. life, death, and the time it all happened in.", dl: "Anfänge und Enden. Leben, Tod und die Zeit, in der alles passiert ist." },
-  lavendel:    { w: "love.",        de: "Liebe.",         en: "love. for myself, and for someone else.",                     dl: "Liebe. Zu mir selbst und zu jemand anderem." },
-  "navy-blue": { w: "closure.",     de: "Abschluss.",     en: "letting go, ending things, and doing it properly.",           dl: "Loslassen, Dinge beenden, und das mit Haltung." },
-  grey:        { w: "shadow.",      de: "Schatten.",      en: "a dark space. pulling back.",                                 dl: "Ein dunkler Raum. Sich zurückziehen." },
-  vanilla:     { w: "true self.",   de: "Ich.",           en: "me, without trying to be anything else.",                     dl: "Ich, ohne etwas anderes sein zu wollen." },
-  "vanilla-2": { w: "self-care.",   de: "Auf mi schaun.", en: "taking care of myself. i mog di.",                            dl: "Auf mich selbst schauen. I mog di." },
-  ber:         { w: "soul.",        de: "Seele.",         en: "the colour of my eyes. what's underneath.",                   dl: "Die Farbe meiner Augen. Was darunter liegt." },
-  ember:       { w: "spark.",       de: "Funke.",         en: "now. making things on my own.",                               dl: "Jetzt. Dinge selbst erschaffen." },
-  red:         { w: "balance.",     de: "Balance.",       en: "two jobs, modelling, and finding out how it all fits.",       dl: "Zwei Jobs, Modeln, und herausfinden, wie alles zusammenpasst." }
+  origin:      { w: "roots.",       de: "wurzeln.",       en: "the time before. who i was before anyone was watching.",        dl: "die zeit davor. wer ich war, bevor jemand zugeschaut hat." },
+  white:       { w: "unknown.",     de: "neuland.",       en: "trying something new, on ground i don't know yet.",           dl: "etwas neues wagen, auf unbekanntem boden." },
+  "baby-blue": { w: "full circle.", de: "kreislauf.",     en: "beginnings and endings. life, death, and the time it all happened in.", dl: "anfänge und enden. leben, tod und die zeit, in der alles passiert ist." },
+  lavendel:    { w: "love.",        de: "liebe.",         en: "love. for myself, and for someone else.",                     dl: "liebe. zu mir selbst und zu jemand anderem." },
+  "navy-blue": { w: "closure.",     de: "abschluss.",     en: "letting go, ending things, and doing it properly.",           dl: "loslassen, dinge beenden, und das mit haltung." },
+  grey:        { w: "shadow.",      de: "schatten.",      en: "a dark space. pulling back.",                                 dl: "ein dunkler raum. sich zurückziehen." },
+  vanilla:     { w: "true self.",   de: "ich.",           en: "me, without trying to be anything else.",                     dl: "ich, ohne etwas anderes sein zu wollen." },
+  "vanilla-2": { w: "self-care.",   de: "auf mi schaun.", en: "taking care of myself. i mog di.",                            dl: "auf mich selbst schauen. i mog di." },
+  ber:         { w: "soul.",        de: "seele.",         en: "the colour of my eyes. what's underneath.",                   dl: "die farbe meiner augen. was darunter liegt." },
+  ember:       { w: "spark.",       de: "funke.",         en: "now. making things on my own.",                               dl: "jetzt. dinge selbst erschaffen." },
+  red:         { w: "balance.",     de: "balance.",       en: "two jobs, modelling, and finding out how it all fits.",       dl: "zwei jobs, modeln, und herausfinden, wie alles zusammenpasst." }
 };
 const moodWord = id => MOODS[id] ? (LANG === "de" ? MOODS[id].de : MOODS[id].w) : "";
 const moodLine = id => MOODS[id] ? (LANG === "de" ? MOODS[id].dl : MOODS[id].en) : "";
@@ -3349,115 +3351,123 @@ $("gateForm").addEventListener("submit", async e => {
   }
 });
 
-/* ---------- language: english or german (deutsch) ----------
-   German turns on by itself when the phone or computer is set to German; the de | en switch at the top changes it
-   and is remembered. Names (chapters, brands, places) stay as they are. The journal, the lebenslauf (already german)
-   and the inspirations stories stay in their own words. To translate something new: add "english text": "deutscher text" below. */
+/* ---------- language: english first, german (deutsch) as the second option ----------
+   The site always opens in english. The en | de switch at the top changes it, and the choice is remembered on this device.
+   German follows the english exactly: lowercase where the english is lowercase, CAPITALS where it uses capitals.
+   Names (chapters, brands, places) stay as they are. The journal entries, the lebenslauf (already german) and the
+   inspirations stories stay in their own words. To translate something new: add "english text": "deutscher text" below. */
 const DE = {
   /* menu, header, footer */
-  "colours.": "Fotos.", "posts.": "Beiträge.", "about.": "Über mich.", "for brands.": "Für Firmen.", "book.": "Anfragen.",
-  "journal.": "Tagebuch.", "more.": "Mehr.", "leave a dot.": "Gästebuch.", "music": "Musik", "off": "aus", "on": "an",
-  "skip to the photos": "Direkt zu den Fotos", "designed & built by": "gestaltet & gebaut von",
-  "tap the MN. logo 5 times. something will happen.": "Tipp 5-mal auf das MN.-Logo. Dann passiert etwas.",
-  "book": "Anfragen", "43.5 (43/44)": "43,5 (43/44)", "play.": "Spiele.", "wardrobe.": "Outfits.", "glow up.": "Glow-up.", "ask me.": "Frag mich.",
-  "PLAY.": "SPIELE.", "WARDROBE.": "OUTFITS.", "GLOW UP.": "GLOW-UP.", "ASK ME.": "FRAG MICH.", "LEAVE A DOT.": "GÄSTEBUCH.", "♪ music": "♪ Musik", "next": "als Nächstes", "inspirations.": "Inspiration.", "faq.": "Fragen.", "sedcard.": "Sedcard.",
-  "digitals.": "Digitals.", "lebenslauf.": "Lebenslauf.", "inspirations": "Inspiration", "lebenslauf": "Lebenslauf",
+  "colours.": "fotos.", "posts.": "beiträge.", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.",
+  "journal.": "tagebuch.", "more.": "mehr.", "leave a dot.": "gästebuch.", "sound": "ton", "off": "aus", "on": "an",
+  "play.": "spiele.", "wardrobe.": "outfits.", "recaps.": "rückblicke.", "glow up.": "glow-up.", "ask me.": "frag mich.",
+  "skip to the photos": "direkt zu den fotos", "designed & built by": "gestaltet & gebaut von",
+  "tap the MN. logo 5 times. something will happen.": "tipp 5-mal auf das MN.-logo. dann passiert etwas.",
+  "book": "anfragen",
   /* start page */
-  "my life": "Mein Leben", "in colours.": "in Farben.", "model from pinzgau, austria": "Model aus dem Pinzgau, Österreich",
-  "every colour is a chapter of my life. tap one to step in.": "Jede Farbe ist ein Abschnitt meines Lebens. Tipp eine an und schau hinein.",
-  "next.": "Als Nächstes.", "now.": "Jetzt.", "selected.": "Ausgewählt.", "the chapters.": "Die Kapitel.", "the timeline.": "Der Zeitstrahl.",
-  "every photo.": "Alle Fotos.", "shuffle.": "Mischen.", "table": "Tisch", "show more.": "Mehr zeigen.", "show more": "Mehr zeigen",
-  "my year in colours. tap to play.": "Mein Jahr in Farben. Zum Abspielen tippen.", "WRAPPED": "RÜCKBLICK",
-  "the daily dot.": "Der tägliche Punkt.", "a new photo every day. and four more games.": "Jeden Tag ein neues Foto. Und vier weitere Spiele.",
-  "five games": "Fünf Spiele", "a new photo every day.": "Jeden Tag ein neues Foto.", "what i wore": "Was ich trug",
-  "brands, chapter by chapter.": "Marken, Kapitel für Kapitel.", "origin. to now": "Von origin. bis heute",
-  "drag through every chapter.": "Durch alle Kapitel ziehen.", "anything": "Alles", "i answer the best ones.": "Die besten beantworte ich.",
-  "one colour": "Eine Farbe", "one a day. no name.": "Eine am Tag. Ohne Namen.",
-  "ON THIS DAY": "AN DIESEM TAG", "one year ago.": "vor einem Jahr.", "ALL PHOTOS ↓": "ALLE FOTOS ↓",
-  "photos are coming.": "Die Fotos kommen bald.", "DRAG THE PRINTS · TAP TO OPEN": "FOTOS VERSCHIEBEN · ZUM ÖFFNEN TIPPEN",
-  "photos, one at a time. use the arrow keys.": "Ein Foto nach dem anderen. Mit den Pfeiltasten weiter.",
-  "now": "jetzt", "all": "alle",
+  "my life": "mein leben", "in colours.": "in farben.", "model from pinzgau, austria": "model aus dem pinzgau, österreich",
+  "every colour is a chapter of my life. tap one to step in.": "jede farbe ist ein kapitel meines lebens. tipp eine an und schau hinein.",
+  "next": "als nächstes", "now": "jetzt", "now.": "jetzt.", "selected.": "ausgewählt.", "the chapters.": "die kapitel.", "the timeline.": "der zeitstrahl.",
+  "every photo.": "alle fotos.", "shuffle.": "mischen.", "table": "tisch", "show more.": "mehr zeigen.", "show more": "mehr zeigen",
+  "my year in colours. tap to play.": "mein jahr in farben. zum abspielen tippen.", "WRAPPED": "RÜCKBLICK",
+  "the daily dot.": "der tägliche punkt.", "a new photo every day. and four more games.": "jeden tag ein neues foto. und vier weitere spiele.",
+  "PLAY.": "SPIELE.", "WARDROBE.": "OUTFITS.", "GLOW UP.": "GLOW-UP.", "ASK ME.": "FRAG MICH.", "LEAVE A DOT.": "GÄSTEBUCH.",
+  "five games": "fünf spiele", "a new photo every day.": "jeden tag ein neues foto.", "what i wore": "was ich getragen habe",
+  "brands, chapter by chapter.": "marken, kapitel für kapitel.", "origin. to now": "von origin. bis heute",
+  "drag through every chapter.": "zieh durch alle kapitel.", "anything": "alles", "i answer the best ones.": "die besten beantworte ich.",
+  "one colour": "eine farbe", "one a day. no name.": "eine am tag. ohne namen.",
+  "ON THIS DAY": "AN DIESEM TAG", "one year ago.": "vor einem jahr.", "ALL PHOTOS ↓": "ALLE FOTOS ↓",
+  "photos are coming.": "die fotos kommen bald.", "DRAG THE PRINTS · TAP TO OPEN": "FOTOS VERSCHIEBEN · ZUM ÖFFNEN TIPPEN",
+  "photos, one at a time. use the arrow keys.": "ein foto nach dem anderen. weiter mit den pfeiltasten.", "all": "alle",
   /* chapter pages */
-  "the fire": "das Feuer", "the spark": "der Funke", "septem·ber to decem·ber": "Septem·ber bis Decem·ber", "i mog di": "i mog di",
-  "a new colour": "eine neue Farbe", "searching for vanilla": "auf der Suche nach Vanilla", "the end?": "das Ende?", "the end": "das Ende",
-  "love": "Liebe", "the beginning": "der Anfang", "my first photoshoot": "mein erstes Fotoshooting", "my 22nd birthday": "mein 22. Geburtstag",
-  "instagram opened": "Instagram eröffnet", "3 platzhirsch articles": "3 Platzhirsch-Artikel", "the first pictures": "die ersten Bilder",
-  "with vanilla": "mit Vanilla", "song": "Lied", "soon": "bald", "highlight.": "Highlight.", "walk through.": "Durchgehen.",
-  "tap to play via spotify · spotify sets cookies": "Abspielen über Spotify · Spotify setzt Cookies",
-  "loads spotify · spotify sets cookies": "lädt Spotify · Spotify setzt Cookies",
-  "next chapter": "nächstes Kapitel", "back to the start": "zurück zum Anfang", "recaps.": "Rückblicke.", "teasers.": "Teaser.",
-  "who's that?": "Wer ist das?", "starts on 01.01.27": "beginnt am 01.01.27", "three colours, one fire": "drei Farben, ein Feuer",
-  "what red. is made of.": "Woraus red. besteht.", "modeling. the part you see first.": "Modeln. Der Teil, den man zuerst sieht.",
-  "sundaze. the weekends, back in hospitality.": "Sundaze. Die Wochenenden, zurück in der Gastronomie.",
-  "the post. every day, the base everything stands on.": "Die Post. Jeden Tag, das Fundament für alles.",
-  "the word for red.": "Das Wort für red.", "making it look easy.": "es leicht aussehen lassen.",
-  "trips, posts, stories and recaps fill in here month by month, like in every other chapter.": "Reisen, Beiträge, Storys und Rückblicke kommen hier Monat für Monat dazu, wie in jedem Kapitel.",
-  "01.01. – 31.12.27 · two years of MN.": "01.01. – 31.12.27 · zwei Jahre MN.", "orange.": "Orange.", "vanilla.": "vanilla.",
-  "scroll →": "scrollen →", "close ✕": "schließen ✕", "next room": "nächster Raum", "close.": "schließen.",
-  /* section lines */
-  "who i am.": "Wer ich bin.", "where MN. comes from.": "Woher MN. kommt.", "as i am today.": "So wie ich heute bin.",
-  "the numbers.": "Die Maße.", "the whole story.": "Die ganze Geschichte.", "you asked.": "Ihr habt gefragt.", "let's work.": "Lass uns arbeiten.",
-  "month by month.": "Monat für Monat.", "straight from the grid.": "Direkt vom Profil.", "notes on getting better.": "Notizen übers Besserwerden.",
-  "about": "Über mich", "sedcard": "Sedcard", "digitals": "Digitals", "faq": "Fragen", "recaps": "Rückblicke", "posts": "Beiträge", "journal": "Tagebuch",
+  "the fire": "das feuer", "the spark": "der funke", "septem·ber to decem·ber": "septem·ber bis decem·ber",
+  "a new colour": "eine neue farbe", "searching for vanilla": "auf der suche nach vanilla", "the end": "das ende",
+  "love": "liebe", "the beginning": "der anfang", "my first photoshoot": "mein erstes fotoshooting", "my 22nd birthday": "mein 22. geburtstag",
+  "instagram opened": "instagram eröffnet", "3 platzhirsch articles": "3 artikel im platzhirsch", "the first pictures": "die ersten bilder",
+  "with vanilla": "mit vanilla", "song": "lied", "soon": "bald", "highlight.": "highlight.", "walk through.": "durchgehen.",
+  "tap to play via spotify · spotify sets cookies": "abspielen über spotify · spotify setzt cookies",
+  "loads spotify · spotify sets cookies": "lädt spotify · spotify setzt cookies",
+  "next chapter": "nächstes kapitel", "back to the start": "zurück zum anfang", "teasers.": "teaser.",
+  "who's that?": "wer ist das?", "starts on 01.01.27": "beginnt am 01.01.27", "three colours, one fire": "drei farben, ein feuer",
+  "what red. is made of.": "woraus red. besteht.", "modeling. the part you see first.": "modeln. der teil, den man zuerst sieht.",
+  "sundaze. the weekends, back in hospitality.": "sundaze. die wochenenden, zurück in der gastronomie.",
+  "the post. every day, the base everything stands on.": "die post. jeden tag, das fundament, auf dem alles steht.",
+  "the word for red.": "das wort für red.", "making it look easy.": "es leicht aussehen lassen.",
+  "trips, posts, stories and recaps fill in here month by month, like in every other chapter.": "reisen, beiträge, storys und rückblicke kommen hier monat für monat dazu, wie in jedem kapitel.",
+  "01.01. – 31.12.27 · two years of MN.": "01.01. – 31.12.27 · zwei jahre MN.", "orange.": "orange.",
+  "scroll →": "scrollen →", "close ✕": "schließen ✕", "next room": "nächster raum", "close.": "schließen.",
+  /* page titles and their lines */
+  "about": "über mich", "sedcard": "sedcard", "digitals": "digitals", "faq": "fragen", "recaps": "rückblicke", "posts": "beiträge",
+  "journal": "tagebuch", "inspirations": "inspiration", "lebenslauf": "lebenslauf",
+  "inspirations.": "inspiration.", "faq.": "fragen.", "sedcard.": "sedcard.", "digitals.": "digitals.", "lebenslauf.": "lebenslauf.",
+  "who i am.": "wer ich bin.", "where MN. comes from.": "woher MN. kommt.", "as i am today.": "so, wie ich heute bin.",
+  "the numbers.": "die maße.", "the whole story.": "die ganze geschichte.", "you asked.": "ihr habt gefragt.", "let's work.": "lass uns zusammenarbeiten.",
+  "month by month.": "monat für monat.", "straight from the grid.": "direkt vom profil.", "notes on getting better.": "notizen übers besserwerden.",
   "No journal posts yet.": "Noch keine Einträge.", "No posts yet.": "Noch keine Beiträge.", "No recaps yet.": "Noch keine Rückblicke.",
   /* about */
   "model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.":
-    "Model aus dem Pinzgau, Österreich. MN. hat am 01.01.2025 begonnen. Seitdem gab es Shootings, den ersten Laufsteg mit s.Oliver, ein paar Seiten in der Zeitung und ein Leben, erzählt in Farben.",
-  "based in pinzgau": "zu Hause im Pinzgau", "german · english": "Deutsch · Englisch", "MN. IN NUMBERS": "MN. IN ZAHLEN", "SO FAR": "BIS JETZT",
-  "shot wearing": "getragen von", "print": "Presse", "off duty": "in der Freizeit", "swift water rescuer with the": "Fließwasserretter bei der",
+    "model aus dem pinzgau, österreich. MN. hat am 01.01.2025 angefangen, und seitdem gab es shootings, den ersten laufsteg mit s.Oliver, ein paar seiten in der zeitung und ein leben, erzählt in farben.",
+  "based in pinzgau": "zu hause im pinzgau", "german · english": "deutsch · englisch", "MN. IN NUMBERS": "MN. IN ZAHLEN", "SO FAR": "BIS JETZT",
+  "shot wearing": "fotografiert in", "print": "zeitung", "off duty": "in der freizeit", "swift water rescuer with the": "fließwasserretter bei der",
   "support them": "unterstützen", "donate →": "spenden →", "SEEN IN": "GESEHEN IN", "PRESS": "PRESSE", "PLACES": "ORTE", "THE SOUNDTRACK": "DER SOUNDTRACK",
-  "colours, memories and moments. the sound behind the name.": "Farben, Erinnerungen und Momente. Der Klang hinter dem Namen.",
-  "tap to load the playlist": "Tippen, um die Playlist zu laden", "read ›": "lesen ›", "worn in front of the camera so far.": "bisher vor der Kamera getragen.",
-  "thank you to every one of them.": "Danke an jede und jeden von ihnen.",
-  /* sedcard */
-  "height": "Größe", "weight": "Gewicht", "chest": "Brust", "waist": "Taille", "hips": "Hüfte", "size": "Konfektion", "age": "Alter", "hair": "Haare",
-  "eyes": "Augen", "skin": "Haut", "shoes": "Schuhe", "languages": "Sprachen", "skills": "Fähigkeiten", "dark blonde": "dunkelblond",
-  "green · blue · grey · yellow": "grün · blau · grau · gelb", "fair": "hell", "download sedcard.": "Sedcard herunterladen.", "share.": "teilen.",
-  "link copied.": "Link kopiert.", "no styling, no editing. natural light, as i look right now.": "Kein Styling, keine Bearbeitung. Tageslicht, so wie ich gerade aussehe.",
+  "colours, memories and moments. the sound behind the name.": "farben, erinnerungen und momente. der klang hinter dem namen.",
+  "tap to load the playlist": "tippen, um die playlist zu laden", "read ›": "lesen ›", "worn in front of the camera so far.": "bisher vor der kamera getragen.",
+  "thank you to every one of them.": "danke an jede und jeden von ihnen.",
+  /* sedcard and digitals */
+  "height": "größe", "weight": "gewicht", "chest": "brust", "waist": "taille", "hips": "hüfte", "size": "konfektion", "age": "alter", "hair": "haare",
+  "eyes": "augen", "skin": "haut", "shoes": "schuhe", "languages": "sprachen", "skills": "fähigkeiten", "dark blonde": "dunkelblond",
+  "green · blue · grey · yellow": "grün · blau · grau · gelb", "fair": "hell", "43.5 (43/44)": "43,5 (43/44)",
+  "download sedcard.": "sedcard herunterladen.", "share.": "teilen.", "link copied.": "link kopiert.",
+  "no styling, no editing. natural light, as i look right now.": "kein styling, keine bearbeitung. tageslicht, so, wie ich gerade aussehe.",
   /* journal */
-  "every entry has a mood.": "Jeder Eintrag hat eine Stimmung.", "each mood is a colour from my life. tap one.": "Jede Stimmung ist eine Farbe aus meinem Leben. Tipp eine an.",
-  "moods.": "Stimmungen.", "ENTRY": "EINTRAG", "no entry yet.": "noch kein Eintrag.", "all moods": "alle Stimmungen",
-  "the journal is private for now.": "Das Tagebuch ist gerade privat.", "open": "öffnen", "stories": "Storys", "close": "schließen"
+  "every entry has a mood.": "jeder eintrag hat eine stimmung.", "each mood is a colour from my life. tap one.": "jede stimmung ist eine farbe aus meinem leben. tipp eine an.",
+  "ENTRY": "EINTRAG", "no entry yet.": "noch kein eintrag.", "open": "öffnen", "stories": "storys", "close": "schließen"
 };
-/* the faq in german: question and answer, in the same order as on the page */
+/* the faq in german: question and answer, in the same order as on the page, lowercase like the english */
 const DE_FAQ = [
-  ["Was bedeutet es für dich, Model zu sein?", "<p>Es heißt, dass ich aufgehört habe, auf eine Erlaubnis zu warten. Bei MN. geht es nicht darum, besser zu sein als andere, sondern darum, eine bessere Version von mir selbst zu werden und zu zeigen, dass du das auch kannst.</p><p>Ich habe nicht angefangen, weil ich mich perfekt fand. Ich habe angefangen, weil ich mir nicht sicher war und das ändern wollte. MN. ist, wie ich an mir arbeite, öffentlich, eine Farbe nach der anderen. Wenn das einer Person hilft, sich selbst ein bisschen mehr zu mögen, hat es sich gelohnt.</p>"],
-  ["Was treibt dich an?", "<p>Wachsen, und zeigen, dass man von überall aus anfangen kann.</p><p>Und meine Oma. Sie war am Anfang noch da und hat die baby blue.-Fotos gesehen, bevor sie jemals gepostet wurden. Sie war stolz auf mich. Das nehme ich in jedes Kapitel mit.</p>"],
-  ["Wofür stehen die Farbkapitel?", "<p>Jeder Abschnitt meines Lebens bekommt eine Farbe. Jede steht für eine Zeit, einen Ort und eine Version von mir, von origin. bis heute. Die Farben erzählen die Geschichte, ich muss nicht jedes Detail erklären.</p>"],
-  ["Was heißt „i mog di“?", "<p>Pinzgauerisch für „ich mag dich“, mit einer zweiten Bedeutung.</p><p>„Mog“ kommt aus der Looksmaxxing-Szene, wo „mogging“ heißt, besser auszusehen als jemand anderer. Beim Looksmaxxing geht es darum, das Beste aus sich herauszuholen: Haut, Fitness, Stil, Schlaf, Auftreten. Das hat mich inspiriert. Ich vergleiche mich nicht mit anderen. Der Einzige, den ich „moggen“ will, ist der, der ich gestern war.</p><p>„I mog di“ heißt also beides: Mag dich selbst, und arbeite weiter an dir. Und wenn ich dabei jemandem mit seinen Unsicherheiten helfen kann, umso besser.</p>"],
-  ["Ist Modeln dein Hauptberuf?", "<p>Nein. Ich arbeite Vollzeit bei der Österreichischen Post AG als stellvertretender Standortleiter. MN. passiert davor, danach und dazwischen, und das gehört zur Geschichte.</p>"],
-  ["Warum im Pinzgau?", "<p>Mein bester Freund sagt, ich gehöre in die Stadt. Vielleicht. Aber ich mache gern etwas Neues an einem Ort, wo es sonst keiner macht.</p><p>Das ist meine Heimat. Man braucht keine Großstadt, um etwas anzufangen.</p>"],
-  ["Warum ist dein Instagram privat?", "<p>Weil MN. noch ein Geheimtipp ist. Das Profil bleibt privat bis 1.000 Follower. Wenn du diese Seite gefunden hast, bist du früh dran.</p>"],
-  ["Was sind deine Ziele als Model?", "<p>Ende 2024 war ich Single des Monats im Platzhirsch. Als Nächstes: Model des Monats.</p>"],
-  ["Wie kann man dich buchen?", "<p>Für Shootings, Kampagnen, Modenschauen und Kooperationen: Schreib an <a href=\"#\" data-mail>booking<span>@</span>herrnindl.com</a> mit einer kurzen Idee, Datum und Ort. Oder tipp oben auf „Anfragen.“.</p><p>Unbezahlte oder TFP-Shootings? Gerne, wenn die Fotografin oder der Fotograf cool oder gut ist. Schick mir deine Arbeiten und deine Idee.</p>"],
-  ["Wie geht es mit MN. weiter?", "<p>red. beginnt am 01.01.27, zwei Jahre MN. Und danach ist schon etwas in Arbeit.</p>"]
+  ["was bedeutet es für dich, model zu sein?", "<p>es heißt, dass ich aufgehört habe, auf eine erlaubnis zu warten. bei MN. geht es nicht darum, besser zu sein als andere. es geht darum, eine bessere version von mir selbst zu werden und zu zeigen, dass du das auch kannst.</p><p>ich habe nicht angefangen, weil ich mich perfekt fand. ich habe angefangen, weil ich mir nicht sicher war und das ändern wollte. MN. bin ich, wie ich an mir arbeite, öffentlich, eine farbe nach der anderen. sich etwas zu nennen ist der erste schritt, es zu werden. wenn das einer person hilft, sich selbst ein bisschen mehr zu mögen, hat es sich gelohnt.</p>"],
+  ["was treibt dich an?", "<p>wachsen, und zeigen, dass man von überall aus anfangen kann.</p><p>und meine oma. sie war am anfang noch da und hat die baby blue. fotos gesehen, bevor sie je gepostet wurden. sie war stolz auf mich. das nehme ich in jedes kapitel mit.</p>"],
+  ["wofür stehen die farbkapitel?", "<p>jedes kapitel meines lebens bekommt eine farbe. jede steht für eine zeit, einen ort und eine version von mir, von origin. bis heute. die farben erzählen die geschichte, also muss ich nicht jedes detail erklären.</p>"],
+  ["was heißt „i mog di“?", "<p>pinzgauerisch für „ich mag dich“, mit einer zweiten bedeutung.</p><p>„mog“ kommt aus der looksmaxxing-szene, wo „mogging“ heißt, besser auszusehen als jemand anderer. beim looksmaxxing geht es darum, das beste aus sich herauszuholen: haut, fitness, stil, schlaf, wie man auftritt. das hat mich inspiriert. ich vergleiche mich nicht mit anderen. der einzige, den ich „moggen“ will, ist der, der ich gestern war.</p><p>„i mog di“ heißt also beides: mag dich selbst, und arbeite weiter an dir. und wenn ich dabei jemandem mit seinen unsicherheiten helfen kann, umso besser.</p>"],
+  ["ist modeln dein hauptberuf?", "<p>nein. ich arbeite vollzeit bei der österreichischen post ag, als stellvertretender standortleiter. MN. passiert davor, danach und dazwischen, und das gehört zur geschichte.</p>"],
+  ["warum bist du im pinzgau?", "<p>mein bester freund sagt, ich gehöre in die stadt. vielleicht. aber ich mache gern etwas neues an einem ort, wo es sonst keiner macht.</p><p>das ist meine heimat. man braucht keine großstadt, um etwas anzufangen.</p>"],
+  ["warum ist dein instagram privat?", "<p>weil MN. noch ein geheimtipp ist. das profil bleibt privat bis 1.000 follower. wenn du diese seite gefunden hast, bist du früh dran.</p>"],
+  ["was sind deine ziele als model?", "<p>ende 2024 war ich single des monats im platzhirsch. als nächstes: model des monats.</p>"],
+  ["wie kann man dich buchen?", "<p>shootings, kampagnen, modenschauen und kooperationen. schreib an <a href=\"#\" data-mail>booking<span>@</span>herrnindl.com</a> mit einer kurzen idee, datum und ort.</p><p>unbezahlte oder tfp-shootings? ja, wenn die fotografin oder der fotograf cool oder gut ist. schick mir deine arbeiten und deine idee.</p>"],
+  ["wie geht es mit MN. weiter?", "<p>red. beginnt am 01.01.27, zwei jahre MN. und danach ist schon etwas in arbeit.</p>"]
 ];
 const DE_RULES = [
-  [/^(\d+) stories$/, "$1 Storys"], [/^(\d+) photos$/, "$1 Fotos"], [/^SHOW ALL (\d+)$/, "ALLE $1 ZEIGEN"], [/^show all (\d+)$/, "alle $1 zeigen"],
-  [/^updated monthly · next (.+)$/, "monatlich neu · nächstes Mal $1"], [/^(\d+) months?$/, (m, n) => n + (n === "1" ? " Monat" : " Monate")],
-  [/^(\d+) places?$/, (m, n) => n + (n === "1" ? " Ort" : " Orte")], [/^(\d+) recaps? ↓$/, (m, n) => n + (n === "1" ? " Rückblick ↓" : " Rückblicke ↓")],
-  [/^(\S+) photos are coming\.$/, "Die $1-Fotos kommen bald."], [/^(\d+) photos\. thank you for walking through\.$/, "$1 Fotos. Danke fürs Durchgehen."]
+  [/^(\d+) stories$/, "$1 storys"], [/^(\d+) photos$/, "$1 fotos"], [/^SHOW ALL (\d+)$/, "ALLE $1 ZEIGEN"], [/^show all (\d+)$/, "alle $1 zeigen"],
+  [/^updated monthly · next (.+)$/, "jeden monat neu · nächstes mal $1"], [/^(\d+) months?$/, (m, n) => n + (n === "1" ? " monat" : " monate")],
+  [/^(\d+) places?$/, (m, n) => n + (n === "1" ? " ort" : " orte")], [/^(\d+) recaps? ↓$/, (m, n) => n + (n === "1" ? " rückblick ↓" : " rückblicke ↓")],
+  [/^(.+) photos are coming\.$/, "die fotos von $1 kommen bald."], [/^(\d+) photos\. thank you for walking through\.$/, "$1 fotos. danke fürs durchgehen."]
 ];
 let LANG = "en";
-try { LANG = localStorage.getItem("mn-lang") || localStorage.getItem("mn-bk-lang") || ((navigator.language || "").toLowerCase().startsWith("de") ? "de" : "en"); } catch (e) {}
-const tr = t => LANG === "de" && DE[t] != null ? DE[t] : t;   /* for text the code writes itself */
+try { LANG = localStorage.getItem("mn-lang") === "de" ? "de" : "en"; } catch (e) {}
 const NOTR = "#lebenslauf, #inspirations, #booking, #journalList p, #journalList b, #sText, #sTitle, #faq, script, style, .ticker, .site-lang, [data-notr], .gate, #chips, .hof, #tl, .nextbtn b, .rintro h2";
+const SKIPSP = "script, style, textarea, input, code, pre, svg, [data-nosp]";
+const unsp = t => window.mnUnsp ? mnUnsp(t) : t, spc = t => window.mnSp ? mnSp(t) : t;
 const orig = new WeakMap();
 function trNode(n) {
-  const p = n.parentElement; if (!p || p.closest(NOTR)) return;
-  const raw = n.nodeValue, key = raw.trim(); if (!key) return;
+  const p = n.parentElement; if (!p || p.closest(SKIPSP)) return;
+  const raw = n.nodeValue;
+  if (raw === " " || raw === "  ") { if (window.mnSpFix) mnSpFix(n); return; }   /* the space between two sentences in two elements */
+  if (!raw.trim()) return;
+  const flat = unsp(raw);
   let en = orig.get(n);
-  if (en == null || (raw !== en && raw !== n._de)) { en = raw; orig.set(n, en); }   /* the page wrote new english text */
-  if (LANG !== "de") { if (raw !== en) n.nodeValue = en; return; }
-  const k = en.trim(); let de = DE[k];
-  if (de == null) for (const [re, to] of DE_RULES) if (re.test(k)) { de = k.replace(re, to); break; }
-  if (de == null) return;
-  const out = en.replace(k, de); n._de = out; if (raw !== out) n.nodeValue = out;
+  if (en == null || (flat !== en && raw !== n._out)) { en = flat; orig.set(n, en); }   /* the page wrote new english text */
+  let out = en;
+  if (LANG === "de" && !p.closest(NOTR)) {
+    const k = en.trim(); let de = DE[k];
+    if (de == null) for (const [re, to] of DE_RULES) if (re.test(k)) { de = k.replace(re, to); break; }
+    if (de != null) out = en.replace(k, de);
+  }
+  out = spc(out); n._out = out;
+  if (raw !== out) n.nodeValue = out;
 }
 function trTree(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) trNode(n); }
 function trFaq() {
-  const qs = document.querySelectorAll("#faq details.q");
-  qs.forEach((d, i) => {
+  document.querySelectorAll("#faq details.q").forEach((d, i) => {
     const s = d.querySelector("summary"), a = d.querySelector(".a");
     if (!d.dataset.en) { d.dataset.en = "1"; s.dataset.en = s.innerHTML; a.dataset.en = a.innerHTML; }
     const de = LANG === "de" && DE_FAQ[i];
@@ -3469,16 +3479,16 @@ function setLang(l) {
   LANG = l; try { localStorage.setItem("mn-lang", l); localStorage.setItem("mn-bk-lang", l); } catch (e) {}
   document.documentElement.lang = l;
   document.querySelectorAll(".site-lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
-  if (typeof bkLang !== "undefined") { bkLang = l; bkApply(); }
+  bkLang = l; bkApply();
   trFaq(); render(); trTree(document.body);
 }
-new MutationObserver(ms => { if (LANG !== "de" && !ms.some(m => m.type === "characterData")) return;
-  ms.forEach(m => { if (m.type === "characterData") trNode(m.target); else m.addedNodes.forEach(x => x.nodeType === 3 ? trNode(x) : x.nodeType === 1 && trTree(x)); }); })
+new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") trNode(m.target); else m.addedNodes.forEach(x => x.nodeType === 3 ? trNode(x) : x.nodeType === 1 && trTree(x)); }))
   .observe(document.body, { childList: true, subtree: true, characterData: true });
 document.querySelectorAll(".site-lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
 document.documentElement.lang = LANG;
 document.querySelectorAll(".site-lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === LANG)));
-if (LANG === "de") { trFaq(); trTree(document.body); }
+bkLang = LANG; bkApply();
+trFaq(); trTree(document.body);
 
 render();
 /* Press entries with scans in press/<id>/ become tappable and open the pages. */
