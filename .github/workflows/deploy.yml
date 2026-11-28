@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the whole history: stats.html counts every update
       - name: Build photo list
         run: python3 build.py
       - uses: actions/configure-pages@v5

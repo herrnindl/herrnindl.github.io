@@ -63,8 +63,26 @@ if shutil.which("ffmpeg"):
             if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
                 continue
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.5", "-i", src, "-frames:v", "1",
-                            "-vf", "scale=600:-2", "-quality", "74", dst], check=False)
+            # many reels open on a black or white frame: take the first frame that actually shows something
+            best = None
+            for at in ("0.5", "1.5", "3", "5", "8"):
+                tmp = dst + "." + at + ".webp"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", at, "-i", src, "-frames:v", "1",
+                                "-vf", "scale=600:-2", "-quality", "74", tmp], check=False)
+                try:
+                    sd = max(ImageStat.Stat(Image.open(tmp).convert("L")).stddev)
+                except Exception:          # the clip is shorter than that
+                    if os.path.exists(tmp): os.remove(tmp)
+                    continue
+                if best is None or sd > best[0]:
+                    if best: os.remove(best[1])
+                    best = (sd, tmp)
+                else:
+                    os.remove(tmp)
+                if sd >= 20:
+                    break
+            if best:
+                os.replace(best[1], dst)
             made += 1
 
 # How much of each photo is in its chapter's colour (the screensaver shows the photos that match).

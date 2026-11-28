@@ -7,11 +7,13 @@
   window.mnNew = function (sets, here) {
     if (!sets) return;
     var R = latest(sets.recaps);
-    var L = { journal: latest(sets.journal), posts: latest(sets.posts), more: MORE_NEW > R ? MORE_NEW : R };   /* recaps. sits under more. */
+    var J = latest(sets.journal), M = [MORE_NEW, R, J].sort().pop();
+    var L = { journal: J, posts: latest(sets.posts), more: M };   /* recaps. and journal. sit under more. */
     var seen = null;
     try { seen = JSON.parse(localStorage.getItem("mn-seen") || "null"); } catch (e) {}
     if (!seen) seen = Object.assign({}, L);
     if (here && L[here]) seen[here] = L[here];
+    if (here === "journal" && seen.more < L.more && L.more === J) seen.more = L.more;   /* reading the new entry clears more. too */
     try { localStorage.setItem("mn-seen", JSON.stringify(seen)); } catch (e) {}
     document.querySelectorAll("[data-new]").forEach(function (el) {
       var k = el.dataset.new;

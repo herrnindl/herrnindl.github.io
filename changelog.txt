@@ -1,0 +1,4 @@
+# What changed on herrnindl.com after launch. Shown on stats.html under "what changed."
+# One line per change:  date | added / changed / removed / fixed | what, in a few words | the same in german
+# Newest can go anywhere, the page sorts by date. Lines starting with # are notes and stay hidden.
+01.12.2026 | added | herrnindl.com goes live. | herrnindl.com ist online.

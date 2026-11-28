@@ -43,12 +43,19 @@
     "pick the chapter that feels like you.": "such dir das kapitel aus, das sich nach dir anfühlt.", "one dot a day. no name, no text.": "ein punkt am tag. kein name, kein text.",
     "the wall is resting. try again later.": "die wand ruht gerade. versuch es später nochmal.", "YOUR COLOUR": "DEINE FARBE", "leave it.": "hinterlassen.",
     "only your colour and the time are saved. details in the": "gespeichert werden nur deine farbe und die uhrzeit. mehr dazu im",
-    "the spark": "der funke", "the fire": "das feuer"
+    "the spark": "der funke", "the fire": "das feuer",
+    /* stats. */
+    "the site in numbers.": "die seite in zahlen.", "every update is counted, every change is written down.": "jedes update wird gezählt, jede änderung aufgeschrieben.",
+    "THE SITE": "DIE SEITE", "UPDATES, DAY BY DAY": "UPDATES, TAG FÜR TAG", "WHAT'S ON IT": "WAS DRAUF IST", "WHAT CHANGED.": "WAS SICH GEÄNDERT HAT.",
+    "updated by itself with every change. the colours are the chapter of the day.": "aktualisiert sich bei jeder änderung selbst. die farben sind das kapitel des tages.",
+    "stats.": "statistik."
   };
   var R = [[/^STREAK (\d+)$/, "SERIE $1"], [/^(\d+) TRIES$/, "$1 VERSUCHE"], [/^(\d+) RIGHT$/, "$1 RICHTIG"], [/^BEST (\d+)$/, "BESTWERT $1"]];
   var SKIP = "script, style, textarea, input, .story, [data-notr], .site-lang";
   var orig = new WeakMap();
-  function fix(n) {
+  function fix(n) { tr(n); if (window.mnLink) window.mnLink(n); }
+  function tr(n) {
+    if (!de) return;
     var p = n.parentElement; if (!p || p.closest(SKIP)) return;
     var raw = n.nodeValue, flat = window.mnUnsp ? window.mnUnsp(raw) : raw, k = flat.trim(); if (!k) return;
     if (n._out === raw) return;
@@ -72,9 +79,8 @@
   }
   var go = function () {
     addSwitch();
-    if (!de) return;
-    document.documentElement.lang = "de";
-    tree(document.body);
+    if (de) document.documentElement.lang = "de";
+    tree(document.body);   /* also in english: brands and chapters get their links (autolink.js) */
     new MutationObserver(function (ms) { ms.forEach(function (m) {
       if (m.type === "characterData") fix(m.target);
       else m.addedNodes.forEach(function (x) { if (x.nodeType === 3) fix(x); else if (x.nodeType === 1) tree(x); });

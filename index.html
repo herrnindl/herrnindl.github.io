@@ -30,7 +30,7 @@ LAUNCH-PREVIEW-->
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261128c"></script>
 <script src="mail.js?v=20261128c" defer></script>
-<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261128c"></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261128c"></script><script src="autolink.js?v=20261128e"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -1153,9 +1153,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
     <button class="view" data-view="about" data-group="about">about.</button>
     <button class="view" data-view="sedcard" data-group="brands">for brands.</button>
     <button class="view" data-view="booking">book.</button>
-    <button class="view" data-view="journal" data-new="journal">journal.</button>
     <a class="view vjump" href="play.html" id="moreTab" data-new="more">more.</a>
-    <a class="view vjump" href="dots.html">leave a dot.</a>
   </nav>
   <nav class="subnav moresub" id="moreSub" aria-label="more" hidden></nav>
 
@@ -1200,6 +1198,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
     <a href="glowup.html"><small>GLOW UP.</small><b>origin. to now<i>.</i></b><span>drag through every chapter.</span></a>
     <a href="ask.html"><small>ASK ME.</small><b>anything<i>.</i></b><span>i answer the best ones.</span></a>
     <a href="dots.html" class="mg-dot"><small>LEAVE A DOT.</small><b>one colour<i>.</i></b><span id="gbCount">one a day. no name.</span><em class="mgdots" id="gbDots" aria-hidden="true"></em></a>
+    <a href="stats.html"><small>STATS.</small><b>the numbers<i>.</i></b><span>every update, counted.</span></a>
   </nav>
   <div class="grid2 rgrid" id="recapGrid" hidden></div>
   <div class="grid3" id="postGrid" hidden></div>
@@ -1980,12 +1979,16 @@ function swap(fn, e) {
 let digitals = [];
 const GROUPS = { about: ["about", "inspirations", "faq"], brands: ["sedcard", "lebenslauf", "digitals"] };
 const GROUP_OF = {}; Object.entries(GROUPS).forEach(([g, vs]) => vs.forEach(v => GROUP_OF[v] = g));
-const MORE_TABS = [["play.html", "play."], ["wardrobe.html", "wardrobe."], ["#recaps", "recaps."], ["glowup.html", "glow up."], ["ask.html", "ask me."]];
+/* more.: the extras under the surface. journal. and recaps. live on this page, the rest are their own pages */
+const MORE_TABS = [["#journal", "journal.", "journal"], ["play.html", "play."], ["wardrobe.html", "wardrobe."], ["#recaps", "recaps."],
+                   ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
+const IN_MORE = ["recaps", "journal"];
 function renderSubnav() {
   const n = $("subnav"), g = GROUP_OF[view];
   /* recaps. lives under more.: its sub tabs sit right under the menu, like on play. wardrobe. glow up. ask me. */
-  const ms = $("moreSub"); ms.hidden = view !== "recaps";
-  if (!ms.hidden && !ms.childElementCount) MORE_TABS.forEach(([h, t]) => { const a = el("a", null, t); a.href = h; if (h === "#recaps") a.setAttribute("aria-current", "true"); ms.append(a); });
+  const ms = $("moreSub"); ms.hidden = !IN_MORE.includes(view);
+  if (!ms.hidden && !ms.childElementCount) MORE_TABS.forEach(([h, t, nw]) => { const a = el("a", null, t); a.href = h; if (nw) a.dataset.new = nw; ms.append(a); });
+  ms.querySelectorAll("a").forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + view)));
   n.hidden = !g; n.textContent = ""; if (!g) return;
   GROUPS[g].filter(v => v !== "digitals" || digitals.length).forEach(v => {
     const b = el("button", null, v + "."); b.type = "button"; b.setAttribute("aria-current", String(v === view));
@@ -3055,12 +3058,15 @@ function renderPosts() {
   const g = $("postGrid"); g.textContent = "";
   $("empty").textContent = "No posts yet.";
   $("empty").hidden = sets.posts.length > 0;
-  sets.posts.forEach(p => g.append(setTile(p, postMark)));
+  /* the whole grid as on instagram: posts, reels and the monthly recaps, newest first.
+     A recap goes up on the 1st of the month after it. */
+  const when = s => /^\d{4}-\d{2}$/.test(s.id) ? (() => { let [y, m] = s.id.split("-").map(Number); m++; if (m > 12) { m = 1; y++; } return y + "-" + String(m).padStart(2, "0") + "-01~"; })() : s.id;
+  [...sets.posts, ...sets.recaps].sort((a, b) => when(b) < when(a) ? -1 : 1).forEach(p => g.append(setTile(p, postMark)));
 }
 
 function render() {
   document.querySelectorAll(".view").forEach(v => v.setAttribute("aria-current", String(v.dataset.group ? GROUP_OF[view] === v.dataset.group : v.dataset.view === view)));
-  $("moreTab").setAttribute("aria-current", String(view === "recaps"));
+  $("moreTab").setAttribute("aria-current", String(IN_MORE.includes(view)));
   renderSubnav(); renderSelected(); renderDigitals(); renderFab(); renderBooking();
   $("strip").hidden = view !== "colours";
   $("wall").hidden = view !== "colours";
@@ -3425,7 +3431,7 @@ $("gateForm").addEventListener("submit", async e => {
 const DE = {
   /* menu, header, footer */
   "colours.": "fotos.", "posts.": "beiträge.", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.",
-  "journal.": "tagebuch.", "more.": "mehr.", "leave a dot.": "gästebuch.", "sound": "ton", "off": "aus", "on": "an",
+  "journal.": "tagebuch.", "stats.": "statistik.", "more.": "mehr.", "leave a dot.": "gästebuch.", "sound": "ton", "off": "aus", "on": "an",
   "play.": "spiele.", "wardrobe.": "outfits.", "recaps.": "rückblicke.", "glow up.": "glow-up.", "ask me.": "frag mich.",
   "skip to the photos": "direkt zu den fotos", "designed & built by": "gestaltet & gebaut von",
   "tap the MN. logo 5 times. something will happen.": "tipp 5-mal auf das MN.-logo. dann passiert etwas.",
@@ -3433,6 +3439,8 @@ const DE = {
   /* start page */
   "my life": "mein leben", "in colours.": "in farben.", "model from pinzgau, austria": "model aus dem pinzgau, österreich",
   "every colour is a chapter of my life. tap one to step in.": "jede farbe ist ein kapitel meines lebens. tipp eine an und schau hinein.",
+  "days of MN.": "tage MN.", "chapters": "kapitel", "photos": "fotos", "photographers": "fotografen", "times in print": "mal in der zeitung",
+  "runway": "laufsteg", "runways": "laufstege", "next:": "als nächstes:",
   "next": "als nächstes", "now": "jetzt", "now.": "jetzt.", "selected.": "ausgewählt.", "the chapters.": "die kapitel.", "the timeline.": "der zeitstrahl.",
   "every photo.": "alle fotos.", "shuffle.": "mischen.", "table": "tisch", "show more.": "mehr zeigen.", "show more": "mehr zeigen",
   "my year in colours. tap to play.": "mein jahr in farben. zum abspielen tippen.", "WRAPPED": "RÜCKBLICK",
@@ -3441,6 +3449,7 @@ const DE = {
   "five games": "fünf spiele", "a new photo every day.": "jeden tag ein neues foto.", "what i wore": "was ich getragen habe",
   "brands, chapter by chapter.": "marken, kapitel für kapitel.", "origin. to now": "von origin. bis heute",
   "drag through every chapter.": "zieh durch alle kapitel.", "anything": "alles", "i answer the best ones.": "die besten beantworte ich.",
+  "STATS.": "STATISTIK.", "the numbers": "die zahlen", "every update, counted.": "jedes update, gezählt.",
   "one colour": "eine farbe", "one a day. no name.": "eine am tag. ohne namen.",
   "ON THIS DAY": "AN DIESEM TAG", "one year ago.": "vor einem jahr.", "ALL PHOTOS ↓": "ALLE FOTOS ↓",
   "photos are coming.": "die fotos kommen bald.", "DRAG THE PRINTS · TAP TO OPEN": "FOTOS VERSCHIEBEN · ZUM ÖFFNEN TIPPEN",
@@ -3514,7 +3523,7 @@ const DE_RULES = [
 let LANG = "en";
 try { LANG = localStorage.getItem("mn-lang") === "de" ? "de" : "en"; } catch (e) {}
 const NOTR = "#lebenslauf, #inspirations, #booking, #journalList p, #journalList b, #sText, #sTitle, #faq, script, style, .ticker, .site-lang, [data-notr], .gate, #chips, .hof, #tl, .nextbtn b, .rintro h2";
-const SKIPSP = "script, style, textarea, input, code, pre, svg, [data-nosp]";
+const SKIPSP = "script, style, textarea, input, code, pre, svg, [data-nosp], .al-out";
 const unsp = t => window.mnUnsp ? mnUnsp(t) : t;
 const orig = new WeakMap();
 function trNode(n) {
@@ -3533,7 +3542,9 @@ function trNode(n) {
   if (flat !== out) n.nodeValue = out;
   if (window.mnSpFix) mnSpFix(n);   /* two spaces / one sentence per line (space.js) */
   n._out = n.nodeValue;
+  if (window.mnLink) mnLink(n);     /* brands → their site, chapter names → a box in their colour (autolink.js) */
 }
+window.mnGoChapter = id => { if (!byId[id]) return; if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); window.scrollTo({ top: 0 }); };
 function trTree(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) trNode(n); }
 function trFaq() {
   document.querySelectorAll("#faq details.q").forEach((d, i) => {
@@ -3548,6 +3559,7 @@ function trFaq() {
 function sedLang() {
   const a = document.querySelector(".sedprev"); if (!a) return;
   a.href = LANG === "de" ? "sedcard-markus-nindl-de.pdf" : "sedcard-markus-nindl.pdf";
+  document.querySelectorAll(".sedrow a.sedcard").forEach(x => { x.hidden = /-de\.pdf$/.test(x.getAttribute("href")) !== (LANG === "de"); });   /* only the sedcard in the language you read */
   const im = a.querySelector("img"); if (im) { im.src = LANG === "de" ? "sedcard-preview-de.jpg" : "sedcard-preview.jpg"; im.alt = LANG === "de" ? "Sedcard von Markus Nindl" : "Sedcard of Markus Nindl"; }
 }
 function setLang(l) {

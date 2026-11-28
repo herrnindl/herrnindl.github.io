@@ -427,6 +427,59 @@ with open("sets.json", "w", encoding="utf-8") as f:
 print(f"{len(sets['recaps'])} recaps, {len(sets['posts'])} posts, {len(sets['journal'])} journal")
 
 
+# ---- stats.json: how often the site has been updated, and what it holds (stats.html) ----
+# Every push to main is one update. The history comes from git (the workflow checks out the full history).
+# changelog.txt: what changed after launch, one line per change (date | added/changed/removed/fixed | text | german text).
+import subprocess, glob as _glob, datetime as _dt
+def _git(*a):
+    try: return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
+    except Exception: return ""
+log = [l.split("|", 1) for l in _git("log", "--format=%aI|%s").splitlines() if "|" in l]
+updates = sorted(((_dt.datetime.fromisoformat(t).astimezone(_dt.timezone(_dt.timedelta(hours=1))), m) for t, m in log), key=lambda x: x[0])
+per_day = {}
+for t, _ in updates:
+    per_day[t.date().isoformat()] = per_day.get(t.date().isoformat(), 0) + 1
+launch_day = _dt.date(2026, 12, 1)
+changes = []
+if os.path.exists("changelog.txt"):
+    for line in open("changelog.txt", encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"): continue
+        p = [x.strip() for x in line.split("|")]
+        if len(p) < 3: continue
+        try: d = _dt.datetime.strptime(p[0], "%d.%m.%Y").date()
+        except ValueError: continue
+        changes.append({"date": d.isoformat(), "kind": p[1].lower(), "en": p[2], "de": p[3] if len(p) > 3 else p[2]})
+changes.sort(key=lambda c: c["date"], reverse=True)
+try: _photos = json.load(open("photos.json", encoding="utf-8"))
+except Exception: _photos = []
+_cred = {re.sub(r"\s*@\S+", "", p.get("credit", "")).strip().lower() for p in _photos if p.get("credit")}
+_brands = re.findall(r'^\s*"([^"]+)": "https?://', open("wardrobe.html", encoding="utf-8").read().split("const BRANDS = {", 1)[-1].split("};", 1)[0], re.M)
+_code = 0
+for ext in ("*.html", "*.js", "*.py", "*.css"):
+    for fn in _glob.glob(ext):
+        try: _code += sum(1 for _ in open(fn, encoding="utf-8", errors="ignore"))
+        except Exception: pass
+_posts = sets["posts"]
+stats = {
+    "updates": len(updates),
+    "updates_since_launch": sum(1 for t, _ in updates if t.date() >= launch_day),
+    "first_update": updates[0][0].isoformat() if updates else "",
+    "last_update": updates[-1][0].isoformat() if updates else "",
+    "days": [{"day": d, "n": n, "chapter": chapter_for(_dt.date.fromisoformat(d))} for d, n in sorted(per_day.items())],
+    "changes": changes,
+    "counts": {
+        "photos": len(_photos), "posts": sum(1 for p in _posts if p.get("kind") != "reel"),
+        "reels": sum(1 for p in _posts if p.get("kind") == "reel"), "recaps": len(sets["recaps"]),
+        "journal": len(sets.get("journal", [])), "photographers": len(_cred), "brands": len(_brands),
+        "chapters": len([c for c in CHAPTERS if c != "digitals"]), "lines_of_code": _code,
+    },
+}
+with open("stats.json", "w", encoding="utf-8") as f:
+    json.dump(stats, f, ensure_ascii=False, indent=1)
+print(f"stats: {stats['updates']} updates, {len(changes)} changes")
+
+
 # ---- launch day: from 01.12.2026 Google may list the site ----
 # The pages carry <meta name="robots" content="noindex"> until then. From launch on, the build
 # removes it from the public pages (only in what gets published, the files in the repo stay as they are)
