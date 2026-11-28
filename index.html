@@ -117,6 +117,11 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
 .cap { text-align: center; }
 .cap b { display: block; font-weight: 500; }
 .cap small { color: rgba(242,240,230,.65); }
+.cap small { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; }
+.lbchip { font: inherit; font-size: 13px; letter-spacing: .02em; padding: 5px 12px 6px; border: 0; border-radius: 999px; cursor: pointer; box-shadow: 0 0 0 1px rgba(255,255,255,.25); transition: transform .2s ease; }
+.lbchip::after { content: "  →"; white-space: pre; opacity: .7; }
+.lbchip:hover { transform: translateY(-1px); }
+a.ig { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .cap a { color: #FFF8BB; text-decoration: none; border-bottom: 1px solid currentColor; }
 .lbtn { position: absolute; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #F2F0E6; border-radius: 999px; width: 42px; height: 42px; font-size: 18px; }
 .close { top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; }
@@ -1628,12 +1633,19 @@ function setLine(e, text, wait) {
   if (!/\?$/.test(text || "")) { e.textContent = text || ""; return e; }
   const q = el("span", "qd", calm() ? "?" : "."); q.style.display = "inline-block";
   e.append(text.slice(0, -1), q);
-  if (!calm() && q.animate) setTimeout(() => {
+  if (calm() || !q.animate) return e;
+  /* the end? keeps flipping: . ? . ? for as long as it is on screen */
+  const flip = () => {
+    if (!q.isConnected) return;
+    const to = q.textContent === "." ? "?" : ".";
     q.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(.15em) scale(.6)" }], { duration: 220, easing: "ease-in", fill: "forwards" }).onfinish = () => {
-      q.textContent = "?";
-      q.animate([{ opacity: 0, transform: "translateY(-.25em) rotate(-14deg)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1.4)", fill: "forwards" });
+      if (!q.isConnected) return;
+      q.textContent = to;
+      q.animate([{ opacity: 0, transform: to === "?" ? "translateY(-.25em) rotate(-14deg)" : "translateY(-.2em) scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1.4)", fill: "forwards" });
+      setTimeout(flip, to === "?" ? 2200 : 1100);
     };
-  }, wait || 900);
+  };
+  setTimeout(flip, wait || 900);
   return e;
 }
 
@@ -3102,6 +3114,18 @@ window.addEventListener("hashchange", () => {
 });
 
 /* A recap or post opens as a full-screen sheet in its chapter's colour. */
+/* @names in captions link to their instagram. These stay plain text, never a link: */
+const NOLINK = new Set(["arrnii", "20_verena_03"]);
+function igText(box, text) {
+  String(text || "").split(/(@[A-Za-z0-9._]*[A-Za-z0-9_])/).forEach(part => {
+    const m = /^@([A-Za-z0-9._]+)$/.exec(part);
+    if (m && !NOLINK.has(m[1].toLowerCase()) && !/\.(com|at|de)$/i.test(m[1])) {
+      const a = el("a", "ig", part); a.href = "https://instagram.com/" + m[1]; a.target = "_blank"; a.rel = "noopener";
+      a.onclick = ev => ev.stopPropagation(); box.append(a);
+    } else if (part) box.append(part);
+  });
+  return box;
+}
 function openSet(s) {
   const c = byId[s.chapter] || ALL;
   const sh = $("sheet");
@@ -3114,7 +3138,7 @@ function openSet(s) {
   $("sBig").textContent = s.big || ""; $("sBig").hidden = !s.big;
   $("sTitle").textContent = s.title || ""; $("sTitle").hidden = !s.title;
   if (s.journal && s.title) jTitle($("sTitle"), s.title, c.dot || c.fg);
-  $("sText").textContent = s.caption || ""; $("sText").hidden = !s.caption;
+  $("sText").textContent = ""; igText($("sText"), s.caption); $("sText").hidden = !s.caption;
   const box = $("sImgs"); box.textContent = ""; box.classList.remove("trip");
   $("sExtra").querySelectorAll("video").forEach(v => v.pause()); $("sExtra").textContent = ""; document.querySelectorAll('.sheet .place[data-trip]').forEach(x => x.remove());
   const isV = src => /\.(mp4|webm)$/i.test(src);
@@ -3144,23 +3168,24 @@ function open(arr, i, from) {
     if (im.complete && im.naturalWidth) go(); else im.decode().then(go).catch(() => {});
   }
   $("lb").style.setProperty("--lbc", byId[p.chapter] ? byId[p.chapter].bg : "#0A0A08");
-  $("lbCap").textContent = p.caption || label;
+  const capEl = $("lbCap"); capEl.textContent = ""; igText(capEl, p.caption || ""); capEl.hidden = !p.caption;
   const subEl = $("lbSub"); subEl.textContent = "";
+  const ch = byId[p.chapter];
+  if (ch) {   /* the chapter as a little box in its own colour; tap → that chapter */
+    const pill = el("button", "lbchip", ch.label); pill.type = "button";
+    pill.style.background = ch.bg; pill.style.color = ch.fg;
+    pill.onclick = ev => { ev.stopPropagation(); closeLb(); closeSet(); select(ch.id); window.scrollTo({ top: 0 }); };
+    subEl.append(pill);
+  }
   const bits = [];
-  if (p.caption && label) bits.push(label);
   if (p.date) bits.push(p.date);
-  subEl.append(bits.join("  ·  "));
+  if (bits.length) subEl.append(bits.join("  ·  "));
   if (p.credit) {
     if (bits.length) subEl.append("  ·  ");
     subEl.append("photo: ");
-    p.credit.split(/(@[A-Za-z0-9._]+)/).forEach(part => {
-      if (/^@[A-Za-z0-9._]+$/.test(part)) {
-        const a = el("a", null, part);
-        a.href = "https://instagram.com/" + part.slice(1); a.target = "_blank"; a.rel = "noopener";
-        subEl.append(a);
-      } else if (part) subEl.append(part);
-    });
+    igText(subEl, p.credit);
   }
+  { const rest = el("span", "lbrest"); [...subEl.childNodes].filter(n => !(n.classList && n.classList.contains("lbchip"))).forEach(n => rest.append(n)); if (rest.childNodes.length) subEl.append(rest); }
   $("prev").hidden = $("next").hidden = list.length < 2;
   $("lb").hidden = false;
 }
