@@ -1,30 +1,15 @@
 # selected. — the photos that open the start page, best first.
-# One per line, as chapter/filename. The first one is the photo you see first, next to "my life in colours."
+# One per line, as chapter/filename. The first one is the big photo at the top.
 # Change the order or swap photos any time; delete a line to remove it.
-ber/MP_2026_Brand-Shootings_Markus-Nindl_012.jpg
-ber/2026-07-08_148.jpg
-ber/MP_2026_Brand-Shootings_Markus-Nindl_019.jpg
-ber/2026-07-08_160.jpg
-vanilla-2/MP_2026_Brand-Shootings_Markus-Nindl_072.jpg
-vanilla-2/2026-07-08_033.jpg
-vanilla-2/MP_2026_Brand-Shootings_Markus-Nindl_046.jpg
-ber/2026-07-08_156.jpg
-ber/MP_2026_Brand-Shootings_Markus-Nindl_054.jpg
-vanilla-2/2026-07-08_194.jpg
-vanilla-2/MP_2026_Brand-Shootings_Markus-Nindl_011.jpg
-ber/2026-07-08_173.jpg
-vanilla-2/2026-07-08_184.jpg
-
-# earlier picks (not shown, kept so they're easy to bring back):
-# white/250223-Studioportrait-alpindis.at-0292-Bearbeitet.jpg
-# navy-blue/0V4A9285x_1.jpg
-# navy-blue/2025-06-17_00103.jpg
-# navy-blue/0V4A9240x_1x.jpg
-# baby-blue/wekreat-01b.jpg
-# baby-blue/wekreat-05b.jpg
-# lavendel/0V4A0268.jpg
-# lavendel/2025-06-17_00050.jpg
-# white/250223-Studioportrait-alpindis.at-0350.jpg
-# white/lake-00233.jpg
-# white/lake-00300.jpg
-# origin/origin-05.jpg
+white/250223-Studioportrait-alpindis.at-0292-Bearbeitet.jpg
+navy-blue/0V4A9285x_1.jpg
+navy-blue/2025-06-17_00103.jpg
+navy-blue/0V4A9240x_1x.jpg
+baby-blue/wekreat-01b.jpg
+baby-blue/wekreat-05b.jpg
+lavendel/0V4A0268.jpg
+lavendel/2025-06-17_00050.jpg
+white/250223-Studioportrait-alpindis.at-0350.jpg
+white/lake-00233.jpg
+white/lake-00300.jpg
+origin/origin-05.jpg

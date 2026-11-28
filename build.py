@@ -119,6 +119,16 @@ for p in out:
         if not fc[3]:
             p["nf"] = True
 
+# hero.txt: the photos at the very top of the start page, in this order
+hero_path = os.path.join("photos", "hero.txt")
+if os.path.exists(hero_path):
+    with open(hero_path, encoding="utf-8") as f:
+        wanted = [l.strip().lstrip("/").lower() for l in f if l.strip() and not l.startswith("#")]
+    by = {p["src"].lower()[len("photos/"):]: p for p in out}
+    for i, w in enumerate(wanted):
+        if w in by:
+            by[w]["hero"] = i + 1
+
 # selected.txt: the photos that open the start page, in this order
 sel_path = os.path.join("photos", "selected.txt")
 if os.path.exists(sel_path):

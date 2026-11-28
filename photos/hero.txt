@@ -1,0 +1,6 @@
+# hero. — the photos at the very top of the start page, the first thing you see. They change every few seconds.
+# One per line, as chapter/filename, best first. Delete a line to remove it.
+ber/MP_2026_Brand-Shootings_Markus-Nindl_012.jpg
+ber/2026-07-08_148.jpg
+ber/MP_2026_Brand-Shootings_Markus-Nindl_019.jpg
+vanilla-2/MP_2026_Brand-Shootings_Markus-Nindl_072.jpg
