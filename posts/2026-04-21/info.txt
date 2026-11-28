@@ -1,0 +1,2 @@
+kind: reel
+caption: 📍 Stade de France\nmy view.\nStade de France → Châtelet–Les Halles

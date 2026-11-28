@@ -136,6 +136,7 @@ a.view { text-decoration: none; display: inline-block; }
 .grid2 .set { aspect-ratio: 4 / 5; border-radius: 3px; }
 .set img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
 .set:hover img { transform: scale(1.02); }
+.reelmark { position: absolute; top: 9px; right: 9px; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 0 2px rgba(0,0,0,.45)); }
 .multi { position: absolute; top: 8px; right: 8px; width: 16px; height: 16px; border-radius: 3px; border: 2px solid #fff; box-shadow: 3px -3px 0 -1px rgba(255,255,255,.85); }
 /* recaps: every month of the year has its place; months without a cover get one in their chapter colour */
 .set:has(.rcover) { container-type: inline-size; }
@@ -2617,12 +2618,15 @@ function updTop() {
 addEventListener("scroll", updTop, { passive: true });
 $("topDot").onclick = () => window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" });
 
+/* small sign on a post tile: ▶ for a reel, the stack for a carousel */
+function postMark(b, p) { p = p || b._s; if (p.kind === "reel") b.append(el("span", "reelmark")); else if (p.images.length > 1) b.append(el("span", "multi")); }
 function setTile(s, extra) {
   const c = byId[s.chapter];
   const b = el("button", "set");
   if (c) b.style.setProperty("--c", c.bg);
+  if (s.cover && /\.(mp4|webm)$/i.test(s.cover)) s = Object.assign({}, s, { cover: "thumbs/" + s.cover.replace(/\.\w+$/, "-poster.webp") });   /* video: show its first frame */
   if (s.cover) { const img = el("img"); setImg(img, s, "(max-width: 600px) 50vw, 25vw"); img.alt = s.title || s.caption || ""; b.append(img); }
-  if (extra) extra(b);
+  b._s = s; if (extra) extra(b, s);
   b.onclick = () => openSet(s);
   return b;
 }
@@ -2686,7 +2690,7 @@ function renderChPosts() {
   const cur = view === "colours" && byId[filter];
   const mine = cur ? sets.posts.filter(p => p.chapter === cur.id) : [];
   box.hidden = !mine.length; if (!mine.length) return 0;
-  const row = el("div", "row"); mine.forEach(p => row.append(setTile(p, b => { if (p.images.length > 1) b.append(el("span", "multi")); })));
+  const row = el("div", "row"); mine.forEach(p => row.append(setTile(p, postMark)));
   const h = el("div", "hofhead"); h.append("posts.", el("small", null, "  " + mine.length + (mine.length > 1 ? " posts" : " post")));
   box.append(h, row);
   return mine.length;
@@ -3039,7 +3043,7 @@ function renderPosts() {
   const g = $("postGrid"); g.textContent = "";
   $("empty").textContent = "No posts yet.";
   $("empty").hidden = sets.posts.length > 0;
-  sets.posts.forEach(p => g.append(setTile(p, b => { if (p.images.length > 1) b.append(el("span", "multi")); })));
+  sets.posts.forEach(p => g.append(setTile(p, postMark)));
 }
 
 function render() {

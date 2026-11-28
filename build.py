@@ -87,6 +87,8 @@ def thumb(path):
         if os.path.exists(base + "-1200.webp"):
             r["thumb2"] = base + "-1200.webp"
         return r
+    if os.path.exists(base + "-poster.webp"):          # a video: its first frame
+        return {"thumb": base + "-poster.webp"}
     return {"thumb": path}
 
 
@@ -191,6 +193,7 @@ def read_set(base, name, day):
         "big": info.get("big", ""),
         "caption": info.get("caption", ""),
         "credit": info.get("credit", ""),
+        "kind": info.get("kind", ""),
     }
 
 
