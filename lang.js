@@ -1,0 +1,84 @@
+/* german on the small pages (play, wardrobe, links, made by MN. …), the same choice as on the start page.
+   english stays the default; the en | de switch in the header changes it and is remembered.
+   Outfit stories, names and brands stay as they are. To translate something new: add "english": "deutsch" below. */
+(function () {
+  var de = false; try { de = localStorage.getItem("mn-lang") === "de"; } catch (e) {}
+  var D = {
+    /* everywhere */
+    "← play.": "← spiele.", "designed & built by": "gestaltet & gebaut von", "dark mode.": "dunkel.", "light mode.": "hell.", "tap the MN. logo 5 times. something will happen.": "tipp 5-mal auf das MN.-logo. dann passiert etwas.", "play.": "spiele.", "play": "spielen", "back to MN.": "zurück zu MN.", "or play a game.": "oder spiel ein spiel.",
+    "this colour doesn't exist. yet.": "diese farbe gibt es nicht. noch nicht.", "datenschutz": "datenschutz",
+    /* made by MN. */
+    "made by": "gemacht von", "made by MN.": "gemacht von MN.",
+    "no template, no website builder.": "keine vorlage, kein baukasten.",
+    "every page, colour and game on this site is built by hand.": "jede seite, jede farbe und jedes spiel hier ist von hand gebaut.",
+    "THE SITE": "DIE SEITE", "11 chapters": "11 kapitel", ", each with its own colour, song and place.": ", jedes mit eigener farbe, eigenem lied und eigenem ort.",
+    "games": "spiele", "made from my own photos.": "aus meinen eigenen fotos.", "a guestbook and a question box": "ein gästebuch und eine fragenbox",
+    ", no account needed.": ", ohne konto.", "sedcard, cv and booking": "sedcard, lebenslauf und anfragen", "in one place.": "an einem ort.",
+    "fast on every phone": "schnell auf jedem handy", ", and it updates itself when new photos come in.": ", und sie aktualisiert sich selbst, wenn neue fotos dazukommen.",
+    "designed and built by hand in pinzgau, 2026.": "von hand gestaltet und gebaut im pinzgau, 2026.",
+    /* links */
+    "home.": "start.", "message me.": "schreib mir.", "INSTAGRAM DM": "INSTAGRAM-NACHRICHT", "support.": "unterstützen.", "booking.": "anfragen.",
+    "wardrobe.": "outfits.", "glow up.": "glow-up.", "ask me.": "frag mich.", "leave a dot.": "gästebuch.", "MORE LINKS": "MEHR LINKS",
+    "WHAT I WATCH": "WAS ICH SCHAUE", "WHAT I LISTEN TO": "WAS ICH HÖRE", "CLOTHES I SELL": "KLEIDUNG, DIE ICH VERKAUFE", "INACTIVE": "INAKTIV",
+    /* play */
+    "five small games. one story in colours.": "fünf kleine spiele. eine geschichte in farben.",
+    "the daily dot.": "der tägliche punkt.", "one photo a day. five tries. keep your streak.": "ein foto am tag. fünf versuche. halte deine serie.",
+    "which chapter are you?": "welches kapitel bist du?", "five questions. one colour.": "fünf fragen. eine farbe.",
+    "who's that chapter?": "welches kapitel ist das?", "guess the colour behind the photo.": "errate die farbe hinter dem foto.",
+    "mix the colour.": "misch die farbe.", "match a chapter, down to the code.": "triff ein kapitel, bis auf den farbcode.",
+    "catch the dot.": "fang den punkt.", "20 seconds. how many?": "20 sekunden. wie viele?", "TODAY": "HEUTE", "WHICH CHAPTER ARE YOU?": "WELCHES KAPITEL BIST DU?",
+    "YOU ARE": "DU BIST", "again": "nochmal", "next": "weiter", "match the chapter on the left.": "triff das kapitel links.", "CHAPTER": "KAPITEL",
+    "lock it in": "festlegen", "another one": "noch eins", "tap the dot as often as you can.": "tipp so oft du kannst auf den punkt.", "start": "los",
+    /* wardrobe */
+    "what i wore, chapter by chapter.": "was ich getragen habe, kapitel für kapitel.", "BRANDS I'VE WORN": "MARKEN, DIE ICH GETRAGEN HABE",
+    "· photos:": "· fotos:", "the story": "die geschichte",
+    /* glow up */
+    "from origin. to now. drag.": "von origin. bis heute. zieh.", "NOW.": "HEUTE.",
+    /* ask me */
+    "anything. no name needed.": "alles. ohne namen.", "nothing goes online right away:": "nichts geht sofort online:",
+    "i read every question and answer the best ones here.": "ich lese jede frage und beantworte die besten hier.", "send.": "senden.",
+    "only your question is saved, no name, no e-mail. details in the": "gespeichert wird nur deine frage, kein name, keine e-mail. mehr dazu im",
+    "ANSWERED": "BEANTWORTET", "no answers yet. be the first.": "noch keine antworten. sei die erste person.",
+    /* leave a dot */
+    "pick the chapter that feels like you.": "such dir das kapitel aus, das sich nach dir anfühlt.", "one dot a day. no name, no text.": "ein punkt am tag. kein name, kein text.",
+    "the wall is resting. try again later.": "die wand ruht gerade. versuch es später nochmal.", "YOUR COLOUR": "DEINE FARBE", "leave it.": "hinterlassen.",
+    "only your colour and the time are saved. details in the": "gespeichert werden nur deine farbe und die uhrzeit. mehr dazu im",
+    "the spark": "der funke", "the fire": "das feuer"
+  };
+  var R = [[/^STREAK (\d+)$/, "SERIE $1"], [/^(\d+) TRIES$/, "$1 VERSUCHE"], [/^(\d+) RIGHT$/, "$1 RICHTIG"], [/^BEST (\d+)$/, "BESTWERT $1"]];
+  var SKIP = "script, style, textarea, input, .story, [data-notr], .site-lang";
+  var orig = new WeakMap();
+  function fix(n) {
+    var p = n.parentElement; if (!p || p.closest(SKIP)) return;
+    var raw = n.nodeValue, flat = window.mnUnsp ? window.mnUnsp(raw) : raw, k = flat.trim(); if (!k) return;
+    if (n._out === raw) return;
+    var t = D[k];
+    if (t == null) for (var i = 0; i < R.length; i++) if (R[i][0].test(k)) { t = k.replace(R[i][0], R[i][1]); break; }
+    if (t == null) return;
+    var out = flat.replace(k, t); if (window.mnSp) out = window.mnSp(out);
+    n._out = out; if (raw !== out) n.nodeValue = out;
+  }
+  function tree(r) { var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) fix(n); }
+  /* the en | de switch, next to the name in the header */
+  function addSwitch() {
+    var h = document.querySelector(".hright"); if (!h || h.querySelector(".site-lang")) return;
+    var s = document.createElement("span"); s.className = "lang site-lang"; s.setAttribute("role", "group"); s.setAttribute("aria-label", "language / sprache");
+    ["en", "de"].forEach(function (l) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = l; b.setAttribute("aria-pressed", String((l === "de") === de));
+      b.onclick = function () { try { localStorage.setItem("mn-lang", l); localStorage.setItem("mn-bk-lang", l); } catch (e) {} location.reload(); };
+      s.appendChild(b);
+    });
+    h.insertBefore(s, h.firstChild);
+  }
+  var go = function () {
+    addSwitch();
+    if (!de) return;
+    document.documentElement.lang = "de";
+    tree(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) {
+      if (m.type === "characterData") fix(m.target);
+      else m.addedNodes.forEach(function (x) { if (x.nodeType === 3) fix(x); else if (x.nodeType === 1) tree(x); });
+    }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();

@@ -61,11 +61,11 @@
   var fill = function () {
     var f = document.querySelector("footer.foot"); if (!f || f.dataset.mn) return; f.dataset.mn = "1";
     var dk = f.querySelector(".darkbtn");   /* dark mode. (from dark.js) stays */
-    f.innerHTML = '<span><b>MN.</b>&nbsp; EST. 01.01.2025</span>' +
-      '<span>© 2026 MN. · <a href="web.html">' + (de ? "gestaltet &amp; gebaut von" : "designed &amp; built by") + ' <span style="white-space:nowrap">M A R K U S&nbsp;&nbsp;N I N D L</span></a></span>' +
-      '<span><a href="https://instagram.com/herrnindl" target="_blank" rel="noopener">instagram</a> · <a href="https://www.tiktok.com/@herrnindl" target="_blank" rel="noopener">tiktok</a> · <a href="links.html">links</a> · <a href="impressum.html">impressum</a> · <a href="datenschutz.html">datenschutz</a></span>' +
+    f.classList.add("mnf");
+    f.innerHTML = '<div class="fr"><span class="fmn"><b>MN.</b><span>EST. 01.01.2025</span></span><span class="fby">© 2026 MN. · <a href="web.html">' + (de ? "gestaltet &amp; gebaut von" : "designed &amp; built by") + ' <span class="nm">M A R K U S&nbsp;&nbsp;N I N D L</span></a></span></div>' +
+      '<div class="fr"><span class="fsoc"><a href="https://instagram.com/herrnindl" target="_blank" rel="noopener">instagram</a> · <a href="https://www.tiktok.com/@herrnindl" target="_blank" rel="noopener">tiktok</a> · <a href="links.html">links</a></span><span class="flegal"><a href="impressum.html">impressum</a> · <a href="datenschutz.html">datenschutz</a></span></div>' +
       '<span class="eggnote">' + (de ? "tipp 5-mal auf das MN.-logo. dann passiert etwas." : "tap the MN. logo 5 times. something will happen.") + '</span>';
-    if (dk) { var row = f.children[2]; row.appendChild(document.createTextNode(" · ")); row.appendChild(dk); }
+    if (dk) { var row = f.querySelector(".flegal"); row.appendChild(document.createTextNode(" · ")); row.appendChild(dk); }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill); else fill();
 })();

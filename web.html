@@ -31,18 +31,19 @@ LAUNCH-PREVIEW-->
 .case .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 14px 0 12px; box-shadow: inset 0 0 0 1px var(--line); }
 .case .bar i { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
 .case .bar i { flex: 1; }
+h1 .logo { font-family: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif; font-weight: 500; letter-spacing: .04em; }   /* the real MN. logo */
 .facts { list-style: none; margin: 0; padding: 0; }
 .facts li { padding: 9px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 2.2em 1fr; }
 .facts li b { font-weight: 800; }
 </style>
-<link rel="stylesheet" href="menu.css?v=3">
+<link rel="stylesheet" href="menu.css?v=5">
 </head>
 <body>
 <div class="wrap">
   <header><a class="mark" href="./">MN.</a></header>
   <nav class="more" aria-label="more"></nav>
-  <script src="new.js?v=3"></script><script src="menu.js?v=7"></script>
-  <h1>made by MN.</h1>
+  <script src="new.js?v=3"></script><script src="menu.js?v=8"></script>
+  <h1>made by <span class="logo">MN.</span></h1>
   <p class="sub">no template, no website builder.</p>
   <p class="subnote">every page, colour and game on this site is built by hand.</p>
 
@@ -69,7 +70,7 @@ LAUNCH-PREVIEW-->
 CHAPTERS.forEach(c => { const i = el("i"); i.style.background = c.bg; $("bar").append(i); });
 </script>
 <script src="egg.js"></script>
-<script src="preview.js"></script>
 <script src="space.js"></script>
+<script src="lang.js"></script>
 </body>
 </html>
