@@ -45,7 +45,7 @@ with open(os.path.join("thumbs", "plain.json"), "w") as f:
 # Clips in trips/ and recaps/: a still from the first second as the cover (needs ffmpeg; skipped without it).
 import shutil, subprocess
 if shutil.which("ffmpeg"):
-  for top in ("trips", "recaps", "highlights"):
+  for top in ("trips", "recaps", "highlights", "posts"):
     for root, _, files in os.walk(top):
         for n in files:
             if not n.lower().endswith((".mp4", ".webm")):

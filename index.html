@@ -711,9 +711,6 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .intro span { display: block; margin-top: 14px; font-size: clamp(14px, 2.4vw, 18px); letter-spacing: .16em; opacity: .8; }
 /* easter egg */
 .eggnote { display: block; flex-basis: 100%; font-size: 12px; letter-spacing: .14em; opacity: .6; }
-.egg { position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: hidden; }
-.egg i { position: absolute; top: -30px; border-radius: 50%; }
-.egg p { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); margin: 0; padding: 12px 20px; border-radius: 999px; background: #1C1C14; color: #FFE135; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
 footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; letter-spacing: .24em; line-height: 2; color: var(--soft); }
 /* the footer, the same on every page: MN. and the date on one line, links underneath; impressum · datenschutz · dark mode. on their own line */
 footer.mnf { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 12px; font-size: 12px; letter-spacing: .12em; line-height: 1.7; color: var(--soft); text-align: left; }
@@ -1062,6 +1059,15 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 @media (prefers-reduced-motion: reduce) { .chtl li .pv img, .chtl .ring::before, .chtl li .o::after { animation: none !important; } .chtl .live img { transition: none; } }
 /* recaps: small, at the end of the chapter; the count sits up by the title */
 .endrecaps { margin-top: 34px; }
+/* posts on a chapter page: one row you can swipe through, every post the same size */
+#postGrid { gap: 4px; }
+#postGrid .set { aspect-ratio: 4 / 5; height: auto; border-radius: 2px; }   /* the grid as on instagram: portrait tiles */
+#postGrid .set img { width: 100%; height: 100%; object-fit: cover; }
+.chposts { margin-top: 26px; }
+.chposts .row { overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; scroll-snap-type: x proximity; }
+.chposts .row::-webkit-scrollbar { display: none; }
+.chposts .row > * { flex: 0 0 clamp(120px, 24vw, 180px); scroll-snap-align: start; }
+.chposts .hofhead small { opacity: .6; letter-spacing: .04em; text-transform: none; }
 .endrecaps .row { overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .endrecaps .row::-webkit-scrollbar { display: none; }
 .endrecaps .row > * { flex: 0 0 clamp(88px, 22vw, 124px); }
@@ -1177,6 +1183,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
   <div class="chred" id="chRed" hidden></div>
   <div class="chtl" id="chTl" hidden></div>
   <div class="chrow" id="chRow"><div class="chrecaps chteasers" id="chTeasers" hidden></div></div>
+  <div class="chrecaps chposts" id="chPosts" hidden></div>
   <div class="wallbox"><div class="mnback" aria-hidden="true"><span>MN.</span></div><div class="wall" id="wall"></div></div>
   <div class="more" id="more" hidden></div>
   <div class="chrecaps endrecaps" id="chRecaps" hidden></div>
@@ -2298,7 +2305,7 @@ function renderColours() {
   list = (filter === "all" ? (mixed.length === photos.length ? mixed : (mixed = shuffle(photos))) : chapterOrder(photos.filter(p => p.chapter === filter)));
   const wall = $("wall"); wall.textContent = "";
   const cur = byId[filter];
-  const nr = renderChRed() + renderChTimeline() + renderChRecaps() + renderChTeasers(); justifyChRow();
+  const nr = renderChRed() + renderChTimeline() + renderChPosts() + renderChRecaps() + renderChTeasers(); justifyChRow();
   $("empty").textContent = cur ? cur.label + " photos are coming." : "photos are coming.";
   $("empty").hidden = list.length > 0 || nr > 0;
   const nx = $("nextch"); nx.textContent = ""; nx.hidden = !cur;
@@ -2673,6 +2680,18 @@ function renderChRecaps() {
   return mine.length;
 }
 
+/* posts of this chapter (posts/<date>/, the chapter comes from the date), newest first */
+function renderChPosts() {
+  const box = $("chPosts"); box.textContent = "";
+  const cur = view === "colours" && byId[filter];
+  const mine = cur ? sets.posts.filter(p => p.chapter === cur.id) : [];
+  box.hidden = !mine.length; if (!mine.length) return 0;
+  const row = el("div", "row"); mine.forEach(p => row.append(setTile(p, b => { if (p.images.length > 1) b.append(el("span", "multi")); })));
+  const h = el("div", "hofhead"); h.append("posts.", el("small", null, "  " + mine.length + (mine.length > 1 ? " posts" : " post")));
+  box.append(h, row);
+  return mine.length;
+}
+
 /* teasers: photos/<chapter>/teasers/ — the silhouettes that announced the chapter */
 function renderChTeasers() {
   const box = $("chTeasers"); box.textContent = "";
@@ -3029,7 +3048,7 @@ function render() {
   renderSubnav(); renderSelected(); renderDigitals(); renderFab(); renderBooking();
   $("strip").hidden = view !== "colours";
   $("wall").hidden = view !== "colours";
-  if (view !== "colours") { $("chRed").hidden = true; $("chRecaps").hidden = true; $("chTeasers").hidden = true; $("chTl").hidden = true; }
+  if (view !== "colours") { $("chPosts").hidden = true; $("chRed").hidden = true; $("chRecaps").hidden = true; $("chTeasers").hidden = true; $("chTl").hidden = true; }
   if (view !== "colours") $("more").hidden = true;
   updTop();
   if (window.mnNew && sets.loaded) mnNew(sets, view === "recaps" ? "more" : ["journal", "posts"].includes(view) && !(view === "journal" && !jOpen()) ? view : null);
@@ -3234,21 +3253,7 @@ function enterChapter(c, e, stay) {
 }
 
 /* Easter egg: type "bananaleclerc", or tap the MN. logo five times quickly. */
-function bananaRain() {
-  if (document.querySelector(".egg")) return;
-  const w = el("div", "egg"), cols = ["#FFE135", ...CHAPTERS.map(c => c.bg)];
-  const n = calm() ? 0 : 70;
-  for (let i = 0; i < n; i++) {
-    const d = el("i"), s = 8 + Math.random() * 18;
-    d.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;background:${cols[i % cols.length]};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)`;
-    w.append(d);
-    d.animate([{ transform: "translateY(0)" }, { transform: `translate(${(Math.random() - .5) * 120}px, ${innerHeight + 60}px)` }], { duration: 1400 + Math.random() * 1400, delay: Math.random() * 900, easing: "cubic-bezier(.4,0,.8,.6)", fill: "both" });
-  }
-  const m = el("p", null, "you found it. thank you for being early."); w.append(m);
-  m.animate([{ opacity: 0, transform: "translate(-50%,-40%)" }, { opacity: 1, transform: "translate(-50%,-50%)" }], { duration: 300, fill: "both" });
-  document.body.append(w);
-  setTimeout(() => w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" }).onfinish = () => w.remove(), 3600);
-}
+function bananaRain() { if (window.mnEgg) window.mnEgg(); }   /* the dots form MN. (egg.js) */
 (function egg() {
   let buf = "", taps = [];
   document.addEventListener("keydown", e => {
@@ -3258,7 +3263,7 @@ function bananaRain() {
     if (buf === "bananaleclerc") { buf = ""; bananaRain(); }
   });
   $("home").addEventListener("click", () => {
-    const t = Date.now(); taps = taps.filter(x => t - x < 2000); taps.push(t);
+    const t = Date.now(); taps = taps.filter(x => t - x < 3000); taps.push(t);
     if (taps.length >= 5) { taps = []; bananaRain(); }
   });
 })();
@@ -3474,7 +3479,7 @@ const DE_FAQ = [
 const DE_RULES = [
   [/^(\d+) stories$/, "$1 storys"], [/^(\d+) photos$/, "$1 fotos"], [/^SHOW ALL (\d+)$/, "ALLE $1 ZEIGEN"], [/^show all (\d+)$/, "alle $1 zeigen"],
   [/^updated monthly · next (.+)$/, "jeden monat neu · nächstes mal $1"], [/^(\d+) months?$/, (m, n) => n + (n === "1" ? " monat" : " monate")],
-  [/^(\d+) places?$/, (m, n) => n + (n === "1" ? " ort" : " orte")], [/^(\d+) recaps? ↓$/, (m, n) => n + (n === "1" ? " rückblick ↓" : " rückblicke ↓")],
+  [/^(\d+) posts?$/, (m, n) => n + (n === "1" ? " beitrag" : " beiträge")], [/^(\d+) places?$/, (m, n) => n + (n === "1" ? " ort" : " orte")], [/^(\d+) recaps? ↓$/, (m, n) => n + (n === "1" ? " rückblick ↓" : " rückblicke ↓")],
   [/^(.+) photos are coming\.$/, "die fotos von $1 kommen bald."], [/^(\d+) photos\. thank you for walking through\.$/, "$1 fotos. danke fürs durchgehen."]
 ];
 let LANG = "en";
@@ -3567,6 +3572,7 @@ if (document.documentElement.classList.contains("welcome")) {
   setTimeout(() => unlockWave(() => { document.documentElement.classList.remove("locked", "welcome"); window.scrollTo(0, 0); render(); }), 650);
 } else if (!document.documentElement.classList.contains("locked")) { loadData(); }
 </script>
+<script src="egg.js?v=20261128d"></script>
 <script src="new.js?v=20261128c"></script>
 </body>
 </html>
