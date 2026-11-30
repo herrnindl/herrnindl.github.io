@@ -12,7 +12,9 @@
   var END = /([.!?…])( )(?=[\p{L}\p{N}„"“‘(])/gu;
   function isEnd(before, p) {
     if (/\d\.$/.test(before)) return false;
-    if (/(^|[^\p{L}])\p{Lu}{2,}[.!?]$/u.test(before) && !/MN\.$/.test(before)) return false;   /* SOON. TOMORROW. are words, not sentences */
+    if (/(^|[^\p{L}])\p{Lu}{2,}[.!?]$/u.test(before) && !/(^|[^\p{L}])MN\.$/u.test(before)) return false;   /* SOON. TOMORROW. DAMN. are words, not sentences */
+    if (p === "." && /(^|[\s(])(Art|Abs|lit|Jr|Nr|Ziff)\.$/.test(before)) return false;   /* (Art. 6 Abs. 1 lit. f DSGVO), Kelly Jr. */
+    if (p === "." && /(^|[\s(])\p{Lu}\.$/u.test(before)) return false;   /* one capital letter: z. B., Colin P. Kelly */
     if (p === "." && NAMES.test(before)) return false;
     return true;
   }

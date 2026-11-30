@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="dark.js?v=20261128c"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MN.</title>
+<title>MN. — Markus Nindl</title>
 <!--LAUNCH-PREVIEW link preview: build.py switches these on from 01.12.2026
 <meta name="description" content="Markus Nindl. Model from Pinzgau, Austria. MN.: my life in colours.">
 <meta property="og:type" content="website">
@@ -162,6 +162,7 @@ a.view { text-decoration: none; display: inline-block; }
 .rcover small { font-size: 6.2cqw; letter-spacing: .3em; padding-left: .3em; margin-bottom: 1cqw; }
 .rcover b { font-weight: 500; font-size: 44cqw; line-height: .86; letter-spacing: .01em; }
 .rcover span { font-size: 13cqw; letter-spacing: .16em; padding-left: .16em; margin-top: 1cqw; }
+.rcover em.rsoon { position: absolute; left: 0; right: 0; top: 7cqw; font-style: normal; font-family: Inter, sans-serif; font-size: 6cqw; letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; opacity: .75; }
 .grid2 .set.light, .chrecaps .set.light { box-shadow: inset 0 0 0 1px rgba(28,28,20,.12); }
 /* secret months: almost invisible, just a question mark */
 .set.secret { background: transparent; box-shadow: inset 0 0 0 1px var(--line); border-radius: 3px; display: grid; place-items: center; container-type: inline-size; }
@@ -453,6 +454,7 @@ body.mini .topdot { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .bookfab i { font-style: normal; color: inherit; }
 .bookfab:hover { transform: translateY(-2px) scale(1.04); }
 body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot { display: none; }   /* not on top of an open post, recap or trip */
 /* seen in */
 .seen { display: flex; flex-wrap: wrap; gap: 8px; }
 .seen span, .seen a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid var(--line); font-weight: 500; letter-spacing: -.01em; }
@@ -1513,7 +1515,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
       <div class="pair">
         <figure class="theirs">
           <div class="embed" data-embed="https://open.spotify.com/embed/album/4XPUXLAWXqM3uWMTucItjd?utm_source=generator" data-title="Dear April by Frank Ocean">
-            <button class="reveal-btn" type="button"><b>the last four singles by frank ocean.</b><span class="singles"><i>dhl</i><i>in my room</i><i>dear april</i><i>cayendo</i></span><em>tap to listen</em><small>loads spotify · spotify sets cookies</small></button>
+            <button class="reveal-btn" type="button"><b>the last four singles by frank ocean.</b><span class="singles"><i>dhl</i><i>in my room</i><i>dear april</i><i>cayendo</i></span><em>tap to play dear april</em><small>loads spotify · spotify sets cookies</small></button>
           </div>
           <figcaption>the inspiration</figcaption>
         </figure>
@@ -1591,8 +1593,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
   <section class="booking panel" id="booking" hidden>
     <div class="bk">
     <div class="bkmain">
-    <div class="bkhead"><div class="lang" role="group" aria-label="language"><button type="button" data-lang="en" aria-pressed="true">en</button><button type="button" data-lang="de" aria-pressed="false">de</button></div></div>
-    <p data-t="intro">Shootings, campaigns, fashion shows and collaborations. Get in touch.</p>
+    <p data-t="intro">shootings, campaigns, fashion shows and collaborations. get in touch.</p>
     <div class="contacts">
       <a class="contact primary" href="#" data-mail><small>MAIL</small> <span>booking<span>@</span>herrnindl.com</span></a>
       <a class="contact" href="https://instagram.com/herrnindl" target="_blank" rel="noopener"><small>IG</small> @herrnindl</a>
@@ -1971,7 +1972,7 @@ function renderPhotographers() {
 /* ---------- about: places around home ---------- */
 const HOME = { name: "neukirchen", lat: 47.25, lon: 12.28 };
 const PLACES = [
-  { id: "origin", name: "niedernsill", lat: 47.28, lon: 12.65, below: true },
+  { id: "origin", name: "niedernsill", lat: 47.28, lon: 12.65, below: true, via: [["hamburg", 53.55, 9.99, "label"]] },   /* hamburg: the trip before MN. */
   { id: "baby-blue", name: "graz", lat: 47.07, lon: 15.44 },
   { id: "lavendel", name: "italia", lat: 41.90, lon: 12.50,   /* the main stops: florence, tuscany, rome (the big dot), vatican city */
     via: [["florence", 43.77, 11.26, "label"], ["tuscany", 43.32, 11.33, "label"], ["rome", 41.90, 12.50, "main"], ["vatican city", 41.92, 12.45, "label"]] },
@@ -2671,7 +2672,7 @@ const BOOKING = {
 const SKILLS = [];   /* e.g. "swimming", "skiing", "driving licence B" */
 /* booking in one language at a time; the choice is remembered */
 const BK_DE = {
-  intro: "Shootings, Kampagnen, Modenschauen und Kooperationen. Schreib mir.",
+  intro: "shootings, kampagnen, modenschauen und kooperationen. schreib mir.",
   what: "WAS", when: "WANN", where: "WO", name: "DEIN NAME", who: "DU BIST", use: "NUTZUNG", budget: "BUDGET", mood: "MOODBOARD", idea: "IDEE",
   send: "mail schreiben.", note: "öffnet deine mail-app, alles ist schon ausgefüllt.",
   available: "offen für buchungen",
@@ -2854,7 +2855,8 @@ function recapTile(r, small) {
     const k = r.look ? byId[r.look[0]] : c;
     b = el("button", "set"); b.style.setProperty("--c", r.dark ? k.fg : k.bg); b.style.setProperty("--t", r.dark ? "#FFF8BB" : k.fg);
     const cv = el("div", "rcover"); cv.append(el("small", null, c.name.toUpperCase() + "."), el("b", null, r.big), el("span", null, r.number));
-    b.append(cv); b.setAttribute("aria-label", c.label + " " + r.number);
+    if (!small) { const sn = el("em", "rsoon", LANG === "de" ? "bald." : "soon."); cv.append(sn); }   /* not out yet: on the recaps page it says so */
+    b.append(cv); b.setAttribute("aria-label", c.label + " " + r.number + (small ? "" : " · soon"));
     b.onclick = e => enterChapter(c, e);
   } else b = setTile(r);
   if (c.id === "white" || c.id === "vanilla") b.classList.add("light");
@@ -2951,13 +2953,20 @@ function renderChRed() {
   return 1;
 }
 
+/* "1 photo", "2 photos" (and the german) */
+function count(n, one, many, deOne, deMany) { return n + " " + (LANG === "de" ? (n === 1 ? deOne : deMany) : (n === 1 ? one : many)); }
 /* the months of a chapter, for the timeline: the stories of the highlight that are not part of a trip, and the posts of that month */
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+function chRange(c) {   /* "03.03. – 22.05.25" → ["2025-03-03", "2025-05-22"] */
+  const [s, e] = c.dates.split(/\s*–\s*/), [ed, em, ey] = e.split("."), sp = s.split(".");
+  const end = "20" + ey + "-" + em + "-" + ed, sy = sp[2] ? "20" + sp[2] : "20" + ey;
+  return [sy + "-" + sp[1] + "-" + sp[0], end];
+}
 function monthEntries(c, trips) {
   const used = new Set(); trips.forEach(t => t.stories.forEach(x => used.add(x.src)));
-  const by = {};
-  ((sets.highlights || {})[c.id] || []).forEach(x => { if (used.has(x.src) || !x.day) return; (by[x.day.slice(0, 7)] = by[x.day.slice(0, 7)] || { st: [], po: [] }).st.push(x); });
-  (sets.posts || []).filter(p => p.chapter === c.id && p.date).forEach(p => { const k = "20" + p.date.slice(6, 8) + "-" + p.date.slice(3, 5); (by[k] = by[k] || { st: [], po: [] }).po.push(p); });
+  const by = {}, [from, to] = chRange(c), inside = d => d >= from && d <= to;
+  ((sets.highlights || {})[c.id] || []).forEach(x => { if (used.has(x.src) || !x.day || !inside(x.day)) return; (by[x.day.slice(0, 7)] = by[x.day.slice(0, 7)] || { st: [], po: [] }).st.push(x); });
+  (sets.posts || []).filter(p => p.chapter === c.id && p.date && inside("20" + p.date.slice(6, 8) + "-" + p.date.slice(3, 5) + "-" + p.date.slice(0, 2))).forEach(p => { const k = "20" + p.date.slice(6, 8) + "-" + p.date.slice(3, 5); (by[k] = by[k] || { st: [], po: [] }).po.push(p); });
   const fmt = d => d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(2, 4);
   return Object.keys(by).sort().map(k => {
     const { st, po } = by[k], days = st.map(x => x.day).concat(po.map(p => "20" + p.date.slice(6, 8) + "-" + p.date.slice(3, 5) + "-" + p.date.slice(0, 2))).sort();
@@ -2982,7 +2991,7 @@ function renderChTimeline() {
     const own = t.place && t.place !== (t.title || "").replace(/\.$/, "") ? t.place : "";
     const pics = t.photos.filter(p => !p.video);
     const th = el("button", "th"); th.type = "button"; th.setAttribute("aria-label", (t.title || "") + " " + t.dates);
-    const tt = el("span", "t"); tt.append(el("b", null, t.title || t.id), el("small", null, [own, t.dates, pics.length ? pics.length + " photos" : "", t.stories.length ? t.stories.length + " stories" : ""].filter(Boolean).join(" · ")));
+    const tt = el("span", "t"); tt.append(el("b", null, t.title || t.id), el("small", null, [own, t.dates, pics.length ? count(pics.length, "photo", "photos", "foto", "fotos") : "", t.stories.length ? count(t.stories.length, "story", "stories", "story", "storys") : ""].filter(Boolean).join(" · ")));
     th.append(el("span", "d", t.date), el("span", "o"), tt);
     const still = t.stories.find(s => !s.video && !s.plain) || t.stories.find(s => !s.video) || t.stories[0];
     if (still) {   /* the round story ring, like on instagram: straight into the stories */
@@ -3719,7 +3728,7 @@ $("gateForm").addEventListener("submit", async e => {
 const DE = {
   /* menu, header, footer */
   "colours.": "fotos.", "posts.": "beiträge.", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.",
-  "journal.": "tagebuch.", "stats.": "statistik.", "more.": "mehr.", "leave a dot.": "gästebuch.", "sound": "ton", "off": "aus", "on": "an",
+  "journal.": "tagebuch.", "stats.": "statistik.", "more.": "mehr.", "leave a dot.": "gästebuch.", "off": "aus", "on": "an",   /* "sound" stays "sound", like in the datenschutz */
   "play.": "spiele.", "wardrobe.": "outfits.", "recaps.": "rückblicke.", "glow up.": "glow-up.", "ask me.": "frag mich.",
   "skip to the photos": "direkt zu den fotos", "designed & built by": "gestaltet & gebaut von",
   "tap the MN. logo 5 times. something will happen.": "tipp 5-mal auf das MN.-logo. dann passiert etwas.",

@@ -11,7 +11,7 @@
     "made by": "gemacht von", "made by MN.": "gemacht von MN.",
     "no template, no website builder.": "keine vorlage, kein baukasten.",
     "every page, colour and game on this site is my idea and my design. the code is written together with ai, change by change.": "jede seite, jede farbe und jedes spiel hier ist meine idee und mein design. der code entsteht gemeinsam mit ki, änderung für änderung.",
-    "THE SITE": "DIE SEITE", "11 chapters": "11 kapitel", ", each with its own colour, song and place.": ", jedes mit eigener farbe, eigenem lied und eigenem ort.",
+    "THE SITE": "DIE SEITE", "10 chapters": "10 kapitel", "11 chapters": "11 kapitel", ", each with its own colour, and so far each with its own song and place.": ", jedes mit eigener farbe und bisher jedes mit eigenem lied und eigenem ort.",
     "games": "spiele", "made from my own photos.": "aus meinen eigenen fotos.", "a guestbook and a question box": "ein gästebuch und eine fragenbox",
     ", no account needed.": ", ohne konto.", "sedcard, cv and booking": "sedcard, lebenslauf und anfragen", "in one place.": "an einem ort.",
     "fast on every phone": "schnell auf jedem handy", ", and it updates itself when new photos come in.": ", und sie aktualisiert sich selbst, wenn neue fotos dazukommen.",
@@ -56,7 +56,7 @@
            [/^(\d+) dots so far\.$/, "$1 punkte bisher."], [/^1 dot so far\.$/, "1 punkt bisher."],
            [/^no dots yet\. be the first\.$/, "noch keine punkte. sei die erste person."],
            [/^STREAK (\d+)$/, "SERIE $1"], [/^(\d+) TRIES$/, "$1 VERSUCHE"], [/^(\d+) RIGHT$/, "$1 RICHTIG"], [/^BEST (\d+)$/, "BESTWERT $1"]];
-  var SKIP = "script, style, textarea, input, .story, [data-notr], .site-lang";
+  var SKIP = "script, style, textarea, input, .story p, [data-notr], .site-lang";   /* the outfit stories stay as written, "the story" itself is translated */
   var orig = new WeakMap();
   function fix(n) { tr(n); if (window.mnLink) window.mnLink(n); }
   function tr(n) {
