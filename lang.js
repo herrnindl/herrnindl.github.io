@@ -18,7 +18,7 @@
     "designed in pinzgau, coded with ai, 2026.": "gestaltet im pinzgau, programmiert mit ki, 2026.",
     /* links */
     "home.": "start.", "message me.": "schreib mir.", "INSTAGRAM DM": "INSTAGRAM-NACHRICHT", "support.": "unterstützen.", "booking.": "anfragen.",
-    "wardrobe.": "outfits.", "glow up.": "glow-up.", "ask me.": "frag mich.", "leave a dot.": "gästebuch.", "MORE LINKS": "MEHR LINKS",
+    "wardrobe.": "outfits.", "glow up.": "glow-up.", "ask me.": "frag mich.", "leave a dot.": "gästebuch.", "MORE LINKS": "MEHR LINKS", "more links.": "mehr links.", "inactive.": "inaktiv.",
     "WHAT I WATCH": "WAS ICH SCHAUE", "WHAT I LISTEN TO": "WAS ICH HÖRE", "CLOTHES I SELL": "KLEIDUNG, DIE ICH VERKAUFE", "INACTIVE": "INAKTIV",
     /* play */
     "five small games. one story in colours.": "fünf kleine spiele. eine geschichte in farben.",

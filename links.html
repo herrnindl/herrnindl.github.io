@@ -47,9 +47,16 @@ a.btn:active { transform: scale(.98); }
 a.btn small { font-weight: 400; font-size: 12px; letter-spacing: .16em; opacity: .75; }
 .sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
 .sub a { display: grid; place-items: center; text-align: center; white-space: nowrap; min-height: 48px; padding: 8px 18px; border: 1px solid rgba(28,28,20,.2); border-radius: 12px; text-decoration: none; color: inherit; font-weight: 800; font-size: 15px; letter-spacing: -.03em; line-height: 1.05; }
-/* more links: always open, every link in its own website's colour; inactive ones quieter */
+/* more links: a tab you open; inside it, the inactive ones are a second tab */
 .morelinks { width: 100%; }
-.morelinks h2 { margin: 6px 0 12px; text-align: center; font-weight: 400; font-size: 12px; letter-spacing: .24em; color: var(--soft); }
+.morelinks summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-radius: 14px; border: 1.5px solid var(--fg); font-weight: 800; font-size: 17px; letter-spacing: -.03em; user-select: none; -webkit-user-select: none; }
+.morelinks summary::-webkit-details-marker { display: none; }
+.morelinks summary small { font-weight: 400; font-size: 11px; letter-spacing: .16em; color: var(--soft); }
+.morelinks summary i { font-style: normal; font-weight: 400; font-size: 22px; line-height: 1; transition: transform .25s ease; }
+.morelinks details[open] > summary i { transform: rotate(45deg); }
+.morelinks details[open] > summary { margin-bottom: 10px; }
+.morelinks details details { margin-top: 10px; }
+.morelinks details details > summary { border-style: dashed; border-width: 1px; font-size: 15px; padding: 12px 18px; opacity: .8; }
 .morelinks ul { gap: 8px; }
 .morelinks a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 13px 18px; border-radius: 12px; text-decoration: none; background: var(--b); color: var(--t); font-weight: 800; font-size: 17px; letter-spacing: -.03em; transition: transform .2s; }
 .morelinks a:active { transform: scale(.98); }
@@ -57,8 +64,6 @@ a.btn small { font-weight: 400; font-size: 12px; letter-spacing: .16em; opacity:
 .morelinks a.off { opacity: .55; }
 footer a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } }
-/* red. is not one of the ten dots above: it has its own button, with the fire under it */
-a.redbtn { position: relative; overflow: hidden; } a.redbtn::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #B3202A 0 33.3%, #D04A25 33.3% 66.6%, #FFF8BB 66.6%); height: 6px; }
 /* the footer, the same on every page: MN. and the date on one line, links underneath; impressum · datenschutz · dark mode. on their own line */
 footer.mnf { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 12px; font-size: 12px; letter-spacing: .12em; line-height: 1.7; color: var(--soft); text-align: left; }
 footer.mnf .fr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; }
@@ -72,7 +77,7 @@ footer.mnf .eggnote { display: block; font-size: 11px; letter-spacing: .1em; opa
 footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; align-items: center; gap: 6px; }
 </style>
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261128c"></script>
+<script src="film.js?v=20261130a"></script>
 <script src="mail.js?v=20261128c" defer></script>
 </head>
 <body>
@@ -87,7 +92,6 @@ footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; alig
 
   <ul>
     <li><a class="btn" style="--b:#1C1C14;--t:#FFF8BB" href="./">home. <small>HERRNINDL.COM</small></a></li>
-    <li><a class="btn redbtn" style="--b:#B3202A;--t:#FFF8BB" href="./#red">red. <small>SPREZZATURA</small></a></li>
     <li><a class="btn" style="--b:#E9A283;--t:#3A1E14" href="https://instagram.com/herrnindl" target="_blank" rel="noopener">instagram. <small>@HERRNINDL</small></a></li>
     <li><a class="btn" style="--b:#B8C98B;--t:#234C3D" href="https://ig.me/m/herrnindl" target="_blank" rel="noopener">message me. <small>INSTAGRAM DM</small></a></li>
     <li><a class="btn" style="--b:#BAB6DE;--t:#2A2342" href="https://www.tiktok.com/@herrnindl" target="_blank" rel="noopener">tiktok. <small>@HERRNINDL</small></a></li>
@@ -104,7 +108,8 @@ footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; alig
   </nav>
 
   <section class="morelinks" aria-labelledby="mlH">
-    <h2 id="mlH">MORE LINKS</h2>
+    <details id="mlD">
+    <summary id="mlH"><span>more links.</span><i aria-hidden="true">+</i></summary>
     <ul>
       <li><a href="https://www.last.fm/user/herrnindl" target="_blank" rel="noopener" style="--b:#D51007;--t:#FFFFFF">last.fm. <small>HERRNINDL</small></a></li>
       <li><a href="https://at.pinterest.com/herrnindl/" target="_blank" rel="noopener" style="--b:#E60023;--t:#FFFFFF">pinterest. <small>HERRNINDL</small></a></li>
@@ -116,9 +121,15 @@ footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; alig
       <li><a href="https://www.snapchat.com/@markusnindl" target="_blank" rel="noopener" style="--b:#FFFC00;--t:#000000">snapchat. <small>@MARKUSNINDL</small></a></li>
       <li><a href="https://open.spotify.com/user/31jh5h4tagvyl6gg56m5istiz3jq" target="_blank" rel="noopener" style="--b:#1DB954;--t:#000000">spotify. <small>WHAT I LISTEN TO</small></a></li>
       <li><a href="https://www.vinted.at/member/3142776749" target="_blank" rel="noopener" style="--b:#007782;--t:#FFFFFF">vinted. <small>CLOTHES I SELL</small></a></li>
+    </ul>
+    <details>
+    <summary><span>inactive.</span><i aria-hidden="true">+</i></summary>
+    <ul>
       <li><a href="https://www.behance.net/nindl" target="_blank" rel="noopener" style="--b:#1769FF;--t:#FFFFFF" class="off">behance. <small>INACTIVE</small></a></li>
       <li><a href="https://www.facebook.com/profile.php?id=61571572013869" target="_blank" rel="noopener" style="--b:#1877F2;--t:#FFFFFF" class="off">facebook. <small>INACTIVE</small></a></li>
     </ul>
+    </details>
+    </details>
   </section>
 
   <footer class="mnf"><div class="fr"><span class="fmn"><b>MN.</b><span>EST. 01.01.2025</span></span><span class="fby">© 2026 MN. · <a href="web.html">designed &amp; built by <span class="nm">M A R K U S&nbsp;&nbsp;N I N D L</span></a></span></div><div class="fr"><span class="flegal"><a href="impressum.html">impressum</a> · <a href="datenschutz.html">datenschutz</a></span></div></footer>
@@ -126,7 +137,7 @@ footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; alig
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261130a"></script>
 <script src="autolink.js?v=20261130c"></script>
-<script src="lang.js?v=20261128c"></script>
+<script src="lang.js?v=20261130a"></script>
 <script src="tapfix.js?v=20261130a"></script>
 </body>
 </html>

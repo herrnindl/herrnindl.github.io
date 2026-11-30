@@ -58,6 +58,13 @@ window.MN_BEST = {"origin": ["origin-06.jpg", "origin-02.jpg", "origin-08.jpg"],
     }, 40000);
   }
   const isBest = p => (BEST[p.chapter] || []).includes(p.src.split("/").pop());
+  /* chapters whose photo in the film is a set one (a post or a story), not one from the chapter folder */
+  const FILM_PICS = {
+    grey: "thumbs/posts/2026-01-23/02-1200.webp",        /* munich: the frauenkirche */
+    vanilla: "thumbs/posts/2026-04-22/01-1200.webp",     /* paris: the eiffel tower */
+    ember: "thumbs/posts/2026-11-04/01-1200.webp",       /* post 149, black and white */
+    red: "thumbs/highlights/navy-blue/2025-12-08_123014-600.webp"   /* the red ski gear, story 08.12.25 */
+  };
   const lastFilm = {};
 /* The screensaver: one chapter after the other, and every handover means something.
    dot   – the dot after the name takes on the next colour and grows until it is everything
@@ -69,6 +76,11 @@ function playFilm() {
   if (filmOn) return;
   const f = el("div", "film"); f.setAttribute("role", "dialog"); f.setAttribute("aria-label", "my life in colours. — tap to stop");
   const hint = el("div", "fhint", "TAP ANYWHERE TO GO BACK"); f.tabIndex = -1; f.append(hint); document.body.append(f); f.focus({ preventScroll: true });
+  /* the page behind can't scroll while the film runs, and the touch that ends it doesn't scroll either */
+  const root = document.documentElement, ov = root.style.overflow; root.style.overflow = "hidden";
+  const still = e => e.preventDefault(); addEventListener("touchmove", still, { passive: false });
+  const free = () => { removeEventListener("touchmove", still); root.style.overflow = ov; };
+  f.addEventListener("touchmove", still, { passive: false });
   let dead = false; const timers = new Set();
   const wait = ms => new Promise(r => { const t = setTimeout(() => { timers.delete(t); r(); }, ms); timers.add(t); });
   const fin = a => a.finished.catch(() => {});
@@ -77,6 +89,7 @@ function playFilm() {
 
   /* the photo for a chapter, loaded and decoded before it is needed */
   const pick = c => {
+    if (FILM_PICS[c.id]) { const im = new Image(); im.alt = ""; im.src = FILM_PICS[c.id]; return Promise.race([im.decode().then(() => im, () => null), new Promise(r => setTimeout(() => r(im.complete && im.naturalWidth ? im : null), 2500))]); }
     const all = photos.filter(p => p.chapter === c.id && !p.video);
     const inColour = all.filter(p => (p.cm || 0) >= .06).sort((a, b) => b.cm - a.cm).slice(0, 3);
     const top = inColour.length ? inColour : all.filter(isBest);
@@ -94,6 +107,17 @@ function playFilm() {
     const meta = [];
     if (im) { const ph = el("div", "fph"); ph.append(im); box.append(ph); meta.push(ph); }
     const dates = el("small", "fdates", c.dates.toUpperCase()), line = el("span", "fline", c.line);
+    if (/\?$/.test(c.line) && !calm()) {   /* navy blue.: "the end?" starts with a dot, then the dot keeps turning into the question mark */
+      const q = el("span", null, "."); q.style.display = "inline-block"; line.textContent = c.line.slice(0, -1); line.append(q);
+      const flip = () => { if (!q.isConnected) { if (!line.isConnected && line._started) return; setTimeout(flip, 400); return; } line._started = true;
+        const to = q.textContent === "." ? "?" : ".";
+        q.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(.15em) scale(.6)" }], { duration: 220, easing: "ease-in", fill: "forwards" }).onfinish = () => {
+          q.textContent = to;
+          q.animate([{ opacity: 0, transform: to === "?" ? "translateY(-.25em) rotate(-14deg)" : "translateY(-.2em) scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1.4)", fill: "forwards" });
+          setTimeout(flip, to === "?" ? 2200 : 1100);
+        }; };
+      setTimeout(flip, 1600);
+    }
     box.append(dates, b, line); meta.splice(im ? 1 : 0, 0, dates); meta.push(line);
     return { c, box, b, toks, dot, meta, im, str: c.name + "." + (c.suffix || "") };
   };
@@ -188,7 +212,7 @@ function playFilm() {
       cur = await handover(cur, nx, await im);
     }
   })();
-  const stop = () => { dead = true; timers.forEach(clearTimeout); ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => removeEventListener(ev, stop, true)); f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "forwards" }).onfinish = () => f.remove(); filmOn = null; armFilm(); };
+  const stop = e => { if (e && e.type === "touchstart") addEventListener("touchend", free, { once: true }); else free(); dead = true; timers.forEach(clearTimeout); ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => removeEventListener(ev, stop, true)); f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "forwards" }).onfinish = () => f.remove(); filmOn = null; armFilm(); };
   filmOn = stop;
   setTimeout(() => ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, stop, true)), 300);
 }
