@@ -891,6 +891,30 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 }
 /* next chapter */
 .nextch { margin-top: 28px; }
+/* ---------- red. is not one more chapter: it has a door, and stepping in burns the past ---------- */
+.reddoor { all: unset; box-sizing: border-box; text-decoration: none; cursor: pointer; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 18px; width: 100%; padding: 18px 20px 20px; border-radius: 6px; background: #B3202A; color: #FFF8BB; transition: transform .25s ease; -webkit-tap-highlight-color: transparent; }
+.reddoor::before { content: ""; position: absolute; z-index: -1; left: -10%; right: -10%; bottom: -60%; height: 120%; background: radial-gradient(60% 50% at 50% 100%, rgba(233,162,131,.75), rgba(233,162,131,0) 70%); animation: rdglow 3.2s ease-in-out infinite alternate; }
+.reddoor::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #FFF8BB, #E9A283 45%, #B3202A); }
+@keyframes rdglow { from { opacity: .55; transform: translateY(6%) scaleX(.96); } to { opacity: 1; transform: translateY(0) scaleX(1.04); } }
+a.reddoor small { grid-column: 1 / -1; font: 500 11px/1.3 Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .8; }
+a.reddoor b { font: 800 clamp(38px, 7vw, 72px)/.9 Inter, sans-serif; letter-spacing: -.05em; }
+a.reddoor .go { font: 600 14px/1.35 Inter, sans-serif; text-align: right; }
+a.reddoor .go i { font-style: normal; display: inline-block; transition: transform .25s ease; }
+@media (hover: hover) { .reddoor:hover { transform: translateY(-2px); } .reddoor:hover .go i { transform: translateX(4px); } }
+.reddoor:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+#redDoorHome { margin: 14px 0 0; }
+.hof > .reddoor { margin-bottom: 14px; }
+.tl .bar { gap: 0; } .tl .bar button.rdseg { flex: 0 0 auto; width: 56px; margin-left: 6px; border-radius: 3px; background: linear-gradient(0deg, #B3202A 55%, #E9A283 82%, #FFF8BB); cursor: pointer; border: 0; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .reddoor::before { animation: none; } }
+.burn { position: fixed; inset: 0; z-index: 90; background: #B3202A; cursor: pointer; }
+.burn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.burn .bt { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; pointer-events: none; color: #FFF8BB; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.burn .bt b { font: 800 clamp(28px, 7vw, 72px)/1 Inter, sans-serif; letter-spacing: -.05em; transition: opacity .35s ease; background: #1C1C14; padding: .22em .42em .3em; border-radius: 6px; }
+.burn .bt b.rd { background: none; padding: 0; }
+.burn .bt .rd { font-size: clamp(72px, 18vw, 190px); }
+.burn .bt small { margin-top: 10px; font: 500 12px/1 Inter, sans-serif; letter-spacing: .3em; opacity: .85; }
+.burn .bskip { position: absolute; right: 18px; bottom: 18px; font: 500 11px/1 Inter, sans-serif; letter-spacing: .2em; color: #FFF8BB; opacity: .7; text-transform: uppercase; }
+
 /* hall of fame: every chapter as a tile in its colour */
 .hof { display: grid; gap: 18px; margin-top: 18px; }   /* one row per year, newest on top */
 .hof .yrow { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: stretch; }
@@ -1223,6 +1247,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 
   <nav class="subnav" id="subnav" aria-label="More" hidden></nav>
   <nav class="strip" id="strip" aria-label="Chapters"><div class="chips" id="chips"></div></nav>
+  <div id="redDoorHome" hidden></div>
   <section class="selected" id="sel" hidden aria-labelledby="selH">
     <h2 class="hofhead sec" id="selH"><b>01</b>selected.</h2>
     <div class="selgrid" id="selGrid"></div>
@@ -1731,6 +1756,7 @@ function renderCard() {
   const title = $("title"), meta = $("meta");
   title.textContent = ""; meta.textContent = ""; $("dates").textContent = ""; $("player").textContent = "";
   { const r = $("hlRing"); if (r) r.remove(); }
+  $("redDoorHome").hidden = !(view === "colours" && filter === "all");
   { const h = $("cardHero"), on = view === "colours" && filter === "all"; h.hidden = !on;
     const H = photos.filter(p => p.hero).sort((a, b) => a.hero - b.hero);
     if (on && H.length && h.dataset.n !== String(H.length)) { h.dataset.n = H.length; heroShow(H); }
@@ -1819,28 +1845,31 @@ function renderChips() {
     chips.append(b);
   };
   make("all", LANG === "de" ? "alle" : "all", null);
-  [...CHAPTERS].reverse().forEach(c => make(c.id, c.label, c));
+  [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach(c => make(c.id, c.label, c));   /* red. has its own door below the row */
+  const hd = $("redDoorHome"); hd.textContent = ""; hd.append(redDoor());
 }
 
 /* the timeline: every chapter as wide as it lasted, from 26.08.2024 on */
 const TL = [["origin","2024-08-26"],["white","2025-03-03"],["baby-blue","2025-05-23"],["lavendel","2025-07-07"],["navy-blue","2025-10-21"],["grey","2026-01-01"],["vanilla","2026-04-01"],["vanilla-2","2026-06-23"],["ber","2026-09-01"],["ember","2026-11-01"],["red","2027-01-01"]];
 { const nc = document.getElementById("nowCh"); if (nc && byId[nowId()]) nc.textContent = byId[nowId()].label; }   /* about: "now." always shows today's chapter */
-const TL_END = "2028-01-01";
+const TL_END = "2028-01-01", PAST_END = "2027-01-01";   /* the bar shows the past up to red.; red. is its own piece at the end */
 function renderTimeline() {
   const t = $("tl"); t.textContent = "";
-  const d = x => new Date(x + "T00:00:00").getTime(), a = d(TL[0][1]), z = d(TL_END), pos = v => (v - a) / (z - a) * 100;
+  const d = x => new Date(x + "T00:00:00").getTime(), a = d(TL[0][1]), z = d(PAST_END), pos = v => (v - a) / (z - a) * 100;
   const now = Date.now(), bar = el("div", "bar");
   TL.forEach(([id, start], i) => {
-    const c = byId[id], s = d(start), e = d(i < TL.length - 1 ? TL[i + 1][1] : TL_END);
-    const b = el("button"); b.style.setProperty("--c", c.bg); b.style.flexGrow = e - s; b.style.flexBasis = 0;
+    if (id === "red") { const r = el("button", "rdseg"); r.type = "button"; r.title = "red.  " + byId.red.dates; r.setAttribute("aria-label", "red. " + byId.red.dates); r.onclick = () => burnToRed(); bar.append(r); return; }   /* red. stands apart */
+    const c = byId[id], s = d(start), e = d(i < TL.length - 1 ? TL[i + 1][1] : TL_END), nx = TL[i + 1] && TL[i + 1][0] === "red" ? d(PAST_END) : e;
+    const b = el("button"); b.style.setProperty("--c", c.bg); b.style.flexGrow = nx - s; b.style.flexBasis = 0;
     if (s > now) b.classList.add("future");
     b.title = c.label + "  " + c.dates; b.setAttribute("aria-label", c.label + " " + c.dates);
     b.onclick = ev => enterChapter(c, ev);
     bar.append(b);
   });
   t.append(bar);
-  ["2025", "2026", "2027"].forEach(y => { const l = el("span", "yr", y); l.style.left = pos(d(y + "-01-01")) + "%"; t.append(l); });
-  if (now < z) { const m = el("div", "now"); m.style.left = pos(now) + "%"; m.append(el("span", null, LANG === "de" ? "jetzt" : "now")); t.append(m); }
+  const at = v => `calc((100% - 62px) * ${pos(v) / 100})`;   /* the past fills the bar up to red.'s piece (56px + 6px gap) */
+  ["2025", "2026"].forEach(y => { const l = el("span", "yr", y); l.style.left = at(d(y + "-01-01")); t.append(l); });
+  if (now < z) { const m = el("div", "now");   /* from 01.01.27 the past is over: no "now" on it */ m.style.left = at(now); m.append(el("span", null, LANG === "de" ? "jetzt" : "now")); t.append(m); }
 }
 
 /* ---------- about: MN. in numbers ---------- */
@@ -2341,9 +2370,10 @@ function renderHof() {
   g.textContent = "";
   const counts = {}; photos.forEach(p => counts[p.chapter] = (counts[p.chapter] || 0) + 1);
   const cur = nowId();
-  const rows = [["2027", ["red"]], ["2026", ["ember", "ber", "vanilla-2", "vanilla", "grey"]], ["2024 \u2013 25", ["navy-blue", "lavendel", "baby-blue", "white", "origin"]]];
+  g.append(redDoor());   /* red. is not a card among the others */
+  const rows = [["2026", ["ember", "ber", "vanilla-2", "vanilla", "grey"]], ["2024 \u2013 25", ["navy-blue", "lavendel", "baby-blue", "white", "origin"]]];
   const rowOf = {}; rows.forEach(([y, ids]) => { const r = el("div", "yrow"), cs = el("div", "ycards"); r.append(el("span", "ylab", y), cs); g.append(r); ids.forEach(id => rowOf[id] = cs); });
-  [...CHAPTERS].reverse().forEach(c => {
+  [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach(c => {
     const b = el("button"); b.style.setProperty("--c", c.bg); b.style.setProperty("--t", c.fg); b.style.setProperty("--d", c.dot === c.bg ? c.fg : c.dot);
     if (c.id === "white" || c.id === "vanilla") b.classList.add("light");
     b.append(el("small", null, c.dates));
@@ -2400,10 +2430,14 @@ function renderColours() {
   const nx = $("nextch"); nx.textContent = ""; nx.hidden = !cur;
   if (cur) {
     const i = CHAPTERS.indexOf(cur), n = CHAPTERS[(i + 1) % CHAPTERS.length];
+    if (n.id === "red") nx.append(redDoor(LANG === "de" ? "nach ember." : "after ember."));
+    else if (cur.id === "red") { const a = el("button", "nextbtn"); a.style.setProperty("--c", "#FFF8BB"); a.style.color = "#1C1C14"; a.append(el("small", null, LANG === "de" ? "zurück" : "back to"), el("b", null, LANG === "de" ? "die vergangenheit." : "the past.")); a.onclick = e => flood(ALL.bg, e, () => { select("all"); window.scrollTo({ top: 0 }); }); nx.append(a); }
+    else {
     const a = el("button", "nextbtn"); a.style.setProperty("--c", n.bg); a.style.color = n.fg; if (n.id === "white" || n.id === "vanilla") a.style.boxShadow = "inset 0 0 0 1px rgba(0,0,0,.12)";
     a.append(el("small", null, i + 1 < CHAPTERS.length ? "next chapter" : "back to the start"), el("b", null, n.label));
     a.onclick = e => enterChapter(n, e);
     nx.append(a);
+    }
   }
   /* on the start page, two versions of one shot share a tile: hover shows the other (phones: half and half) */
   const alts = new Map(), skip = new Set();
@@ -3255,6 +3289,7 @@ window.addEventListener("hashchange", () => { if (!$("sheet").hidden) closeSet()
     document.documentElement.classList.add("locked"); $("gatePw").value = ""; $("gateMsg").textContent = "";
     window.scrollTo(0, 0); return;
   }
+  if (h === "red" && filter !== "red") { burnToRed(); return; }   /* red. always through the fire */
   if (VIEWS.includes(h)) view = h; else { view = "colours"; filter = byId[h] ? h : "all"; }
   render();
 });
@@ -3421,6 +3456,7 @@ function flood(color, e, done) {
 
 /* Entering a chapter: the colour floods in, its name and line show for a moment, then the photos. */
 function enterChapter(c, e, stay) {
+  if (c.id === "red" && filter !== "red") { burnToRed(); return; }
   const go = () => { select(c.id); if (!stay) window.scrollTo({ top: 0 }); };
   const cur = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim().toLowerCase();
   if (calm() || !document.body.animate || cur === c.bg.toLowerCase()) { go(); return; }
@@ -3727,7 +3763,70 @@ function trNode(n) {
     if (!calm() && "IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect();
       const t0 = performance.now(), go = t => { const k = Math.min(1, (t - t0) / 1600); set(50 + Math.sin(k * Math.PI * 2) * 26 * (1 - k)); if (k < 1 && !down) requestAnimationFrame(go); }; setTimeout(() => requestAnimationFrame(go), 350); }, { threshold: .6 }); io.observe(fs); }
   } }
-window.mnGoChapter = id => { if (!byId[id]) return; if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); window.scrollTo({ top: 0 }); };
+
+/* ---------- red. ----------
+   red. is not one more chapter. The ten colours before it are the past; red. is the fire, with orange and vanilla.
+   Every way in (the door, the timeline, a red. link, #red) goes through burnToRed(): the past as ten stripes,
+   "the past is the past.", fire rises in vanilla, orange and red and burns them, then red. The first time in a
+   visit it takes about three seconds, after that about one. A tap or Esc skips it. */
+function redDoor(top) {
+  const b = el("a", "reddoor"); b.href = "#red";   /* a link: #red works anywhere, and it is not styled like the chapter buttons */
+  const soon = Date.now() < Date.parse("2027-01-01T00:00:00+01:00");
+  b.append(el("small", null, top || (LANG === "de" ? "nach den farben" : "after the colours")), el("b", null, "red."));
+  const g = el("span", "go"); g.append(LANG === "de" ? "was war, ist vorbei. " : "the past is the past. ", el("i", null, "→")); b.append(g);
+  b.setAttribute("aria-label", "red. " + (soon ? "starts 01.01.27" : byId.red.dates) + ", step in");
+  b.onclick = e => { e.preventDefault(); burnToRed(); };
+  return b;
+}
+function burnToRed() {
+  const go = () => { if (!$("lb").hidden) $("lb").hidden = true; if (!$("sheet").hidden) closeSet(); select("red"); window.scrollTo({ top: 0 }); };
+  let seen = false; try { seen = sessionStorage.getItem("mn-burned") === "1"; sessionStorage.setItem("mn-burned", "1"); } catch (e) {}
+  const o = el("div", "burn"); o.setAttribute("role", "presentation");
+  const cv = document.createElement("canvas"), g = cv.getContext("2d"), tx = el("div", "bt");
+  const line = el("b", null, LANG === "de" ? "was war, ist vorbei." : "the past is the past.");
+  tx.append(line); o.append(cv, tx);
+  if (!seen) { const sk = el("span", "bskip", LANG === "de" ? "tippen zum überspringen" : "tap to skip"); o.append(sk); }
+  document.body.append(o); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; document.documentElement.style.backgroundColor = "#B3202A";   /* the scrollbar strip burns too */
+  const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.scale(dpr, dpr);
+  const past = CHAPTERS.filter(c => c.id !== "red");   /* oldest left, newest right */
+  const T = calm() ? { a: 0, b: 0, c: 1 } : seen ? { a: 150, b: 650, c: 1000 } : { a: 1000, b: 1900, c: 2900 };   /* stripes, burning, red. */
+  const t0 = performance.now(); let done = false, raf = 0;
+  const sparks = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: H + Math.random() * H * .4, v: .25 + Math.random() * .7, r: 1 + Math.random() * 2.4, c: Math.random() < .5 ? "#FFF8BB" : "#E9A283" }));
+  const noise = (x, t) => Math.sin(x * .021 + t * .006) * 22 + Math.sin(x * .053 - t * .011) * 12 + Math.sin(x * .11 + t * .017) * 6;
+  const finish = () => {
+    if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener("keydown", key);
+    go();
+    line.textContent = "red."; line.classList.add("rd"); g.fillStyle = "#B3202A"; g.fillRect(0, 0, W, H);
+    o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: calm() ? 200 : 380, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; };
+  };
+  const key = e => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } };
+  addEventListener("keydown", key); o.onclick = finish;
+  sfx("whoosh");
+  const frame = now => {
+    const t = now - t0, sw = W / past.length;
+    /* the past: ten stripes */
+    past.forEach((c, i) => { g.fillStyle = c.bg; g.fillRect(Math.floor(i * sw), 0, Math.ceil(sw) + 1, H); });
+    /* the fire front rises from the bottom */
+    const k = Math.max(0, Math.min(1, (t - T.a) / Math.max(1, T.b - T.a))), ease = k * k * (3 - 2 * k);
+    if (k > 0) {
+      const base = H + 60 - ease * (H + 260);
+      g.fillStyle = "rgba(28,28,20,.28)"; g.beginPath(); g.moveTo(0, H);   /* soot just above the flames */
+      for (let x = 0; x <= W; x += 6) g.lineTo(x, base - 46 + noise(x, t) * 1.2); g.lineTo(W, H); g.closePath(); g.fill();
+      [["#FFF8BB", 0], ["#E9A283", 16], ["#B3202A", 40]].forEach(([col, off]) => {   /* vanilla tip, orange, red */
+        g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
+        for (let x = 0; x <= W; x += 6) g.lineTo(x, base + off + noise(x + off * 7, t + off * 9));
+        g.lineTo(W, H); g.closePath(); g.fill();
+      });
+      sparks.forEach(p => { p.y -= p.v * 9 * (.6 + ease); if (p.y < base - 220 - Math.random() * 200) p.y = base + 40 + Math.random() * 60; g.globalAlpha = .85; g.fillStyle = p.c; g.beginPath(); g.arc(p.x + Math.sin(p.y * .03) * 6, p.y, p.r, 0, 7); g.fill(); g.globalAlpha = 1; });
+      if (k > .55 && line.textContent !== "red.") { line.style.opacity = 0; }
+    }
+    if (t >= T.b && line.style.opacity === "0") { line.textContent = "red."; line.classList.add("rd"); line.style.opacity = 1; const sm = el("small", null, Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "01.01.27" : "2027"); if (!tx.querySelector("small")) tx.append(sm); }
+    if (t >= T.c) { finish(); return; }
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+}
+window.mnGoChapter = id => { if (!byId[id]) return; if (id === "red" && filter !== "red") { burnToRed(); return; } if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); window.scrollTo({ top: 0 }); };
 function trTree(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) trNode(n); }
 function trFaq() {
   document.querySelectorAll("#faq details.q").forEach((d, i) => {
@@ -3761,6 +3860,7 @@ bkLang = LANG; bkApply();
 trFaq(); sedLang(); trTree(document.body);
 
 render();
+if (filter === "red") { let seen = false; try { seen = sessionStorage.getItem("mn-burned") === "1"; } catch (e) {} if (!seen) requestAnimationFrame(() => burnToRed()); }   /* a link straight to red. still burns the past first */
 /* Press entries with scans in press/<id>/ become tappable and open the pages. */
 function wirePress(press) {
   document.querySelectorAll(".press li[data-press]").forEach(li => {

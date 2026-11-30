@@ -57,6 +57,8 @@ a.btn small { font-weight: 400; font-size: 12px; letter-spacing: .16em; opacity:
 .morelinks a.off { opacity: .55; }
 footer a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } }
+/* red. is not one of the ten dots above: it has its own button, with the fire under it */
+a.redbtn { position: relative; overflow: hidden; } a.redbtn::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #FFF8BB, #E9A283 45%, #B3202A); }
 /* the footer, the same on every page: MN. and the date on one line, links underneath; impressum · datenschutz · dark mode. on their own line */
 footer.mnf { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 12px; font-size: 12px; letter-spacing: .12em; line-height: 1.7; color: var(--soft); text-align: left; }
 footer.mnf .fr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; }
@@ -80,11 +82,12 @@ footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; alig
     <div class="name">M A R K U S&nbsp;&nbsp;N I N D L</div>
   </div>
   <div class="dots" aria-hidden="true">
-    <i style="background:#B3202A"></i><i style="background:#E9A283"></i><i style="background:#B8C98B"></i><i style="background:#B8B05F"></i><i style="background:#FFF8BB"></i><i style="background:#A9A9A9"></i><i style="background:#343A4E"></i><i style="background:#BAB6DE"></i><i style="background:#91B2EB"></i><i style="background:#FFFFFF"></i><i style="background:#000000"></i>
+    <i style="background:#E9A283"></i><i style="background:#B8C98B"></i><i style="background:#B8B05F"></i><i style="background:#FFF8BB"></i><i style="background:#A9A9A9"></i><i style="background:#343A4E"></i><i style="background:#BAB6DE"></i><i style="background:#91B2EB"></i><i style="background:#FFFFFF"></i><i style="background:#000000"></i>
   </div>
 
   <ul>
     <li><a class="btn" style="--b:#1C1C14;--t:#FFF8BB" href="./">home. <small>HERRNINDL.COM</small></a></li>
+    <li><a class="btn redbtn" style="--b:#B3202A;--t:#FFF8BB" href="./#red">red. <small>THE PAST IS THE PAST</small></a></li>
     <li><a class="btn" style="--b:#E9A283;--t:#3A1E14" href="https://instagram.com/herrnindl" target="_blank" rel="noopener">instagram. <small>@HERRNINDL</small></a></li>
     <li><a class="btn" style="--b:#B8C98B;--t:#234C3D" href="https://ig.me/m/herrnindl" target="_blank" rel="noopener">message me. <small>INSTAGRAM DM</small></a></li>
     <li><a class="btn" style="--b:#BAB6DE;--t:#2A2342" href="https://www.tiktok.com/@herrnindl" target="_blank" rel="noopener">tiktok. <small>@HERRNINDL</small></a></li>
