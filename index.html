@@ -30,7 +30,7 @@ LAUNCH-PREVIEW-->
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261128c"></script>
 <script src="mail.js?v=20261128c" defer></script>
-<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261130a"></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261130b"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -88,7 +88,7 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
 .cardhero button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 3px; overflow: hidden; height: max(320px, calc(100svh - var(--herotop, 150px) - 14px)); background: var(--line); cursor: zoom-in; }
 .cardhero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; opacity: 0; transition: opacity 1.2s ease, transform .6s ease; }
 .cardhero img.on { opacity: 1; }
-.cardhero button:hover img { transform: scale(1.015); }
+@media (hover: hover) and (pointer: fine) { .cardhero button:hover img { transform: scale(1.015); } }   /* phones: no hover zoom (a scroll that starts on the photo counted as hover) */
 .card:has(.cardhero:not([hidden])) { padding-top: 14px; }
 @media (min-width: 900px) {
   .card:has(.cardhero:not([hidden])) { position: relative; padding-top: clamp(44px, 8vw, 88px); min-height: calc(min(32vw, 420px) * 1.25 + 40px); }
@@ -469,6 +469,11 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 /* two versions of one shot: hover shows the other */
 .tile .alt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
 @media (hover: hover) { .tile:hover .alt { opacity: 1; } }
+@media (hover: none) {   /* phones can't hover: the tile shows both versions at once, half and half */
+  .tile .alt { opacity: 1; clip-path: inset(0 0 0 50%); transition: none; }
+  .tile:has(.alt)::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px; margin-left: -.75px; background: rgba(255,255,255,.85); box-shadow: 0 0 6px rgba(0,0,0,.25); pointer-events: none; }
+  .tile .two { display: none; }
+}
 .tile .two { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(90deg, #fff 50%, #1C1C14 50%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.9); }
 /* ===== going full on ===== */
 /* wrapped card on the start page */
@@ -750,6 +755,7 @@ footer a, footer .darkbtn { display: inline; padding: 0; border: 0; text-decorat
 footer b { font-family: var(--serif); font-weight: 500; font-size: 15px; letter-spacing: .06em; color: var(--fg); }
 
 @media (prefers-reduced-motion: reduce) { body, .strip, .tile img { transition: none; } .tile:hover img { transform: none; } }
+@media (hover: none) { .tile:hover img, .set:hover img, .selgrid > button:hover img, .hlring:hover .hlr img, .aboutpic img:hover { transform: none; } }   /* phones: a touch is not a hover, nothing zooms while scrolling */
 
 /* Coming soon */
 .gate { display: none; }
@@ -1277,7 +1283,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
     <div class="phgrid" id="phgrid"></div>
     <div class="worked">
       <div><span>runway</span><p><a href="https://www.soliver.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">s.Oliver</a> × <a href="https://www.intersportrent.at/skirent-neukirchen/intersport-harms_12765" target="_blank" rel="noopener" onclick="event.stopPropagation()">INTERSPORT Harms</a></p></div>
-      <div><span>shot wearing</span><p class="brandlist"><a href="https://www.instagram.com/brtlwear/" target="_blank" rel="noopener" onclick="event.stopPropagation()">BRTLwear</a><a href="https://www.calvinklein.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Calvin Klein</a><a href="https://cocoburry.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Cocoburry</a><a href="https://www.distortedpeople.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Distorted People</a><a href="https://www.instagram.com/getdressedmittersill/" target="_blank" rel="noopener" onclick="event.stopPropagation()">getdressedmittersill</a><a href="https://www.instagram.com/hiddenhillswatch/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Hidden Hills Watch</a><a href="https://www.leder.ritsch.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">leder.ritsch</a><a href="https://www.nautica.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Nautica</a><a href="https://www.onlyandsons.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Only &amp; Sons</a><a href="https://pesoclo.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Peso</a><a href="https://www.soliver.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">s.Oliver</a><a href="https://www.instagram.com/schmuddelwedda_shop/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Schmuddelwedda</a></p></div>
+      <div><span>shot wearing</span><p class="brandlist"><a href="https://www.instagram.com/brtlwear/" target="_blank" rel="noopener" onclick="event.stopPropagation()">BRTLwear</a><a href="https://www.calvinklein.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Calvin Klein</a><a href="https://cocoburry.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Cocoburry</a><a href="https://www.distortedpeople.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Distorted People</a><a href="https://www.instagram.com/getdressedmittersill/" target="_blank" rel="noopener" onclick="event.stopPropagation()">getdressedmittersill</a><a href="https://www.instagram.com/hiddenhillswatch/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Hidden Hills Watch</a><a href="https://www.ritsch.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">leder.ritsch</a><a href="https://www.nautica.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Nautica</a><a href="https://www.onlyandsons.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Only &amp; Sons</a><a href="https://pesoclo.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Peso</a><a href="https://www.soliver.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">s.Oliver</a><a href="https://www.instagram.com/schmuddelwedda_shop/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Schmuddelwedda</a></p></div>
       <div><span>print</span><p><a href="https://www.platzhirsch.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Platzhirsch</a> · <a href="https://www.meinbezirk.at/pinzgau" target="_blank" rel="noopener" onclick="event.stopPropagation()">Bezirkszeitung</a></p></div>
       <div><span>off duty</span><p>swift water rescuer with the <a href="https://sbg.owr.at/mittersill/" target="_blank" rel="noopener">Wasserrettung Mittersill</a></p></div>
     </div>
@@ -1720,7 +1726,7 @@ function heroShow(H) {
 }
 /* phone: the photo fills the first screen exactly, "my life" starts right below it (never half visible) */
 function heroFit() { const h = $("cardHero"); if (!h || h.hidden) return; const t = h.getBoundingClientRect().top + window.scrollY; document.documentElement.style.setProperty("--herotop", Math.round(t) + "px"); }
-window.addEventListener("resize", heroFit);
+{ let hw = innerWidth; window.addEventListener("resize", () => { if (innerWidth === hw) return; hw = innerWidth; heroFit(); }); }   /* only when the width changes: on phones the browser bar shows and hides while scrolling */
 function renderCard() {
   const title = $("title"), meta = $("meta");
   title.textContent = ""; meta.textContent = ""; $("dates").textContent = ""; $("player").textContent = "";
@@ -2399,7 +2405,7 @@ function renderColours() {
     a.onclick = e => enterChapter(n, e);
     nx.append(a);
   }
-  /* on the start page, two versions of one shot share a tile: hover shows the other */
+  /* on the start page, two versions of one shot share a tile: hover shows the other (phones: half and half) */
   const alts = new Map(), skip = new Set();
   if (filter === "all") { const seen = new Map(); list.forEach(p => { if (p.video) return; const k = p.chapter + "/" + shotBase(p); if (seen.has(k)) { const first = seen.get(k); if (!alts.has(first)) { alts.set(first, p); skip.add(p); } } else seen.set(k, p); }); }
   const items = [];
@@ -3708,6 +3714,14 @@ function trNode(n) {
     fs.addEventListener("touchmove", e => { if (down && moved > 6) e.preventDefault(); }, { passive: false });
     const up = e => { if (!down) return; down = false; if (moved < 5 && e.type === "pointerup") openSide(at(e) < x ? "then" : "now"); };
     fs.addEventListener("pointerup", up); fs.addEventListener("pointercancel", up);
+    /* left alone for a moment, the line glides back to the middle */
+    let back = 0, raf2 = 0;
+    const home = () => { cancelAnimationFrame(raf2); if (down) return; const x0 = x, t0 = performance.now();
+      if (calm()) { set(50); return; }
+      const go = t => { const k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); set(x0 + (50 - x0) * e); if (k < 1 && !down) raf2 = requestAnimationFrame(go); }; raf2 = requestAnimationFrame(go); };
+    const idle = () => { clearTimeout(back); cancelAnimationFrame(raf2); back = setTimeout(home, 2500); };
+    ["pointerdown", "pointermove", "pointerup", "keydown"].forEach(ev => fs.addEventListener(ev, idle));
+    fs.addEventListener("pointerleave", () => { if (!down) idle(); });
     fs.onkeydown = e => { if (e.key === "ArrowLeft") { e.preventDefault(); set(x - 5); } if (e.key === "ArrowRight") { e.preventDefault(); set(x + 5); } if (e.key === "Enter") openSide(x >= 50 ? "then" : "now"); };
     /* the first time it comes into view, the line sweeps once so people see it moves */
     if (!calm() && "IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect();

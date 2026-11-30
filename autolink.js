@@ -14,7 +14,7 @@
     ["Cocoburry|cocoburry", "https://cocoburry.com/"],
     ["Hidden Hills Watch|hidden hills watch|Hidden Hills|hidden hills", "https://www.instagram.com/hiddenhillswatch/"],
     ["getdressedmittersill|Get Dressed Mittersill|get dressed mittersill", "https://www.instagram.com/getdressedmittersill/"],
-    ["leder\\.ritsch|Leder Ritsch", "https://www.leder.ritsch.at/"],
+    ["leder\\.ritsch|Leder Ritsch", "https://www.ritsch.at/"],
     ["Schmuddelwedda|schmuddelwedda", "https://www.instagram.com/schmuddelwedda_shop/"],
     ["INTERSPORT Harms|Intersport Harms|intersport harms", "https://www.intersportrent.at/skirent-neukirchen/intersport-harms_12765"],
     ["Platzhirsch", "https://www.platzhirsch.at/"],
