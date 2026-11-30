@@ -3363,6 +3363,7 @@ function render() {
   renderWrapCard();
   renderAboutExtras();
   if (view === "colours") renderColours();
+  try { if (view === "colours" && filter === "all" && current) hushSong(); } catch (e) {}   /* back on the start page: quiet */
   if (view === "recaps") renderRecaps();
   if (view === "posts") renderPosts();
   if (view === "journal") renderJournal(); else $("jlock").hidden = true;
@@ -3664,7 +3665,7 @@ function setSound(on) {
   $("sound").setAttribute("aria-pressed", String(on)); $("sound").querySelector("b").textContent = on ? "on" : "off";
   if (!on) { if (ctrl) { try { ctrl.pause(); } catch (e) {} } $("minibar").hidden = true; document.body.classList.remove("mini"); }
   render();
-  if (on && !current) { const first = [].concat(SONGS[filter] || []).find(x => x.id) || SONGS.vanilla; playSong(first); }
+  if (on && !current && view === "colours" && filter !== "all") { const first = [].concat(SONGS[filter] || []).find(x => x.id); if (first) playSong(first); }   /* the start page has no song */
 }
 $("sound").onclick = () => setSound(!soundOn);
 $("mclose").onclick = () => setSound(false);
