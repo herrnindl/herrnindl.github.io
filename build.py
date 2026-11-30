@@ -139,6 +139,13 @@ if os.path.exists(sel_path):
         if w in by:
             by[w]["sel"] = i + 1
 
+# photos that only share a name with another shot (thumbs/notpair.json, from make_thumbs.py) never share a tile
+if os.path.exists(os.path.join("thumbs", "notpair.json")):
+    with open(os.path.join("thumbs", "notpair.json")) as f:
+        _solo = set(json.load(f))
+    for p in out:
+        if p["src"] in _solo: p["solo"] = True
+
 with open("photos.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 print(f"{len(out)} photos")

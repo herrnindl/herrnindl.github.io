@@ -146,4 +146,21 @@ try:
     if os.environ.get("SAME_DEBUG"): [print(round(v[0], 3), k, v[1]) for k, v in sorted(_sc.items()) if .7 < v[0] < .95]
 except ImportError:
     print("numpy missing: same.json skipped")
+# Two versions of one shot share a tile on the start page (colour / black and white), found by file name.
+# Only real versions of the same frame: thumbs/notpair.json lists photos whose "twin" by name is another shot.
+try:
+    import numpy as np, re as _re
+    def _base(s): b = _re.sub(r"\.[a-z0-9]+$", "", s.split("/")[-1], flags=_re.I); return s.split("/")[1] + "/" + _re.sub(r"(swe?|_farbe|[abc]|x|_1|-bearbeitet)+$", "", b, flags=_re.I).lower()
+    def _vec(s):
+        a = np.asarray(ImageOps.exif_transpose(Image.open(s)).convert("L").resize((32, 40), Image.BOX), float).ravel(); a -= a.mean(); return a / (np.linalg.norm(a) + 1e-9)
+    groups = {}
+    for s in dims:
+        if s.startswith("photos/") and not s.lower().endswith((".mp4", ".mov", ".webm")):
+            groups.setdefault(_base(s), []).append(s)
+    notpair = sorted(x for g in groups.values() if len(g) > 1 for x in g if float(_vec(g[0]) @ _vec(g[1])) < .95)
+    with open(os.path.join("thumbs", "notpair.json"), "w") as f:
+        json.dump(notpair, f)
+    print(len(notpair), "photos that only share a name with another (not paired)")
+except ImportError:
+    print("numpy missing: notpair.json skipped")
 print(made, "previews,", len(dims), "images")

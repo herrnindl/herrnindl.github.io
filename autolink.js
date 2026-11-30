@@ -41,7 +41,7 @@
   /* where it applies: running text only, never in menus, buttons, headings or things that are already links */
   var ALLOW = "p, li, dd, .a, #sText, .story, .ln, blockquote, figcaption, .what span";
   var DENY = "a, button, h1, h2, h3, h4, nav, header, footer, label, summary, select, option, textarea, input, script, style, svg, " +
-             ".views, .logo, .word, .picked, .hof, #tl, #chips, .ticker, .site-lang, .lb, .typetile, .nowtag, .mnf, .wtools, .menu, .egg, .eggnote, " +
+             ".views, .logo, .word, .picked, .three, .hof, #tl, #chips, .ticker, .site-lang, .lb, .typetile, .nowtag, .mnf, .wtools, .menu, .egg, .eggnote, " +
              ".al-out, [data-nolink], .gate, .tags, .brandlist, .seen, .jentry .mood, .mw";
   var onIndex = !!document.getElementById("hlRing") || /(^|\/)(index\.html)?$/.test(location.pathname);
 
