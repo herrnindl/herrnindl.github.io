@@ -41,7 +41,7 @@
   /* where it applies: running text only, never in menus, buttons, headings or things that are already links */
   var ALLOW = "p, li, dd, .a, #sText, .story, .ln, blockquote, figcaption, .what span";
   var DENY = "a, button, h1, h2, h3, h4, nav, header, footer, label, summary, select, option, textarea, input, script, style, svg, " +
-             ".views, .logo, .hof, #tl, #chips, .ticker, .site-lang, .lb, .typetile, .nowtag, .mnf, .wtools, .menu, .egg, .eggnote, " +
+             ".views, .logo, .word, .picked, .hof, #tl, #chips, .ticker, .site-lang, .lb, .typetile, .nowtag, .mnf, .wtools, .menu, .egg, .eggnote, " +
              ".al-out, [data-nolink], .gate, .tags, .brandlist, .seen, .jentry .mood, .mw";
   var onIndex = !!document.getElementById("hlRing") || /(^|\/)(index\.html)?$/.test(location.pathname);
 
@@ -89,7 +89,7 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".al-src{display:none}" +
+    ".al-src{display:none!important}" +
     "a.chpill{display:inline-block;padding:.02em .5em .1em;margin:0 .04em;border-radius:999px;font-size:.92em;line-height:1.25;text-decoration:none;white-space:nowrap;vertical-align:baseline;transition:transform .2s ease}" +
     "a.chpill:hover{transform:translateY(-1px)}" +
     "a.brandln{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}" +

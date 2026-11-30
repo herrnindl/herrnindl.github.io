@@ -30,7 +30,7 @@ LAUNCH-PREVIEW-->
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261128c"></script>
 <script src="mail.js?v=20261128c" defer></script>
-<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261128c"></script><script src="autolink.js?v=20261128e"></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261128c"></script><script src="autolink.js?v=20261130a"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -505,6 +505,7 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .wslide h3 { margin: 0; font-weight: 800; font-size: clamp(40px, 11vw, 84px); letter-spacing: -.055em; line-height: .9; }
 .wslide p { margin: 0; font-size: clamp(17px, 4.4vw, 22px); letter-spacing: -.015em; opacity: .9; max-width: 30ch; }
 .wslide p.one { max-width: none; }
+.wslide a.chpill { box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); }   /* a chapter box on its own colour (vanilla on vanilla) still shows */
 .wslide .wstrip { display: flex; height: 64px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
 .wslide .wstrip i { flex-basis: 0; min-width: 4px; transform-origin: left; animation: wgrow .9s cubic-bezier(.2,.7,.2,1) both; }
 .wslide .wstrip i:nth-child(2) { animation-delay: .12s; } .wslide .wstrip i:nth-child(3) { animation-delay: .24s; } .wslide .wstrip i:nth-child(4) { animation-delay: .36s; } .wslide .wstrip i:nth-child(5) { animation-delay: .48s; } .wslide .wstrip i:nth-child(6) { animation-delay: .6s; }
@@ -780,7 +781,7 @@ html.locked body { background: #FFF8BB; color: #1C1C14; }
 .jdot { color: inherit; }
 /* now. */
 .now { margin: 0; font-size: 14px; color: var(--soft); }
-.now b { color: var(--fg); font-weight: 800; letter-spacing: -.02em; margin-right: 6px; }
+.now b { color: var(--fg); font-weight: 800; letter-spacing: -.02em; margin-right: 2px; }
 /* soundtrack */
 .song { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; text-decoration: none; padding: 3px 12px 3px 10px; border-radius: 999px; border: 1px solid var(--line); }
 .song::before { content: "\266A"; font-size: 12px; }
@@ -862,6 +863,20 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 .aboutpic img { transition: transform .4s ease; } .aboutpic img:hover { transform: scale(1.01); }
 .aboutpic img { width: 100%; height: auto; border-radius: 3px; display: block; background: var(--line); }
 .aboutpic figcaption { font-size: 12px; letter-spacing: .14em; color: var(--soft); }
+/* about: two photos, one face. left = then (long hair), right = now (short hair). drag the line. */
+.facesplit .fs { position: relative; aspect-ratio: 4 / 5; border-radius: 3px; overflow: hidden; background: var(--line); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+.facesplit .fs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.aboutpic.facesplit img:hover { transform: none; }
+.facesplit .nw { clip-path: inset(0 0 0 var(--x)); }
+.facesplit .fsline { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #FFF8BB; box-shadow: 0 0 12px rgba(0,0,0,.35); pointer-events: none; }
+.facesplit .fsline b { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #FFF8BB; box-shadow: 0 6px 18px -6px rgba(0,0,0,.5); }
+.facesplit .fsline b::before, .facesplit .fsline b::after { content: ""; position: absolute; top: 50%; border: 5px solid transparent; margin-top: -5px; }
+.facesplit .fsline b::before { left: 6px; border-right: 6px solid #1C1C14; border-left: 0; }
+.facesplit .fsline b::after { right: 6px; border-left: 6px solid #1C1C14; border-right: 0; }
+.facesplit .fsl, .facesplit .fsr { position: absolute; bottom: 12px; font-weight: 800; font-size: 15px; letter-spacing: -.02em; color: #FFF8BB; text-shadow: 0 1px 8px rgba(0,0,0,.55); pointer-events: none; transition: opacity .2s ease; }
+.facesplit .fsl { left: 14px; } .facesplit .fsr { right: 14px; }
+.facesplit .fs:focus-visible { box-shadow: 0 0 0 2px var(--fg); }
+.facesplit figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 @media (min-width: 900px) {
   .about.panel { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 56px; align-items: start; }
   .about.panel > :not(.aboutpic):not(h2) { grid-column: 1; }
@@ -998,7 +1013,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 .chred .three small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .08em; opacity: .65; font-variant-numeric: tabular-nums; }
 .chred .word { text-align: center; padding-block: clamp(8px, 4vw, 40px); }
 .chred .word b { display: block; font: 500 clamp(44px, 12vw, 120px)/1 var(--serif); letter-spacing: .01em; }
-.chred .word span { display: block; margin-top: 12px; font-size: 17px; opacity: .85; }
+.chred .word > span { display: block; margin-top: 12px; font-size: 17px; opacity: .85; }
 .chred .months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .chred .months div { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; border: 1px dashed rgba(255,248,187,.45); display: grid; place-items: center; font: 500 clamp(13px, 2.6vw, 20px) var(--serif); }
 .chred .months div.on { border-style: solid; background: var(--fg); color: var(--bg); }
@@ -1090,6 +1105,16 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 .endrecaps { margin-top: 34px; }
 /* posts on a chapter page: one row you can swipe through, every post the same size */
 #postGrid { gap: 4px; }
+/* posts: S M L (columns), 1 (one at a time), table (prints) and shuffle, like every photo. M = the grid as on instagram */
+.ptools { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.ptcount { font-size: 12px; letter-spacing: .14em; color: var(--soft); }
+#postGrid.s { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+#postGrid.l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#postGrid.s .reelmark, #postGrid.s .multi { transform: scale(.75); transform-origin: top right; }
+#postAlt { margin-top: 18px; }
+#postAlt .one img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-in; transition: opacity .25s ease; }
+#postAlt .one .cap { margin: 0; font-size: 15px; line-height: 1.45; white-space: pre-line; max-width: 620px; }
+#postAlt .one .bar span { text-transform: lowercase; }
 #postGrid .set { aspect-ratio: 4 / 5; height: auto; border-radius: 2px; }   /* the grid as on instagram: portrait tiles */
 #postGrid .set img { width: 100%; height: 100%; object-fit: cover; }
 .chposts { margin-top: 26px; }
@@ -1225,7 +1250,9 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
     <a href="stats.html"><small>STATS.</small><b>the numbers<i>.</i></b><span>every update, counted.</span></a>
   </nav>
   <div class="grid2 rgrid" id="recapGrid" hidden></div>
+  <div class="ptools" id="postTools" hidden><span class="ptcount" id="postCount"></span><span class="wtools"><span class="sizes" id="postSizes" role="group" aria-label="post size"><button type="button" data-s="s" aria-label="small posts">S</button><button type="button" data-s="m" aria-label="medium posts, as on instagram">M</button><button type="button" data-s="l" aria-label="large posts">L</button><button type="button" data-s="1" aria-label="one post at a time">1</button><button type="button" data-s="t" class="tbl" aria-label="table: prints to drag around">table</button></span><button class="shufbtn" id="postShuf" type="button" aria-pressed="false">shuffle.</button></span></div>
   <div class="grid3" id="postGrid" hidden></div>
+  <div id="postAlt" hidden></div>
   <div class="moods" id="moods" hidden></div>
   <div class="jlist" id="journalList" hidden></div>
   <form class="jlock" id="jlock" autocomplete="off" hidden>
@@ -1238,7 +1265,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 
   <section class="about panel" id="about" hidden>
     <h2>about<span class="dot">.</span></h2>
-    <figure class="aboutpic"><img src="thumbs/photos/white/250223-Studioportrait-alpindis.at-0292-Bearbeitet-600.webp" srcset="thumbs/photos/white/250223-Studioportrait-alpindis.at-0292-Bearbeitet-600.webp 600w, thumbs/photos/white/250223-Studioportrait-alpindis.at-0292-Bearbeitet-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 380px" alt="Markus Nindl" width="600" height="900" loading="lazy" decoding="async"><figcaption>photo: daniel breuer · alpindis</figcaption></figure>
+    <figure class="aboutpic facesplit" id="faceSplit" style="--x: 49%"><div class="fs" role="slider" tabindex="0" aria-label="then and now: drag to compare, long hair 2025 and short hair 2026" aria-valuemin="0" aria-valuemax="100" aria-valuenow="49"><img class="then" src="about/then-600.webp" srcset="about/then-600.webp 600w, about/then-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with long hair, 2025" width="600" height="750" decoding="async"><img class="nw" src="about/now-600.webp" srcset="about/now-600.webp 600w, about/now-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with short hair, 2026" width="600" height="750" decoding="async"><i class="fsline" aria-hidden="true"><b></b></i><span class="fsl">then.</span><span class="fsr">now.</span></div><figcaption><span>then: daniel breuer · alpindis, 02/25</span><span>now: marla pilz, 11/26</span></figcaption></figure>
     <span class="sig sig-about" role="img" aria-label="Markus Nindl signature"></span>
     <p class="now"><b>now.</b> ember.<span id="nowSundaze"> next: <a href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">wildkogel sundaze</a>, 18.–20.12.</span></p>
     <p class="text">model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.</p>
@@ -2204,28 +2231,14 @@ function wrapSlides() {
     const num = p => +((p.src.match(/_(\d+)\D*\.\w+$/) || [])[1] || 0), rc = [];   /* a few of the best photos, but not three frames of the same pose: first one per shoot, then ones far apart in the shoot */
     pool.forEach(p => { if (rc.length < 3 && !rc.some(q => (q.credit || "") + q.date === (p.credit || "") + p.date)) rc.push(p); });
     pool.forEach(p => { if (rc.length < 3 && !rc.includes(p) && !rc.some(q => (q.credit || "") + q.date === (p.credit || "") + p.date && Math.abs(num(q) - num(p)) < 12)) rc.push(p); });
+    if (rc.length < 3) sets.posts.filter(q => q.chapter === c.id && q.kind !== "reel" && !/\.(mp4|webm)$/i.test(q.cover)).slice(0, 3 - rc.length).forEach(q => rc.push({ thumb: q.thumb || q.cover }));   /* no photos on the site from this chapter: its instagram posts */
     S.push({ bg: c.bg, fg: c.fg, d: c.dot === c.bg ? c.fg : c.dot, chapter: c, covers: rc, html: [["small", "CHAPTER " + String(k + 1).padStart(2, "0") + " · " + c.dates.toUpperCase()], ["h2", c.name, ".", c.suffix || ""], ["p", c.line + (c.place ? " · " + c.place : "")]] });
   });
-  const per = chs.map(c => ({ c, n: photos.filter(p => p.chapter === c.id).length })).sort((a, b) => b.n - a.n)[0];
-  if (per && per.n) S.push({ bg: per.c.bg, fg: per.c.fg, html: [["small", "MOST PHOTOS IN"], ["h2", per.c.name, ".", per.c.suffix || ""], ["p.one", per.n + " photos in one chapter."]] });
   S.push({ bg: ink, fg: van, d: "#E9A283", html: [["small", "SO FAR"], ["div.big", photos.length + ""], ["h3", "photos", "."], ["p.one", cr.length + " photographers."], ["p.one", document.querySelectorAll(".press li").length + " times in print."], ["p.one", RUNWAYS + (RUNWAYS === 1 ? " runway." : " runways.")]] });
   if (top) S.push({ bg: "#91B2EB", fg: "#1D2547", d: "#BAB6DE", html: [["small", "MOST PHOTOGRAPHED BY"], ["h3", top.name.toLowerCase(), "."], ["p", top.list.length + " photos together" + (top.handle ? " · @" + top.handle : "") + "."]] });
-  /* ---- more numbers, all counted from the site itself ---- */
-  const inY = photos.filter(p => p.date && p.date.slice(6) === String(Y) && !p.video);
-  const shoots = new Set(inY.map(p => (p.credit || "") + "|" + p.date)).size   /* one shoot can be spread over two chapters */;
-  if (inY.length) S.push({ bg: byId.lavendel.bg, fg: byId.lavendel.fg, d: "#343A4E", html: [["small", "IN FRONT OF THE CAMERA"], ["div.big", shoots + ""], ["h3", shoots === 1 ? "shoot" : "shoots", "."], ["p.one", inY.length + " photos taken in " + Y + "."]] });
-  const MN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], WD = ["sundays", "mondays", "tuesdays", "wednesdays", "thursdays", "fridays", "saturdays"];
-  const byM = {}, byD = {}, dayset = new Set();
-  inY.forEach(p => { const m = +p.date.slice(3, 5) - 1; byM[m] = (byM[m] || 0) + 1; const dt = new Date(+p.date.slice(6), m, +p.date.slice(0, 2)); byD[dt.getDay()] = (byD[dt.getDay()] || 0) + 1; dayset.add(p.date); });
-  const best = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0];
-  const bm = best(byM), bd = best(byD);
-  if (bm) S.push({ bg: byId.vanilla.bg, fg: byId.vanilla.fg, d: byId.vanilla.fg, html: [["small", "BUSIEST MONTH"], ["h2", MN[+bm[0]], "."], ["p.one", bm[1] + " photos in " + MN[+bm[0]] + "."], ["p.one", dayset.size + (dayset.size === 1 ? " day" : " different days") + " in front of a camera."]] });
-  if (bd) S.push({ bg: "#B8B05F", fg: "#24220F", d: "#FFF8BB", html: [["small", "FAVOURITE DAY TO SHOOT"], ["h3", WD[+bd[0]], "."], ["p.one", bd[1] + " photos were taken on " + WD[+bd[0]] + "."]] });
-  const longest = span.slice().sort((a, b) => b.d - a.d)[0];
-  if (longest) S.push({ bg: longest.c.bg, fg: longest.c.fg, d: longest.c.dot === longest.c.bg ? longest.c.fg : longest.c.dot, html: [["small", "LONGEST CHAPTER"], ["h2", longest.c.name, ".", longest.c.suffix || ""], ["p.one", longest.d + " days of " + Y + ".", ]] });
-  const firstSeen = {}; photos.forEach(p => { if (!p.credit || !p.date) return; const k = p.date.slice(6) + p.date.slice(3, 5) + p.date.slice(0, 2); if (!firstSeen[p.credit] || k < firstSeen[p.credit]) firstSeen[p.credit] = k; });
-  const fresh = Object.values(firstSeen).filter(k => k.slice(0, 4) === String(Y)).length;
-  S.push({ bg: "#91B2EB", fg: "#1D2547", d: "#BAB6DE", html: [["small", "BEHIND THE CAMERA"], ["div.big", cr.length + ""], ["h3", "photographers", "."], ["p.one", fresh ? fresh + " of them shot me for the first time in " + Y + "." : "thank you to every one of them."]] });
+  /* the year on instagram: counted from posts/ */
+  const yp = sets.posts.filter(q => q.id.slice(0, 4) === String(Y)), yr = yp.filter(q => q.kind === "reel").length;
+  if (yp.length) S.push({ bg: "#E9A283", fg: "#3A1E14", d: "#B3202A", covers: yp.filter(q => q.kind !== "reel").slice(0, 3).map(q => ({ thumb: q.thumb || q.cover })), html: [["small", Y + " ON INSTAGRAM"], ["div.big", yp.length + ""], ["h3", "posts", "."], ["p.one", (yp.length - yr) + " photo posts, " + yr + " reels."]] });
   const brandN = document.querySelectorAll(".brandlist a").length;
   if (brandN) S.push({ bg: "#343A4E", fg: "#E8EAF0", d: "#91B2EB", html: [["small", "WHAT I WORE"], ["div.big", brandN + ""], ["h3", "brands", "."], ["p.one", "worn in front of the camera so far."]] });
   const rcN = recapMonths().filter(r => !r.placeholder).length, jN = (sets.journal || []).length, songN = Object.values(SONGS).reduce((a, v) => a + [].concat(v || []).length, 0);
@@ -3103,6 +3116,61 @@ function renderJournal() {
   });
 }
 
+/* posts: size, one at a time, table, shuffle. They always start in the order they went up (newest first);
+   shuffle mixes them, tap it again for the order back. The size is remembered, the mix is not. */
+let postSize = "m"; try { postSize = localStorage.getItem("mn-psize") || "m"; } catch (e) {}
+let postMix = null, postOne = 0;
+document.querySelectorAll("#postSizes button").forEach(b => b.onclick = () => { postSize = b.dataset.s; postOne = 0; try { localStorage.setItem("mn-psize", postSize); } catch (e) {} renderPosts(); });
+$("postShuf").onclick = () => { postMix = postMix ? null : true; postOne = 0; sfx("tick"); renderPosts(); };
+const postCover = s => s.thumb || (/\.(mp4|webm)$/i.test(s.cover) ? "thumbs/" + s.cover.replace(/\.\w+$/, "-poster.webp") : s.cover);
+function renderPostOne(box, L) {
+  let i = postOne % L.length;
+  const wrap = el("div", "one"), fig = el("figure"), img = el("img"), prev = el("button", "nav l", "‹"), next = el("button", "nav r", "›");
+  prev.type = next.type = "button"; prev.setAttribute("aria-label", "previous post"); next.setAttribute("aria-label", "next post");
+  fig.tabIndex = 0; fig.setAttribute("aria-label", "posts, one at a time. use the arrow keys.");
+  const bar = el("div", "bar"), lab = el("span"), num = el("b"), cap = el("p", "cap");
+  const show = k => {
+    i = (k + L.length) % L.length; postOne = i; const p = L[i], c = byId[p.chapter] || ALL;
+    img.style.opacity = .25; const n = new Image(); n.src = p.kind === "reel" ? postCover(p) : (p.cover || postCover(p)); n.onload = () => { if (L[i] === p) { img.src = n.src; img.style.opacity = 1; } };
+    img.alt = p.caption || c.label + " post"; fig.style.setProperty("--c", c.bg);
+    num.textContent = String(i + 1).padStart(2, "0") + " / " + L.length;
+    lab.textContent = (p.date || p.number || "") + "  ·  " + c.label + (p.kind === "reel" ? "  ·  reel" : p.images && p.images.length > 1 ? "  ·  " + p.images.length + " photos" : "");
+    cap.textContent = ""; igText(cap, (p.caption || "").split("\n")[0]);
+    sfx("tick");
+  };
+  prev.onclick = () => show(i - 1); next.onclick = () => show(i + 1);
+  img.onclick = () => openSet(L[i], L);
+  fig.onkeydown = e => { if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); } if (e.key === "Enter") openSet(L[i], L); };
+  let x0 = null; fig.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  fig.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
+  fig.append(img, prev, next); bar.append(lab, num); wrap.append(fig, bar, cap); box.append(wrap);
+  show(i);
+}
+function renderPostTable(box, L) {
+  const t = el("div", "table"); t.append(el("div", "hint", "DRAG THE PRINTS · TAP TO OPEN")); box.append(t);
+  const Wd = t.clientWidth, Ht = t.clientHeight, cw = Wd < 600 ? 112 : 180;
+  const cols = Math.max(2, Math.floor(Wd / (cw * .8)));
+  let ps = L.slice(0, 36); if (ps.length > cols) ps = ps.slice(0, Math.floor(ps.length / cols) * cols);
+  const rows = Math.ceil(ps.length / cols); let z = ps.length + 1;
+  ps.forEach((p, k) => {
+    const h = cw * 1.25 + 33, c = k % cols, r = Math.floor(k / cols);
+    let x = (c + .5) * Wd / cols - cw / 2 + (Math.random() - .5) * cw * .5;
+    let y = 40 + (r + .5) * (Ht - 80) / rows - h / 2 + (Math.random() - .5) * 70;
+    x = Math.max(-cw * .15, Math.min(Wd - cw * .85, x)); y = Math.max(30, Math.min(Ht - h * .8, y));
+    const rot = (Math.random() - .5) * 18, d = el("div", "print pprint");
+    d.style.setProperty("--w", cw + "px"); d.style.left = x + "px"; d.style.top = y + "px"; d.style.transform = `rotate(${rot}deg)`; d.style.zIndex = k + 1;
+    d.tabIndex = 0; d.setAttribute("role", "button"); d.setAttribute("aria-label", "post from " + (p.date || p.number) + ", open");
+    const im = el("img"); im.src = postCover(p); im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+    d.append(im, el("span", null, p.date || p.number || ""));
+    let sx = 0, sy = 0, ox = 0, oy = 0, moved = 0;
+    d.onpointerdown = e => { d.setPointerCapture(e.pointerId); d.classList.add("drag"); d.style.zIndex = ++z; sx = e.clientX; sy = e.clientY; ox = parseFloat(d.style.left); oy = parseFloat(d.style.top); moved = 0; sfx("pick"); };
+    d.onpointermove = e => { if (!d.classList.contains("drag")) return; const dx = e.clientX - sx, dy = e.clientY - sy; moved = Math.max(moved, Math.hypot(dx, dy)); d.style.left = ox + dx + "px"; d.style.top = oy + dy + "px"; };
+    d.onpointerup = d.onpointercancel = e => { if (!d.classList.contains("drag")) return; d.classList.remove("drag"); if (moved < 6 && e.type === "pointerup") openSet(p, ps); else sfx("drop"); };
+    d.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSet(p, ps); } };
+    t.append(d);
+    if (!calm() && document.body.animate) d.animate([{ transform: `translate(${(Wd / 2 - x - cw / 2)}px, ${-Ht * .6}px) rotate(${rot * 4}deg)`, opacity: 0 }, { transform: `rotate(${rot}deg)`, opacity: 1 }], { duration: 700, delay: k * 28, easing: "cubic-bezier(.2,.75,.2,1)", fill: "backwards" });
+  });
+}
 function renderPosts() {
   const g = $("postGrid"); g.textContent = "";
   $("empty").textContent = "No posts yet.";
@@ -3110,7 +3178,18 @@ function renderPosts() {
   /* the whole grid as on instagram: posts, reels and the monthly recaps, newest first.
      A recap goes up on the 1st of the month after it. */
   const when = s => /^\d{4}-\d{2}$/.test(s.id) ? (() => { let [y, m] = s.id.split("-").map(Number); m++; if (m > 12) { m = 1; y++; } return y + "-" + String(m).padStart(2, "0") + "-01~"; })() : s.id;
-  [...sets.posts, ...sets.recaps].sort((a, b) => when(b) < when(a) ? -1 : 1).forEach(p => g.append(setTile(p, postMark)));
+  let L = [...sets.posts, ...sets.recaps].sort((a, b) => when(b) < when(a) ? -1 : 1);
+  if (postMix) { if (!Array.isArray(postMix) || postMix.length !== L.length) { postMix = L.slice(); for (let i = postMix.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [postMix[i], postMix[j]] = [postMix[j], postMix[i]]; } } L = postMix; }
+  const alt = $("postAlt"); alt.textContent = "";
+  $("postTools").hidden = view !== "posts" || !L.length;
+  $("postCount").textContent = L.length + (LANG === "de" ? " beiträge" : " posts") + (postMix ? (LANG === "de" ? " · gemischt" : " · mixed") : "");
+  document.querySelectorAll("#postSizes button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === postSize)));
+  const sh = $("postShuf"); sh.setAttribute("aria-pressed", String(!!postMix)); sh.textContent = postMix ? (LANG === "de" ? "in reihenfolge." : "in order.") : (LANG === "de" ? "mischen." : "shuffle.");
+  g.classList.remove("s", "l"); if (postSize === "s" || postSize === "l") g.classList.add(postSize);
+  const flat = postSize === "1" || postSize === "t";
+  g.hidden = view !== "posts" || flat; alt.hidden = view !== "posts" || !flat;
+  if (flat) { if (view === "posts") (postSize === "1" ? renderPostOne : renderPostTable)(alt, L); return; }
+  L.forEach(p => g.append(setTile(p, postMark)));
 }
 
 function render() {
@@ -3126,7 +3205,7 @@ function render() {
   /* sections without anything in them stay out of the menu until the first post */
   document.querySelector('.view[data-view="posts"]').hidden = !sets.posts.length;
   $("recapGrid").hidden = view !== "recaps";
-  $("postGrid").hidden = view !== "posts";
+  $("postGrid").hidden = view !== "posts"; if (view !== "posts") { $("postAlt").hidden = true; $("postTools").hidden = true; }
   $("journalList").hidden = view !== "journal"; $("moods").hidden = view !== "journal";
   if (view !== "colours") $("nextch").hidden = true;
   $("empty").hidden = true;
@@ -3140,6 +3219,7 @@ function render() {
   renderWrapCard();
   renderAboutExtras();
   if (view === "colours") renderColours();
+  if (view === "colours" && byId[filter] && window.mnFound) mnFound(filter);   /* collect the colours (reward.js) */
   if (view === "recaps") renderRecaps();
   if (view === "posts") renderPosts();
   if (view === "journal") renderJournal(); else $("jlock").hidden = true;
@@ -3501,7 +3581,7 @@ const DE = {
   /* start page */
   "my life": "mein leben", "in colours.": "in farben.", "model from pinzgau, austria": "model aus dem pinzgau, österreich",
   "every colour is a chapter of my life. tap one to step in.": "jede farbe ist ein kapitel meines lebens. tipp eine an und schau hinein.",
-  "days of MN.": "tage MN.", "chapters": "kapitel", "photos": "fotos", "photographers": "fotografen", "times in print": "mal in der zeitung",
+  "days of MN.": "tage MN.", "posts": "beiträge", "chapters": "kapitel", "photos": "fotos", "photographers": "fotografen", "times in print": "mal in der zeitung",
   "runway": "laufsteg", "runways": "laufstege", "next:": "als nächstes:",
   "next": "als nächstes", "now": "jetzt", "now.": "jetzt.", "selected.": "ausgewählt.", "the chapters.": "die kapitel.", "the timeline.": "der zeitstrahl.",
   "every photo.": "alle fotos.", "shuffle.": "mischen.", "table": "tisch", "show more.": "mehr zeigen.", "show more": "mehr zeigen",
@@ -3580,6 +3660,7 @@ const DE_RULES = [
   [/^(\d+) stories$/, "$1 storys"], [/^(\d+) photos$/, "$1 fotos"], [/^SHOW ALL (\d+)$/, "ALLE $1 ZEIGEN"], [/^show all (\d+)$/, "alle $1 zeigen"],
   [/^updated monthly · next (.+)$/, "jeden monat neu · nächstes mal $1"], [/^(\d+) months?$/, (m, n) => n + (n === "1" ? " monat" : " monate")],
   [/^(\d+) posts?$/, (m, n) => n + (n === "1" ? " beitrag" : " beiträge")], [/^(\d+) places?$/, (m, n) => n + (n === "1" ? " ort" : " orte")], [/^(\d+) recaps? ↓$/, (m, n) => n + (n === "1" ? " rückblick ↓" : " rückblicke ↓")],
+  [/^(\d{4}) ON INSTAGRAM$/, "$1 AUF INSTAGRAM"], [/^(\d+) photo posts, (\d+) reels\.$/, "$1 foto-beiträge, $2 reels."],
   [/^(.+) photos are coming\.$/, "die fotos von $1 kommen bald."], [/^(\d+) photos\. thank you for walking through\.$/, "$1 fotos. danke fürs durchgehen."]
 ];
 let LANG = "en";
@@ -3606,12 +3687,27 @@ function trNode(n) {
   n._out = n.nodeValue;
   if (window.mnLink) mnLink(n);     /* brands → their site, chapter names → a box in their colour (autolink.js) */
 }
-/* about: the portrait opens like every other photo, inside its chapter */
-{ const ap = document.querySelector(".aboutpic img");
-  if (ap) { ap.style.cursor = "zoom-in"; ap.tabIndex = 0; ap.setAttribute("role", "button");
-    const go = () => { const key = "250223-Studioportrait-alpindis.at-0292-Bearbeitet", p = photos.find(x => x.src.includes(key));
-      if (!p) return; const L = photos.filter(x => x.chapter === p.chapter); open(L, L.indexOf(p), ap); };
-    ap.onclick = go; ap.onkeydown = e => { if (e.key === "Enter") go(); }; } }
+/* about: then and now in one face. drag (or arrow keys) moves the line; a tap without dragging opens that side:
+   then = the portrait in its chapter, now = the post it comes from */
+{ const fsx = $("faceSplit"), fs = fsx && fsx.querySelector(".fs");
+  if (fs) {
+    let x = 49, down = false, moved = 0, sx = 0;
+    const set = v => { x = Math.max(0, Math.min(100, v)); fsx.style.setProperty("--x", x + "%"); fs.setAttribute("aria-valuenow", Math.round(x));
+      fsx.querySelector(".fsl").style.opacity = x < 14 ? 0 : 1; fsx.querySelector(".fsr").style.opacity = x > 86 ? 0 : 1; };
+    const at = e => { const r = fs.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    const openSide = side => {
+      if (side === "then") { const p = photos.find(q => q.src.includes("250223-Studioportrait-alpindis.at-0292-Bearbeitet")); if (p) { const L = photos.filter(q => q.chapter === p.chapter); open(L, L.indexOf(p), fs); } }
+      else { const s2 = sets.posts.find(q => q.id === "2026-11-29"); if (s2) openSet(s2); } };
+    fs.addEventListener("pointerdown", e => { down = true; moved = 0; sx = e.clientX; if (e.pointerType === "mouse") { fs.setPointerCapture(e.pointerId); set(at(e)); } });
+    fs.addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !down) return; if (!down) return; moved = Math.max(moved, Math.abs(e.clientX - sx)); if (e.pointerType !== "mouse" && moved < 6) return; set(at(e)); });
+    fs.addEventListener("touchmove", e => { if (down && moved > 6) e.preventDefault(); }, { passive: false });
+    const up = e => { if (!down) return; down = false; if (moved < 5 && e.type === "pointerup") openSide(at(e) < x ? "then" : "now"); };
+    fs.addEventListener("pointerup", up); fs.addEventListener("pointercancel", up);
+    fs.onkeydown = e => { if (e.key === "ArrowLeft") { e.preventDefault(); set(x - 5); } if (e.key === "ArrowRight") { e.preventDefault(); set(x + 5); } if (e.key === "Enter") openSide(x >= 50 ? "then" : "now"); };
+    /* the first time it comes into view, the line sweeps once so people see it moves */
+    if (!calm() && "IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), go = t => { const k = Math.min(1, (t - t0) / 1600); set(49 + Math.sin(k * Math.PI * 2) * 26 * (1 - k)); if (k < 1 && !down) requestAnimationFrame(go); }; setTimeout(() => requestAnimationFrame(go), 350); }, { threshold: .6 }); io.observe(fs); }
+  } }
 window.mnGoChapter = id => { if (!byId[id]) return; if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); window.scrollTo({ top: 0 }); };
 function trTree(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) trNode(n); }
 function trFaq() {
@@ -3681,6 +3777,7 @@ if (document.documentElement.classList.contains("welcome")) {
   setTimeout(() => unlockWave(() => { document.documentElement.classList.remove("locked", "welcome"); window.scrollTo(0, 0); render(); }), 650);
 } else if (!document.documentElement.classList.contains("locked")) { loadData(); }
 </script>
+<script src="reward.js?v=20261130a"></script>
 <script src="egg.js?v=20261128d"></script>
 <script src="new.js?v=20261128c"></script>
 <script src="fittabs.js?v=20261128g"></script>
