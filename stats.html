@@ -29,6 +29,7 @@ LAUNCH-PREVIEW-->
 .big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 30px; }
 .big div { border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 14px; }
 .big b { display: block; font-weight: 800; font-size: clamp(34px, 9vw, 52px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.big b.long { font-size: clamp(24px, 6.4vw, 40px); }
 .big span { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .14em; color: var(--soft); text-transform: lowercase; }
 .weeks { list-style: none; margin: 10px 0 8px; padding: 0; }
 .weeks li { display: grid; grid-template-columns: 6.4em 1fr 2.4em; gap: 10px; align-items: center; padding: 6px 0; }
@@ -88,7 +89,7 @@ LAUNCH-PREVIEW-->
     const now = new Date(), day = 864e5;
     const live = Math.floor((now - LAUNCH) / day) + 1;
     const last = S.last_update ? new Date(S.last_update) : null;
-    const lastTxt = !last ? "–" : iso(last) === iso(now) ? T("today", "heute") : ddmmyyyy(last);
+    const lastTxt = !last ? "–" : iso(last) === iso(now) ? T("today", "heute") : last.getFullYear() === now.getFullYear() ? ddmmyyyy(last).slice(0, 6) : ddmmyyyy(last);   /* 29.11. fits the box, the year only when it is not this year */
     const big = [
       [num(S.updates), T("updates in total", "updates insgesamt")],
       live > 0 ? [num(live), T(live === 1 ? "day online" : "days online", live === 1 ? "tag online" : "tage online")]
@@ -96,7 +97,7 @@ LAUNCH-PREVIEW-->
       [lastTxt, T("last update", "letztes update")],
       [num(S.updates_since_launch), T("updates since launch", "updates seit dem start")],
     ];
-    big.forEach(([n, l]) => { const d = el("div"); d.append(el("b", null, n), el("span", null, l)); d.dataset.notr = ""; $("big").append(d); });
+    big.forEach(([n, l]) => { const d = el("div"), b = el("b", null, n); if (String(n).length > 7) b.className = "long"; d.append(b, el("span", null, l)); d.dataset.notr = ""; $("big").append(d); });
 
     /* updates per week (monday to sunday): one bar each, the longest bar is the busiest week */
     const first = S.days.length ? new Date(S.days[0].day + "T12:00:00") : now;

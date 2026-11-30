@@ -907,7 +907,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 .whead h2 { margin: 0; font: inherit; letter-spacing: inherit; display: flex; gap: 14px; align-items: baseline; }
 #tlHead { display: none !important; }
 /* start page: link to the games (play.html) */
-.moregrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 12px; max-width: 720px; }
+.moregrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; max-width: 720px; }
 .moregrid a { display: grid; gap: 2px; align-content: center; justify-items: center; text-align: center; min-height: 72px; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
 .moregrid a:hover { border-color: var(--fg); transform: translateY(-2px); }
 .moregrid small { font-size: 10px; letter-spacing: .12em; color: var(--soft); }
@@ -923,6 +923,7 @@ body:has(.minibar:not([hidden])) { padding-bottom: calc(150px + env(safe-area-in
 }
 /* chapter details: a dot between them (pinzgau · instagram opened · …) */
 .meta .place:has(+ .place)::after { content: "·"; margin-left: 12px; opacity: .7; }
+@media (min-width: 960px) { .moregrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }   /* six pages: one even row, none left alone below */
 @media (min-width: 700px) { .moregrid { max-width: none; gap: 10px; } .moregrid a { min-height: 92px; padding: 14px 8px; } .moregrid small { font-size: 12px; } .moregrid span { display: block; font-size: 12px; color: var(--soft); } }
 .mgdots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; font-style: normal; }
 .mgdots i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
@@ -1782,7 +1783,7 @@ function renderChips() {
     b.onclick = e => id === "all" ? flood(ALL.bg, e, () => select(id)) : enterChapter(byId[id], e, true);
     chips.append(b);
   };
-  make("all", "all", null);
+  make("all", LANG === "de" ? "alle" : "all", null);
   [...CHAPTERS].reverse().forEach(c => make(c.id, c.label, c));
 }
 
@@ -1803,7 +1804,7 @@ function renderTimeline() {
   });
   t.append(bar);
   ["2025", "2026", "2027"].forEach(y => { const l = el("span", "yr", y); l.style.left = pos(d(y + "-01-01")) + "%"; t.append(l); });
-  if (now < z) { const m = el("div", "now"); m.style.left = pos(now) + "%"; m.append(el("span", null, "now")); t.append(m); }
+  if (now < z) { const m = el("div", "now"); m.style.left = pos(now) + "%"; m.append(el("span", null, LANG === "de" ? "jetzt" : "now")); t.append(m); }
 }
 
 /* ---------- about: MN. in numbers ---------- */
@@ -1959,7 +1960,7 @@ function renderOtd() {
   if (LANG === "de") {   /* the same in german */
     const K = { "a new chapter": ["ein neues kapitel", "neue kapitel"], "a trip": ["eine reise", "reisen"], "a photo": ["ein foto", "fotos"], "a story": ["eine story", "storys"] };
     const dw = n => ["", "einem", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"][n] || n, ago = yrs === 1 ? "vor einem jahr." : "vor " + dw(yrs) + " jahren.";
-    head = mode === "day" ? "heute " + ago : mode === "week" ? "diese woche, " + ago : "um diese zeit, " + ago;
+    head = mode === "day" ? ago : mode === "week" ? "diese woche, " + ago : "um diese zeit, " + ago;
     said = Object.entries(kinds).map(([k, n]) => K[k] ? (n > 1 ? n + " " + K[k][1] : K[k][0]) : k);
     list = said.length > 1 ? said.slice(0, -1).join(", ") + " und " + said[said.length - 1] : said[0];
   }
@@ -2327,7 +2328,7 @@ function renderHof() {
     const foot = el("div"); foot.append(name, el("em", null, ""));
     foot.style.display = "grid"; foot.style.gap = "4px";
     b.append(foot);
-    if (c.id === cur) b.append(el("span", "nowtag", "now"));
+    if (c.id === cur) b.append(el("span", "nowtag", LANG === "de" ? "jetzt" : "now"));
     b.setAttribute("aria-label", c.label + " " + c.dates);
     b.onclick = e => enterChapter(c, e);
     (rowOf[c.id] || g).append(b);
