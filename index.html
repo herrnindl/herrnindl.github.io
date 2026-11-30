@@ -1973,14 +1973,14 @@ function renderPhotographers() {
 const HOME = { name: "neukirchen", lat: 47.25, lon: 12.28 };
 const PLACES = [
   { id: "origin", name: "niedernsill", lat: 47.28, lon: 12.65, below: true, via: [["hamburg", 53.55, 9.99, "label"]] },   /* hamburg: the trip before MN. */
-  { id: "baby-blue", name: "graz", lat: 47.07, lon: 15.44 },
+  { id: "baby-blue", name: "graz", lat: 47.07, lon: 15.44, via: [["fürstenfeld", 47.05, 16.08, "label"]] },   /* fürstenfeld: the wekreat studio */
   { id: "lavendel", name: "italia", lat: 41.90, lon: 12.50,   /* the main stops: florence, tuscany, rome (the big dot), vatican city */
     via: [["florence", 43.77, 11.26, "label"], ["tuscany", 43.32, 11.33, "label"], ["rome", 41.90, 12.50, "main"], ["vatican city", 41.92, 12.45, "label"]] },
-  { id: "navy-blue", name: "dublin", lat: 53.35, lon: -6.26 },
+  { id: "navy-blue", name: "dublin", lat: 53.35, lon: -6.26, via: [["howth", 53.38, -6.07, "label"]] },
   { id: "grey", name: "munich", lat: 48.14, lon: 11.58 },
   { id: "vanilla", name: "france", lat: 48.86, lon: 2.35,   /* guldental, paris, guldental, nürnberg */
     via: [["guldental", 49.87, 7.86, "label"], ["paris", 48.86, 2.35, "main"], ["guldental", 49.87, 7.86], ["nürnberg", 49.45, 11.08, "label"]] },
-  { id: "vanilla-2", name: "königsleiten", lat: 47.21, lon: 12.10 },
+  { id: "vanilla-2", name: "königsleiten", lat: 47.21, lon: 12.10, via: [["salzburg", 47.80, 13.04, "label"]] },   /* königsleiten in the close-up, salzburg on the map */
   { id: "ember", name: "wildkogel", lat: 47.30, lon: 12.31 },
 ];
 /* europe, land only (natural earth 1:50m, lambert equal-area around 8°E 52°N), up to iceland; the dots sit on the real spots */
@@ -1992,7 +1992,7 @@ function euXY(lat, lon) {
   return [(k * Math.cos(p) * Math.sin(l - l0) - EU.x0) * EU.s, (-k * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l - l0)) - EU.y0) * EU.s];
 }
 const LOCAL = new Set(["origin", "vanilla-2", "ember"]);
-const VLBL = { guldental: [-6, -7, "end"], "nürnberg": [7, -4, "start"], florence: [7, 2, "start"], tuscany: [7, 5, "start"], rome: [12, -1, "start"], "vatican city": [-7, 14, "end"] };   /* the places around home: too close for the europe map, they get the close-up */
+const VLBL = { "fürstenfeld": [6, -7, "start"], howth: [11, 4, "start"], salzburg: [6, -12, "start"], guldental: [-6, -7, "end"], "nürnberg": [7, -4, "start"], florence: [7, 2, "start"], tuscany: [7, 5, "start"], rome: [12, -1, "start"], "vatican city": [-7, 14, "end"] };   /* the places around home: too close for the europe map, they get the close-up */
 function renderPlaces() {
   const box = $("places"); if (!box || box.dataset.done) return; box.dataset.done = 1;
   const NS = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
