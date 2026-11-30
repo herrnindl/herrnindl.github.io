@@ -586,8 +586,11 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .ph a { color: inherit; font-size: 12px; text-decoration: none; border-bottom: 1px solid var(--line); }
 /* places: home in the middle, every chapter at its real direction and distance */
 .places { max-width: 560px; width: 100%; }
-.places svg { display: block; width: 100%; height: auto; overflow: visible; }
-.places .land { fill: var(--line); opacity: .9; }
+.places svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.places .land { fill: var(--line); }
+.places .sea { fill: var(--fg); opacity: .035; }
+.places .frame { fill: none; stroke: var(--fg); stroke-opacity: .35; stroke-width: 1.5; }
+.places .pv circle { stroke: rgba(0,0,0,.3); stroke-width: 1; }
 .places .zoom { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
 .places .lead { stroke: var(--fg); stroke-width: .8; stroke-dasharray: 2 3; opacity: .6; }
 .places .pl.sm { font-size: 10.5px; }
@@ -908,7 +911,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 #redDoorHome { margin: 14px 0 0; }
 .hof > .reddoor { margin-bottom: 6px; }
 /* 700 days of MN. (01.–07.12.26) */
-.s700 { text-align: center; padding: clamp(18px, 5vw, 40px) 16px clamp(16px, 4vw, 28px); margin: 0 0 14px; border: 1px solid var(--line); border-radius: 6px; }
+.s700 { text-align: center; padding: clamp(18px, 5vw, 40px) 16px clamp(16px, 4vw, 28px); margin: 14px 0 0; border: 1px solid var(--line); border-radius: 6px; }
 .s700 small { display: block; font-size: 11px; letter-spacing: .24em; color: var(--soft); }
 .s700 b { display: block; font: 500 clamp(84px, 22vw, 190px)/.9 var(--serif, "Bodoni Moda", Georgia, serif); letter-spacing: -.01em; margin-top: 10px; }
 .s700 .s7l { display: block; font-weight: 800; font-size: clamp(20px, 4.4vw, 30px); letter-spacing: -.04em; margin-top: 4px; }
@@ -1863,7 +1866,7 @@ function renderChips() {
   };
   make("all", LANG === "de" ? "alle" : "all", null);
   [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach(c => make(c.id, c.label, c));   /* red. has its own door below the row */
-  const hd = $("redDoorHome"); hd.textContent = ""; const sv = seven00(); if (sv) hd.append(sv); hd.append(redDoor());
+  const hd = $("redDoorHome"); hd.textContent = ""; const sv = seven00(); hd.append(redDoor()); if (sv) hd.append(sv);   /* red. first, the 700 days under it */
 }
 
 /* 700 days of MN.: 01.12.26 is day 700 and the day the site opens. from the day before until 07.12. the home shows it, with red. right under it */
@@ -1962,10 +1965,12 @@ const HOME = { name: "neukirchen", lat: 47.25, lon: 12.28 };
 const PLACES = [
   { id: "origin", name: "niedernsill", lat: 47.28, lon: 12.65, below: true },
   { id: "baby-blue", name: "graz", lat: 47.07, lon: 15.44 },
-  { id: "lavendel", name: "italia", lat: 45.44, lon: 10.99 },
+  { id: "lavendel", name: "italia", lat: 41.90, lon: 12.50,   /* the van: south tyrol, florence, livorno, rome, down to the end of the heel */
+    via: [["bolzano", 46.50, 11.35], ["florence", 43.77, 11.26], ["livorno", 43.55, 10.31], ["rome", 41.90, 12.50, "main"], ["leuca", 39.80, 18.36, "label"]] },
   { id: "navy-blue", name: "dublin", lat: 53.35, lon: -6.26 },
   { id: "grey", name: "munich", lat: 48.14, lon: 11.58 },
-  { id: "vanilla", name: "france", lat: 48.86, lon: 2.35 },
+  { id: "vanilla", name: "france", lat: 48.86, lon: 2.35,   /* guldental, paris, guldental, nürnberg */
+    via: [["guldental", 49.87, 7.86, "label"], ["paris", 48.86, 2.35, "main"], ["guldental", 49.87, 7.86], ["nürnberg", 49.45, 11.08, "label"]] },
   { id: "vanilla-2", name: "königsleiten", lat: 47.21, lon: 12.10 },
   { id: "ember", name: "wildkogel", lat: 47.30, lon: 12.31 },
 ];
@@ -1977,12 +1982,16 @@ function euXY(lat, lon) {
   const k = Math.sqrt(2 / (1 + Math.cos(p0) * Math.cos(p) * Math.cos(l - l0) + Math.sin(p0) * Math.sin(p)));
   return [(k * Math.cos(p) * Math.sin(l - l0) - EU.x0) * EU.s, (-k * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l - l0)) - EU.y0) * EU.s];
 }
-const LOCAL = new Set(["origin", "vanilla-2", "ember"]);   /* the places around home: too close for the europe map, they get the close-up */
+const LOCAL = new Set(["origin", "vanilla-2", "ember"]);
+const VLBL = { guldental: [-6, -7, "end"], "nürnberg": [7, -4, "start"], leuca: [7, 4, "start"] };   /* the places around home: too close for the europe map, they get the close-up */
 function renderPlaces() {
   const box = $("places"); if (!box || box.dataset.done) return; box.dataset.done = 1;
   const NS = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const svg = mk("svg", { viewBox: "0 0 600 578", role: "img", "aria-label": "places of the chapters, on the map of europe" });
-  svg.append(mk("path", { class: "land", d: EU_LAND }));
+  /* the map sits in a frame: rounded, the sea tinted, the land cut clean at the edges */
+  const defs = mk("defs", {}), cp = mk("clipPath", { id: "euClip" }); cp.append(mk("rect", { x: 0, y: 0, width: 600, height: 578, rx: 18 })); defs.append(cp); svg.append(defs);
+  const mg = mk("g", { "clip-path": "url(#euClip)" }); mg.append(mk("rect", { class: "sea", x: 0, y: 0, width: 600, height: 578 }), mk("path", { class: "land", d: EU_LAND })); svg.append(mg);
+  svg.append(mk("rect", { class: "frame", x: .75, y: .75, width: 598.5, height: 576.5, rx: 18 }));
   const H = euXY(HOME.lat, HOME.lon);
   const km = p => Math.hypot((p.lon - HOME.lon) * Math.cos(HOME.lat * Math.PI / 180) * 111.32, (p.lat - HOME.lat) * 110.57);
   /* the close-up: home and the places around it, 1.6 px per km, out in the atlantic so nothing covers europe */
@@ -1994,7 +2003,9 @@ function renderPlaces() {
   const at = p => LOCAL.has(p.id) ? local(p) : euXY(p.lat, p.lon);
   /* the route: every chapter in order, origin -> home (white.) -> ... -> ember., on the big map (the places around home are home there) */
   const big = p => LOCAL.has(p.id) ? H : euXY(p.lat, p.lon);
-  const stops = [big(PLACES[0]), H, ...PLACES.slice(1).map(big)];
+  /* every trip starts and ends at home; a trip with stops (via) follows them in order */
+  const stops = [big(PLACES[0]), H];
+  PLACES.slice(1).forEach(p => { if (p.via) { p.via.forEach(v => stops.push(euXY(v[1], v[2]))); stops.push(H); } else if (!LOCAL.has(p.id)) stops.push(big(p), H); });
   const route = mk("path", { class: "route", d: "M" + stops.map(q => q.map(v => v.toFixed(1)).join(" ")).join(" L") });
   svg.append(route);
   requestAnimationFrame(() => {
@@ -2004,7 +2015,14 @@ function renderPlaces() {
   });
   const home = (X, Y, big) => { const g = mk("g", { class: "hm" }); [["#000000", big ? 7 : 5], ["#FFFFFF", big ? 4.5 : 3]].forEach(([c, r]) => g.append(mk("circle", { cx: X, cy: Y, r, fill: c, stroke: "rgba(0,0,0,.25)" }))); return g; };
   svg.append(home(H[0], H[1], true), home(C[0], C[1], false));
-  const LBL = { graz: [10, 16], italia: [-10, 14, "end"], munich: [-10, -6, "end"], dublin: [-10, 5, "end"], france: [0, 24, "middle"], niedernsill: [6, 18, "end"], "königsleiten": [0, 18, "middle"], wildkogel: [0, -11, "middle"] };
+  PLACES.forEach(p => (p.via || []).forEach(([n, la, lo, k]) => {
+    if (k === "main") return; const [X, Y] = euXY(la, lo);
+    if (svg.querySelector(`[data-v="${n}"]`)) return;
+    const g = mk("g", { class: "pv", "data-v": n }); g.append(mk("circle", { cx: X, cy: Y, r: 3.5, fill: byId[p.id].bg }));
+    if (k === "label") { const [dx, dy, an] = VLBL[n] || [7, 4, "start"]; const t = mk("text", { class: "pl sm", x: X + dx, y: Y + dy, "text-anchor": an }); t.textContent = n; g.append(t); }
+    svg.append(g);
+  }));
+  const LBL = { graz: [10, 16], italia: [-10, 5, "end"], munich: [-10, -6, "end"], dublin: [-10, 5, "end"], france: [0, 24, "middle"], niedernsill: [6, 18, "end"], "königsleiten": [0, 18, "middle"], wildkogel: [0, -11, "middle"] };
   PLACES.forEach(p => {
     const c = byId[p.id], [X, Y] = at(p), d = km(p), sm = LOCAL.has(p.id);
     const g = mk("g", { class: "pd", tabindex: 0, role: "button", "aria-label": p.name + " · " + c.label });
