@@ -60,7 +60,7 @@ window.MN_BEST = {"origin": ["origin-06.jpg", "origin-02.jpg", "origin-08.jpg"],
   const isBest = p => (BEST[p.chapter] || []).includes(p.src.split("/").pop());
   /* chapters whose photo in the film is a set one (a post or a story), not one from the chapter folder */
   const FILM_PICS = {
-    grey: "thumbs/posts/2026-01-23/02-1200.webp",        /* munich: the frauenkirche */
+    grey: "thumbs/posts/2026-01-23/01-1200.webp",        /* munich: marienplatz */
     vanilla: "thumbs/posts/2026-04-22/01-1200.webp",     /* paris: the eiffel tower */
     ember: "thumbs/posts/2026-11-04/01-1200.webp",       /* post 149, black and white */
     red: "thumbs/highlights/navy-blue/2025-12-08_123014-600.webp"   /* the red ski gear, story 08.12.25 */

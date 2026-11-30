@@ -28,7 +28,7 @@ LAUNCH-PREVIEW-->
 <meta name="apple-mobile-web-app-title" content="MN.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261130a"></script>
+<script src="film.js?v=20261130b"></script>
 <script src="mail.js?v=20261128c" defer></script>
 <script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261130c"></script>
 <script>
@@ -1866,16 +1866,16 @@ function renderChips() {
   const hd = $("redDoorHome"); hd.textContent = ""; const sv = seven00(); if (sv) hd.append(sv); hd.append(redDoor());
 }
 
-/* 700 days of MN.: 01.12.26 is day 700 and the day the site opens. for that first week the home shows it, with red. right under it */
+/* 700 days of MN.: 01.12.26 is day 700 and the day the site opens. from the day before until 07.12. the home shows it, with red. right under it */
 function seven00() {
   const day = 864e5, t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate()), start = new Date(2025, 0, 1);
-  const n = Math.round((today - start) / day) + 1; if (n < 700 || n > 706) return null;
+  const n = Math.round((today - start) / day) + 1; if (n < 699 || n > 706) return null;   /* from the day before (30.11.) to 07.12. */
   const left = Math.round((new Date(2027, 0, 1) - today) / day), de = LANG === "de";
   const b = el("div", "s700"); b.dataset.notr = "";
   const dots = el("span", "s7dots"); [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = (i * 70) + "ms"; dots.append(d); });
-  b.append(el("small", null, (n === 700 ? (de ? "HEUTE · " : "TODAY · ") : "") + "01.01.2025 – 01.12.2026"),
+  b.append(el("small", null, (n === 699 ? (de ? "MORGEN · " : "TOMORROW · ") : n === 700 ? (de ? "HEUTE · " : "TODAY · ") : "") + "01.01.2025 – 01.12.2026"),
     el("b", null, "700"), el("span", "s7l", de ? "tage MN." : "days of MN."), dots,
-    el("p", null, de ? "die seite ist offen. danke, dass du da bist." : "the site is open. thank you for being here."),
+    el("p", null, n === 699 ? (de ? "morgen geht die seite online. danke, dass du da bist." : "the site opens tomorrow. thank you for being here.") : (de ? "die seite ist offen. danke, dass du da bist." : "the site is open. thank you for being here.")),
     el("p", "s7r", (de ? "und red. beginnt in " : "and red. starts in ") + left + (de ? (left === 1 ? " tag." : " tagen.") : (left === 1 ? " day." : " days."))));
   return b;
 }
@@ -3844,38 +3844,60 @@ function burnToRed() {
   document.body.append(o); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; document.documentElement.style.backgroundColor = "#B3202A";   /* the scrollbar strip burns too */
   const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.scale(dpr, dpr);
   const past = CHAPTERS.filter(c => c.id !== "red");   /* oldest left, newest right */
-  const T = calm() ? { a: 0, b: 0, c: 1 } : seen ? { a: 150, b: 650, c: 1000 } : { a: 1000, b: 1900, c: 2900 };   /* stripes, burning, red. */
-  const t0 = performance.now(); let done = false, raf = 0;
-  const sparks = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: H + Math.random() * H * .4, v: .25 + Math.random() * .7, r: 1 + Math.random() * 2.4, c: Math.random() < .5 ? "#FFF8BB" : "#D04A25" }));
+  /* s: the ten colours are laid down one by one · a: the fire starts · b: it has eaten everything · c: red. stands, then it fades */
+  const T = calm() ? { s: 0, a: 0, b: 0, c: 1 } : seen ? { s: 300, a: 500, b: 1700, c: 2500 } : { s: 1500, a: 2300, b: 5400, c: 7600 };
+  const t0 = performance.now(); let done = false, raf = 0, lit = false;
+  const sparks = Array.from({ length: 160 }, () => ({ x: Math.random() * W, y: H + Math.random() * H * .5, v: .25 + Math.random() * .9, r: .8 + Math.random() * 2.8, c: Math.random() < .5 ? "#FFF8BB" : "#D04A25" }));
   const noise = (x, t) => Math.sin(x * .021 + t * .006) * 22 + Math.sin(x * .053 - t * .011) * 12 + Math.sin(x * .11 + t * .017) * 6;
+  const tongue = (x, t) => Math.max(0, Math.sin(x * .014 + t * .004) * Math.sin(x * .031 - t * .007)) * 90;   /* tall licks of flame */
   const finish = () => {
-    if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener("keydown", key);
+    if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener("keydown", key); cv.style.transform = "";
     go();
-    line.textContent = "red."; line.classList.add("rd"); g.fillStyle = "#B3202A"; g.fillRect(0, 0, W, H);
-    o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: calm() ? 200 : 380, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; };
+    if (line.textContent !== "red.") { line.textContent = "red."; line.classList.add("rd"); }
+    if (!tx.querySelector("small")) tx.append(el("small", null, "sprezzatura."));
+    line.style.opacity = 1; g.fillStyle = "#B3202A"; g.fillRect(0, 0, W, H);
+    o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm() ? 450 : 700, delay: calm() ? 200 : 300, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; };
   };
   const key = e => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } };
   addEventListener("keydown", key); o.onclick = finish;
-  sfx("whoosh");
+  const sm3 = k => k * k * (3 - 2 * k), cl = v => Math.max(0, Math.min(1, v));
+  line.style.opacity = 0;
   const frame = now => {
     const t = now - t0, sw = W / past.length;
-    /* the past: ten stripes */
-    past.forEach((c, i) => { g.fillStyle = c.bg; g.fillRect(Math.floor(i * sw), 0, Math.ceil(sw) + 1, H); });
-    /* the fire front rises from the bottom */
-    const k = Math.max(0, Math.min(1, (t - T.a) / Math.max(1, T.b - T.a))), ease = k * k * (3 - 2 * k);
+    g.fillStyle = "#1C1C14"; g.fillRect(0, 0, W, H);
+    /* the past: ten stripes, dropping in one after the other, oldest first */
+    past.forEach((c, i) => { const q = sm3(cl((t - i * T.s / (past.length + 2)) / Math.max(1, T.s / 3.5))); if (q <= 0) return; g.fillStyle = c.bg; g.fillRect(Math.floor(i * sw), 0, Math.ceil(sw) + 1, H * q); });
+    if (t < T.b) line.style.opacity = String(cl((t - T.s * .45) / Math.max(1, T.s * .4)) * (1 - cl((t - T.a - (T.b - T.a) * .35) / 300)));
+    const k = cl((t - T.a) / Math.max(1, T.b - T.a)), ease = k * k * (3 - 2 * k);
+    /* before the fire: the bottom starts to glow */
+    if (t > T.s * .7) { const gl = cl((t - T.s * .7) / Math.max(1, T.a - T.s * .7)); const gr = g.createLinearGradient(0, H, 0, H * .55); gr.addColorStop(0, `rgba(208,74,37,${.55 * gl})`); gr.addColorStop(1, "rgba(208,74,37,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
     if (k > 0) {
-      const base = H + 60 - ease * (H + 260);
-      g.fillStyle = "rgba(28,28,20,.28)"; g.beginPath(); g.moveTo(0, H);   /* soot just above the flames */
-      for (let x = 0; x <= W; x += 6) g.lineTo(x, base - 46 + noise(x, t) * 1.2); g.lineTo(W, H); g.closePath(); g.fill();
-      [["#FFF8BB", 0], ["#D04A25", 16], ["#B3202A", 40]].forEach(([col, off]) => {   /* vanilla tip, orange (sundaze), red */
+      if (!lit) { lit = true; sfx("whoosh"); }
+      const base = H + 80 - ease * (H + 140), amp = 1 + ease * 1.6;   /* the flames reach the top right as the fire ends */
+      /* the colours above the fire char and darken */
+      const ch = g.createLinearGradient(0, base - 40, 0, base - 420); ch.addColorStop(0, `rgba(28,10,8,${.75 * Math.min(1, ease * 2.5)})`); ch.addColorStop(1, "rgba(28,10,8,0)");
+      g.fillStyle = ch; g.fillRect(0, 0, W, H);
+      g.fillStyle = "rgba(28,28,20,.35)"; g.beginPath(); g.moveTo(0, H);   /* smoke just above the flames */
+      for (let x = 0; x <= W; x += 6) g.lineTo(x, base - 70 - tongue(x, t) * amp * .6 + noise(x, t) * 1.4); g.lineTo(W, H); g.closePath(); g.fill();
+      [["#FFF8BB", 0], ["#D04A25", 22], ["#B3202A", 54]].forEach(([col, off]) => {   /* vanilla tip, orange (sundaze), red */
         g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
-        for (let x = 0; x <= W; x += 6) g.lineTo(x, base + off + noise(x + off * 7, t + off * 9));
+        for (let x = 0; x <= W; x += 5) g.lineTo(x, base + off + noise(x + off * 7, t + off * 9) * amp - tongue(x + off * 5, t + off * 11) * amp * (1 - off / 90));
         g.lineTo(W, H); g.closePath(); g.fill();
       });
-      sparks.forEach(p => { p.y -= p.v * 9 * (.6 + ease); if (p.y < base - 220 - Math.random() * 200) p.y = base + 40 + Math.random() * 60; g.globalAlpha = .85; g.fillStyle = p.c; g.beginPath(); g.arc(p.x + Math.sin(p.y * .03) * 6, p.y, p.r, 0, 7); g.fill(); g.globalAlpha = 1; });
-      if (k > .55 && line.textContent !== "red.") { line.style.opacity = 0; }
+      sparks.forEach(p => { p.y -= p.v * 9 * (.5 + ease * 1.3); if (p.y < base - 260 - Math.random() * 300) p.y = base + 40 + Math.random() * 80; g.globalAlpha = .9; g.fillStyle = p.c; g.beginPath(); g.arc(p.x + Math.sin(p.y * .03 + p.r) * 8, p.y, p.r, 0, 7); g.fill(); g.globalAlpha = 1; });
+      /* the ground shakes while it burns */
+      const sh = calm() ? 0 : Math.sin(Math.PI * k) * 4; cv.style.transform = sh ? `translate(${(Math.random() - .5) * sh}px, ${(Math.random() - .5) * sh}px)` : "";
     }
-    if (t >= T.b && line.style.opacity === "0") { line.textContent = "red."; line.classList.add("rd"); line.style.opacity = 1; const sm = el("small", null, "sprezzatura."); if (!tx.querySelector("small")) tx.append(sm); }
+    /* everything is red: a flash, then red. lands big and settles; sprezzatura. follows */
+    if (t >= T.b && line.textContent !== "red.") {
+      cv.style.transform = ""; g.fillStyle = "#B3202A"; g.fillRect(0, 0, W, H);
+      o.animate([{ backgroundColor: "#FFF8BB" }, { backgroundColor: "#B3202A" }], { duration: seen ? 250 : 600, easing: "ease-out" });
+      cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: seen ? 250 : 600, easing: "ease-out" });
+      line.textContent = "red."; line.classList.add("rd"); line.style.opacity = 1;
+      if (!calm()) line.animate([{ transform: "scale(1.6)", letterSpacing: ".2em", opacity: 0, filter: "blur(10px)" }, { transform: "scale(1)", letterSpacing: "normal", opacity: 1, filter: "blur(0)" }], { duration: seen ? 400 : 1100, easing: "cubic-bezier(.2,.7,.2,1)" });
+      const sm = el("small", null, "sprezzatura."); if (!tx.querySelector("small")) { tx.append(sm); if (!calm()) sm.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 0, offset: .45 }, { opacity: 1, transform: "none" }], { duration: seen ? 500 : 1600, easing: "ease-out", fill: "backwards" }); }
+    }
+    if (t >= T.b) { g.fillStyle = "#B3202A"; g.fillRect(0, 0, W, H); }
     if (t >= T.c) { finish(); return; }
     raf = requestAnimationFrame(frame);
   };
