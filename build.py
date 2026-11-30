@@ -154,6 +154,7 @@ print(f"{len(out)} photos")
 #   credit: Daniel Breuer @alpindis
 #   chapter: ber         (only if the automatic chapter by date is wrong)
 # A file called cover.jpg (or .png/.webp) is the cover and the first image inside, otherwise the first image is the cover.
+# For a reel (kind: reel) cover.jpg is its instagram cover: shown on the tile only, the clip plays inside.
 import datetime
 import re
 
@@ -198,7 +199,7 @@ def read_set(base, name, day):
         "id": name,
         "chapter": info.get("chapter") or chapter_for(day),
         "cover": url(covers[0] if covers else rest[0]),
-        "images": [url(n) for n in covers[:1] + rest],
+        "images": [url(n) for n in (rest if info.get("kind") == "reel" and rest else covers[:1] + rest)],   # a reel's cover.jpg (its instagram cover) is only the tile
         "title": info.get("title", ""),
         "big": info.get("big", ""),
         "caption": info.get("caption", ""),

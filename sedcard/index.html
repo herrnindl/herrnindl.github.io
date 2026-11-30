@@ -16,7 +16,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 297mm; height: 210mm; }
 body { position: relative; background: #FFF8BB; color: #1C1C14; font-family: "Inter", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
-.main { position: absolute; left: 10.2mm; top: 10.2mm; width: 117mm; height: 189.4mm; border-radius: 2.2mm; object-fit: cover; object-position: 56% 30%; }
+.main { position: absolute; left: 10.2mm; top: 10.2mm; width: 117mm; height: 189.4mm; border-radius: 2.2mm; object-fit: cover; object-position: 48% 30%; }
 .r { position: absolute; left: 134mm; top: 10.2mm; width: 152.8mm; }
 .mn { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 15.6mm; line-height: .9; letter-spacing: .04em; margin-top: 1.6mm; }
 .name { margin-top: 2.6mm; font-size: 2.7mm; letter-spacing: 1.02em; color: rgba(28,28,20,.66); }
@@ -25,7 +25,7 @@ body { position: relative; background: #FFF8BB; color: #1C1C14; font-family: "In
 .dots i { width: 3.1mm; height: 3.1mm; border-radius: 50%; box-shadow: inset 0 0 0 .2mm rgba(0,0,0,.18); }
 .pics { position: absolute; left: 134mm; top: 50.2mm; width: 152.8mm; height: 101.4mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2mm; }
 .pics img { width: 100%; height: 100%; object-fit: cover; border-radius: 1.6mm; }
-.pics img:nth-child(1) { object-position: 58% 0; } .pics img:nth-child(4) { object-position: 36% 50%; }   /* keep the faces in the narrow frames */
+.pics img:nth-child(1) { object-position: 64% 0; } .pics img:nth-child(2) { object-position: 42% 0; } .pics img:nth-child(3) { object-position: 50% 0; } .pics img:nth-child(4) { object-position: 52% 0; }   /* keep the faces in the narrow frames */
 .line { position: absolute; left: 134mm; top: 157mm; width: 152.8mm; border-top: .2mm solid rgba(28,28,20,.18); }
 .stats { position: absolute; left: 134mm; top: 161.6mm; width: 152.8mm; display: grid; grid-template-columns: repeat(6, 1fr); row-gap: 3.4mm; }
 .stats div { display: grid; gap: .9mm; }
@@ -62,7 +62,7 @@ const S = de
      ["age", age], ["hair", "dark blonde"], ["eyes", "green · blue · grey · yellow", 2], ["skin", "fair"], ["shoes", "43.5 (43/44)"]];
 S.forEach(([k, v, w]) => { const d = document.createElement("div"); if (w) d.className = "w2"; d.innerHTML = "<small></small><b></b>"; d.firstChild.textContent = k; d.lastChild.textContent = v; document.getElementById("stats").append(d); });
 document.getElementById("foot").textContent = de ? "HERRNINDL.COM · @HERRNINDL · PINZGAU, ÖSTERREICH" : "HERRNINDL.COM · @HERRNINDL · PINZGAU, AUSTRIA";
-document.getElementById("cred").textContent = (de ? "fotos: " : "photos: ") + "@marlapilzphotos · @ronaldmitterer";
+document.getElementById("cred").textContent = (de ? "fotos: " : "photos: ") + "@marlapilzphotos · @ronaldmitterer · @alpindis";
 document.documentElement.lang = de ? "de" : "en";
 </script>
 </body>
