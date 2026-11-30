@@ -524,6 +524,11 @@ for ext in ("*.html", "*.js", "*.py", "*.css"):
         try: _code += sum(1 for _ in open(fn, encoding="utf-8", errors="ignore"))
         except Exception: pass
 _posts = sets["posts"]
+# the site itself (stats.html is about the website, the content numbers live in about.)
+_pages = [f for f in _glob.glob("*.html") if f not in ("404.html", "web.html", "lebenslauf.html")]
+_scripts = _glob.glob("*.js")
+_kb = sum(os.path.getsize(f) for ext in ("*.html", "*.js", "*.css") for f in _glob.glob(ext)) // 1024
+_games = len(re.findall(r'class="card" data-go=', open("play.html", encoding="utf-8").read()))
 stats = {
     "updates": len(updates),
     "updates_since_launch": sum(1 for t, _ in updates if t.date() >= launch_day),
@@ -537,6 +542,7 @@ stats = {
         "journal": len(sets.get("journal", [])), "photographers": len(_cred), "brands": len(_brands),
         "chapters": len([c for c in CHAPTERS if c != "digitals"]), "lines_of_code": _code,
     },
+    "site": {"pages": len(_pages), "scripts": len(_scripts), "kb_of_code": _kb, "lines_of_code": _code, "languages": 2, "games": _games, "chapters": len([c for c in CHAPTERS if c != "digitals"])},
 }
 with open("stats.json", "w", encoding="utf-8") as f:
     json.dump(stats, f, ensure_ascii=False, indent=1)

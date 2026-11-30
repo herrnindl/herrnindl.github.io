@@ -34,7 +34,7 @@ LAUNCH-PREVIEW-->
 .weeks { list-style: none; margin: 10px 0 8px; padding: 0; }
 .weeks li { display: grid; grid-template-columns: 6.4em 1fr 2.4em; gap: 10px; align-items: center; padding: 6px 0; }
 .weeks time { font-size: 12px; letter-spacing: .06em; color: var(--soft); font-variant-numeric: tabular-nums; }
-.weeks .bar { display: block; height: 12px; border-radius: 999px; background: var(--fg); min-width: 3px; }
+.weeks .bar { display: block; height: 12px; border-radius: 999px; background: var(--fg); min-width: 3px; transform-origin: left; }
 .weeks b { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
 .legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); margin: 0 0 30px; }
 .counts { list-style: none; margin: 10px 0 30px; padding: 0; }
@@ -55,7 +55,7 @@ LAUNCH-PREVIEW-->
 <div class="wrap">
   <header><a class="mark" href="./">MN.</a></header>
   <nav class="more" aria-label="more"></nav>
-  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261128c"></script>
+  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261130c"></script>
   <h1>stats.</h1>
   <p class="sub">the site in numbers.</p>
   <p class="subnote">every update is counted, every change is written down.</p>
@@ -67,7 +67,7 @@ LAUNCH-PREVIEW-->
   <ul class="weeks" id="weeks"></ul>
   <div class="legend"><span id="calFrom"></span><span id="calBusy"></span></div>
 
-  <div class="small">WHAT'S ON IT</div>
+  <div class="small">HOW IT'S BUILT</div>
   <ul class="counts" id="counts"></ul>
 
   <div class="small">WHAT CHANGED.</div>
@@ -76,7 +76,8 @@ LAUNCH-PREVIEW-->
   <p class="note">an update is every time something on the site changed. counted since the first version on 10.11.2026.</p>
   <footer class="foot"></footer>
 </div>
-<script src="extra.js?v=20261128c"></script>
+<script src="extra.js?v=20261130c"></script>
+<script>/* this page in its own colour */ paint(byId["ber"]);</script>
 <script>
 (function () {
   const de = (() => { try { return localStorage.getItem("mn-lang") === "de"; } catch (e) { return false; } })();
@@ -117,12 +118,20 @@ LAUNCH-PREVIEW-->
     $("calFrom").textContent = T("since ", "seit ") + ddmmyyyy(first); $("calFrom").dataset.notr = "";
     if (busy) { $("calBusy").textContent = T("busiest day: ", "meiste an einem tag: ") + ddmmyyyy(new Date(busy.day + "T12:00:00")) + " · " + busy.n; $("calBusy").dataset.notr = ""; }
 
-    const C = S.counts, rows = [
-      [C.photos, T("photos", "fotos")], [C.posts, T("posts", "beiträge")], [C.reels, T("reels", "reels")], [C.recaps, T("recaps", "rückblicke")],
-      [C.journal, T("journal entries", "tagebucheinträge")], [C.chapters, T("chapters", "kapitel")], [C.photographers, T("photographers", "fotografen")],
-      [C.brands, T("brands worn", "getragene marken")], [C.lines_of_code, T("lines of code", "zeilen code")],
-    ];
-    rows.forEach(([n, l]) => { const li = el("li"); li.dataset.notr = ""; li.append(el("span", null, l), el("b", null, num(n))); $("counts").append(li); });
+    /* only the site itself: the photos, posts and people are counted in about. */
+    const C = S.site || {}, rows = [
+      [C.pages, T("pages", "seiten")], [C.lines_of_code, T("lines of code", "zeilen code")], [C.kb_of_code, T("kilobytes of code", "kilobyte code")],
+      [C.scripts, T("scripts", "skripte")], [C.languages, T("languages · en, de", "sprachen · en, de")], [C.chapters, T("colours to click through", "farben zum durchklicken")],
+      [C.games, T("games in play.", "spiele in play.")], ["1", T("person who built it", "person, die sie gebaut hat")],
+    ].filter(r => r[0] != null);
+    rows.forEach(([n, l]) => { const li = el("li"), b = el("b", null, "0"); li.dataset.notr = ""; li.dataset.n = n; li.append(el("span", null, l), b); $("counts").append(li); });
+    /* a little life: the numbers count up and the week bars grow when they come into view */
+    const up = (b, n) => { const t0 = performance.now(), d = 900; const f = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); b.textContent = num(Math.round(n * e)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const li = e.target;
+      if (li.dataset.n != null) { calm ? li.querySelector("b").textContent = num(li.dataset.n) : up(li.querySelector("b"), +li.dataset.n); }
+      const bar = li.querySelector(".bar"); if (bar && !calm) bar.animate([{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 800, easing: "cubic-bezier(.2,.7,.2,1)" }); }), { threshold: .4 });
+    document.querySelectorAll("#counts li, #weeks li").forEach(li => io.observe(li));
 
     /* the changelog: only what already happened */
     const K = { added: T("added", "neu"), changed: T("changed", "geändert"), removed: T("removed", "entfernt"), fixed: T("fixed", "repariert") };

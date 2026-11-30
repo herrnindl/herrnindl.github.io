@@ -561,13 +561,13 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .whead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; }   /* tools drop to the next line on small phones */
 .shufbtn { font: inherit; font-size: 13px; font-weight: 500; letter-spacing: -.01em; text-transform: none; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--fg); background: none; color: var(--fg); cursor: pointer; }
 .shufbtn:active { transform: scale(.96); }
-/* photo feel on computers: tilt + light */
+/* photo feel on computers, the same on every photo of the site: a slight tilt and a light that follows the mouse */
 @media (hover: hover) and (pointer: fine) {
-  .wall .tile { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; will-change: transform; }
-  .wall .tile.tilt { transition: transform .08s linear, box-shadow .3s ease; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); z-index: 2; }
-  .wall .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 45%); }
-  .wall .tile.tilt::after { opacity: 1; }
-  .wall .tile:hover img { transform: none; }
+  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *) { position: relative; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *).tilt { transition: transform .08s linear, box-shadow .3s ease; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); z-index: 2; }
+  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *)::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; border-radius: inherit; background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 45%); }
+  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *).tilt::after { opacity: 1; }
+  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *):hover img { transform: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .ticker .tr, .wpname { animation: none; } .wslide > *, .film .fin > * { animation: none; } }
 /* MN. in numbers */
@@ -633,7 +633,7 @@ body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .hlt small { font-size: 12px; opacity: .7; }
 .hlring:hover .hlr img, .hlring:focus-visible .hlr img { transform: scale(1.04); transition: transform .3s; }
 @keyframes hlspin { to { transform: rotate(1turn); } }
-@media (min-width: 900px) { .card { position: relative; } .hlring { position: absolute; right: max(4vw, 24px); top: clamp(52px, 9vw, 100px); flex-direction: column; text-align: center; gap: 12px; margin: 0; } .hlr { width: 168px; height: 168px; padding: 7px; } .hlr img { border-width: 5px; } .hlt { justify-items: center; } }
+@media (min-width: 900px) { .card { position: relative; } .hlring { position: absolute; right: max(4vw, 24px); top: clamp(52px, 9vw, 100px); flex-direction: column; text-align: center; gap: 12px; margin: 0; } .hlr { width: 168px; height: 168px; padding: 7px; } .hlr img { border-width: 5px; } .hlt { justify-items: center; } .card:has(.hlring) .meta, .card:has(.hlring) .line { padding-right: 250px; } }   /* text never runs under the highlight */
 @media (prefers-reduced-motion: reduce) { .hlr::before { animation: none; } .ofan .oc { transition: none; } }
 .otd small { font-size: 12px; letter-spacing: .22em; color: var(--soft); }
 .otd b { display: block; font-weight: 800; font-size: 24px; letter-spacing: -.04em; margin-top: 2px; }
@@ -925,7 +925,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .burn { position: fixed; inset: 0; z-index: 90; background: #B3202A; cursor: pointer; }
 .burn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .burn .bt { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; pointer-events: none; color: #FFF8BB; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
-.burn .bt b { font: 800 clamp(28px, 7vw, 72px)/1 Inter, sans-serif; letter-spacing: -.05em; transition: opacity .35s ease; background: #1C1C14; padding: .22em .42em .3em; border-radius: 6px; }
+.burn .bt b { font: 800 clamp(28px, 7vw, 72px)/1 Inter, sans-serif; letter-spacing: -.05em; will-change: opacity, transform; background: #1C1C14; padding: .22em .42em .3em; border-radius: 6px; }
 .burn .bt b.rd { background: none; padding: 0; }
 .burn .bt .rd { font-size: clamp(72px, 18vw, 190px); }
 .burn .bt small { margin-top: 14px; font: 400 clamp(22px, 5vw, 40px)/1 "Bodoni Moda", Didot, Georgia, serif; letter-spacing: .01em; opacity: .95; }
@@ -1069,6 +1069,12 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .chred .months div { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; border: 1px dashed rgba(255,248,187,.45); display: grid; place-items: center; font: 500 clamp(13px, 2.6vw, 20px) var(--serif); }
 .chred .months div.on { border-style: solid; background: var(--fg); color: var(--bg); }
 .chred .note { font-size: 13px; opacity: .7; margin: 14px 0 0; }
+/* summer 27: iceland */
+.chred .months div.ice { border-style: solid; border-color: #FFF8BB; grid-template-rows: 1fr auto; padding: 10% 0; }
+.chred .months div.ice small { font: 500 clamp(8px, 1.4vw, 10px) Inter, sans-serif; letter-spacing: .1em; opacity: .85; }
+.chred .iceline { margin: 18px 0 0; text-align: center; }
+.chred .iceline b { display: block; font: 500 clamp(26px, 6vw, 40px)/1.05 var(--serif); }
+.chred .iceline span { display: block; margin-top: 6px; font-size: 13px; letter-spacing: .06em; opacity: .75; }
 .hlring.soonring { cursor: default; }
 .hlring.soonring .hlr { display: grid; place-items: center; background: var(--fg); color: var(--bg); font: 800 30px/1 var(--sans); letter-spacing: -.04em; }
 @media (min-width: 860px) {
@@ -1136,14 +1142,14 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .chtl.anim li.in .pv > * { opacity: 1; transform: none; }
 /* alive: story tiles that flip through the trip's stories, slow ken burns on the photos, a spinning story ring, the newest dot breathing */
 .chtl .pv > .live { flex-basis: calc(clamp(86px, 14vw, 150px) * .75); aspect-ratio: 9 / 16; background: #111; }
-.chtl .live img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .9s ease, transform 3.2s ease; }
+.chtl .live img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
 .chtl .live img.on { opacity: 1; transform: scale(1); }
 .chtl .live .ltb { position: absolute; left: 5px; right: 5px; top: 5px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.35); overflow: hidden; z-index: 1; }
 .chtl .live .ltb i { display: block; height: 100%; width: 0; background: #fff; }
 .chtl .live.run .ltb i { animation: lbar var(--dur, 2.8s) linear; }
 @keyframes lbar { to { width: 100%; } }
 .chtl .live small { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 1; text-align: center; color: #fff; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-.chtl li.in .pv > :not(.live):not(.all) img { animation: kb 16s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -2.3s); }
+
 @keyframes kb { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.09) translate(-2%, -1.5%); } }
 .chtl .ring { position: relative; background: none; isolation: isolate; }
 .chtl .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1; background: conic-gradient(from 0deg, var(--fg), color-mix(in srgb, var(--fg) 25%, var(--bg)), var(--fg), color-mix(in srgb, var(--fg) 25%, var(--bg)), var(--fg)); animation: rspin 7s linear infinite; }
@@ -1169,9 +1175,11 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 #postGrid .set { aspect-ratio: 4 / 5; height: auto; border-radius: 2px; }   /* the grid as on instagram: portrait tiles */
 #postGrid .set img { width: 100%; height: 100%; object-fit: cover; }
 .chposts { margin-top: 26px; }
-.chposts .row { overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; scroll-snap-type: x proximity; }
-.chposts .row::-webkit-scrollbar { display: none; }
-.chposts .row > * { flex: 0 0 clamp(120px, 24vw, 180px); scroll-snap-align: start; }
+.chposts .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 18vw, 168px), 1fr)); gap: 8px; }
+.chposts .row > .pin { animation: pin .45s ease both; } @keyframes pin { from { opacity: 0; transform: translateY(8px); } }
+.chposts .pmore { aspect-ratio: 4 / 5; border-radius: 6px; border: 1.5px dashed currentColor; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; place-items: center; }
+.chposts .pmore span { display: grid; gap: 4px; font: 800 clamp(22px, 4vw, 32px)/1 var(--sans); letter-spacing: -.04em; }
+.chposts .pmore small { font: 400 11px/1 var(--sans); letter-spacing: .1em; opacity: .7; }
 .chposts .hofhead small { opacity: .6; letter-spacing: .04em; text-transform: none; }
 .endrecaps .row { overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .endrecaps .row::-webkit-scrollbar { display: none; }
@@ -1252,7 +1260,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
     <button class="view" data-view="about" data-group="about">about.</button>
     <button class="view" data-view="sedcard" data-group="brands">for brands.</button>
     <button class="view" data-view="booking">book.</button>
-    <a class="view vjump" href="play.html" id="moreTab" data-new="more">more.</a>
+    <a class="view vjump" href="#journal" id="moreTab" data-new="more">more.</a>
   </nav>
   <nav class="subnav moresub" id="moreSub" aria-label="more" hidden></nav>
 
@@ -1330,7 +1338,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
       <div><span>runway</span><p><a href="https://www.soliver.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">s.Oliver</a> × <a href="https://www.intersportrent.at/skirent-neukirchen/intersport-harms_12765" target="_blank" rel="noopener" onclick="event.stopPropagation()">INTERSPORT Harms</a></p></div>
       <div><span>shot wearing</span><p class="brandlist"><a href="https://www.instagram.com/brtlwear/" target="_blank" rel="noopener" onclick="event.stopPropagation()">BRTLwear</a><a href="https://www.calvinklein.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Calvin Klein</a><a href="https://cocoburry.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Cocoburry</a><a href="https://www.distortedpeople.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Distorted People</a><a href="https://www.instagram.com/getdressedmittersill/" target="_blank" rel="noopener" onclick="event.stopPropagation()">getdressedmittersill</a><a href="https://www.instagram.com/hiddenhillswatch/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Hidden Hills Watch</a><a href="https://www.ritsch.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">leder.ritsch</a><a href="https://www.nautica.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Nautica</a><a href="https://www.onlyandsons.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Only &amp; Sons</a><a href="https://pesoclo.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Peso</a><a href="https://www.soliver.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">s.Oliver</a><a href="https://www.instagram.com/schmuddelwedda_shop/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Schmuddelwedda</a></p></div>
       <div><span>print</span><p><a href="https://www.platzhirsch.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Platzhirsch</a> · <a href="https://www.meinbezirk.at/pinzgau" target="_blank" rel="noopener" onclick="event.stopPropagation()">Bezirkszeitung</a></p></div>
-      <div><span>off duty</span><p>swift water rescuer with the <a href="https://sbg.owr.at/mittersill/" target="_blank" rel="noopener">Wasserrettung Mittersill</a></p></div>
+      <div><span>off duty</span><p>Fließwasserretter at the <a href="https://sbg.owr.at/mittersill/" target="_blank" rel="noopener">Wasserrettung Mittersill</a></p></div>
     </div>
     <a class="donate" href="https://sbg.owr.at/mittersill/services/spenden/" target="_blank" rel="noopener"><span class="dtxt"><small>WASSERRETTUNG MITTERSILL</small><b>support them<i>.</i></b></span><em>donate →</em></a>
     <div class="plabel">SEEN IN</div>
@@ -1664,13 +1672,13 @@ const SONGS = {
   white: { t: "undressed — sombr", id: "4AajxCEwGEsmHmT4H1TwjY" },
   "baby-blue": { t: "Scott Street — Phoebe Bridgers", id: "21uFPefbgeR3QLVJWATlrr" },
   lavendel: { t: "Daisies — Justin Bieber", id: "5BZsQlgw21vDOAjoqkNgKb" },
-  "navy-blue": { t: "Hoppípolla — Sigur Rós", id: "6eTGxxQxiTFE6LfZHC33Wm" },
+  "navy-blue": { t: "Slipping Through My Fingers — ABBA", id: "4OkSYRRFb3UMXtTj1SnBOR" },
   grey: { t: "About You — The 1975", id: "3hEfpBHxgieRLz4t3kLNEg" },
-  vanilla: { t: "Dreams — Fleetwood Mac", id: "0ofHAoxe9vBkTCp2UQIavz" },
-  "vanilla-2": { t: "I Want Things to Be Beautiful — Devi McCallion", id: "4LJed63I60W8FpsKFyFl1h" },
+  vanilla: { t: "Good Looking (Stripped) — Suki Waterhouse", id: "2nKUdHsO4cZixgmYJUJ3FJ" },
+  "vanilla-2": { t: "cigarette smoke — Olivia Rodrigo", id: "0e4u0sFRGxHL4U2iFBrUvZ" },   /* his most played song of vanilla. II (last.fm) */
   ber: { t: "Coming Up Roses — Harry Styles", id: "0QPdjsMOUhwouq1NS3HwfQ" },
-  ember: { t: "Violent Crimes — Kanye West" },
-  red: null
+  ember: { t: "Violent Crimes — Kanye West", id: "3s7MCdXyWmwjdcWh7GWXas" },
+  red: { t: "Love It If We Made It — The 1975", id: "6WmIyn2fx1PKQ0XDpYj4VR" }
 };
 /* "next." on the start page. Change the text when the next thing changes. */
 /* wildkogel sundaze opening weekend 18.–20.12.2026: "next." before, "now." during, gone after */
@@ -1845,7 +1853,7 @@ function renderCard() {
       b.id = "hlRing"; tx.append(el("b", null, "highlight."), el("span", null, Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "starts on 01.01.27" : "first stories soon"));
       b.append(r, tx); $("line").after(b);
     } }
-  if (photos.some(p => p.chapter === c.id && !p.video)) { const w = el("button", "sharebtn walkbtn", "walk through."); w.type = "button"; w.setAttribute("aria-label", "walk through " + c.label + " like an exhibition"); w.onclick = () => openRoom(c); meta.append(w); }
+  if (roomPics(c).length) { const w = el("button", "sharebtn walkbtn", "walk through."); w.type = "button"; w.setAttribute("aria-label", "walk through " + c.label + " like an exhibition"); w.onclick = () => openRoom(c); meta.append(w); }
   if (soundOn) { const first = [].concat(SONGS[c.id] || []).find(x => x.id); if (first) playSong(first); else hushSong(); }   /* a chapter without its own song is quiet */
 }
 
@@ -1965,8 +1973,8 @@ const HOME = { name: "neukirchen", lat: 47.25, lon: 12.28 };
 const PLACES = [
   { id: "origin", name: "niedernsill", lat: 47.28, lon: 12.65, below: true },
   { id: "baby-blue", name: "graz", lat: 47.07, lon: 15.44 },
-  { id: "lavendel", name: "italia", lat: 41.90, lon: 12.50,   /* the van: south tyrol, florence, livorno, rome, down to the end of the heel */
-    via: [["bolzano", 46.50, 11.35], ["florence", 43.77, 11.26], ["livorno", 43.55, 10.31], ["rome", 41.90, 12.50, "main"], ["leuca", 39.80, 18.36, "label"]] },
+  { id: "lavendel", name: "italia", lat: 41.90, lon: 12.50,   /* the main stops: florence, tuscany, rome (the big dot), vatican city */
+    via: [["florence", 43.77, 11.26, "label"], ["tuscany", 43.32, 11.33, "label"], ["rome", 41.90, 12.50, "main"], ["vatican city", 41.92, 12.45, "label"]] },
   { id: "navy-blue", name: "dublin", lat: 53.35, lon: -6.26 },
   { id: "grey", name: "munich", lat: 48.14, lon: 11.58 },
   { id: "vanilla", name: "france", lat: 48.86, lon: 2.35,   /* guldental, paris, guldental, nürnberg */
@@ -1983,7 +1991,7 @@ function euXY(lat, lon) {
   return [(k * Math.cos(p) * Math.sin(l - l0) - EU.x0) * EU.s, (-k * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l - l0)) - EU.y0) * EU.s];
 }
 const LOCAL = new Set(["origin", "vanilla-2", "ember"]);
-const VLBL = { guldental: [-6, -7, "end"], "nürnberg": [7, -4, "start"], leuca: [7, 4, "start"] };   /* the places around home: too close for the europe map, they get the close-up */
+const VLBL = { guldental: [-6, -7, "end"], "nürnberg": [7, -4, "start"], florence: [7, 2, "start"], tuscany: [7, 5, "start"], rome: [12, -1, "start"], "vatican city": [-7, 14, "end"] };   /* the places around home: too close for the europe map, they get the close-up */
 function renderPlaces() {
   const box = $("places"); if (!box || box.dataset.done) return; box.dataset.done = 1;
   const NS = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
@@ -1996,33 +2004,20 @@ function renderPlaces() {
   const km = p => Math.hypot((p.lon - HOME.lon) * Math.cos(HOME.lat * Math.PI / 180) * 111.32, (p.lat - HOME.lat) * 110.57);
   /* the close-up: home and the places around it, 1.6 px per km, out in the atlantic so nothing covers europe */
   const C = [78, 392], CR = 68, KM = 1.6;
-  svg.append(mk("line", { class: "lead", x1: H[0], y1: H[1], x2: C[0] + CR, y2: C[1] }));
   svg.append(mk("circle", { class: "zoom", cx: C[0], cy: C[1], r: CR }));
   const zl = mk("text", { class: "rl", x: C[0], y: C[1] + CR + 18, "text-anchor": "middle" }); zl.textContent = "AROUND HOME"; svg.append(zl);
   const local = p => [C[0] + (p.lon - HOME.lon) * Math.cos(HOME.lat * Math.PI / 180) * 111.32 * KM, C[1] - (p.lat - HOME.lat) * 110.57 * KM];
   const at = p => LOCAL.has(p.id) ? local(p) : euXY(p.lat, p.lon);
-  /* the route: every chapter in order, origin -> home (white.) -> ... -> ember., on the big map (the places around home are home there) */
-  const big = p => LOCAL.has(p.id) ? H : euXY(p.lat, p.lon);
-  /* every trip starts and ends at home; a trip with stops (via) follows them in order */
-  const stops = [big(PLACES[0]), H];
-  PLACES.slice(1).forEach(p => { if (p.via) { p.via.forEach(v => stops.push(euXY(v[1], v[2]))); stops.push(H); } else if (!LOCAL.has(p.id)) stops.push(big(p), H); });
-  const route = mk("path", { class: "route", d: "M" + stops.map(q => q.map(v => v.toFixed(1)).join(" ")).join(" L") });
-  svg.append(route);
-  requestAnimationFrame(() => {
-    const L = route.getTotalLength(); route.style.strokeDasharray = L; route.style.strokeDashoffset = L;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { route.style.strokeDashoffset = 0; return; }
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { route.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 2600, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }); o.disconnect(); } }, { threshold: .4 }).observe(box);
-  });
   const home = (X, Y, big) => { const g = mk("g", { class: "hm" }); [["#000000", big ? 7 : 5], ["#FFFFFF", big ? 4.5 : 3]].forEach(([c, r]) => g.append(mk("circle", { cx: X, cy: Y, r, fill: c, stroke: "rgba(0,0,0,.25)" }))); return g; };
   svg.append(home(H[0], H[1], true), home(C[0], C[1], false));
   PLACES.forEach(p => (p.via || []).forEach(([n, la, lo, k]) => {
-    if (k === "main") return; const [X, Y] = euXY(la, lo);
+    const [X, Y] = euXY(la, lo);
     if (svg.querySelector(`[data-v="${n}"]`)) return;
-    const g = mk("g", { class: "pv", "data-v": n }); g.append(mk("circle", { cx: X, cy: Y, r: 3.5, fill: byId[p.id].bg }));
-    if (k === "label") { const [dx, dy, an] = VLBL[n] || [7, 4, "start"]; const t = mk("text", { class: "pl sm", x: X + dx, y: Y + dy, "text-anchor": an }); t.textContent = n; g.append(t); }
+    const g = mk("g", { class: "pv", "data-v": n }); if (k !== "main") g.append(mk("circle", { cx: X, cy: Y, r: 3.5, fill: byId[p.id].bg }));
+    if (k === "label" || (k === "main" && VLBL[n])) { const [dx, dy, an] = VLBL[n] || [7, 4, "start"]; const t = mk("text", { class: "pl sm", x: X + dx, y: Y + dy, "text-anchor": an }); t.textContent = n; g.append(t); }
     svg.append(g);
   }));
-  const LBL = { graz: [10, 16], italia: [-10, 5, "end"], munich: [-10, -6, "end"], dublin: [-10, 5, "end"], france: [0, 24, "middle"], niedernsill: [6, 18, "end"], "königsleiten": [0, 18, "middle"], wildkogel: [0, -11, "middle"] };
+  const LBL = { graz: [10, 16], italia: [-14, -14, "end"], munich: [-10, -6, "end"], dublin: [-10, 5, "end"], france: [0, 24, "middle"], niedernsill: [6, 18, "end"], "königsleiten": [0, 18, "middle"], wildkogel: [0, -11, "middle"] };
   PLACES.forEach(p => {
     const c = byId[p.id], [X, Y] = at(p), d = km(p), sm = LOCAL.has(p.id);
     const g = mk("g", { class: "pd", tabindex: 0, role: "button", "aria-label": p.name + " · " + c.label });
@@ -2282,16 +2277,17 @@ $("shuf").onclick = () => {
 };
 
 /* ---------- tilt + light on photos (computers only) ---------- */
+const LIT = ".tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *";   /* every photo tile of the site */
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const wall = $("wall");
+  const wall = document;
   wall.addEventListener("pointermove", e => {
-    const t = e.target.closest(".tile"); if (!t || calm()) return;
+    const t = e.target.closest && e.target.closest(LIT); if (!t || calm()) return;
     const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     t.classList.add("tilt");
     t.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg) scale(1.025)`;
     t.style.setProperty("--mx", x * 100 + "%"); t.style.setProperty("--my", y * 100 + "%");
   });
-  wall.addEventListener("pointerout", e => { const t = e.target.closest(".tile"); if (t && !t.contains(e.relatedTarget)) { t.classList.remove("tilt"); t.style.transform = ""; } });
+  wall.addEventListener("pointerout", e => { const t = e.target.closest && e.target.closest(LIT); if (t && !t.contains(e.relatedTarget)) { t.classList.remove("tilt"); t.style.transform = ""; } });
 }
 
 /* ---------- the film: when nobody touches the start page for a while, the chapters play ---------- */
@@ -2465,26 +2461,20 @@ function shuffle(arr) {
   for (let i = 1; i < a.length; i++) if (base(a[i]) === base(a[i - 1])) { const k = a.findIndex((q, j) => j > i && base(q) !== base(a[i - 1]) && (j + 1 >= a.length || base(q) !== base(a[j + 1]) || true)); if (k > 0) [a[i], a[k]] = [a[k], a[i]]; }
   return a;
 }
-/* chapter order: the best 3 open the chapter, then the shoots take turns,
-   and inside a shoot similar frames are spread apart so neighbours never look alike */
+/* chapter order: the best 3 open the chapter, then shoot by shoot and look by look (a jump in frame numbers = a new outfit/set),
+   so the photos of one outfit stay together instead of being mixed */
 function chapterOrder(arr) {
   const top = BEST[arr[0] && arr[0].chapter] || [], name = p => p.src.split("/").pop();
   const first = top.map(n => arr.find(p => name(p) === n)).filter(Boolean);
   const rest = arr.filter(p => !first.includes(p));
   const shoot = p => (p.credit || name(p).replace(/[\d_().\- ]+.*$/, "")) + "|" + (p.date || "");
-  const g = new Map(), num = p => { const m = name(p).match(/(\d+)\D*$/); return m ? +m[1] : NaN; }, prev = {};
-  rest.forEach(p => { let k = shoot(p); const n = num(p), pv = prev[k];   /* a jump in frame numbers = a new set/look */
+  const num = p => { const m = name(p).match(/(\d+)\D*$/); return m ? +m[1] : NaN; };
+  const sorted = rest.slice().sort((a, b) => shoot(a).localeCompare(shoot(b)) || (num(a) - num(b)) || name(a).localeCompare(name(b)));
+  const g = new Map(), prev = {};
+  sorted.forEach(p => { let k = shoot(p); const n = num(p), pv = prev[k];
     if (pv && !isNaN(n) && Math.abs(n - pv.n) > 3) pv.part++; prev[k] = { n, part: pv ? pv.part : 0 };
     k += "#" + prev[k].part; if (!g.has(k)) g.set(k, []); g.get(k).push(p); });
-  const spread = q => { const k = q.length > 6 ? 3 : 2, o = []; for (let s = 0; s < k; s++) for (let i = s; i < q.length; i += k) o.push(q[i]); return o; };
-  const qs = [...g.values()].map(spread).sort((a, b) => b.length - a.length), tot = rest.length, out = [];
-  const len = qs.map(q => q.length), used = qs.map(() => 0);
-  while (out.length < tot) {   /* every set gets its fair turn, spread evenly over the chapter */
-    let b = -1; qs.forEach((q, i) => { if (q.length && (b < 0 || (used[i] + .5) / len[i] < (used[b] + .5) / len[b])) b = i; });
-    if (out.length && qs[b].length && shoot(out[out.length - 1]) === shoot(qs[b][0])) { const alt = qs.findIndex((q, i) => i !== b && q.length && shoot(q[0]) !== shoot(out[out.length - 1])); if (alt >= 0) b = alt; }
-    out.push(qs[b].shift()); used[b]++;
-  }
-  return first.concat(out);
+  return first.concat(...[...g.values()].sort((a, b) => b.length - a.length));   /* the biggest looks first */
 }
 function renderColours() {
   list = (filter === "all" ? (mixed.length === photos.length ? mixed : (mixed = shuffle(photos))) : chapterOrder(photos.filter(p => p.chapter === filter)));
@@ -2553,8 +2543,19 @@ function sfx(kind) {
 }
 
 /* ---------- chapter rooms: walk through a chapter like an exhibition ---------- */
+/* the photos of a room: the chapter's own photos, or (grey., vanilla., ember. have none) the photos of its posts */
+function roomPics(c) {
+  const own = photos.filter(p => p.chapter === c.id && !p.video); if (own.length) return own;
+  const out = [];
+  (sets.posts || []).filter(p => p.chapter === c.id).forEach(p => (p.images || []).forEach(src => {
+    if (!/\.(jpe?g|png|webp)$/i.test(src)) return;
+    const stem = src.replace(/^posts\//, "thumbs/posts/").replace(/\.[a-z]+$/i, "");
+    out.push({ src, thumb: stem + "-600.webp", thumb2: stem + "-1200.webp", chapter: c.id, caption: p.title || "", date: p.date });
+  }));
+  return out;
+}
 function openRoom(c, from) {
-  const ps = photos.filter(p => p.chapter === c.id && !p.video);
+  const ps = roomPics(c);
   if (!ps.length) return;
   const back = document.activeElement;
   const room = el("div", "room"); room.setAttribute("role", "dialog"); room.setAttribute("aria-modal", "true"); room.setAttribute("aria-label", c.label + ", the exhibition");
@@ -2824,7 +2825,7 @@ function chapterAt(day) { let id = TL[0][0]; TL.forEach(([c, st]) => { if (day >
 /* A recap belongs to the chapter of its month. Its cover colour can already lead into the next one
    (like 08/26 in ber). Colours for covers that aren't chosen yet: [chapter colour, dark version] */
 /* months that stay a secret for now: an empty tile with a question mark */
-const RECAP_SECRET = new Set(["2026-10", "2026-11", "2026-12"]);
+const RECAP_SECRET = new Set();   /* none any more: every month that is not out yet shows its placeholder cover */
 const RECAP_LOOK = { "2026-10": ["ember", false], "2026-11": ["ember", true], "2026-12": ["ember", false] };
 function recapMonths() {
   const have = {}; sets.recaps.forEach(r => have[r.id] = r);
@@ -2878,7 +2879,14 @@ function renderChPosts() {
   const cur = view === "colours" && byId[filter];
   const mine = cur ? sets.posts.filter(p => p.chapter === cur.id) : [];
   box.hidden = !mine.length; if (!mine.length) return 0;
-  const row = el("div", "row"); mine.forEach(p => row.append(setTile(p, postMark)));
+  /* a grid: the first ten, the rest behind "+ more" (all of them if there are only a few more) */
+  const row = el("div", "row"), N = mine.length > 12 ? 10 : mine.length;
+  mine.slice(0, N).forEach(p => row.append(setTile(p, postMark)));
+  if (mine.length > N) {
+    const m = el("button", "pmore"); m.type = "button"; const sp = el("span"); sp.append("+" + (mine.length - N), el("small", null, "more posts")); m.append(sp);
+    m.onclick = () => { m.remove(); mine.slice(N).forEach(p => { const t = setTile(p, postMark); t.classList.add("pin"); row.append(t); }); };
+    row.append(m);
+  }
   const h = el("div", "hofhead"); h.append("posts.", el("small", null, "  " + mine.length + (mine.length > 1 ? " posts" : " post")));
   box.append(h, row);
   return mine.length;
@@ -2927,29 +2935,47 @@ function renderChRed() {
   const w = el("section", "word"); w.append(el("p", "k", "the word for red."), el("b", null, "sprezzatura."), el("span", null, "making it look easy."));
   /* the smile: why there wasn't one for so long */
   const sm = el("section", "smile");
-  sm.append(el("p", "k", "the smile."), el("h3", null, "you haven't seen me smile in a long time."),
-    el("p", null, "that was on purpose. it's how seriously i take this."),
-    el("p", null, "but now it's time. this is red. i smile again."));
+  sm.append(el("p", "k", "the smile."), el("h3", null, "you haven't seen me smile in a long time."));
   /* the twelve months: filled in as they happen */
   const tl = el("section"), ms = el("div", "months"), now = new Date();
   ms.setAttribute("aria-label", "twelve months of red.");
   for (let m = 1; m <= 12; m++) {
     const d = el("div", null, String(m).padStart(2, "0") + "/27");
     if (now >= new Date(2027, m - 1, 1)) d.classList.add("on");
+    if (m === 7 || m === 8) { d.classList.add("ice"); d.append(el("small", null, "iceland.")); }   /* summer 27: iceland */
     ms.append(d);
   }
-  tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, el("p", "note", "trips, posts, stories and recaps fill in here month by month, like in every other chapter."));
+  const ice = el("p", "iceline"); ice.append(el("b", null, "iceland."), el("span", null, "summer 27. the furthest north yet."));
+  tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, ice, el("p", "note", "trips, posts, stories and recaps fill in here month by month, like in every other chapter."));
   box.append(fl, w, sm, tl);
   return 1;
 }
 
+/* the months of a chapter, for the timeline: the stories of the highlight that are not part of a trip, and the posts of that month */
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+function monthEntries(c, trips) {
+  const used = new Set(); trips.forEach(t => t.stories.forEach(x => used.add(x.src)));
+  const by = {};
+  ((sets.highlights || {})[c.id] || []).forEach(x => { if (used.has(x.src) || !x.day) return; (by[x.day.slice(0, 7)] = by[x.day.slice(0, 7)] || { st: [], po: [] }).st.push(x); });
+  (sets.posts || []).filter(p => p.chapter === c.id && p.date).forEach(p => { const k = "20" + p.date.slice(6, 8) + "-" + p.date.slice(3, 5); (by[k] = by[k] || { st: [], po: [] }).po.push(p); });
+  const fmt = d => d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(2, 4);
+  return Object.keys(by).sort().map(k => {
+    const { st, po } = by[k], days = st.map(x => x.day).concat(po.map(p => "20" + p.date.slice(6, 8) + "-" + p.date.slice(3, 5) + "-" + p.date.slice(0, 2))).sort();
+    const a = days[0], b = days[days.length - 1];
+    const pics = []; po.slice().reverse().forEach(p => (p.images || []).slice(0, 3).forEach(src => { if (!/\.(jpe?g|png|webp)$/i.test(src)) return; const stem = src.replace(/^posts\//, "thumbs/posts/").replace(/\.[a-z]+$/i, ""); pics.push({ src, thumb: stem + "-600.webp", thumb2: stem + "-1200.webp" }); }));
+    return { id: "m-" + c.id + "-" + k, month: true, chapter: c.id, title: MONTHS[+k.slice(5) - 1] + ".", place: "", caption: "", credit: "", day: a,
+      date: fmt(a), dates: a === b ? fmt(a) : a.slice(8, 10) + ".–" + fmt(b), photos: pics, stories: st.slice().sort((x, y) => (x.day + x.time).localeCompare(y.day + y.time)) };
+  });
+}
 /* ---------- chapter timeline: the trips of this chapter, newest on top ---------- */
 function renderChTimeline() {
   const box = $("chTl"); box.textContent = ""; box.classList.remove("anim");
   const cur = view === "colours" && byId[filter];
-  const trips = cur ? (sets.trips || []).filter(t => t.chapter === cur.id).sort((a, b) => b.day.localeCompare(a.day)) : [];
-  box.hidden = !trips.length; if (!trips.length) return 0;   /* chapters without a trip keep their page as it is */
-  const h = el("div", "hofhead"); h.append("the timeline.", el("small", null, "  " + trips.length + (trips.length > 1 ? " places" : " place")));
+  const real = cur ? (sets.trips || []).filter(t => t.chapter === cur.id) : [];
+  const trips = cur ? real.concat(monthEntries(cur, real)).sort((a, b) => b.day.localeCompare(a.day)) : [];   /* every chapter: its trips, and month by month the rest */
+  box.hidden = !trips.length; if (!trips.length) return 0;
+  const nm = trips.length - real.length;
+  const h = el("div", "hofhead"); h.append("the timeline.", el("small", null, "  " + [real.length ? real.length + (real.length > 1 ? " places" : " place") : "", nm ? nm + (nm > 1 ? " months" : " month") : ""].filter(Boolean).join(" · ")));
   const ol = el("ol");
   trips.forEach((t, i) => {
     const li = el("li"); li.style.setProperty("--i", i);
@@ -3720,7 +3746,7 @@ const DE = {
   "a new colour": "eine neue farbe", "searching for vanilla": "auf der suche nach vanilla", "the end": "das ende",
   "love": "liebe", "the beginning": "der anfang", "my first photoshoot": "mein erstes fotoshooting", "my 22nd birthday": "mein 22. geburtstag",
   "instagram opened": "instagram eröffnet", "3 platzhirsch articles": "3 artikel im platzhirsch", "the first pictures": "die ersten bilder",
-  "with vanilla": "mit vanilla", "song": "lied", "soon": "bald", "highlight.": "highlight.", "walk through.": "durchgehen.",
+  "with vanilla": "mit vanilla", "song": "lied", "soon": "bald", "highlight.": "highlight.", "walk through.": "durchgehen.", "florence": "florenz", "tuscany": "toskana", "rome": "rom", "vatican city": "vatikanstadt", "january.": "jänner.", "february.": "februar.", "march.": "märz.", "april.": "april.", "may.": "mai.", "june.": "juni.", "july.": "juli.", "august.": "august.", "september.": "september.", "october.": "oktober.", "november.": "november.", "december.": "dezember.", "more posts": "weitere posts",
   "tap to play via spotify · spotify sets cookies": "abspielen über spotify · spotify setzt cookies",
   "loads spotify · spotify sets cookies": "lädt spotify · spotify setzt cookies",
   "next chapter": "nächstes kapitel", "back to the start": "zurück zum anfang", "teasers.": "teaser.",
@@ -3731,7 +3757,7 @@ const DE = {
   "modeling.": "modeln.", "sundaze.": "sundaze.", "the post.": "die post.", "the part you see first.": "der teil, den man zuerst sieht.",
   "the weekends, back in hospitality.": "die wochenenden, zurück in der gastronomie.", "every day, the base everything stands on.": "jeden tag, das fundament, auf dem alles steht.",
   "the word for red.": "das wort für red.", "making it look easy.": "es leicht aussehen lassen.",
-  "the smile.": "das lächeln.", "you haven't seen me smile in a long time.": "ihr habt mich lange nicht lächeln gesehen.", "that was on purpose. it's how seriously i take this.": "das war absicht. so ernst nehme ich das.", "but now it's time. this is red. i smile again.": "aber jetzt ist es zeit. das ist red. ich lächle wieder.",
+  "the smile.": "das lächeln.", "you haven't seen me smile in a long time.": "ihr habt mich lange nicht lächeln gesehen.", "summer 27. the furthest north yet.": "sommer 27. so weit nördlich wie noch nie.", "iceland.": "island.",
   "trips, posts, stories and recaps fill in here month by month, like in every other chapter.": "reisen, beiträge, storys und rückblicke kommen hier monat für monat dazu, wie in jedem kapitel.",
   "01.01. – 31.12.27 · two years of MN.": "01.01. – 31.12.27 · zwei jahre MN.", "orange.": "orange.",
   "scroll →": "scrollen →", "close ✕": "schließen ✕", "next room": "nächster raum", "close.": "schließen.",
@@ -3747,7 +3773,7 @@ const DE = {
   "model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.":
     "model aus dem pinzgau, österreich. MN. hat am 01.01.2025 angefangen, und seitdem gab es shootings, den ersten laufsteg mit s.Oliver, ein paar seiten in der zeitung und ein leben, erzählt in farben.",
   "based in pinzgau": "zu hause im pinzgau", "german · english": "deutsch · englisch", "MN. IN NUMBERS": "MN. IN ZAHLEN", "SO FAR": "BIS JETZT",
-  "shot wearing": "fotografiert in", "print": "zeitung", "off duty": "in der freizeit", "swift water rescuer with the": "fließwasserretter bei der",
+  "shot wearing": "fotografiert in", "print": "zeitung", "off duty": "in der freizeit", "Fließwasserretter at the": "Fließwasserretter bei der",
   "support them": "unterstützen", "donate →": "spenden →", "SEEN IN": "GESEHEN IN", "PRESS": "PRESSE", "PLACES": "ORTE", "THE SOUNDTRACK": "DER SOUNDTRACK",
   "colours, memories and moments. the sound behind the name.": "farben, erinnerungen und momente. der klang hinter dem namen.",
   "tap to load the playlist": "tippen, um die playlist zu laden", "read ›": "lesen ›", "worn in front of the camera so far.": "bisher vor der kamera getragen.",
@@ -3779,7 +3805,7 @@ const DE_FAQ = [
 const DE_RULES = [
   [/^(\d+) stories$/, "$1 storys"], [/^(\d+) photos$/, "$1 fotos"], [/^SHOW ALL (\d+)$/, "ALLE $1 ZEIGEN"], [/^show all (\d+)$/, "alle $1 zeigen"],
   [/^updated monthly · next (.+)$/, "jeden monat neu · nächstes mal $1"], [/^(\d+) months?$/, (m, n) => n + (n === "1" ? " monat" : " monate")],
-  [/^(\d+) posts?$/, (m, n) => n + (n === "1" ? " beitrag" : " beiträge")], [/^(\d+) places?$/, (m, n) => n + (n === "1" ? " ort" : " orte")], [/^(\d+) recaps? ↓$/, (m, n) => n + (n === "1" ? " rückblick ↓" : " rückblicke ↓")],
+  [/^(\d+) posts?$/, (m, n) => n + (n === "1" ? " beitrag" : " beiträge")], [/^(\d+) places?$/, (m, n) => n + (n === "1" ? " ort" : " orte")], [/^(\d+) places? · (\d+) months?$/, (m, n, k) => n + (n === "1" ? " ort" : " orte") + " · " + k + (k === "1" ? " monat" : " monate")], [/^(\d+) months?$/, (m, n) => n + (n === "1" ? " monat" : " monate")], [/^(\d+) recaps? ↓$/, (m, n) => n + (n === "1" ? " rückblick ↓" : " rückblicke ↓")],
   [/^(\d{4}) ON INSTAGRAM$/, "$1 AUF INSTAGRAM"], [/^(\d+) photo posts, (\d+) reels\.$/, "$1 foto-beiträge, $2 reels."],
   [/^(.+) photos are coming\.$/, "die fotos von $1 kommen bald."], [/^(\d+) photos\. thank you for walking through\.$/, "$1 fotos. danke fürs durchgehen."]
 ];
@@ -3851,6 +3877,40 @@ function redDoor(top) {
   b.onclick = e => { e.preventDefault(); burnToRed(); };
   return b;
 }
+/* the sound of the burn: a roar that grows with the fire, crackling, a low boom when everything is red, then a warm chord for red.
+   it plays on the tap into red. (a gesture), also when the sound button is off; never with reduced motion */
+function fireSound(T, seen) {
+  const none = { end() {} };
+  if (calm()) return none;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t0 = actx.currentTime + .03, sec = v => v / 1000, A = t0 + sec(T.a), B = t0 + sec(T.b), C = t0 + sec(T.c);
+    const out = actx.createGain(); out.gain.value = .55; out.connect(actx.destination);
+    const buf = (dur) => { const n = actx.sampleRate * dur | 0, b = actx.createBuffer(1, n, actx.sampleRate), d = b.getChannelData(0); let last = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = last * 3.5; } return b; };   /* brown noise: deep, like fire */
+    /* the roar */
+    const roar = actx.createBufferSource(); roar.buffer = buf(sec(T.c) + 1.5);
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(220, t0); lp.frequency.linearRampToValueAtTime(320, A); lp.frequency.exponentialRampToValueAtTime(2400, B);
+    const rg = actx.createGain(); rg.gain.setValueAtTime(.0001, t0); rg.gain.exponentialRampToValueAtTime(.08, A); rg.gain.exponentialRampToValueAtTime(.7, B - .05); rg.gain.exponentialRampToValueAtTime(.12, B + .5); rg.gain.exponentialRampToValueAtTime(.0001, C + .6);
+    roar.connect(lp).connect(rg).connect(out); roar.start(t0); roar.stop(C + .8);
+    /* the crackle: short clicks, more of them as it burns */
+    const n = seen ? 18 : 70, cr = actx.createGain(); cr.gain.value = .35; cr.connect(out);
+    for (let i = 0; i < n; i++) {
+      const at = A + Math.pow(Math.random(), .7) * (B - A + .3), len = .006 + Math.random() * .02;
+      const s = actx.createBufferSource(), b = actx.createBuffer(1, actx.sampleRate * len | 0, actx.sampleRate), d = b.getChannelData(0);
+      for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / d.length, 3);
+      s.buffer = b; const hp = actx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1500 + Math.random() * 2500;
+      const g = actx.createGain(); g.gain.value = .3 + Math.random() * .7; s.connect(hp).connect(g).connect(cr); s.start(at);
+    }
+    /* the boom when everything is red */
+    const bo = actx.createOscillator(), bg = actx.createGain(); bo.type = "sine"; bo.frequency.setValueAtTime(95, B); bo.frequency.exponentialRampToValueAtTime(38, B + 1.2);
+    bg.gain.setValueAtTime(.0001, B - .01); bg.gain.exponentialRampToValueAtTime(.9, B + .02); bg.gain.exponentialRampToValueAtTime(.0001, B + 1.6); bo.connect(bg).connect(out); bo.start(B - .02); bo.stop(B + 1.7);
+    /* red.: a warm chord, fading out with the page */
+    if (!seen) [196, 293.66, 392, 587.33].forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = i % 2 ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, B + .15); g.gain.exponentialRampToValueAtTime(.05 / (1 + i * .4), B + .7); g.gain.exponentialRampToValueAtTime(.0001, C + 1.2); o.connect(g).connect(out); o.start(B + .1); o.stop(C + 1.3); });
+    return { end() { const now = actx.currentTime; out.gain.cancelScheduledValues(now); out.gain.setValueAtTime(out.gain.value, now); out.gain.exponentialRampToValueAtTime(.0001, now + .9); setTimeout(() => out.disconnect(), 1000); } };
+  } catch (e) { return none; }
+}
 function burnToRed() {
   const go = () => { if (!$("lb").hidden) $("lb").hidden = true; if (!$("sheet").hidden) closeSet(); select("red"); window.scrollTo({ top: 0 }); };
   let seen = false; try { seen = sessionStorage.getItem("mn-burned") === "1"; sessionStorage.setItem("mn-burned", "1"); } catch (e) {}
@@ -3860,16 +3920,16 @@ function burnToRed() {
   tx.append(line); o.append(cv, tx);
   if (!seen) { const sk = el("span", "bskip", LANG === "de" ? "tippen zum überspringen" : "tap to skip"); o.append(sk); }
   document.body.append(o); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; document.documentElement.style.backgroundColor = "#B3202A";   /* the scrollbar strip burns too */
-  const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.scale(dpr, dpr);
+  const dpr = 1, W = innerWidth, H = innerHeight;   /* the fire is soft anyway: 1x keeps it smooth on phones */ cv.width = W * dpr; cv.height = H * dpr; g.scale(dpr, dpr);
   const past = CHAPTERS.filter(c => c.id !== "red");   /* oldest left, newest right */
   /* s: the ten colours are laid down one by one · a: the fire starts · b: it has eaten everything · c: red. stands, then it fades */
   const T = calm() ? { s: 0, a: 0, b: 0, c: 1 } : seen ? { s: 300, a: 500, b: 1700, c: 2500 } : { s: 1500, a: 2300, b: 5400, c: 7600 };
-  const t0 = performance.now(); let done = false, raf = 0, lit = false;
+  const t0 = performance.now(); let done = false, raf = 0, lit = false; const snd = fireSound(T, seen);
   const sparks = Array.from({ length: 160 }, () => ({ x: Math.random() * W, y: H + Math.random() * H * .5, v: .25 + Math.random() * .9, r: .8 + Math.random() * 2.8, c: Math.random() < .5 ? "#FFF8BB" : "#D04A25" }));
   const noise = (x, t) => Math.sin(x * .021 + t * .006) * 22 + Math.sin(x * .053 - t * .011) * 12 + Math.sin(x * .11 + t * .017) * 6;
   const tongue = (x, t) => Math.max(0, Math.sin(x * .014 + t * .004) * Math.sin(x * .031 - t * .007)) * 90;   /* tall licks of flame */
   const finish = () => {
-    if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener("keydown", key); cv.style.transform = "";
+    if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener("keydown", key); cv.style.transform = ""; snd.end();
     go();
     if (line.textContent !== "red.") { line.textContent = "red."; line.classList.add("rd"); }
     if (!tx.querySelector("small")) tx.append(el("small", null, "sprezzatura."));
@@ -3890,21 +3950,21 @@ function burnToRed() {
     /* before the fire: the bottom starts to glow */
     if (t > T.s * .7) { const gl = cl((t - T.s * .7) / Math.max(1, T.a - T.s * .7)); const gr = g.createLinearGradient(0, H, 0, H * .55); gr.addColorStop(0, `rgba(208,74,37,${.55 * gl})`); gr.addColorStop(1, "rgba(208,74,37,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
     if (k > 0) {
-      if (!lit) { lit = true; sfx("whoosh"); }
+      if (!lit) { lit = true; }
       const base = H + 80 - ease * (H + 140), amp = 1 + ease * 1.6;   /* the flames reach the top right as the fire ends */
       /* the colours above the fire char and darken */
       const ch = g.createLinearGradient(0, base - 40, 0, base - 420); ch.addColorStop(0, `rgba(28,10,8,${.75 * Math.min(1, ease * 2.5)})`); ch.addColorStop(1, "rgba(28,10,8,0)");
       g.fillStyle = ch; g.fillRect(0, 0, W, H);
       g.fillStyle = "rgba(28,28,20,.35)"; g.beginPath(); g.moveTo(0, H);   /* smoke just above the flames */
-      for (let x = 0; x <= W; x += 6) g.lineTo(x, base - 70 - tongue(x, t) * amp * .6 + noise(x, t) * 1.4); g.lineTo(W, H); g.closePath(); g.fill();
+      for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, base - 70 - tongue(x, t) * amp * .6 + noise(x, t) * 1.4); g.lineTo(W, H); g.closePath(); g.fill();
       [["#FFF8BB", 0], ["#D04A25", 22], ["#B3202A", 54]].forEach(([col, off]) => {   /* vanilla tip, orange (sundaze), red */
         g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
-        for (let x = 0; x <= W; x += 5) g.lineTo(x, base + off + noise(x + off * 7, t + off * 9) * amp - tongue(x + off * 5, t + off * 11) * amp * (1 - off / 90));
+        for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, base + off + noise(x + off * 7, t + off * 9) * amp - tongue(x + off * 5, t + off * 11) * amp * (1 - off / 90));
         g.lineTo(W, H); g.closePath(); g.fill();
       });
       sparks.forEach(p => { p.y -= p.v * 9 * (.5 + ease * 1.3); if (p.y < base - 260 - Math.random() * 300) p.y = base + 40 + Math.random() * 80; g.globalAlpha = .9; g.fillStyle = p.c; g.beginPath(); g.arc(p.x + Math.sin(p.y * .03 + p.r) * 8, p.y, p.r, 0, 7); g.fill(); g.globalAlpha = 1; });
       /* the ground shakes while it burns */
-      const sh = calm() ? 0 : Math.sin(Math.PI * k) * 4; cv.style.transform = sh ? `translate(${(Math.random() - .5) * sh}px, ${(Math.random() - .5) * sh}px)` : "";
+      const sh = calm() ? 0 : Math.sin(Math.PI * k) * 3, ph = t * .045; cv.style.transform = sh ? `translate(${(Math.sin(ph) * sh).toFixed(2)}px, ${(Math.cos(ph * 1.3) * sh).toFixed(2)}px)` : "";   /* a slow sway, no jitter */
     }
     /* everything is red: a flash, then red. lands big and settles; sprezzatura. follows */
     if (t >= T.b && line.textContent !== "red.") {

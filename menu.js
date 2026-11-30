@@ -4,7 +4,7 @@
   var here = location.pathname.split("/").pop() || "index.html";
   /* like an iceberg: the important things on top, the extras under more., the workshop (made by MN.) in the footer */
   var MAIN = [["./", "colours."], ["./#posts", "posts.", "posts"], ["./#about", "about."], ["./#sedcard", "for brands."],
-              ["./#booking", "book."], ["play.html", "more.", "more"]];
+              ["./#booking", "book."], ["./#journal", "more.", "more"]];   /* more. opens on its first tab: journal. */
   var SUB = [["./#journal", "journal.", "journal"], ["play.html", "play."], ["wardrobe.html", "wardrobe."], ["./#recaps", "recaps."],
              ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
   /* german, like the start page (same switch, remembered on this device) */
@@ -14,7 +14,7 @@
   var L = function (t) { return de && DE[t] ? DE[t] : t; };
   if (de) document.documentElement.lang = "de";
   var inSub = SUB.some(function (s) { return s[0] === here; });
-  var mainHere = inSub ? "play.html" : "";
+  var mainHere = inSub ? "./#journal" : "";
 
   /* header: MN. left, the name right (like the start page) */
   var head = document.querySelector(".wrap > header");

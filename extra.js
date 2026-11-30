@@ -35,3 +35,24 @@ function paint(c) {
 /* photos.json from the site build (only photos with a clearly visible face for close crops) */
 const loadPhotos = () => fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).then(l => l.filter(p => !p.video && byId[p.chapter])).catch(() => []);
 const big = p => p.thumb2 || p.thumb || p.src;
+
+/* ---------- a little life on every small page: the title lands, the rest comes in as you scroll ---------- */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate) return;
+  const h = document.querySelector(".wrap > h1");
+  if (h && !h.dataset.lived) {
+    h.dataset.lived = 1;
+    h.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" });
+    /* the dot of the title drops in, like on the start page */
+    const t = h.lastChild;
+    if (t && t.nodeType === 3 && /\.$/.test(t.textContent)) {
+      t.textContent = t.textContent.slice(0, -1);
+      const d = document.createElement("span"); d.textContent = "."; d.style.display = "inline-block"; h.append(d);
+      d.animate([{ opacity: 0, transform: "translateY(-.6em)" }, { opacity: 1, transform: "translateY(.06em)", offset: .6 }, { opacity: 1, transform: "none" }], { duration: 700, delay: 380, easing: "ease-out", fill: "backwards" });
+    }
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    e.target.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 560, delay: (+e.target.dataset.k || 0) * 60, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }); }), { threshold: .08 });
+  const watch = () => document.querySelectorAll(".wrap > :not(header):not(nav):not(script):not(h1):not(.mn-views):not(.mn-sub):not(footer), .wrap section > *").forEach((x, i) => { if (x.dataset.lv) return; x.dataset.lv = 1; x.dataset.k = Math.min(i % 6, 5); io.observe(x); });
+  watch(); setTimeout(watch, 1200);
+})();

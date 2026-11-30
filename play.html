@@ -48,6 +48,26 @@ h2 { font-weight: 800; font-size: 34px; letter-spacing: -.045em; line-height: 1;
 .sub { color: var(--soft); margin: 0 0 24px; }
 h1 + .sub { margin: 18px 0 clamp(28px, 5vw, 44px); font-size: clamp(20px, 3.4vw, 30px); letter-spacing: -.02em; line-height: 1.2; color: var(--fg); text-wrap: balance; }   /* like "in colours." under "my life" on the start page */
 .card { display: block; width: 100%; text-align: left; background: none; border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; margin-bottom: 10px; transition: transform .15s ease, border-color .2s; }
+/* the start of play.: every game in its own colour, with a little preview of it */
+#v-home .card { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; border: 0; background: var(--cb); color: var(--cf); padding: 16px 16px 16px 20px; min-height: 112px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; animation: cardIn .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms); }
+#v-home .card span { color: inherit; opacity: .75; }
+#v-home .card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 16px 30px -18px rgba(0,0,0,.5); }
+#v-home .card::after { content: "→"; position: absolute; right: 126px; bottom: 14px; font-size: 18px; opacity: .55; transition: transform .25s ease, opacity .25s; }
+#v-home .card:hover::after { transform: translateX(4px); opacity: 1; }
+#v-home .pv { width: 92px; height: 92px; border-radius: 12px; overflow: hidden; position: relative; background: rgba(0,0,0,.12); }
+#v-home .pv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#v-home .pv.blur img { filter: blur(7px) saturate(1.2); transform: scale(1.15); }
+#v-home .pv .q { position: absolute; inset: 0; display: grid; place-items: center; font: 800 38px/1 Inter, sans-serif; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+#v-home .pv.dots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 12px; background: rgba(255,255,255,.18); }
+#v-home .pv.dots i { border-radius: 50%; aspect-ratio: 1; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); animation: pdot 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * 160ms); }
+#v-home .pv.mix { display: grid; grid-template-columns: 1fr 1fr; }
+#v-home .pv.mix i { display: block; transition: background 1.2s ease; }
+#v-home .pv.catch i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: currentColor; animation: hop 2.8s ease-in-out infinite; }
+@keyframes hop { 0% { left: 14%; top: 18%; } 25% { left: 62%; top: 30%; } 50% { left: 30%; top: 64%; } 75% { left: 70%; top: 70%; } 100% { left: 14%; top: 18%; } }
+@keyframes pdot { 0%, 100% { transform: scale(.82); } 50% { transform: scale(1); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { #v-home .card, #v-home .pv i { animation: none !important; } }
 .card:hover { border-color: var(--fg); }
 .card:active { transform: scale(.985); }
 .card b { display: block; font-weight: 800; font-size: 24px; letter-spacing: -.04em; line-height: 1.05; margin-bottom: 4px; }
@@ -127,7 +147,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
     <button class="back" id="back" hidden>← play.</button>
   </header>
   <nav class="more" aria-label="more"><a href="play.html" aria-current="page">play.</a><a href="wardrobe.html">wardrobe.</a><a href="glowup.html">glow up.</a><a href="ask.html">ask me.</a><a href="dots.html">leave a dot.</a></nav>
-  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261128c"></script>
+  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261130c"></script>
 
   <!-- start -->
   <section class="view on" id="v-home">
@@ -595,6 +615,32 @@ const GAMES = ["daily", "quiz", "chapter", "mix", "dot"];
 const fromHash = () => { const h = location.hash.slice(1); go(GAMES.includes(h) ? h : "home"); };
 addEventListener("hashchange", fromHash);
 fromHash();
+
+/* the start of play.: colours and previews */
+(() => {
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const loadPhotos = () => ready.then(() => pool.filter(p => p.thumb || p.src));
+  const cards = [...document.querySelectorAll("#v-home .card")];
+  const look = { daily: "vanilla", quiz: "lavendel", chapter: "navy-blue", mix: "ber", dot: "ember" };
+  cards.forEach((c, i) => { const k = byId[look[c.dataset.go]] || byId.vanilla; c.style.setProperty("--cb", k.bg); c.style.setProperty("--cf", k.fg); c.style.setProperty("--i", i); const tx = el("div"); while (c.firstChild) tx.append(c.firstChild); c.append(tx); });
+  const add = (go, pv) => { const c = cards.find(x => x.dataset.go === go); if (c) { pv.setAttribute("aria-hidden", "true"); c.append(pv); } };
+  /* quiz: the colours */
+  const dq = el("div", "pv dots"); CHAPTERS.filter(c => c.id !== "red").slice(0, 9).forEach((c, k) => { const d = el("i"); d.style.background = c.bg; d.style.setProperty("--k", k); dq.append(d); }); add("quiz", dq);
+  /* mix: two halves that slowly find each other */
+  const mx = el("div", "pv mix"), a = el("i"), b = el("i"); mx.append(a, b); add("mix", mx);
+  const target = byId.ber.bg; a.style.background = target; b.style.background = "#808080";
+  const rnd = () => "#" + [0, 0, 0].map(() => (96 + Math.random() * 120 | 0).toString(16).padStart(2, "0")).join("");
+  let st = 0; setInterval(() => { st = (st + 1) % 4; b.style.background = st === 3 ? target : rnd(); }, 1400);
+  /* catch the dot */
+  const ct = el("div", "pv catch"); ct.append(el("i")); add("dot", ct);
+  /* daily + chapter: photos */
+  loadPhotos().then(list => {
+    if (!list.length) return;
+    const day = Math.floor(Date.now() / 864e5), p1 = list[day % list.length], p2 = list[(day * 7 + 3) % list.length];
+    const d = el("div", "pv"), i1 = el("img"); i1.src = p1.thumb || p1.src; i1.alt = ""; i1.loading = "lazy"; d.append(i1); add("daily", d);
+    const w = el("div", "pv blur"), i2 = el("img"); i2.src = p2.thumb || p2.src; i2.alt = ""; i2.loading = "lazy"; w.append(i2, el("span", "q", "?")); add("chapter", w);
+  });
+})();
 </script>
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261130a"></script>
