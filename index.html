@@ -453,6 +453,7 @@ body.mini .topdot { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .bookfab i { font-style: normal; color: inherit; }
 .bookfab:hover { transform: translateY(-2px) scale(1.04); }
 body.mini .bookfab { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot { display: none; }   /* not on top of an open post, recap or trip */
 /* seen in */
 .seen { display: flex; flex-wrap: wrap; gap: 8px; }
 .seen span, .seen a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid var(--line); font-weight: 500; letter-spacing: -.01em; }
@@ -2951,6 +2952,8 @@ function renderChRed() {
   return 1;
 }
 
+/* "1 photo", "2 photos" (and the german) */
+function count(n, one, many, deOne, deMany) { return n + " " + (LANG === "de" ? (n === 1 ? deOne : deMany) : (n === 1 ? one : many)); }
 /* the months of a chapter, for the timeline: the stories of the highlight that are not part of a trip, and the posts of that month */
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 function monthEntries(c, trips) {
@@ -2982,7 +2985,7 @@ function renderChTimeline() {
     const own = t.place && t.place !== (t.title || "").replace(/\.$/, "") ? t.place : "";
     const pics = t.photos.filter(p => !p.video);
     const th = el("button", "th"); th.type = "button"; th.setAttribute("aria-label", (t.title || "") + " " + t.dates);
-    const tt = el("span", "t"); tt.append(el("b", null, t.title || t.id), el("small", null, [own, t.dates, pics.length ? pics.length + " photos" : "", t.stories.length ? t.stories.length + " stories" : ""].filter(Boolean).join(" · ")));
+    const tt = el("span", "t"); tt.append(el("b", null, t.title || t.id), el("small", null, [own, t.dates, pics.length ? count(pics.length, "photo", "photos", "foto", "fotos") : "", t.stories.length ? count(t.stories.length, "story", "stories", "story", "storys") : ""].filter(Boolean).join(" · ")));
     th.append(el("span", "d", t.date), el("span", "o"), tt);
     const still = t.stories.find(s => !s.video && !s.plain) || t.stories.find(s => !s.video) || t.stories[0];
     if (still) {   /* the round story ring, like on instagram: straight into the stories */
@@ -3719,7 +3722,7 @@ $("gateForm").addEventListener("submit", async e => {
 const DE = {
   /* menu, header, footer */
   "colours.": "fotos.", "posts.": "beiträge.", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.",
-  "journal.": "tagebuch.", "stats.": "statistik.", "more.": "mehr.", "leave a dot.": "gästebuch.", "sound": "ton", "off": "aus", "on": "an",
+  "journal.": "tagebuch.", "stats.": "statistik.", "more.": "mehr.", "leave a dot.": "gästebuch.", "off": "aus", "on": "an",   /* "sound" stays "sound", like in the datenschutz */
   "play.": "spiele.", "wardrobe.": "outfits.", "recaps.": "rückblicke.", "glow up.": "glow-up.", "ask me.": "frag mich.",
   "skip to the photos": "direkt zu den fotos", "designed & built by": "gestaltet & gebaut von",
   "tap the MN. logo 5 times. something will happen.": "tipp 5-mal auf das MN.-logo. dann passiert etwas.",
