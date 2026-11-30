@@ -114,4 +114,36 @@ try:
     print(len(match), "colour scores")
 except ImportError:
     print("numpy missing: colour scores skipped")
+# Posts that show a photo which is also in a chapter folder (often cropped tighter for instagram):
+# thumbs/same.json lists them, so "about" counts every photo once. Compares small greyscale crops.
+try:
+    import numpy as np
+    def _crops(p, n):   # n = 1: the post itself; n > 1: 4:5 windows of a chapter photo, also zoomed in (posts are often cropped tighter)
+        im = ImageOps.exif_transpose(Image.open(p)).convert("L"); im.thumbnail((400, 400)); w, h = im.size; out = []
+        tw0, th0 = (w, w * 5 / 4) if h >= w * 5 / 4 else (h * 4 / 5, h)
+        for z in ((1,) if n == 1 else (1, .85, .72)):
+            tw, th = tw0 * z, th0 * z
+            for i in range(n):
+                for j in range(n if z < 1 else 1) if n > 1 else [0]:
+                    tx = i / (n - 1) if n > 1 else .5; ty = (j / (n - 1) if n > 1 else .5) if z < 1 else tx
+                    x = (w - tw) * tx; y = (h - th) * ty
+                    a = np.asarray(im.crop((int(x), int(y), int(x + tw), int(y + th))).resize((24, 30), Image.BOX), float).ravel()
+                    a -= a.mean(); out.append(a / (np.linalg.norm(a) + 1e-9))
+        return out
+    _ph = {s: _crops(s, 5) for s in dims if s.startswith("photos/")}   # 5 positions, 3 zooms
+    same = {}; _sc = {}
+    for s in dims:
+        if not s.startswith("posts/") or s.endswith("/cover.jpg"):
+            continue
+        q = _crops(s, 1)[0]
+        best = max(((max(float(q @ c) for c in cs), k) for k, cs in _ph.items()), default=(0, ""))
+        if best[0] >= 0.84:
+            same[s] = best[1]
+        _sc[s] = best
+    with open(os.path.join("thumbs", "same.json"), "w") as f:
+        json.dump(same, f, separators=(",", ":"), sort_keys=True)
+    print(len(same), "post photos that are also in a chapter")
+    if os.environ.get("SAME_DEBUG"): [print(round(v[0], 3), k, v[1]) for k, v in sorted(_sc.items()) if .7 < v[0] < .95]
+except ImportError:
+    print("numpy missing: same.json skipped")
 print(made, "previews,", len(dims), "images")

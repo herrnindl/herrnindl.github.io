@@ -8,7 +8,7 @@
 (function () {
   var ON = true;
   var NB = " ", BR = "​\n";   /* BR: a line break this script added; the zero-width mark keeps it apart from line breaks in the text itself */
-  var NAMES = /(?:^|[\s(„"“'‘·])(MN|EST|origin|white|blue|lavendel|grey|vanilla|II|ber|ember|red|green|nindl|z|ca|bzw|usw|etc|e\.g|i\.e|s|vs|nr|st|no|tel|stv|dr|mag|ing|inkl|ggf|evtl|vgl|bsp|abs|str|geb|jun|sen|mr|mrs|ms)\.$/i;
+  var NAMES = /(?:^|[\s(„"“'‘·])(MN|EST|origin|white|blue|lavendel|grey|vanilla|II|ber|ember|red|green|nindl|z|ca|bzw|usw|etc|e\.g|i\.e|s|vs|nr|st|no|tel|stv|dr|mag|ing|inkl|incl|approx|ca|ggf|evtl|vgl|bsp|abs|str|geb|jun|sen|mr|mrs|ms)\.$/i;
   var END = /([.!?…])( )(?=[\p{L}\p{N}„"“‘(])/gu;
   function isEnd(before, p) {
     if (/\d\.$/.test(before)) return false;

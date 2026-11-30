@@ -12,3 +12,15 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(nudge, 50); });
   window.mnNudge = nudge;
 })();
+
+/* the year in every footer (© 2026 MN.) moves on by itself on 1 January */
+(function () {
+  var y = String(new Date().getFullYear());
+  var fix = function () {
+    document.querySelectorAll("footer").forEach(function (f) {
+      var w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) if (/© 20\d\d/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/© 20\d\d/, "© " + y);
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fix); else fix();
+})();

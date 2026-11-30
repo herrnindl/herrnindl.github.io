@@ -153,6 +153,9 @@ print(f"{len(out)} photos")
 #   caption: text        (the post or recap text; use \n for a new line)
 #   credit: Daniel Breuer @alpindis
 #   chapter: ber         (only if the automatic chapter by date is wrong)
+#   posted: 2026-10-19   (recaps: the day it went up on instagram, so posts. shows it in the same place)
+#   grid: 01.jpg         (recaps: the photo instagram shows on the grid, if not the cover)
+#   pinned: 1            (posts pinned on instagram: 1, 2, 3 from the left; delete the line when you unpin it)
 # A file called cover.jpg (or .png/.webp) is the cover and the first image inside, otherwise the first image is the cover.
 # For a reel (kind: reel) cover.jpg is its instagram cover: shown on the tile only, the clip plays inside.
 import datetime
@@ -205,6 +208,9 @@ def read_set(base, name, day):
         "caption": info.get("caption", ""),
         "credit": info.get("credit", ""),
         "kind": info.get("kind", ""),
+        "posted": info.get("posted", ""),   # the day it went up on instagram, when that isn't the folder's date (recaps)
+        "pinned": info.get("pinned", ""),
+        "grid": url(info["grid"]) if info.get("grid") else "",   # the tile in posts. when instagram shows another first photo than the cover (recaps)   # pinned on instagram: 1, 2, 3 = its place at the top of the grid
     }
 
 
@@ -432,10 +438,42 @@ for group in ("recaps", "posts", "journal", "trips"):
     for item in sets[group]:
         if item.get("cover"):
             item.update(thumb(item["cover"]))
+            if item.get("grid"): item["gridthumb"] = thumb(item["grid"])["thumb"]
+
+# ---- photos from instagram posts, for the photographer numbers in about ----
+# Every photo in a post counts for its photographer, unless the same photo is already in a chapter
+# (thumbs/same.json, made by make_thumbs.py). Who took it: "credits:" in the post's info.txt
+# (01.jpg 02.jpg = Name @handle; 03.jpg = …), else "credit:", else the one 📸 @handle in the caption.
+SAME = {}
+if os.path.exists(os.path.join("thumbs", "same.json")):
+    with open(os.path.join("thumbs", "same.json")) as f:
+        SAME = json.load(f)
+by_handle = {}
+for p in out:
+    m = re.search(r"@([\w.]+)\s*$", p.get("credit") or "")
+    if m: by_handle[m.group(1).lower()] = p["credit"]
+sets["postphotos"] = []
+for s_ in sets["posts"]:
+    if s_.get("kind") == "reel":
+        continue
+    info = read_info(os.path.join("posts", s_["id"]))
+    per = {}
+    for part in (info.get("credits") or "").split(";"):
+        if "=" in part:
+            files, who = part.split("=", 1)
+            for fn in files.split(): per[fn.strip()] = who.strip()
+    handles = sorted(set(h.lower() for h in re.findall(r"📸:?\s*@([\w.]+)", s_.get("caption") or "")))
+    default = info.get("credit") or (by_handle.get(handles[0], "@" + handles[0]) if len(handles) == 1 else "")
+    for src in s_["images"]:
+        if src.lower().endswith(VIDEO) or src.endswith("/cover.jpg") or src in SAME:
+            continue
+        who = per.get(src.split("/")[-1], default)
+        if who and who != "same":   # "= same": the photo is already in a chapter, cropped so differently that make_thumbs.py missed it
+            sets["postphotos"].append(dict({"src": src, "chapter": s_["chapter"], "credit": by_handle.get(who.lstrip("@").lower(), who), "date": s_.get("date", ""), "post": s_["id"]}, **thumb(src)))
 
 with open("sets.json", "w", encoding="utf-8") as f:
     json.dump(sets, f, ensure_ascii=False, indent=1)
-print(f"{len(sets['recaps'])} recaps, {len(sets['posts'])} posts, {len(sets['journal'])} journal")
+print(f"{len(sets['recaps'])} recaps, {len(sets['posts'])} posts, {len(sets['journal'])} journal, {len(sets['postphotos'])} photos from posts")
 
 
 # ---- stats.json: how often the site has been updated, and what it holds (stats.html) ----
@@ -470,7 +508,8 @@ if os.path.exists("changelog.txt"):
 changes.sort(key=lambda c: c["date"], reverse=True)
 try: _photos = json.load(open("photos.json", encoding="utf-8"))
 except Exception: _photos = []
-_cred = {re.sub(r"\s*@\S+", "", p.get("credit", "")).strip().lower() for p in _photos if p.get("credit")}
+_photos = [p for p in _photos if p.get("chapter") != "digitals"] + sets.get("postphotos", [])   # like about: chapter photos + photos only in posts
+_cred = {p.get("credit", "").strip().lower() for p in _photos if p.get("credit")}
 _brands = re.findall(r'^\s*"([^"]+)": "https?://', open("wardrobe.html", encoding="utf-8").read().split("const BRANDS = {", 1)[-1].split("};", 1)[0], re.M)
 _code = 0
 for ext in ("*.html", "*.js", "*.py", "*.css"):

@@ -52,3 +52,24 @@ After a change, run `python3 make_sedcard.py`: it prints `sedcard-markus-nindl.p
 
 Every page: one sentence, one line. A sentence never leaves a single word alone on its last line.
 This works by itself for every new text (journal, faq, captions). Line breaks you type yourself stay.
+
+## Every 1st of the month (and 1 January)
+
+What changes by itself, no work needed:
+- the current chapter everywhere ("now." in about, the "now" mark on the chapters line, the chapter that still grows), from the dates in `TL` in index.html. On 01.01.2027 that is red.
+- days of MN., age on the sedcard, the year in every footer, which year MN. wrapped shows (December: this year, otherwise last year)
+- photographer numbers in about: chapter photos + every credited photo in posts, each photo counted once
+
+What to add, from a fresh Instagram export (Settings → Your activity → Download your information):
+1. **Posts**: one folder per post in `posts/` named by the day it went up (`posts/2027-01-03/`). Two or three posts on one day: `-2`, `-3` in the order they went up (the later one gets the higher number).
+   `info.txt`: `caption:`, `credit:` (or `📸 @handle` in the caption), `kind: reel` for reels.
+   Reels: the clip as `01.mp4` and its Instagram cover as `cover.jpg` (only shown on the tile).
+   A post with photos by different people: `credits: 01.jpg 02.jpg = Name @handle; 03.jpg = Name @handle`.
+   Pinned on Instagram: `pinned: 1` (2, 3 for the next ones); remove the line when you unpin.
+2. **Recaps**: `recaps/2026-12/` with `cover.png`, the photos/clips and `info.txt` with `title:`, `caption:` and `posted: 2027-01-05` (the day it went up). Without `posted:` it is placed on the 1st of the next month.
+3. **Highlights**: the new stories into `highlights/<chapter>/` (file name = the moment it was posted), then `highlights/info.txt` → `updated: 01.01.27`. red. gets `highlights/red/`.
+4. **New chapter photos**: into `photos/<chapter>/`, credit in that folder's `info.txt`.
+5. Run `python3 make_thumbs.py` (previews, reel posters, which post photos are already in a chapter), then `python3 build.py`, then push.
+6. One line in `changelog.txt` for anything visitors should notice.
+
+For red. on 01.01.2027 also: its song in `SONGS` (index.html), its photos in `photos/red/`, and remove `2026-10` – `2026-12` from `RECAP_SECRET` once those recaps are posted (posted recaps replace the "?" tiles by themselves).
