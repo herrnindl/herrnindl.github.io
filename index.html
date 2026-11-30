@@ -39,7 +39,7 @@ if (location.hash === "#lock") {
   history.replaceState(null, "", location.pathname);
 }
 /* Opening day: from 01.12.2026 the site is open for everyone, no password. */
-window.MN_OPEN = Date.now() >= Date.parse("2026-12-01T00:00:00+01:00");
+window.MN_OPEN = false;   /* the password stays until Markus says the site opens (then: true here, the same in gate.js, and LAUNCH in build.py) */
 try { if (!window.MN_OPEN && localStorage.getItem("mn-key") !== window.MN_KEY) document.documentElement.classList.add("locked");
   /* Already in: every time the site is opened (once per visit), the dots greet you and burst into colour. */
   else if (!sessionStorage.getItem("mn-hello") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("locked", "welcome"); }
@@ -1887,7 +1887,7 @@ function seven00() {
   const dots = el("span", "s7dots"); [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = (i * 70) + "ms"; dots.append(d); });
   b.append(el("small", null, (n === 699 ? (de ? "MORGEN · " : "TOMORROW · ") : n === 700 ? (de ? "HEUTE · " : "TODAY · ") : "") + "01.01.2025 – 01.12.2026"),
     el("b", null, "700"), el("span", "s7l", de ? "tage MN." : "days of MN."), dots,
-    el("p", null, n === 699 ? (de ? "morgen geht die seite online. danke, dass du da bist." : "the site opens tomorrow. thank you for being here.") : (de ? "die seite ist offen. danke, dass du da bist." : "the site is open. thank you for being here.")),
+    el("p", null, n === 699 ? (de ? "morgen geht die seite online. danke, dass du da bist." : "the site opens tomorrow. thank you for being here.") : (window.MN_OPEN ? (de ? "die seite ist offen. danke, dass du da bist." : "the site is open. thank you for being here.") : (de ? "danke, dass du da bist." : "thank you for being here."))),
     el("p", "s7r", (de ? "und red. beginnt in " : "and red. starts in ") + left + (de ? (left === 1 ? " tag." : " tagen.") : (left === 1 ? " day." : " days."))));
   return b;
 }

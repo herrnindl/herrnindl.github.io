@@ -554,7 +554,7 @@ print(f"stats: {stats['updates']} updates, {len(changes)} changes")
 # removes it from the public pages (only in what gets published, the files in the repo stay as they are)
 # and writes robots.txt + sitemap.xml. The Lebenslauf and the 404 page stay hidden from Google.
 import datetime, glob
-LAUNCH = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone(datetime.timedelta(hours=1)))
+LAUNCH = datetime.datetime(2099, 1, 1, tzinfo=datetime.timezone(datetime.timedelta(hours=1)))   # the password stays until Markus says the site opens: then the opening day here
 HIDDEN = {"lebenslauf.html", "404.html"}
 # only on GitHub: run locally, this part would rewrite the page files in the repo itself
 if os.environ.get("GITHUB_ACTIONS") == "true" and datetime.datetime.now(datetime.timezone.utc) >= LAUNCH:
