@@ -11,7 +11,7 @@
     "made by": "gemacht von", "made by MN.": "gemacht von MN.",
     "no template, no website builder.": "keine vorlage, kein baukasten.",
     "every page, colour and game on this site is my idea and my design. the code is written together with ai, change by change.": "jede seite, jede farbe und jedes spiel hier ist meine idee und mein design. der code entsteht gemeinsam mit ki, änderung für änderung.",
-    "THE SITE": "DIE SEITE", "10 chapters": "10 kapitel", "11 chapters": "11 kapitel", ", each with its own colour, and so far each with its own song and place.": ", jedes mit eigener farbe und bisher jedes mit eigenem lied und eigenem ort.",
+    "THE SITE": "DIE SEITE", "10 chapters": "10 kapitel", "11 chapters": "11 kapitel", ", each with its own colour and its own song.": ", jedes mit eigener farbe und eigenem lied.",
     "games": "spiele", "made from my own photos.": "aus meinen eigenen fotos.", "a guestbook and a question box": "ein gästebuch und eine fragenbox",
     ", no account needed.": ", ohne konto.", "sedcard, cv and booking": "sedcard, lebenslauf und anfragen", "in one place.": "an einem ort.",
     "fast on every phone": "schnell auf jedem handy", ", and it updates itself when new photos come in.": ", und sie aktualisiert sich selbst, wenn neue fotos dazukommen.",
@@ -66,6 +66,8 @@
     if (n._out === raw) return;
     var t = D[k];
     if (t == null) for (var i = 0; i < R.length; i++) if (R[i][0].test(k)) { t = k.replace(R[i][0], R[i][1]); break; }
+    /* a page title whose dot was already split off for its drop-in ("wardrobe" + "."): translate it with the dot's key */
+    if (t == null && p.tagName === "H1" && D[k + "."] != null) t = D[k + "."].replace(/\.$/, "");
     if (t == null) return;
     var out = flat.replace(k, t); if (window.mnSp) out = window.mnSp(out);
     n._out = out; if (raw !== out) n.nodeValue = out;
