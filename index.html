@@ -2856,7 +2856,7 @@ function chapterAt(day) { let id = TL[0][0]; TL.forEach(([c, st]) => { if (day >
    (like 08/26 in ber). Colours for covers that aren't chosen yet: [chapter colour, dark version] */
 /* months that stay a secret for now: an empty tile with a question mark */
 const RECAP_SECRET = new Set();   /* none any more: every month that is not out yet shows its placeholder cover */
-const RECAP_LOOK = { "2026-10": ["ember", false], "2026-11": ["ember", true], "2026-12": ["ember", false] };
+const RECAP_LOOK = { "2026-10": ["vanilla", false], "2026-11": ["ember", false], "2026-12": ["red", false] };   /* 10/26 vanilla, 11/26 ember, 12/26 red */
 function recapMonths() {
   const have = {}; sets.recaps.forEach(r => have[r.id] = r);
   const ys = sets.recaps.map(r => +r.id.slice(0, 4)).concat([2026, new Date().getFullYear()]);
@@ -2888,7 +2888,7 @@ function recapTile(r, small) {
     b.append(cv); b.setAttribute("aria-label", c.label + " " + r.number + (small ? "" : " · soon"));
     b.onclick = e => enterChapter(c, e);
   } else b = setTile(r);
-  if (c.id === "white" || c.id === "vanilla") b.classList.add("light");
+  { const lk = r.placeholder && r.look ? r.look[0] : c.id; if (lk === "white" || lk === "vanilla") b.classList.add("light"); }   /* a pale cover gets a thin edge */
   if (!small) { const t = el("span", "rtag"); const d = el("i"); d.style.setProperty("--c", c.bg); t.append(d, c.label); b.append(t); }
   return b;
 }

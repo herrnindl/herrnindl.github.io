@@ -51,6 +51,17 @@
       }
       if (n && hit / n >= .26) pts.push({ q: q, r: r, red: x0 + (q + .5) * cell > dotX });
     }
+    /* the dot: a perfectly round, symmetric circle of red dots, as big as the logo's dot (sampling the glyph left it lopsided) */
+    pts = pts.filter(function (p) { return !p.red; });
+    var bx0 = W, bx1 = 0, by0 = H, by1 = 0, dd = g.getImageData(0, 0, W, H).data;
+    for (var yy2 = 0; yy2 < H; yy2++) for (var xx2 = Math.ceil(dotX); xx2 < W; xx2++) if (dd[(yy2 * W + xx2) * 4 + 3] > 110) { if (xx2 < bx0) bx0 = xx2; if (xx2 > bx1) bx1 = xx2; if (yy2 < by0) by0 = yy2; if (yy2 > by1) by1 = yy2; }
+    if (bx1 > bx0) {
+      var n = Math.max(3, Math.round(((bx1 - bx0) + (by1 - by0)) / 2 / cell)), half = n % 2 ? .5 : 0;
+      var ccx = Math.round((bx0 + bx1) / 2 / cell - x0 / cell - half) + half, ccy = Math.round((by0 + by1) / 2 / cell - y0 / cell - half) + half, R = n / 2 - .2;
+      for (var r2 = Math.floor(ccy - n / 2); r2 <= Math.ceil(ccy + n / 2); r2++) for (var q2 = Math.floor(ccx - n / 2); q2 <= Math.ceil(ccx + n / 2); q2++)
+        if (Math.hypot(q2 + .5 - ccx, r2 + .5 - ccy) <= R) pts.push({ q: q2, r: r2, red: true });
+      rows = Math.max(rows, Math.ceil(ccy + n / 2));
+    }
     /* the letters: ten equal bands of colour from the left edge of M to the right edge of N */
     var lx = pts.filter(function (p) { return !p.red; }), qa = Infinity, qb = -Infinity;
     lx.forEach(function (p) { qa = Math.min(qa, p.q); qb = Math.max(qb, p.q); });
