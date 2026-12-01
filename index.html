@@ -90,6 +90,14 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
 .cardhero img.on { opacity: 1; }
 @media (hover: hover) and (pointer: fine) { .cardhero button:hover img { transform: scale(1.015); } }   /* phones: no hover zoom (a scroll that starts on the photo counted as hover) */
 .card:has(.cardhero:not([hidden])) { padding-top: 14px; }
+/* phone: a small arrow at the bottom of the photo, so people know "my life" waits below. gone once they scroll */
+@media (max-width: 899px) {
+  .cardhero { position: relative; }
+  .cardhero::after { content: "↓"; position: absolute; left: 50%; bottom: 16px; width: 34px; height: 34px; margin-left: -17px; display: grid; place-items: center; border-radius: 50%; background: rgba(28, 26, 20, .55); color: #FFF8BB; font-size: 17px; line-height: 1; pointer-events: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: heronudge 2.4s ease-in-out 1.2s infinite; transition: opacity .4s ease; }
+  html.scrolled .cardhero::after { opacity: 0; animation: none; }
+}
+@keyframes heronudge { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(5px); } 90% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .cardhero::after { animation: none; } }
 @media (min-width: 900px) {
   .card:has(.cardhero:not([hidden])) { position: relative; padding-top: clamp(44px, 8vw, 88px); min-height: calc(min(32vw, 420px) * 1.25 + 40px); }
   .cardhero { position: absolute; right: 0; top: 28px; width: min(32vw, 420px); margin: 0; }
@@ -1781,6 +1789,7 @@ function heroShow(H) {
 }
 /* phone: the photo fills the first screen exactly, "my life" starts right below it (never half visible) */
 function heroFit() { const h = $("cardHero"); if (!h || h.hidden) return; const t = h.getBoundingClientRect().top + window.scrollY; document.documentElement.style.setProperty("--herotop", Math.round(t) + "px"); }
+window.addEventListener("scroll", () => { document.documentElement.classList.toggle("scrolled", scrollY > 40); }, { passive: true });
 { let hw = innerWidth; window.addEventListener("resize", () => { if (innerWidth === hw) return; hw = innerWidth; heroFit(); }); }   /* only when the width changes: on phones the browser bar shows and hides while scrolling */
 /* posts.: "last updated: december 1st." from highlights/info.txt (posts and stories come from the same monthly instagram export) */
 function postsUpdated() {
@@ -3491,7 +3500,7 @@ function open(arr, i, from) {
   list = arr; idx = (i + list.length) % list.length; const p = list[idx];
   const label = byId[p.chapter] ? byId[p.chapter].label : "";
   const im = $("lbImg"), quick = p.thumb2 || p.thumb;
-  im.src = quick || p.src; im.alt = p.caption || "";
+  im.src = quick || p.src; im.alt = p.caption || ("Markus Nindl" + (label ? ", " + label : ""));
   if (quick) { const full = new Image(); full.src = p.src; full.onload = () => { if (list[idx] === p) im.src = p.src; }; }
   if (wasHidden && from && !calm() && document.body.animate) {
     const fr = from.getBoundingClientRect();
