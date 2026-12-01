@@ -26,22 +26,52 @@ LAUNCH-PREVIEW-->
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261130b"></script>
 <style>
-.brands { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 30px; }
+.brands { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 26px; }
 .brands a, .tags a { color: inherit; text-decoration: none; }
 .brands a::after, .tags a::after { content: " ↗"; opacity: .5; font-size: .85em; }
 .brands a, .tags a, .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
-.look { margin: 0 0 22px; padding: 0 0 22px; border-bottom: 1px solid var(--line); }
-.look h2 { font-weight: 800; font-size: 34px; letter-spacing: -.05em; line-height: 1; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
-.look h2 i { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
-.meta { font-size: 12px; letter-spacing: .16em; color: var(--soft); text-transform: uppercase; }
-details.story { margin: 4px 0 12px; }
-details.story summary { cursor: pointer; list-style: none; display: inline-block; border-bottom: 1px solid var(--fg); font-weight: 500; }
-details.story summary::-webkit-details-marker { display: none; }
-details.story p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
-.pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0 10px; }
-.pics img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; background: var(--line); }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+/* the chapters as a filter: one tap shows only that chapter's outfits */
+.wrap > .wfilter { max-width: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 18px; padding: 2px 18px 4px; }
+.wfilter::-webkit-scrollbar { display: none; }
+.wfilter button { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 500 13px/1 Inter, sans-serif; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.wfilter button i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.wfilter button small { font-size: 11px; opacity: .55; letter-spacing: .04em; }
+.wfilter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+/* every outfit: a card tinted in its chapter's colour, a number, one big photo and two small ones */
+.wrap > #looks { max-width: none; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+@media (min-width: 860px) { .wrap > #looks { grid-template-columns: 1fr 1fr; gap: 20px; } }
+.look { --cc: #FFF8BB; --cf: #1C1C14; position: relative; padding: 18px 18px 16px; border-radius: 22px; background: color-mix(in srgb, var(--cc) 30%, var(--bg)); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+.look[hidden] { display: none; }
+.look::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 6px; background: var(--cc); box-shadow: inset 0 -1px 0 rgba(0,0,0,.08); }
+@media (hover: hover) { .look:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--line), 0 14px 34px -18px rgba(0,0,0,.35); } .look:hover .pics img { transform: scale(1.03); } }
+.lhead { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: start; margin: 4px 0 12px; }
+.lnum { grid-row: span 2; font: 500 44px/0.9 "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; letter-spacing: -.02em; color: var(--fg); opacity: .9; min-width: 1.3em; }
+.look h2 { font-weight: 800; font-size: clamp(26px, 6.4vw, 32px); letter-spacing: -.05em; line-height: 1; margin: 2px 0 6px; text-wrap: balance; }
+.meta { font-size: 11.5px; letter-spacing: .14em; color: var(--soft); text-transform: uppercase; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; line-height: 1.5; }
+.meta .chip { display: inline-flex; align-items: center; padding: 3px 9px 3px; border-radius: 999px; background: var(--cc); color: var(--cf); letter-spacing: .1em; font-weight: 500; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
 .look .meta a.ph { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pics { display: grid; gap: 6px; margin: 0 0 12px; border-radius: 14px; overflow: hidden; }
+.pics img { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--line); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.pics.n1 { grid-template-columns: 1fr; aspect-ratio: 4 / 3; }
+.pics.n2 { grid-template-columns: 1fr 1fr; aspect-ratio: 3 / 2; }
+.pics.n3 { grid-template-columns: 1.55fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); aspect-ratio: 5 / 4; }
+.pics.n2, .pics.n1 { grid-template-rows: minmax(0, 1fr); }
+.pics img { min-width: 0; min-height: 0; }
+.pics.n3 img:first-child { grid-row: span 2; }
+.pics img { cursor: zoom-in; }
+.lfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+details.story { width: 100%; margin: 0; }
+details.story summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1 Inter, sans-serif; padding: 9px 14px; border-radius: 999px; background: var(--fg); color: var(--bg); }
+details.story summary::after { content: "↓"; transition: transform .25s ease; }
+details.story[open] summary::after { transform: rotate(180deg); }
+details.story summary::-webkit-details-marker { display: none; }
+details.story p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; max-width: 62ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tags a, .tags span { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+/* a photo, big */
+.wbig { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: color-mix(in srgb, #000 88%, transparent); padding: 18px; cursor: zoom-out; }
+.wbig img { max-width: 100%; max-height: 100%; border-radius: 10px; object-fit: contain; }
+.wbig button { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFF8BB; color: #1C1C14; font: 500 17px/1 Inter, sans-serif; cursor: pointer; }
 </style>
 <link rel="stylesheet" href="menu.css?v=20261128c">
 </head>
@@ -54,6 +84,7 @@ details.story p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
   <p class="sub">what i wore, chapter by chapter.</p>
   <div class="small" style="margin-bottom:10px">BRANDS I'VE WORN</div>
   <div class="brands" id="brands"></div>
+  <div class="wfilter" id="wfilter" role="group" aria-label="chapters" hidden></div>
   <div id="looks"></div>
   <footer class="foot"></footer>
 </div>
@@ -121,6 +152,12 @@ const OUTFITS = {
 };
 /* ===================== */
 Object.entries(BRANDS).sort((a, b) => a[0].localeCompare(b[0], "de", { sensitivity: "base" })).forEach(([b, u]) => { const a = el("a", null, b); a.href = u; a.target = "_blank"; a.rel = "noopener"; $("brands").append(a); });
+/* tap a photo: it opens big, tap again (or ✕ / Escape) to close */
+function zoom(src, alt) {
+  const w = el("div", "wbig"), im = el("img"), x = el("button", null, "✕"); im.src = src; im.alt = alt; x.type = "button"; x.setAttribute("aria-label", "close");
+  const close = () => { removeEventListener("keydown", key); document.body.style.overflow = ""; w.remove(); }, key = e => { if (e.key === "Escape") close(); };
+  w.onclick = close; addEventListener("keydown", key); w.append(im, x); document.body.append(w); document.body.style.overflow = "hidden"; x.focus({ preventScroll: true });
+}
 const ORDER = CHAPTERS.map(c => c.id);              /* newest chapter first */
 const ymd = s => s ? s.split(".").reverse().join("") : "99999999";   /* no date yet = newest (the Marla Pilz shoot came after Ronald Mitterer) */
 loadPhotos().then(list => {
@@ -136,29 +173,38 @@ loadPhotos().then(list => {
       const rest = ps.filter(p => !used.has(p));
       if (rest.length) cards.push({ k, ps: rest, title: "", brands: (defs.find(d => d.files.includes("")) || {}).brands || [], story: "" });
     });
-  cards.forEach(cd => {
+  cards.forEach((cd, n) => {
     const ps = cd.ps, c = byId[ps[0].chapter], box = el("section", "look");
-    const h = el("h2"); const dot = el("i"); dot.style.background = c.bg; h.append(dot, (cd.title || c.label).replace(/\.?\s*$/, ".")); box.append(h);
+    box.dataset.ch = c.id; box.style.setProperty("--cc", c.bg); box.style.setProperty("--cf", c.fg);
+    const head = el("div", "lhead"), h = el("h2", null, (cd.title || c.label).replace(/\.?\s*$/, "."));
+    head.append(el("span", "lnum", String(n + 1).padStart(2, "0")), h);
     const who = (ps[0].credit || "").replace(/\s*@\S+/, "");
-    const meta = el("div", "meta", [c.label, ps[0].date].filter(Boolean).join(" · "));
+    const meta = el("div", "meta"); meta.append(el("span", "chip", c.label));
+    if (ps[0].date) meta.append(el("span", null, ps[0].date));
     const ig = ((ps[0].credit || "").match(/@([\w.]+)/) || [])[1];
-    if (who || ig) {   /* photographer linked to their instagram */
-      meta.append(" · photos: ");
-      const a = el("a", "ph", who || "@" + ig);
-      if (ig) { a.href = "https://instagram.com/" + ig.replace(/\.$/, ""); a.target = "_blank"; a.rel = "noopener"; meta.append(a); } else meta.append(who);
-    }
-    if (!(who || ig) && cd.photos) {   /* credit set on the outfit itself: ["name", "link"] */
-      meta.append(" · photos: "); const a = el("a", "ph", cd.photos[0]); a.href = cd.photos[1]; a.target = "_blank"; a.rel = "noopener"; meta.append(a);
-    }
-    box.append(meta);
-    const g = el("div", "pics");
+    const credit = (name, href) => { const w = el("span", null, "photos: "), a = el("a", "ph", name); if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; w.append(a); } else w.append(name); meta.append(w); };
+    if (who || ig) credit(who || "@" + ig, ig ? "https://instagram.com/" + ig.replace(/\.$/, "") : "");   /* photographer linked to their instagram */
+    else if (cd.photos) credit(cd.photos[0], cd.photos[1]);   /* credit set on the outfit itself: ["name", "link"] */
+    head.append(meta); box.append(head);
     const faced = ps.filter(p => p.f), pool = (faced.length ? faced : ps).slice().sort((a, b) => (a.f ? a.f[2] : 1) - (b.f ? b.f[2] : 1));   /* smallest face first = most of the outfit */
-    pool.filter(dedupe).slice(0, 3).forEach(p => { const im = el("img"); im.alt = (cd.title || c.label) + " outfit"; im.loading = "lazy"; if (p.f) im.style.objectPosition = (p.f[0] * 100) + "% " + Math.min(100, p.f[1] * 100 + 25) + "%"; im.src = p.thumb || p.src; g.append(im); });
+    const pick = pool.filter(dedupe).slice(0, 3), g = el("div", "pics n" + pick.length);
+    pick.forEach((p, i) => { const im = el("img"); im.alt = (cd.title || c.label) + " outfit"; im.loading = "lazy"; im.decoding = "async"; if (p.f) im.style.objectPosition = (p.f[0] * 100) + "% " + Math.min(100, p.f[1] * 100 + 25) + "%"; im.src = (i === 0 ? big(p) : p.thumb || p.src); im.onclick = () => zoom(big(p), im.alt); g.append(im); });
     box.append(g);
-    if (cd.story) { const d = el("details", "story"); d.append(el("summary", null, "the story")); cd.story.split("\n\n").forEach(t => d.append(el("p", null, t))); box.append(d); }
+    const ft = el("div", "lfoot");
+    if (cd.story) { const d = el("details", "story"); d.append(el("summary", null, "the story")); cd.story.split("\n\n").forEach(t => d.append(el("p", null, t))); ft.append(d); }
+    if (ft.childNodes.length) box.append(ft);
     if ((cd.brands || []).length) { const tg = el("div", "tags"); cd.brands.slice().sort((a, b) => a.localeCompare(b, "de", { sensitivity: "base" })).forEach(b => { if (BRANDS[b]) { const a = el("a", null, b); a.href = BRANDS[b]; a.target = "_blank"; a.rel = "noopener"; tg.append(a); } else tg.append(el("span", null, b)); }); box.append(tg); }
     $("looks").append(box);
   });
+  /* the filter: all, then every chapter that has outfits, newest first */
+  const f = $("wfilter"), looks = [...document.querySelectorAll(".look")];
+  const chs = ORDER.filter(id => looks.some(l => l.dataset.ch === id));
+  const btn = (id, label, num) => { const b = el("button"); b.type = "button"; b.dataset.ch = id; if (id !== "all") { const i = el("i"); i.style.background = byId[id].bg; b.append(i); } b.append(label, el("small", null, String(num))); b.setAttribute("aria-pressed", String(id === "all")); return b; };
+  f.append(btn("all", "all", looks.length)); chs.forEach(id => f.append(btn(id, byId[id].label, looks.filter(l => l.dataset.ch === id).length)));
+  f.hidden = chs.length < 2;
+  f.onclick = e => { const b = e.target.closest("button"); if (!b) return; const id = b.dataset.ch;
+    f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    looks.forEach(l => { const on = id === "all" || l.dataset.ch === id; l.hidden = !on; if (on && l.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) l.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)" }); }); };
 });
 </script>
 <script src="egg.js?v=20261128c"></script>

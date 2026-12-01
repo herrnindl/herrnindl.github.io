@@ -31,7 +31,7 @@
     "lock it in": "festlegen", "another one": "noch eins", "tap the dot as often as you can.": "tipp so oft du kannst auf den punkt.", "start": "los",
     /* wardrobe */
     "what i wore, chapter by chapter.": "was ich getragen habe, kapitel für kapitel.", "BRANDS I'VE WORN": "MARKEN, DIE ICH GETRAGEN HABE",
-    "· photos:": "· fotos:", "the story": "die geschichte",
+    "· photos:": "· fotos:", "the story": "die geschichte", "photos:": "fotos:", "all": "alle",
     /* glow up */
     "from origin. to now. drag.": "von origin. bis heute. zieh.", "NOW.": "HEUTE.",
     /* ask me */

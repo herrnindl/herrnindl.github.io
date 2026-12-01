@@ -68,8 +68,8 @@ h1 .logo { font-family: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif; fon
 <script>
 /* the chapter colours as a small bar, newest first */
 CHAPTERS.forEach(c => { const i = el("i"); i.style.background = c.bg; $("bar").append(i); });
-/* the chapter count, like "MN. in numbers" in about.: the chapters that have started so far (red. from 01.01.27) */
-$("chN").textContent = (Date.now() >= Date.parse("2027-01-01T00:00:00+01:00") ? 11 : 10) + " chapters";
+/* ten chapters, origin. to ember.; red. is not one more chapter */
+$("chN").textContent = "10 chapters";
 </script>
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261130a"></script>

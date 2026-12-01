@@ -21,6 +21,7 @@ header { display: flex; justify-content: space-between; align-items: baseline; g
 .more a { padding: 4px 0; border-bottom: 2px solid transparent; }
 .more a[aria-current] { color: var(--fg); border-color: var(--fg); }
 h1 { font-weight: 800; font-size: clamp(56px, 13vw, 132px); letter-spacing: -.055em; line-height: .9; margin: clamp(44px, 8vw, 88px) 0 10px; }
+.wrap > h1:not(header):not(nav):not(footer) { max-width: none; }   /* the big title may be wider than the text column: "wardrobe." kept its dot on its own line on wide screens */
 .sub { color: var(--soft); margin: 0 0 24px; }
 h1 + .sub { margin: 18px 0 clamp(28px, 5vw, 44px); font-size: clamp(20px, 3.4vw, 30px); letter-spacing: -.02em; line-height: 1.2; color: var(--fg); text-wrap: balance; }   /* like "in colours." under "my life" on the start page */
 h1 + .sub:has(+ .subnote) { margin-bottom: 12px; }

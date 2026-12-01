@@ -1,5 +1,7 @@
-/* Tap the MN. logo five times (on every page): the dots burst out of the logo in all eleven chapter colours,
-   gather into one big "MN.", hold for a moment and fall away.
+/* Tap the MN. logo five times (on every page): dots burst out of the logo and gather into one big "MN.".
+   The letters carry the ten chapters, origin. on the left to ember. on the right; the dot is red.
+   It stays as long as you like: an ✕ at the top right (or Escape) lets the dots fall away.
+   The logo is sampled on one fixed grid, so it looks exactly the same on a phone and on a computer, only bigger or smaller.
    On the small pages one tap still goes to the start page, after a short wait, so quick taps can be counted.
    The start page calls window.mnEgg() itself (it also listens for the word "bananaleclerc").
    Also adds the small hint line at the bottom of the page. */
@@ -7,73 +9,107 @@
   if (window.mnEgg) return;
   var de = false; try { de = localStorage.getItem("mn-lang") === "de"; } catch (e) {}
   var st = document.createElement("style");
-  st.textContent = ".egg{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}" +
+  st.textContent = ".egg{position:fixed;left:0;right:0;top:-30vh;bottom:-30vh;z-index:70;touch-action:none;overscroll-behavior:none}" +   /* past the phone's bars, like the red. burn */
+    ".egg .eggin{position:fixed;inset:0;overflow:hidden}" +
     ".egg i{position:absolute;border-radius:50%;will-change:transform,opacity}" +
-    ".egg p{position:absolute;left:50%;transform:translateX(-50%);margin:0;text-align:center;white-space:nowrap;font-family:Inter,'Helvetica Neue',Arial,sans-serif}" +
-    ".egg p b{display:block;font-weight:800;font-size:clamp(18px,4vw,26px);letter-spacing:-.03em;color:var(--fg,#1C1C14)}" +
-    ".egg p small{display:block;margin-top:6px;font-size:12px;letter-spacing:.24em;color:var(--soft,rgba(28,28,20,.7))}" +
+    ".egg .eggx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:46px;height:46px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--fg,#1C1C14);color:var(--bg,#FFF8BB);font:500 18px/1 Inter,'Helvetica Neue',Arial,sans-serif;cursor:pointer;opacity:0;-webkit-tap-highlight-color:transparent}" +
+    ".egg .eggx:focus-visible{outline:2px solid var(--fg,#1C1C14);outline-offset:3px}" +
     ".eggnote{display:block;flex-basis:100%;margin-top:6px;font-size:11px;letter-spacing:.14em;opacity:.6}";
   document.head.appendChild(st);
-  /* oldest to newest, left to right: origin. white. baby blue. lavendel. navy blue. grey. vanilla. vanilla. II ber. ember. red. */
-  var COLS = ["#000000", "#FFFFFF", "#91B2EB", "#BAB6DE", "#343A4E", "#A9A9A9", "#FFF8BB", "#B8B05F", "#B8C98B", "#E9A283", "#B3202A"];
+  /* the ten chapters, oldest to newest, left to right: origin. white. baby blue. lavendel. navy blue. grey. vanilla. vanilla. II ber. ember. · the dot: red. */
+  var COLS = ["#000000", "#FFFFFF", "#91B2EB", "#BAB6DE", "#343A4E", "#A9A9A9", "#FFF8BB", "#B8B05F", "#B8C98B", "#E9A283"], RED = "#B3202A";
   var calm = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  var FONT = "'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif";
 
-  /* the points of a big "MN." */
-  function points(w) {
-    var c = document.createElement("canvas"), h = Math.round(w * .42); c.width = w; c.height = h;
-    var g = c.getContext("2d"); g.fillStyle = "#000"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = "500 " + Math.round(h * .9) + "px 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif";
-    var step = Math.max(7, Math.round(w / 64));
-    g.fillText("MN.", w / 2, h * .54);
-    g.lineWidth = step * (w < 500 ? .6 : 1.1); g.lineJoin = "round"; g.strokeStyle = "#000"; g.strokeText("MN.", w / 2, h * .54);   /* thicker, so the thin bodoni lines get dots too */
-    var d = g.getImageData(0, 0, w, h).data, out = [];
-    for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 140) out.push([x, y]);
-    return { pts: out, w: w, h: h, step: step };
+  /* the dots of the logo, on a fixed grid of 60 columns: the same picture on every screen.
+     Each letter is drawn on its own with the logo's letter spacing (.06em), then every grid cell
+     that is at least about a quarter ink becomes a dot. */
+  var GRID = null;
+  function grid() {
+    if (GRID) return GRID;
+    var fs = 400, sp = fs * .06, c = document.createElement("canvas"), g = c.getContext("2d");
+    g.font = "500 " + fs + "px " + FONT;
+    var ws = ["M", "N", "."].map(function (ch) { return g.measureText(ch).width; });
+    var pad = fs * .08, W = Math.ceil(ws[0] + ws[1] + ws[2] + sp * 2 + pad * 2), H = Math.ceil(fs * 1.05);
+    c.width = W; c.height = H; g = c.getContext("2d");
+    g.font = "500 " + fs + "px " + FONT; g.textBaseline = "alphabetic"; g.fillStyle = "#000"; g.strokeStyle = "#000"; g.lineJoin = "round";
+    var base = H * .86, x = pad, xs = [];
+    ["M", "N", "."].forEach(function (ch, k) { xs.push(x); g.fillText(ch, x, base); x += ws[k] + sp; });
+    /* the ink box */
+    var d = g.getImageData(0, 0, W, H).data, x0 = W, x1 = 0, y0 = H, y1 = 0;
+    for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) if (d[(yy * W + xx) * 4 + 3] > 100) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+    var cols = 60, cell = (x1 - x0 + 1) / cols;
+    /* thin bodoni hairlines get a little body, so they still catch dots */
+    g.lineWidth = cell * .55; x = pad; ["M", "N", "."].forEach(function (ch, k) { g.strokeText(ch, x, base); x += ws[k] + sp; });
+    d = g.getImageData(0, 0, W, H).data;
+    var rows = Math.ceil((y1 - y0 + 1) / cell), pts = [], dotX = xs[2] - sp * .5;
+    for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++) {
+      var hit = 0, n = 0;
+      for (var sy = 0; sy < 5; sy++) for (var sx = 0; sx < 5; sx++) {
+        var px = Math.floor(x0 + (q + (sx + .5) / 5) * cell), py = Math.floor(y0 + (r + (sy + .5) / 5) * cell);
+        if (px < W && py < H) { n++; if (d[(py * W + px) * 4 + 3] > 110) hit++; }
+      }
+      if (n && hit / n >= .26) pts.push({ q: q, r: r, red: x0 + (q + .5) * cell > dotX });
+    }
+    /* the letters: ten equal bands of colour from the left edge of M to the right edge of N */
+    var lx = pts.filter(function (p) { return !p.red; }), qa = Infinity, qb = -Infinity;
+    lx.forEach(function (p) { qa = Math.min(qa, p.q); qb = Math.max(qb, p.q); });
+    pts.forEach(function (p) { p.c = p.red ? RED : COLS[Math.min(COLS.length - 1, Math.floor((p.q - qa) / (qb - qa + 1) * COLS.length))]; });
+    GRID = { pts: pts, cols: cols, rows: rows };
+    return GRID;
   }
 
   function egg() {
     if (document.querySelector(".egg")) return;
-    try { de = localStorage.getItem("mn-lang") === "de"; } catch (e) {}   /* the language may have changed since the page opened */
-    var W = innerWidth, H = innerHeight, size = Math.min(W * .94, 760), P = points(Math.round(size));
-    var ox = (W - P.w) / 2, oy = (H - P.h) / 2 - H * .06;
+    var ready = document.fonts && document.fonts.load ? document.fonts.load("500 100px 'Bodoni Moda'").catch(function () {}) : Promise.resolve();
+    ready.then(show);
+  }
+  function show() {
+    if (document.querySelector(".egg")) return;
+    var G = grid(), W = innerWidth, H = innerHeight;
+    var size = Math.min(W * .84, 680), step = size / G.cols, hgt = G.rows * step;
+    var ox = (W - size) / 2, oy = (H - hgt) / 2;
     var logo = document.querySelector("a.mark, #home, .mark"), r = logo ? logo.getBoundingClientRect() : { left: W / 2, top: 20, width: 0, height: 0 };
     var sx = r.left + r.width / 2, sy = r.top + r.height / 2;
-    var w = document.createElement("div"); w.className = "egg"; w.setAttribute("aria-hidden", "true");
-    var dot = Math.max(5, P.step * .82), still = calm(), dots = [];
-    var minX = Infinity, maxX = -Infinity; P.pts.forEach(function (p) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); });
-    w.style.background = "color-mix(in srgb, var(--bg, #FFF8BB) 90%, transparent)";
-    P.pts.forEach(function (p, k) {
-      var i = document.createElement("i"), x = ox + p[0], y = oy + p[1];
-      var ci = Math.min(COLS.length - 1, Math.floor((p[0] - minX) / (maxX - minX + 1) * COLS.length));   /* origin. on the left, red. on the right */
-      i.style.cssText = "left:" + (x - dot / 2) + "px;top:" + (y - dot / 2) + "px;width:" + dot + "px;height:" + dot + "px;background:" + COLS[ci] + ";box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)";
-      w.appendChild(i); dots.push([i, x, y]);
+    var w = document.createElement("div"); w.className = "egg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", de ? "das MN.-logo aus punkten" : "the MN. logo in dots");
+    var dot = step * .84, still = calm(), dots = [], inner = document.createElement("div"); inner.className = "eggin"; w.appendChild(inner);
+    w.style.background = "color-mix(in srgb, var(--bg, #FFF8BB) 92%, transparent)";
+    G.pts.forEach(function (p) {
+      var i = document.createElement("i"), x = ox + (p.q + .5) * step, y = oy + (p.r + .5) * step;
+      i.style.cssText = "left:" + (x - dot / 2).toFixed(2) + "px;top:" + (y - dot / 2).toFixed(2) + "px;width:" + dot.toFixed(2) + "px;height:" + dot.toFixed(2) + "px;background:" + p.c + ";box-shadow:inset 0 0 0 1px rgba(0,0,0," + (p.c === "#FFFFFF" || p.c === "#FFF8BB" ? ".28" : ".12") + ")";
+      inner.appendChild(i); dots.push([i, x, y]);
     });
-    var m = document.createElement("p"), b = document.createElement("b"), s = document.createElement("small");
-    b.textContent = de ? "du hast die punkte gefunden." : "you found the dots.";
-    s.textContent = de ? "ELF FARBEN. EINE GESCHICHTE." : "ELEVEN COLOURS. ONE STORY.";
-    m.appendChild(b); m.appendChild(s); m.style.top = (oy + P.h + 18) + "px"; w.appendChild(m);
+    var x = document.createElement("button"); x.type = "button"; x.className = "eggx"; x.setAttribute("aria-label", de ? "schließen" : "close"); x.textContent = "✕";
+    inner.appendChild(x);
     document.body.appendChild(w);
-    if (w.animate) w.animate([{ backgroundColor: "transparent" }, { backgroundColor: w.style.background }], { duration: 400 });
-    if (still || !w.animate) { setTimeout(function () { w.remove(); }, 2600); return; }
-    /* 1. out of the logo into the letters */
-    dots.forEach(function (d, k) {
-      var dx = sx - d[1], dy = sy - d[2];
-      d[0].animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(.2)", opacity: 0 },
-                    { transform: "translate(" + (dx * .35 + (Math.random() - .5) * 160) + "px," + (dy * .35 + (Math.random() - .5) * 160) + "px) scale(1.3)", opacity: 1, offset: .55 },
-                    { transform: "none", opacity: 1 }],
-        { duration: 1000 + Math.random() * 300, delay: k % 40 * 9, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both" });
-    });
-    m.animate([{ opacity: 0, transform: "translate(-50%,8px)" }, { opacity: 1, transform: "translate(-50%,0)" }], { duration: 400, delay: 1100, fill: "both" });
-    /* 2. hold, then everything falls */
-    setTimeout(function () {
+    var closing = false;
+    function close() {
+      if (closing) return; closing = true; removeEventListener("keydown", key);
+      if (still || !w.animate) { w.remove(); return; }
+      x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
       dots.forEach(function (d) {
         d[0].animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + ((Math.random() - .5) * 140) + "px," + (H - d[2] + 60) + "px) rotate(" + (Math.random() * 90) + "deg)", opacity: .9 }],
           { duration: 900 + Math.random() * 700, delay: Math.random() * 250, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" });
       });
-      m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" });
       w.animate([{ backgroundColor: w.style.background }, { backgroundColor: "transparent" }], { duration: 900, delay: 400, fill: "forwards" });
-      setTimeout(function () { w.remove(); }, 2000);
-    }, 3000);
+      setTimeout(function () { w.remove(); }, 1900);
+    }
+    function key(e) { if (e.key === "Escape") { e.preventDefault(); close(); } }
+    x.onclick = close; addEventListener("keydown", key);
+    var showX = function () { x.style.opacity = 1; if (x.animate && !still) x.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" }); try { x.focus({ preventScroll: true }); } catch (e) {} };
+    if (still || !w.animate) { showX(); return; }
+    w.animate([{ backgroundColor: "transparent" }, { backgroundColor: w.style.background }], { duration: 400 });
+    /* out of the logo into the letters; once every dot has landed, the ✕ shows */
+    var last = 0;
+    dots.forEach(function (d, k) {
+      var dx = sx - d[1], dy = sy - d[2], dur = 1000 + Math.random() * 300, del = k % 40 * 9;
+      last = Math.max(last, dur + del);
+      d[0].animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(.2)", opacity: 0 },
+                    { transform: "translate(" + (dx * .35 + (Math.random() - .5) * 160) + "px," + (dy * .35 + (Math.random() - .5) * 160) + "px) scale(1.3)", opacity: 1, offset: .55 },
+                    { transform: "none", opacity: 1 }],
+        { duration: dur, delay: del, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both" });
+    });
+    setTimeout(function () { if (!closing) showX(); }, last + 80);
   }
   window.mnEgg = egg;
 
