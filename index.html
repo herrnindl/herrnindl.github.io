@@ -2463,7 +2463,7 @@ function renderHof() {
   g.textContent = "";
   const counts = {}; photos.forEach(p => counts[p.chapter] = (counts[p.chapter] || 0) + 1);
   const cur = nowId();
-  g.append(redDoor(), el("span", "ylab dooryr", "2027"));   /* red. is not a card among the others */
+  g.append(redDoor((LANG === "de" ? "nach den farben" : "after the colours") + " · 2027"));   /* red. is not a card among the others; its year sits in the door (a "2027" row label of its own looked like an empty row) */
   const rows = [["2026", ["ember", "ber", "vanilla-2", "vanilla", "grey"]], ["2024 \u2013 25", ["navy-blue", "lavendel", "baby-blue", "white", "origin"]]];
   const rowOf = {}; rows.forEach(([y, ids]) => { const r = el("div", "yrow"), cs = el("div", "ycards"); r.append(el("span", "ylab", y), cs); g.append(r); ids.forEach(id => rowOf[id] = cs); });
   [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach(c => {
