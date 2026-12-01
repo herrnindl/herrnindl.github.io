@@ -165,11 +165,10 @@ a.view { text-decoration: none; display: inline-block; }
 .multi { position: absolute; top: 8px; right: 8px; width: 16px; height: 16px; border-radius: 3px; border: 2px solid #fff; box-shadow: 3px -3px 0 -1px rgba(255,255,255,.85); }
 /* recaps: every month of the year has its place; months without a cover get one in their chapter colour */
 .set:has(.rcover) { container-type: inline-size; }
-.rcover { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 0; background: var(--c); color: var(--t); font-family: "Bodoni Moda", "Didot", Georgia, serif; font-weight: 500; }
-.rcover small { font-size: 6.2cqw; letter-spacing: .3em; padding-left: .3em; margin-bottom: 1cqw; }
-.rcover b { font-weight: 500; font-size: 44cqw; line-height: .86; letter-spacing: .01em; }
-.rcover span { font-size: 13cqw; letter-spacing: .16em; padding-left: .16em; margin-top: 1cqw; }
-.rcover em.rsoon { position: absolute; left: 0; right: 0; top: 7cqw; font-style: normal; font-family: Inter, sans-serif; font-size: 6cqw; letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; opacity: .75; }
+/* a month that is not out yet: just "10/26" and "soon." in the round title font (jost), nothing else */
+.rcover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 3cqw; background: var(--c); color: var(--t); font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-weight: 800; }
+.rcover b { font-weight: 800; font-size: 26cqw; line-height: .9; letter-spacing: -.045em; }
+.rcover em.rsoon { font-style: normal; font-weight: 800; font-size: 10.5cqw; line-height: 1; letter-spacing: -.03em; opacity: .6; }
 .grid2 .set.light, .chrecaps .set.light { box-shadow: inset 0 0 0 1px rgba(28,28,20,.12); }
 /* secret months: almost invisible, just a question mark */
 .set.secret { background: transparent; box-shadow: inset 0 0 0 1px var(--line); border-radius: 3px; display: grid; place-items: center; container-type: inline-size; }
@@ -2884,7 +2883,7 @@ function recapTile(r, small) {
   if (r.placeholder) {
     const k = r.look ? byId[r.look[0]] : c;
     b = el("button", "set"); b.style.setProperty("--c", r.dark ? k.fg : k.bg); b.style.setProperty("--t", r.dark ? "#FFF8BB" : k.fg);
-    const cv = el("div", "rcover"); cv.append(el("small", null, c.name.toUpperCase() + "."), el("b", null, r.big), el("span", null, r.number));
+    const cv = el("div", "rcover"); cv.append(el("b", null, r.number));
     if (!small) { const sn = el("em", "rsoon", LANG === "de" ? "bald." : "soon."); cv.append(sn); }   /* not out yet: on the recaps page it says so */
     b.append(cv); b.setAttribute("aria-label", c.label + " " + r.number + (small ? "" : " · soon"));
     b.onclick = e => enterChapter(c, e);
