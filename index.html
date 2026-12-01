@@ -34,12 +34,12 @@ LAUNCH-PREVIEW-->
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
-if (location.hash === "#lock") {
+if (location.hash === "#lock" && !window.MN_OPEN) {
   try { localStorage.removeItem("mn-key"); } catch (e) {}
   history.replaceState(null, "", location.pathname);
 }
 /* Opening day: from 01.12.2026 the site is open for everyone, no password. */
-window.MN_OPEN = false;   /* the password stays until Markus says the site opens (then: true here, the same in gate.js, and LAUNCH in build.py) */
+window.MN_OPEN = true;   /* opened by Markus on 01.12.2026: no password (gate.js and LAUNCH in build.py say the same) */
 try { if (!window.MN_OPEN && localStorage.getItem("mn-key") !== window.MN_KEY) document.documentElement.classList.add("locked");
   /* Already in: every time the site is opened (once per visit), the dots greet you and burst into colour. */
   else if (!sessionStorage.getItem("mn-hello") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("locked", "welcome"); }
@@ -3420,7 +3420,7 @@ document.querySelectorAll(".view:not(.vjump)").forEach(v => v.onclick = e => { i
 $("home").onclick = e => { e.preventDefault(); if (view === "colours" && filter === "all") { window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); return; } swap(() => select("all"), e); };
 window.addEventListener("hashchange", () => { if (!$("sheet").hidden) closeSet();
   const h = location.hash.slice(1);
-  if (h === "lock") {
+  if (h === "lock" && !window.MN_OPEN) {
     try { localStorage.removeItem("mn-key"); } catch (e) {}
     history.replaceState(null, "", location.pathname);
     document.documentElement.classList.add("locked"); $("gatePw").value = ""; $("gateMsg").textContent = "";
