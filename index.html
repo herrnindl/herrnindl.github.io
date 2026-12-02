@@ -1136,7 +1136,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .chtl .ring { width: 50px; height: 50px; margin-left: 10px; padding: 3px; border: 0; border-radius: 50%; cursor: pointer; background: conic-gradient(from 210deg, var(--fg), color-mix(in srgb, var(--fg) 35%, var(--bg)), var(--fg)); flex: none; }
 .chtl .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid var(--bg); }
 .chtl .ring:hover { transform: scale(1.06); }
-.chtl .pv { display: flex; gap: 6px; margin: 12px 0 0 98px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.chtl .pv { display: flex; gap: 6px; margin: 12px 0 0 98px; overflow-x: auto; scrollbar-width: none; }   /* no snapping: the row glides, it never jumps */
 .chtl .pv::-webkit-scrollbar { display: none; }
 .chtl .pvbar { position: relative; height: 18px; margin: 6px 0 0 98px; cursor: pointer; touch-action: none; }
 .chtl .pvbar::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 18%, transparent); }
@@ -3072,9 +3072,11 @@ function renderChTimeline() {
       const sync = () => { const over = pv.scrollWidth - pv.clientWidth; bar.hidden = over < 4; if (bar.hidden) return; const w = pv.clientWidth / pv.scrollWidth;
         knob.style.width = (w * 100) + "%"; knob.style.left = (pv.scrollLeft / over * (1 - w) * 100) + "%"; };
       pv.addEventListener("scroll", sync, { passive: true }); if ("ResizeObserver" in window) new ResizeObserver(sync).observe(pv); if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting && sync())).observe(pv); requestAnimationFrame(sync); setTimeout(sync, 600);
-      bar.onpointerdown = e => { e.preventDefault(); bar.setPointerCapture(e.pointerId); const go = ev => { const r = bar.getBoundingClientRect(), w = pv.clientWidth / pv.scrollWidth;
-          pv.scrollLeft = Math.max(0, Math.min(1, ((ev.clientX - r.left) / r.width - w / 2) / (1 - w))) * (pv.scrollWidth - pv.clientWidth); };
-        go(e); bar.onpointermove = go; bar.onpointerup = bar.onpointercancel = () => { bar.onpointermove = null; }; };
+      bar.onpointerdown = e => { e.preventDefault(); bar.setPointerCapture(e.pointerId);
+        const kr = knob.getBoundingClientRect(), onKnob = e.clientX >= kr.left - 6 && e.clientX <= kr.right + 6, grab = onKnob ? e.clientX - kr.left : kr.width / 2;   /* hold the knob where you took it */
+        const pos = ev => { const r = bar.getBoundingClientRect(), w = pv.clientWidth / pv.scrollWidth; return Math.max(0, Math.min(1, (ev.clientX - r.left - grab) / r.width / (1 - w))) * (pv.scrollWidth - pv.clientWidth); };
+        if (!onKnob) pv.scrollTo({ left: pos(e), behavior: calm() ? "auto" : "smooth" });   /* a tap on the line glides there */
+        bar.onpointermove = ev => { pv.scrollLeft = pos(ev); }; bar.onpointerup = bar.onpointercancel = () => { bar.onpointermove = null; }; };
     }
     ol.append(li);
   });
