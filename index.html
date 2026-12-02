@@ -1057,7 +1057,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .moods .mline { min-height: 3.4em; margin: 16px 0 0; }
 .moods .mline b { display: inline-block; font: italic 500 clamp(28px, 6vw, 40px)/1 var(--serif); text-decoration: underline; text-decoration-color: var(--mc); text-decoration-thickness: 5px; text-underline-offset: 6px; margin-right: 12px; }
 .moods .mline span { font-size: 16px; color: var(--soft); white-space: nowrap !important; }
-@media (max-width: 699px) { .moods .mline span { display: block; margin-top: 12px; font-size: clamp(11px, 3.6vw, 15px); overflow: hidden; } }   /* phone: the line sits under the word, always one line */
+@media (max-width: 699px) { .moods .mline span { display: block; margin-top: 12px; font-size: clamp(11px, 3.6vw, 15px); line-height: 20px; overflow: hidden; } }   /* phone: the line sits under the word, always one line */
 .moods .mline small { display: block; margin-top: 6px; font-size: 13px; color: var(--soft); }
 .sheet.jsheet::before { content: attr(data-mood); position: fixed; right: -.04em; bottom: -.12em; font: italic 500 clamp(90px, 26vw, 260px)/1 var(--serif); color: var(--sfg); opacity: .1; pointer-events: none; white-space: nowrap; }
 .updnote { margin: 16px 0 0; max-width: 100%; font-size: 14px; line-height: 1.6; color: var(--soft); }
