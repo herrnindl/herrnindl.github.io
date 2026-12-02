@@ -1920,7 +1920,7 @@ function seven00() {
   const n = Math.round((today - start) / day) + 1; if (n < 699 || n > 706) return null;   /* from the day before (30.11.) to 07.12. */
   const left = Math.round((new Date(2027, 0, 1) - today) / day), de = LANG === "de";
   const b = el("div", "s700"); b.dataset.notr = "";
-  const dots = el("span", "s7dots"); const DC = CHAPTERS.filter(c => c.id !== "red"); DC.forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = ((DC.length - 1 - i) * .12).toFixed(2) + "s"; dots.append(d); });   /* the dots of the password page, as a homage: ember. to origin., a slow wave */
+  const dots = el("span", "s7dots"); const DC = CHAPTERS.filter(c => c.id !== "red"); if (DC[0].id !== "ember") DC.reverse(); DC.forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = ((DC.length - 1 - i) * .12).toFixed(2) + "s"; dots.append(d); });   /* the dots of the password page, as a homage: ember. to origin., a slow wave */
   b.append(el("small", null, (n === 699 ? (de ? "MORGEN · " : "TOMORROW · ") : n === 700 ? (de ? "HEUTE · " : "TODAY · ") : "") + "01.01.2025 – 01.12.2026"),
     el("b", null, "700"), (() => { const l = el("span", "s7l", de ? "tage " : "days of "); l.append(el("span", "mnlogo", "MN.")); return l; })(), dots,
     el("p", null, n === 699 ? (de ? "morgen geht die seite online. danke, dass du da bist." : "the site opens tomorrow. thank you for being here.") : (window.MN_OPEN ? (de ? "die seite ist offen. danke, dass du da bist." : "the site is open. thank you for being here.") : (de ? "danke, dass du da bist." : "thank you for being here."))),
@@ -3071,7 +3071,7 @@ function renderChTimeline() {
       const bar = el("div", "pvbar"), knob = el("i"); bar.append(knob); bar.hidden = true; bar.setAttribute("aria-hidden", "true"); li.append(bar);
       const sync = () => { const over = pv.scrollWidth - pv.clientWidth; bar.hidden = over < 4; if (bar.hidden) return; const w = pv.clientWidth / pv.scrollWidth;
         knob.style.width = (w * 100) + "%"; knob.style.left = (pv.scrollLeft / over * (1 - w) * 100) + "%"; };
-      pv.addEventListener("scroll", sync, { passive: true }); if ("ResizeObserver" in window) new ResizeObserver(sync).observe(pv); requestAnimationFrame(sync);
+      pv.addEventListener("scroll", sync, { passive: true }); if ("ResizeObserver" in window) new ResizeObserver(sync).observe(pv); if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting && sync())).observe(pv); requestAnimationFrame(sync); setTimeout(sync, 600);
       bar.onpointerdown = e => { e.preventDefault(); bar.setPointerCapture(e.pointerId); const go = ev => { const r = bar.getBoundingClientRect(), w = pv.clientWidth / pv.scrollWidth;
           pv.scrollLeft = Math.max(0, Math.min(1, ((ev.clientX - r.left) / r.width - w / 2) / (1 - w))) * (pv.scrollWidth - pv.clientWidth); };
         go(e); bar.onpointermove = go; bar.onpointerup = bar.onpointercancel = () => { bar.onpointermove = null; }; };
