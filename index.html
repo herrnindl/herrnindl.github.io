@@ -1210,6 +1210,8 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .rcpill i { display: flex; }
 .rcpill img { width: 18px; height: 24px; object-fit: cover; border-radius: 2px; margin-right: -6px; box-shadow: 0 0 0 1.5px var(--bg); }
 .rcpill img:last-child { margin-right: 2px; }
+.rcpill b { display: block; width: 18px; height: 24px; border-radius: 2px; margin-right: -6px; box-shadow: 0 0 0 1.5px var(--bg); }
+.rcpill b:last-child { margin-right: 2px; }
 /* a trip page */
 .sheet .imgs.trip { grid-template-columns: 1fr 1fr; gap: 6px; }
 .sheet .imgs.trip > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
@@ -1864,8 +1866,8 @@ function renderCard() {
   if (c.id in SONGS && !SONGS[c.id]) { const s = el("span", "song soon", "song"); s.append(el("small", null, "soon")); meta.append(s); }   /* chosen later: shows "song · soon" */
   if ([].concat(SONGS[c.id] || []).some(x => x.id) && !soundOn) meta.append(el("span", "spotnote", "tap to play via spotify · spotify sets cookies"));
   const acts = el("div", "mact"); meta.append(acts);   /* recaps and walk through. always on their own line, under the song */
-  { const rc = recapMonths().filter(r => r.chapter === c.id && !r.placeholder);   /* how many recaps, at first sight; they sit at the end of the page */
-    if (rc.length) { const b = el("button", "rcpill"), i = el("i"); b.type = "button"; rc.slice(0, 3).forEach(r => { const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); }); b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓"); b.onclick = () => { const t = $("chRecaps"); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); }; acts.append(b); } }
+  { const all = recapMonths().filter(r => r.chapter === c.id), real = all.filter(r => !r.placeholder), rc = real.length ? real : all;   /* how many recaps, at first sight; they sit at the end of the page. none out yet (ember.): the months to come, as colour */
+    if (rc.length) { const b = el("button", "rcpill"), i = el("i"); b.type = "button"; rc.slice(0, 3).forEach(r => { if (r.placeholder) { const k = r.look ? byId[r.look[0]] : c, sw = el("b"); sw.style.background = r.dark ? k.fg : k.bg; i.append(sw); return; } const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); }); b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓"); b.onclick = () => { const t = $("chRecaps"); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); }; acts.append(b); } }
   { const H = (sets.highlights || {})[c.id] || [];   /* the chapter's instagram highlight: every story, in the story player */
     const old = $("hlRing"); if (old) old.remove();
     if (H.length) {
@@ -3484,7 +3486,8 @@ function openSet(s, nb) {
   if (s.journal) { sc.hidden = true; $("sNum").textContent = (s.date || "") + "  ·  " + moodWord(s.chapter); }   /* a journal entry shows its mood, not a chapter */
   sh.classList.toggle("jsheet", !!s.journal); sh.dataset.mood = s.journal ? moodWord(s.chapter) : "";
   $("sBig").textContent = s.big || ""; $("sBig").hidden = !s.big;
-  $("sTitle").textContent = s.title || ""; $("sTitle").hidden = !s.title;
+  const isRecap = (sets.recaps || []).includes(s);   /* a recap shows its own title on the cover: no second one above it */
+  $("sTitle").textContent = s.title || ""; $("sTitle").hidden = !s.title || isRecap;
   if (s.journal && s.title) jTitle($("sTitle"), s.title, c.dot || c.fg);
   $("sText").textContent = ""; igText($("sText"), s.caption); $("sText").hidden = !s.caption;
   const box = $("sImgs"); box.textContent = ""; box.classList.remove("trip");
