@@ -839,14 +839,6 @@ button.song { background: none; color: inherit; font: inherit; font-size: 13px; 
 .jentry .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .jentry small { font-size: 12px; letter-spacing: .16em; color: var(--soft); font-variant-numeric: tabular-nums; }
 .jentry b { display: block; font-weight: 800; font-size: 20px; letter-spacing: -.035em; margin: 2px 0 4px; }
-.jlock[hidden] { display: none; }   /* only on the journal */
-.jlock { margin-top: 18px; max-width: 420px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
-.jlock p { margin: 0; color: var(--soft); font-size: 15px; }
-.jlock div { display: flex; gap: 8px; }
-.jlock input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); }
-.jlock button { font: inherit; font-weight: 500; padding: 11px 18px; border-radius: 999px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; }
-.jlock small { min-height: 1.2em; font-size: 12px; letter-spacing: .14em; color: var(--soft); }
-.jlock.shake { animation: shake .35s; }
 /* new. marker: a small dot in the text colour on a tab with something new since the last visit */
 .views .view { position: relative; }
 .views .view.isnew::after { content: ""; position: absolute; top: 3px; right: -7px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
@@ -1335,11 +1327,6 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
   <div id="postAlt" hidden></div>
   <div class="moods" id="moods" hidden></div>
   <div class="jlist" id="journalList" hidden></div>
-  <form class="jlock" id="jlock" autocomplete="off" hidden>
-    <p>the journal is private for now.</p>
-    <div><input id="jlockPw" type="password" placeholder="password" aria-label="Journal password" autocapitalize="none" spellcheck="false"><button type="submit">open</button></div>
-    <small id="jlockMsg"></small>
-  </form>
   <div class="empty" id="empty" hidden></div>
   <div class="nextch" id="nextch" hidden></div>
 
@@ -3228,7 +3215,7 @@ function jTitle(e, title, colour) {
 /* The journal is encrypted (AES-256-GCM, key from the password via PBKDF2, see journal/lock.py).
    Only dates and entry numbers are public. The right password decrypts it here in the browser,
    and the key is remembered on this device, so it opens by itself next time. */
-let JENTRIES = null;
+let JENTRIES = [];
 const jb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const jb64e = u => { let s = ""; u.forEach(x => { s += String.fromCharCode(x); }); return btoa(s); };
 async function jKey(pw, L) {
@@ -3245,23 +3232,7 @@ async function jUnlock(raw) {
     return true;
   } catch (e) { return false; }
 }
-function jOpen() { return JENTRIES !== null; }
-async function jAuto() {   /* opened before on this device: no need to type the password again */
-  let s = null; try { localStorage.removeItem("mn-jkey"); s = JSON.parse(localStorage.getItem("mn-jkey2") || "null"); } catch (e) {}
-  const L = sets.journal_lock;
-  if (s && L && s.s === L.salt && await jUnlock(jb64(s.k)) && view === "journal") render();
-}
-$("jlock").addEventListener("submit", async e => {
-  e.preventDefault();
-  const L = sets.journal_lock, pw = $("jlockPw").value.trim().toLowerCase();
-  let ok = false;
-  if (L && pw) {
-    $("jlockMsg").textContent = "opening …";
-    try { const raw = await jKey(pw, L); ok = await jUnlock(raw); if (ok) try { localStorage.setItem("mn-jkey2", JSON.stringify({ s: L.salt, k: jb64e(raw) })); } catch (err) {} } catch (err) {}
-  }
-  if (ok) { $("jlockMsg").textContent = ""; $("jlockPw").value = ""; $("jlockPw").blur(); render(); }
-  else { $("jlockMsg").textContent = "not yet."; const f = $("jlock"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
-});
+async function jAuto() {}   /* the journal is public: no password any more */
 /* moods: every journal entry has a mood. a mood is a colour from my life, with one word that works both ways:
    as a feeling ("that was a full circle. moment") and as a time ("the studio closing, full circle."). */
 const MOODS = {
@@ -3281,7 +3252,7 @@ const moodWord = id => MOODS[id] ? (LANG === "de" ? MOODS[id].de : MOODS[id].w) 
 const moodLine = id => MOODS[id] ? (LANG === "de" ? MOODS[id].dl : MOODS[id].en) : "";
 let moodPick = null;
 function renderMoods() {
-  const box = $("moods"); box.textContent = ""; box.hidden = view !== "journal" || !jOpen(); if (box.hidden) return;
+  const box = $("moods"); box.textContent = ""; box.hidden = view !== "journal"; if (box.hidden) return;
   const n = {}; JENTRIES.forEach(j => n[j.chapter] = (n[j.chapter] || 0) + 1);
   const intro = el("p", "mintro"); intro.append(el("b", null, "every entry has a mood."), " ", el("span", null, "each mood is a colour from my life. tap one."));
   const row = el("div", "mrow"), line = el("p", "mline"); line.dataset.spl = "keep"; line.dataset.nosp = "";   /* the mood text stays on one line: no line break after a sentence, so nothing jumps on hover */
@@ -3304,10 +3275,8 @@ function renderMoods() {
 
 function renderJournal() {
   const g = $("journalList"); g.textContent = "";
-  const lock = !jOpen(); $("jlock").hidden = !lock;
-  if (lock) { g.hidden = true; $("empty").hidden = true; return; }
   $("empty").textContent = "No journal posts yet.";
-  $("empty").hidden = JENTRIES.length > 0;
+  $("empty").hidden = JENTRIES.length > 0 || !sets.loaded;
   renderMoods();
   JENTRIES.filter(j => !moodPick || j.chapter === moodPick).forEach(j => {
     const b = el("button", "jentry");
@@ -3408,7 +3377,7 @@ function render() {
   if (view !== "colours") { $("chPosts").hidden = true; $("chRed").hidden = true; $("chRecaps").hidden = true; $("chTeasers").hidden = true; $("chTl").hidden = true; }
   if (view !== "colours") $("more").hidden = true;
   updTop();
-  if (window.mnNew && sets.loaded) mnNew(sets, view === "recaps" ? "more" : ["journal", "posts"].includes(view) && !(view === "journal" && !jOpen()) ? view : null);
+  if (window.mnNew && sets.loaded) mnNew(sets, view === "recaps" ? "more" : ["journal", "posts"].includes(view) ? view : null);
   /* sections without anything in them stay out of the menu until the first post */
   document.querySelector('.view[data-view="posts"]').hidden = !sets.posts.length;
   $("recapGrid").hidden = view !== "recaps";
@@ -3429,7 +3398,7 @@ function render() {
   try { if (view === "colours" && filter === "all" && current) hushSong(); } catch (e) {}   /* back on the start page: quiet */
   if (view === "recaps") renderRecaps();
   if (view === "posts") renderPosts();
-  if (view === "journal") renderJournal(); else $("jlock").hidden = true;
+  if (view === "journal") renderJournal();
   animateCard();
   revealAll();
   if (window.fadeViews) { fadeViews(); fadeChips(); }
