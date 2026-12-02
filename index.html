@@ -1177,7 +1177,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 @media (max-width: 560px) { .chtl .pv > .live { flex-basis: calc(27vw * .75); } }
 @media (prefers-reduced-motion: reduce) { .chtl li .pv img, .chtl .ring::before, .chtl li .o::after { animation: none !important; } .chtl .live img { transition: none; } }
 /* recaps: small, at the end of the chapter; the count sits up by the title */
-.endrecaps { margin-top: 34px; margin-bottom: 8px; }   /* right under the timeline */
+.endrecaps { margin-top: 34px; }   /* recaps: at the very end of a chapter */
 /* posts on a chapter page: one row you can swipe through, every post the same size */
 #postGrid { gap: 4px; }
 /* posts: S M L (columns), 1 (one at a time), table (prints) and shuffle, like every photo. M = the grid as on instagram */
@@ -1317,11 +1317,11 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
   <div class="hofhead sec whead" id="wallHead" hidden><h2><b>03</b>every photo.</h2><span class="wtools"><span class="sizes" id="sizes" role="group" aria-label="photo size"><button type="button" data-s="s" aria-label="small photos">S</button><button type="button" data-s="m" aria-label="medium photos">M</button><button type="button" data-s="l" aria-label="large photos">L</button><button type="button" data-s="1" aria-label="one photo at a time">1</button><button type="button" data-s="t" class="tbl" aria-label="table: prints to drag around">table</button></span><button class="shufbtn" id="shuf" type="button">shuffle.</button></span></div>
   <div class="chred" id="chRed" hidden></div>
   <div class="chtl" id="chTl" hidden></div>
-  <div class="chrecaps endrecaps" id="chRecaps" hidden></div>
   <div class="chrow" id="chRow"><div class="chrecaps chteasers" id="chTeasers" hidden></div></div>
   <div class="chrecaps chposts" id="chPosts" hidden></div>
   <div class="wallbox"><div class="mnback" aria-hidden="true"><span>MN.</span></div><div class="wall" id="wall"></div></div>
   <div class="more" id="more" hidden></div>
+  <div class="chrecaps endrecaps" id="chRecaps" hidden></div>
   <h2 class="hofhead sec" id="gbHead" hidden><b>04</b>more.</h2>
   <nav class="moregrid" id="gb" aria-label="More pages" hidden>
     <a href="play.html"><small>PLAY.</small><b>five games<i>.</i></b><span>a new photo every day.</span></a>
@@ -1864,7 +1864,7 @@ function renderCard() {
   if (c.id in SONGS && !SONGS[c.id]) { const s = el("span", "song soon", "song"); s.append(el("small", null, "soon")); meta.append(s); }   /* chosen later: shows "song · soon" */
   if ([].concat(SONGS[c.id] || []).some(x => x.id) && !soundOn) meta.append(el("span", "spotnote", "tap to play via spotify · spotify sets cookies"));
   const acts = el("div", "mact"); meta.append(acts);   /* recaps and walk through. always on their own line, under the song */
-  { const rc = recapMonths().filter(r => r.chapter === c.id && !r.placeholder);   /* how many recaps, at first sight */
+  { const rc = recapMonths().filter(r => r.chapter === c.id && !r.placeholder);   /* how many recaps, at first sight; they sit at the end of the page */
     if (rc.length) { const b = el("button", "rcpill"), i = el("i"); b.type = "button"; rc.slice(0, 3).forEach(r => { const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); }); b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓"); b.onclick = () => { const t = $("chRecaps"); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); }; acts.append(b); } }
   { const H = (sets.highlights || {})[c.id] || [];   /* the chapter's instagram highlight: every story, in the story player */
     const old = $("hlRing"); if (old) old.remove();
