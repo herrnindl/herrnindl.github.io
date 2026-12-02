@@ -1826,7 +1826,7 @@ function renderCard() {
   if (view === "journal") { setTheme(ALL); title.append("journal", dot()); $("line").textContent = "notes on getting better."; return; }
   if (INFO[view]) { setTheme(ALL); title.append(view, dot()); $("line").textContent = INFO[view]; return; }
   if (filter === "all") { setTheme(ALL); title.append("my life"); $("line").textContent = "in colours."; meta.append(el("span", "place", "model from pinzgau, austria")); const g = fillSig(el("span", "sig")); g.setAttribute("role", "img"); g.setAttribute("aria-label", "Markus Nindl signature"); $("player").textContent = ""; $("player").append(el("p", "explain", "every colour is a chapter of my life. tap one to step in."), g);
-    if (NEXT) { const n = el("p", "now next"); const bn = el("b", null, "now"); bn.append(el("i", null, ".")); n.append(bn, "\u00a0", el("span", null, byId[nowId()].label), " ");   /* the same line as in about.: now. ember. next. … */
+    if (NEXT) { const n = el("p", "now next"); n.dataset.nosp = ""; const bn = el("b", null, "now"); bn.append(el("i", null, ".")); n.append(bn, "\u00a0", el("span", null, byId[nowId()].label), "\u00a0 ");   /* the same line as in about.: now. ember. next. … */
       const b = el("b", null, NEXT_LABEL); b.append(el("i", null, ".")); const nl = el("a", null, NEXT); nl.href = "https://www.wildkogelresorts.at/de/sundaze"; nl.target = "_blank"; nl.rel = "noopener"; nl.style.color = "inherit"; n.append(b, nl); $("player").append(n); }
     return; }
   const c = byId[filter];
