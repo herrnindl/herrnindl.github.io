@@ -114,6 +114,7 @@ html[data-view="page"] .meta { margin-top: 12px; }
 .meta .upd { font-size: 15px; line-height: 1.5; color: var(--soft); }
 html[data-view="page"] .duo, html[data-view="page"] #chRow, html[data-view="page"] #subnav, html[data-view="page"] #postTools, html[data-view="page"] #moods, html[data-view="page"] #recapGrid, html[data-view="page"] #booking { margin-top: 0; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.meta .mact { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .place { font-size: 12px; letter-spacing: .24em; color: var(--soft); }
 .pill { font-size: 12px; letter-spacing: .14em; background: #FFF8BB; color: #3A3624; padding: 2px 10px; border-radius: 999px; }
 .mnlogo { font-family: "Bodoni Moda", "Didot", Georgia, serif; font-weight: 500; font-size: 1.5em; letter-spacing: .06em; line-height: 1; vertical-align: -.08em; }
@@ -932,8 +933,8 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .s700 b { display: block; font: 500 clamp(84px, 22vw, 190px)/.9 var(--serif, "Bodoni Moda", Georgia, serif); letter-spacing: -.01em; margin-top: 10px; }
 .s700 .s7l { display: block; font-weight: 800; font-size: clamp(20px, 4.4vw, 30px); letter-spacing: -.04em; margin-top: 4px; }
 .s700 .s7l .mnlogo { font-size: 1.12em; letter-spacing: .04em; vertical-align: -.04em; }
-.s700 .s7dots { display: flex; justify-content: center; gap: 6px; margin: 16px 0 14px; }
-.s700 .s7dots i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); animation: s7pop .5s cubic-bezier(.2,.7,.2,1.5) both; }
+.s700 .s7dots { display: flex; justify-content: center; gap: 7px; margin: 16px 0 14px; }
+.s700 .s7dots i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); animation: pop 2.4s ease-in-out infinite; }
 @keyframes s7pop { from { transform: translateY(-14px) scale(.2); opacity: 0; } }
 .s700 p { margin: 0; font-size: 16px; } .s700 .s7r { margin-top: 4px; color: var(--soft); }
 @media (prefers-reduced-motion: reduce) { .s700 .s7dots i { animation: none; } }
@@ -1137,6 +1138,11 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .chtl .ring:hover { transform: scale(1.06); }
 .chtl .pv { display: flex; gap: 6px; margin: 12px 0 0 98px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
 .chtl .pv::-webkit-scrollbar { display: none; }
+.chtl .pvbar { position: relative; height: 18px; margin: 6px 0 0 98px; cursor: pointer; touch-action: none; }
+.chtl .pvbar::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 18%, transparent); }
+.chtl .pvbar i { position: absolute; top: 6px; height: 6px; min-width: 24px; border-radius: 6px; background: var(--fg); transition: height .15s, top .15s; }
+.chtl .pvbar:hover i { top: 5px; height: 8px; }
+@media (max-width: 560px) { .chtl .pvbar { margin-left: 88px; } }
 .chtl .pv > * { flex: 0 0 clamp(86px, 14vw, 150px); aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: var(--line); scroll-snap-align: start; cursor: pointer; position: relative; }
 .chtl .pv img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
 .chtl .pv > :hover img { transform: scale(1.05); }
@@ -1171,7 +1177,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 @media (max-width: 560px) { .chtl .pv > .live { flex-basis: calc(27vw * .75); } }
 @media (prefers-reduced-motion: reduce) { .chtl li .pv img, .chtl .ring::before, .chtl li .o::after { animation: none !important; } .chtl .live img { transition: none; } }
 /* recaps: small, at the end of the chapter; the count sits up by the title */
-.endrecaps { margin-top: 34px; }
+.endrecaps { margin-top: 34px; margin-bottom: 8px; }   /* right under the timeline */
 /* posts on a chapter page: one row you can swipe through, every post the same size */
 #postGrid { gap: 4px; }
 /* posts: S M L (columns), 1 (one at a time), table (prints) and shuffle, like every photo. M = the grid as on instagram */
@@ -1187,7 +1193,8 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 #postGrid .set { aspect-ratio: 4 / 5; height: auto; border-radius: 2px; }   /* the grid as on instagram: portrait tiles */
 #postGrid .set img { width: 100%; height: 100%; object-fit: cover; }
 .chposts { margin-top: 26px; }
-.chposts .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 18vw, 168px), 1fr)); gap: 8px; }
+.chposts .row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 699px) { .chposts .row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .chposts .row > .pin { animation: pin .45s ease both; } @keyframes pin { from { opacity: 0; transform: translateY(8px); } }
 .chposts .pmore { aspect-ratio: 4 / 5; border-radius: 6px; border: 1.5px dashed currentColor; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; place-items: center; }
 .chposts .pmore span { display: grid; gap: 4px; font: 800 clamp(22px, 4vw, 32px)/1 var(--sans); letter-spacing: -.04em; }
@@ -1216,6 +1223,9 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .sheet .drift .track { display: flex; width: max-content; animation: drift linear infinite; }
 .sheet .drift .grp { display: flex; gap: 8px; padding-right: 8px; }
 .sheet .drift:hover .track, .sheet .drift.hold .track { animation-play-state: paused; }
+.sheet .drift.still { -webkit-mask-image: none; mask-image: none; overflow-x: auto; }
+.sheet .drift.still .track { animation: none; width: auto; justify-content: center; padding: 4px 0 14px; }
+.sheet .drift.still .grp + .grp { display: none; }
 @keyframes drift { to { transform: translateX(-50%); } }
 .sheet .drift .grp > * { flex: 0 0 clamp(112px, 30vw, 168px); aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: rgba(0,0,0,.1); position: relative; cursor: pointer; }
 .sheet .drift .grp > :nth-child(odd) { transform: translateY(10px) rotate(-.6deg); }
@@ -1307,11 +1317,11 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
   <div class="hofhead sec whead" id="wallHead" hidden><h2><b>03</b>every photo.</h2><span class="wtools"><span class="sizes" id="sizes" role="group" aria-label="photo size"><button type="button" data-s="s" aria-label="small photos">S</button><button type="button" data-s="m" aria-label="medium photos">M</button><button type="button" data-s="l" aria-label="large photos">L</button><button type="button" data-s="1" aria-label="one photo at a time">1</button><button type="button" data-s="t" class="tbl" aria-label="table: prints to drag around">table</button></span><button class="shufbtn" id="shuf" type="button">shuffle.</button></span></div>
   <div class="chred" id="chRed" hidden></div>
   <div class="chtl" id="chTl" hidden></div>
+  <div class="chrecaps endrecaps" id="chRecaps" hidden></div>
   <div class="chrow" id="chRow"><div class="chrecaps chteasers" id="chTeasers" hidden></div></div>
   <div class="chrecaps chposts" id="chPosts" hidden></div>
   <div class="wallbox"><div class="mnback" aria-hidden="true"><span>MN.</span></div><div class="wall" id="wall"></div></div>
   <div class="more" id="more" hidden></div>
-  <div class="chrecaps endrecaps" id="chRecaps" hidden></div>
   <h2 class="hofhead sec" id="gbHead" hidden><b>04</b>more.</h2>
   <nav class="moregrid" id="gb" aria-label="More pages" hidden>
     <a href="play.html"><small>PLAY.</small><b>five games<i>.</i></b><span>a new photo every day.</span></a>
@@ -1813,10 +1823,14 @@ function renderCard() {
   if (view === "journal") { setTheme(ALL); title.append("journal", dot()); $("line").textContent = "notes on getting better."; return; }
   if (INFO[view]) { setTheme(ALL); title.append(view, dot()); $("line").textContent = INFO[view]; return; }
   if (filter === "all") { setTheme(ALL); title.append("my life"); $("line").textContent = "in colours."; meta.append(el("span", "place", "model from pinzgau, austria")); const g = fillSig(el("span", "sig")); g.setAttribute("role", "img"); g.setAttribute("aria-label", "Markus Nindl signature"); $("player").textContent = ""; $("player").append(el("p", "explain", "every colour is a chapter of my life. tap one to step in."), g);
-    if (NEXT) { const n = el("p", "now next"); n.dataset.nosp = ""; const bn = el("b", null, "now"); bn.append(el("i", null, ".")); const cn = byId[nowId()], pill = el("a", "chpill", cn.label); pill.href = "#" + cn.id; pill.style.background = cn.bg; pill.style.color = cn.fg;   /* the chapter box, like in about. */
+    { const n = el("p", "now next"); n.dataset.nosp = "";   /* the same line as in about.: now. ember. next. wildkogel sundaze · 18.–20.12. */
+      const cn = byId[nowId()], pill = el("a", "chpill", cn.label); pill.href = "#" + cn.id; pill.style.background = cn.bg; pill.style.color = cn.fg;
       pill.onclick = e => { e.preventDefault(); if (window.mnGoChapter) mnGoChapter(cn.id); else location.hash = cn.id; };
-      n.append(bn, "\u00a0", pill, "\u00a0 ");   /* the same line as in about.: now. ember. next. … */
-      const b = el("b", null, NEXT_LABEL); b.append(el("i", null, ".")); const nl = el("a", null, NEXT); nl.href = "https://www.wildkogelresorts.at/de/sundaze"; nl.target = "_blank"; nl.rel = "noopener"; nl.style.color = "inherit"; n.append(b, nl); $("player").append(n); }
+      n.append(el("b", null, "now."), "\u00a0", pill);
+      if (Date.now() < SUNDAZE_TO) { const sz = el("span"), bx = el("b", null, Date.now() < SUNDAZE_FROM ? "next" : "now"); bx.append(el("i", null, "."));
+        const a = el("a", null, "wildkogel sundaze"); a.href = "https://www.wildkogelresorts.at/de/sundaze"; a.target = "_blank"; a.rel = "noopener";
+        sz.append(" ", bx, "\u00a0", a, el("span", "nxd", Date.now() < SUNDAZE_FROM ? " · 18.–20.12." : " · opening weekend")); n.append(sz); }
+      $("player").append(n); }
     return; }
   const c = byId[filter];
   setTheme(c);
@@ -1849,8 +1863,9 @@ function renderCard() {
   });
   if (c.id in SONGS && !SONGS[c.id]) { const s = el("span", "song soon", "song"); s.append(el("small", null, "soon")); meta.append(s); }   /* chosen later: shows "song · soon" */
   if ([].concat(SONGS[c.id] || []).some(x => x.id) && !soundOn) meta.append(el("span", "spotnote", "tap to play via spotify · spotify sets cookies"));
-  { const rc = recapMonths().filter(r => r.chapter === c.id && !r.placeholder);   /* how many recaps, at first sight; they sit at the end of the page */
-    if (rc.length) { const b = el("button", "rcpill"), i = el("i"); b.type = "button"; rc.slice(0, 3).forEach(r => { const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); }); b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓"); b.onclick = () => { const t = $("chRecaps"); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); }; meta.append(b); } }
+  const acts = el("div", "mact"); meta.append(acts);   /* recaps and walk through. always on their own line, under the song */
+  { const rc = recapMonths().filter(r => r.chapter === c.id && !r.placeholder);   /* how many recaps, at first sight */
+    if (rc.length) { const b = el("button", "rcpill"), i = el("i"); b.type = "button"; rc.slice(0, 3).forEach(r => { const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); }); b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓"); b.onclick = () => { const t = $("chRecaps"); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); }; acts.append(b); } }
   { const H = (sets.highlights || {})[c.id] || [];   /* the chapter's instagram highlight: every story, in the story player */
     const old = $("hlRing"); if (old) old.remove();
     if (H.length) {
@@ -1874,7 +1889,8 @@ function renderCard() {
       b.id = "hlRing"; tx.append(el("b", null, "highlight."), el("span", null, Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "starts on 01.01.27" : "first stories soon"));
       b.append(r, tx); $("line").after(b);
     } }
-  if (roomPics(c).length) { const w = el("button", "sharebtn walkbtn", "walk through."); w.type = "button"; w.setAttribute("aria-label", "walk through " + c.label + " like an exhibition"); w.onclick = () => openRoom(c); meta.append(w); }
+  if (roomPics(c).length) { const w = el("button", "sharebtn walkbtn", "walk through."); w.type = "button"; w.setAttribute("aria-label", "walk through " + c.label + " like an exhibition"); w.onclick = () => openRoom(c); acts.append(w); }
+  if (!acts.children.length) acts.remove();
   if (soundOn) { const first = [].concat(SONGS[c.id] || []).find(x => x.id); if (first) playSong(first); else hushSong(); }   /* a chapter without its own song is quiet */
 }
 
@@ -1904,7 +1920,7 @@ function seven00() {
   const n = Math.round((today - start) / day) + 1; if (n < 699 || n > 706) return null;   /* from the day before (30.11.) to 07.12. */
   const left = Math.round((new Date(2027, 0, 1) - today) / day), de = LANG === "de";
   const b = el("div", "s700"); b.dataset.notr = "";
-  const dots = el("span", "s7dots"); [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = (i * 70) + "ms"; dots.append(d); });
+  const dots = el("span", "s7dots"); const DC = CHAPTERS.filter(c => c.id !== "red"); DC.forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = ((DC.length - 1 - i) * .12).toFixed(2) + "s"; dots.append(d); });   /* the dots of the password page, as a homage: ember. to origin., a slow wave */
   b.append(el("small", null, (n === 699 ? (de ? "MORGEN · " : "TOMORROW · ") : n === 700 ? (de ? "HEUTE · " : "TODAY · ") : "") + "01.01.2025 – 01.12.2026"),
     el("b", null, "700"), (() => { const l = el("span", "s7l", de ? "tage " : "days of "); l.append(el("span", "mnlogo", "MN.")); return l; })(), dots,
     el("p", null, n === 699 ? (de ? "morgen geht die seite online. danke, dass du da bist." : "the site opens tomorrow. thank you for being here.") : (window.MN_OPEN ? (de ? "die seite ist offen. danke, dass du da bist." : "the site is open. thank you for being here.") : (de ? "danke, dass du da bist." : "thank you for being here."))),
@@ -2921,8 +2937,8 @@ function renderChPosts() {
   const cur = view === "colours" && byId[filter];
   const mine = cur ? sets.posts.filter(p => p.chapter === cur.id) : [];
   box.hidden = !mine.length; if (!mine.length) return 0;
-  /* a grid: the first ten, the rest behind "+ more" (all of them if there are only a few more) */
-  const row = el("div", "row"), N = mine.length > 12 ? 10 : mine.length;
+  /* one row: the first five, the rest behind "+ more" (on phones three and two) */
+  const row = el("div", "row"), N = mine.length > 5 ? 5 : mine.length;
   mine.slice(0, N).forEach(p => row.append(setTile(p, postMark)));
   if (mine.length > N) {
     const m = el("button", "pmore"); m.type = "button"; const sp = el("span"); sp.append("+" + (mine.length - N), el("small", null, "more posts")); m.append(sp);
@@ -3009,7 +3025,7 @@ function monthEntries(c, trips) {
   return Object.keys(by).sort().map(k => {
     const { st, po } = by[k], days = st.map(x => x.day).concat(po.map(p => "20" + p.date.slice(6, 8) + "-" + p.date.slice(3, 5) + "-" + p.date.slice(0, 2))).sort();
     const a = days[0], b = days[days.length - 1];
-    const pics = []; po.slice().reverse().forEach(p => (p.images || []).slice(0, 3).forEach(src => { if (!/\.(jpe?g|png|webp)$/i.test(src)) return; const stem = src.replace(/^posts\//, "thumbs/posts/").replace(/\.[a-z]+$/i, ""); pics.push({ src, thumb: stem + "-600.webp", thumb2: stem + "-1200.webp" }); }));
+    const pics = []; po.slice().reverse().forEach(p => (p.images || []).forEach(src => { if (!/\.(jpe?g|png|webp)$/i.test(src)) return; const stem = src.replace(/^posts\//, "thumbs/posts/").replace(/\.[a-z]+$/i, ""); pics.push({ src, thumb: stem + "-600.webp", thumb2: stem + "-1200.webp" }); }));
     return { id: "m-" + c.id + "-" + k, month: true, chapter: c.id, title: MONTHS[+k.slice(5) - 1] + ".", place: "", caption: "", credit: "", day: a,
       date: fmt(a), dates: a === b ? fmt(a) : a.slice(8, 10) + ".–" + fmt(b), photos: pics, stories: st.slice().sort((x, y) => (x.day + x.time).localeCompare(y.day + y.time)) };
   });
@@ -3045,12 +3061,20 @@ function renderChTimeline() {
     const src = pics.length ? pics : t.stories.filter(s => !s.video && !s.plain);
     if (src.length) {
       const pv = el("div", "pv"), L = src.map(p => ({ src: p.src, thumb: p.thumb, thumb2: p.thumb2, chapter: t.chapter, caption: t.title || "", date: t.dates, credit: t.credit || "" }));
-      const N = 7, stills = t.stories.map((x, j) => ({ j, plain: x.plain, src: x.video ? x.poster : (x.thumb2 || x.thumb || x.src) })).filter(x => x.src && !x.plain);
+      const N = src.length, stills = t.stories.map((x, j) => ({ j, plain: x.plain, src: x.video ? x.poster : (x.thumb2 || x.thumb || x.src) })).filter(x => x.src && !x.plain);
       const lives = pics.length && stills.length > 2 ? [0, 1].filter(q => stills.length > 5 || q === 0) : [];   /* one or two living story tiles in front of the photos */
       lives.forEach(q => pv.append(liveTile(t, stills.filter((x, j) => j % lives.length === q), q)));
-      src.slice(0, N).forEach((p, k) => { k += lives.length; const b = el("button"), im = el("img"); b.type = "button"; b.style.setProperty("--k", k); im.src = p.thumb || p.src; im.alt = (t.title || "") + " " + (k + 1); im.loading = "lazy"; im.decoding = "async"; b.append(im); b.onclick = () => open(L, k - lives.length, im); pv.append(b); });
+      src.slice(0, N).forEach((p, k) => { k += lives.length; const b = el("button"), im = el("img"); b.type = "button"; b.style.setProperty("--k", Math.min(k, 9)); im.src = p.thumb || p.src; im.alt = (t.title || "") + " " + (k + 1); im.loading = "lazy"; im.decoding = "async"; b.append(im); b.onclick = () => open(L, k - lives.length, im); pv.append(b); });
       if (src.length > N) { const a = el("button", "all"); a.type = "button"; a.style.setProperty("--k", N); const s = el("span"); s.append("+" + (src.length - N), el("small", null, "all")); a.append(s); a.onclick = () => openTrip(t); pv.append(a); }
       li.append(pv);
+      /* more photos than fit: a slider under the row, drag it or swipe the photos */
+      const bar = el("div", "pvbar"), knob = el("i"); bar.append(knob); bar.hidden = true; bar.setAttribute("aria-hidden", "true"); li.append(bar);
+      const sync = () => { const over = pv.scrollWidth - pv.clientWidth; bar.hidden = over < 4; if (bar.hidden) return; const w = pv.clientWidth / pv.scrollWidth;
+        knob.style.width = (w * 100) + "%"; knob.style.left = (pv.scrollLeft / over * (1 - w) * 100) + "%"; };
+      pv.addEventListener("scroll", sync, { passive: true }); if ("ResizeObserver" in window) new ResizeObserver(sync).observe(pv); requestAnimationFrame(sync);
+      bar.onpointerdown = e => { e.preventDefault(); bar.setPointerCapture(e.pointerId); const go = ev => { const r = bar.getBoundingClientRect(), w = pv.clientWidth / pv.scrollWidth;
+          pv.scrollLeft = Math.max(0, Math.min(1, ((ev.clientX - r.left) / r.width - w / 2) / (1 - w))) * (pv.scrollWidth - pv.clientWidth); };
+        go(e); bar.onpointermove = go; bar.onpointerup = bar.onpointercancel = () => { bar.onpointermove = null; }; };
     }
     ol.append(li);
   });
@@ -3128,6 +3152,7 @@ function openTrip(t) {
   drift.addEventListener("touchstart", hold, { passive: true }); drift.addEventListener("touchend", let_go);
   drift.append(track);
   ex.append(drift, el("p", "stnote", "from the " + c.label + " highlight."));
+  requestAnimationFrame(() => { if (track.firstChild && track.firstChild.scrollWidth <= drift.clientWidth) drift.classList.add("still"); });   /* only a few stories: they stand still, side by side, instead of sliding away */
 }
 
 /* the story player: progress bars on top, tap right for the next one, left to go back, hold to pause */
