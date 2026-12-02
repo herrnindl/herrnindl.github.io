@@ -258,7 +258,7 @@ a.view { text-decoration: none; display: inline-block; }
 .stats dd { margin: 0; font-weight: 800; font-size: 18px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .sedrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
 .sedrow .sedcard { margin-top: 0; }
-@media (max-width: 599px) { .sedrow { padding-right: 96px; } }   /* phone: keeps share. out from under the floating book. button, it moves to the next line instead */
+@media (max-width: 599px) { .sedrow { flex-direction: column; align-items: flex-start; } }   /* phone: share. sits under download, on the left, never under the floating book. button */
 .sedcard.ghost { background: none; color: var(--fg); border: 1px solid var(--fg); font: inherit; font-weight: 800; cursor: pointer; }
 .sedcard { justify-self: start; width: fit-content; display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; padding: 10px 18px; border-radius: 999px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
 .docs { display: flex; flex-wrap: wrap; gap: 8px; }
