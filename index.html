@@ -1057,7 +1057,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .moods .mline { min-height: 3.4em; margin: 16px 0 0; }
 .moods .mline b { display: inline-block; font: italic 500 clamp(28px, 6vw, 40px)/1 var(--serif); text-decoration: underline; text-decoration-color: var(--mc); text-decoration-thickness: 5px; text-underline-offset: 6px; margin-right: 12px; }
 .moods .mline span { font-size: 16px; color: var(--soft); white-space: nowrap !important; }
-@media (max-width: 699px) { .moods .mline span { display: block; margin-top: 12px; font-size: clamp(11px, 3.6vw, 15px); } }   /* phone: the line sits under the word, always one line */
+@media (max-width: 699px) { .moods .mline span { display: block; margin-top: 12px; font-size: clamp(11px, 3.6vw, 15px); overflow: hidden; } }   /* phone: the line sits under the word, always one line */
 .moods .mline small { display: block; margin-top: 6px; font-size: 13px; color: var(--soft); }
 .sheet.jsheet::before { content: attr(data-mood); position: fixed; right: -.04em; bottom: -.12em; font: italic 500 clamp(90px, 26vw, 260px)/1 var(--serif); color: var(--sfg); opacity: .1; pointer-events: none; white-space: nowrap; }
 .updnote { margin: 16px 0 0; max-width: 100%; font-size: 14px; line-height: 1.6; color: var(--soft); }
@@ -3277,9 +3277,9 @@ function renderMoods() {
   const box = $("moods"); box.textContent = ""; box.hidden = view !== "journal" || !jOpen(); if (box.hidden) return;
   const n = {}; JENTRIES.forEach(j => n[j.chapter] = (n[j.chapter] || 0) + 1);
   const intro = el("p", "mintro"); intro.append(el("b", null, "every entry has a mood."), " ", el("span", null, "each mood is a colour from my life. tap one."));
-  const row = el("div", "mrow"), line = el("p", "mline"); line.dataset.spl = "keep";   /* the mood text stays on one line: no line break after a sentence, so nothing jumps on hover */
-  const show = id => { line.textContent = ""; if (!id) return; const w = el("b", null, moodWord(id)); w.style.setProperty("--mc", byId[id].bg); const sp = el("span", null, moodLine(id)); sp.dataset.spl = "keep"; line.append(w, sp);
-    const inl = getComputedStyle(sp).display === "inline", over = () => { const r = sp.getBoundingClientRect(); return r.right > line.getBoundingClientRect().right + 1 || (inl && r.bottom > w.getBoundingClientRect().bottom + 4); };
+  const row = el("div", "mrow"), line = el("p", "mline"); line.dataset.spl = "keep"; line.dataset.nosp = "";   /* the mood text stays on one line: no line break after a sentence, so nothing jumps on hover */
+  const show = id => { line.textContent = ""; if (!id) return; const w = el("b", null, moodWord(id)); w.style.setProperty("--mc", byId[id].bg); const sp = el("span", null, moodLine(id).replace(/([.!?]) (?=\S)/g, "$1\u00a0 ")); sp.dataset.spl = "keep"; line.append(w, sp);   /* two spaces between sentences, never a line break */
+    const inl = getComputedStyle(sp).display === "inline", over = () => { if (!inl) return sp.scrollWidth > sp.clientWidth + 1; const r = sp.getBoundingClientRect(); return r.right > line.getBoundingClientRect().right + 1 || r.bottom > w.getBoundingClientRect().bottom + 4; };
     for (let f = parseFloat(getComputedStyle(sp).fontSize); over() && f > 9; f -= .5) sp.style.fontSize = f + "px"; };   /* too long for the screen: the text gets a little smaller instead of a second line */
   [...CHAPTERS].reverse().forEach(c => {
     const b = el("button"); b.type = "button"; b.style.setProperty("--c", c.bg); b.style.setProperty("--t", c.fg);
