@@ -1346,7 +1346,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
     <h2>about<span class="dot">.</span></h2>
     <figure class="aboutpic facesplit" id="faceSplit" style="--x: 50%"><div class="fs" role="slider" tabindex="0" aria-label="then and now: drag to compare, long hair 2025 and short hair 2026" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="then" src="about/then-600.webp" srcset="about/then-600.webp 600w, about/then-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with long hair, 2025" width="600" height="750" decoding="async"><img class="nw" src="about/now-600.webp" srcset="about/now-600.webp 600w, about/now-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with short hair in tracht, 2026" width="600" height="750" decoding="async"><i class="fsline" aria-hidden="true"><b></b></i><span class="fsl">then.</span><span class="fsr">now.</span></div><figcaption><span>then: daniel breuer · alpindis, 02/25</span><span>now: marla pilz, 07/26</span></figcaption></figure>
     <span class="sig sig-about" role="img" aria-label="Markus Nindl signature"></span>
-    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> next: <a href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">wildkogel sundaze</a>, 18.–20.12.</span></p>
+    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> <b>next<i>.</i></b>&nbsp;<a href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">wildkogel sundaze</a><span class="nxd"> · 18.–20.12.</span></span></p>
     <p class="text">model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.</p>
     <div class="facts"><span>based in pinzgau</span><span>german · english</span></div>
     <div class="plabel">MN. IN NUMBERS</div>
@@ -1682,6 +1682,9 @@ const CHAPTERS = [
 CHAPTERS.forEach((c, i) => { c.dot = c.fg;   /* every dot has the colour of the text */ c.label = c.name + (c.suffix ? "." + c.suffix : "."); });
 const ALL = { id: "all", bg: "#FFF8BB", fg: "#1C1C14", dot: "#1C1C14" };
 const byId = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+/* a chapter name inside a short line ("after ember.") gets the round title font, the rest of the line stays as it is */
+const CH_RE = new RegExp("(?<![\\p{L}·])(" + CHAPTERS.map(c => c.label).sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "u");
+const chText = s => { const f = document.createDocumentFragment(); String(s).split(CH_RE).forEach((x, i) => { if (x) f.append(i % 2 ? el("span", "chw", x) : x); }); return f; };
 const $ = id => document.getElementById(id);
 /* Song per chapter: fill in "title — artist". It shows as a link on the chapter page. */
 /* Song per chapter. With a Spotify id it plays right on the page (after a tap); without one it links to Spotify. */
@@ -1704,7 +1707,7 @@ const SUNDAZE_FROM = Date.parse("2026-12-18T00:00:00+01:00"), SUNDAZE_TO = Date.
 const NEXT_LABEL = Date.now() < SUNDAZE_FROM ? "next" : "now";
 { const ns = document.getElementById("nowSundaze");   /* about: "now. ember." + sundaze, same timing */
   if (ns && Date.now() >= SUNDAZE_TO) ns.remove();
-  else if (ns && Date.now() >= SUNDAZE_FROM) ns.firstChild.textContent = " opening weekend at "; }
+  else if (ns && Date.now() >= SUNDAZE_FROM) { ns.querySelector("b").firstChild.textContent = "now"; ns.querySelector(".nxd").textContent = " · opening weekend"; } }   /* the same words as "next." on the start page */
 const NEXT = Date.now() < SUNDAZE_FROM ? "wildkogel sundaze · 18.–20.12." : Date.now() < SUNDAZE_TO ? "wildkogel sundaze · opening weekend" : "";
 const nowId = () => { const n = new Date(), t = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");   /* local day, so red. starts at midnight in austria */
    let id = "origin"; TL.forEach(([i, d]) => { if (d <= t) id = i; }); return id; };   /* the chapter we are in today */
@@ -3930,7 +3933,7 @@ function trNode(n) {
 function redDoor(top) {
   const b = el("a", "reddoor"); b.href = "#red";   /* a link: #red works anywhere, and it is not styled like the chapter buttons */
   const soon = Date.now() < Date.parse("2027-01-01T00:00:00+01:00");
-  b.append(el("small", null, top || (LANG === "de" ? "nach den farben" : "after the colours")), el("b", null, "red."));
+  const sm = el("small"); sm.append(chText(top || (LANG === "de" ? "nach den farben" : "after the colours"))); b.append(sm, el("b", null, "red."));
   const g = el("span", "go"); g.append("sprezzatura. ", el("i", null, "→")); b.append(g);
   b.setAttribute("aria-label", "red. " + (soon ? "starts 01.01.27" : byId.red.dates) + ", step in");
   b.onclick = e => { e.preventDefault(); burnToRed(); };
