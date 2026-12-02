@@ -17,7 +17,7 @@
     ".eggnote{display:block;flex-basis:100%;margin-top:6px;font-size:11px;letter-spacing:.14em;opacity:.6}";
   document.head.appendChild(st);
   /* the ten chapters, oldest to newest, left to right: origin. white. baby blue. lavendel. navy blue. grey. vanilla. vanilla. II ber. ember. · the dot: red. */
-  var COLS = ["#000000", "#FFFFFF", "#91B2EB", "#BAB6DE", "#343A4E", "#A9A9A9", "#FFF8BB", "#B8B05F", "#B8C98B", "#E9A283"], RED = "#B3202A";
+  var COLS = ["#000000", "#FFFFFF", "#91B2EB", "#BAB6DE", "#343A4E", "#A9A9A9", "#FFF8BB", "#B8B05F", "#B8C98B", "#E9A283"], RED = /\/web(\.html)?$/.test(location.pathname) ? getComputedStyle(document.body).color : "#B3202A";   /* made by MN.: no red. at all, the dot keeps the text colour */
   var calm = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches; };
   var FONT = "'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif";
 

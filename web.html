@@ -67,7 +67,7 @@ h1 .logo { font-family: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif; fon
 <script src="extra.js?v=20261130c"></script>
 <script>
 /* the chapter colours as a small bar, newest first */
-CHAPTERS.forEach(c => { const i = el("i"); i.style.background = c.bg; $("bar").append(i); });
+CHAPTERS.filter(c => c.id !== "red").forEach(c => { const i = el("i");   /* red. never shows on this page */ i.style.background = c.bg; $("bar").append(i); });
 /* ten chapters, origin. to ember.; red. is not one more chapter */
 $("chN").textContent = "10 chapters";
 </script>

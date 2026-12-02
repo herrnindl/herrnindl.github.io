@@ -5,7 +5,7 @@
   var de = false; try { de = localStorage.getItem("mn-lang") === "de"; } catch (e) {}
   var D = {
     /* everywhere */
-    "← play.": "← spiele.", "designed & built by": "gestaltet & gebaut von", "dark mode.": "dunkel.", "light mode.": "hell.", "tap the MN. logo 5 times. something will happen.": "tipp 5-mal auf das MN.-logo. dann passiert etwas.", "play.": "spiele.", "play": "spielen", "back to MN.": "zurück zu MN.", "or play a game.": "oder spiel ein spiel.",
+    "← play.": "← spiele.", "designed & built by": "gestaltet & gebaut von", "dark mode.": "dunkel.", "light mode.": "hell.", "tap the MN. logo 5 times. something will happen.": "tipp 5-mal auf das MN.-logo. dann passiert etwas.", "play.": "spiele.", "play": "spielen", "back to MN.": "zurück zu MN.", "back to": "zurück zu", "or play a game.": "oder spiel ein spiel.",
     "this colour doesn't exist. yet.": "diese farbe gibt es nicht. noch nicht.", "datenschutz": "datenschutz",
     /* made by MN. */
     "made by": "gemacht von", "made by MN.": "gemacht von MN.",

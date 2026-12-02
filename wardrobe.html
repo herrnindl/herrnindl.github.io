@@ -150,6 +150,12 @@ const OUTFITS = {
     { title: "the canadian tuxedo", files: [""], brands: [], story: "my first photoshoot far from home, at the wekreat studio in fürstenfeld. the studio closed on 19 november 2026, after four years.\n\nthey offered a free photoshoot for anyone who wanted to come, and about 80 people showed up. i needed some outfits, and someone gave me a few as a gift, including the canadian tuxedo. this person had a lot to do with where i am today and was the inspiration for the colour chapters. everything after that, i did myself." },
   ],
 };
+/* Outfits whose photos are only in instagram posts (no chapter folder yet): the photos listed by hand, first one big. */
+const FROM_POSTS = [
+  { chapter: "ember", credit: "Marla Pilz @marlapilzphotos", date: "", title: "the blue flannel", brands: [],
+    files: ["posts/2026-11-29/01", "posts/2026-11-04/01", "posts/2026-11-29/04"],
+    story: "also a birthday present, from the same person as the white calvin klein shirt and the denim jacket. same story.\n\nthe photos stay, because i love them. the reason behind them is one i'd choose differently today." },
+];
 /* ===================== */
 Object.entries(BRANDS).sort((a, b) => a[0].localeCompare(b[0], "de", { sensitivity: "base" })).forEach(([b, u]) => { const a = el("a", null, b); a.href = u; a.target = "_blank"; a.rel = "noopener"; $("brands").append(a); });
 /* tap a photo: it opens big, tap again (or ✕ / Escape) to close */
@@ -173,11 +179,17 @@ loadPhotos().then(list => {
       const rest = ps.filter(p => !used.has(p));
       if (rest.length) cards.push({ k, ps: rest, title: "", brands: (defs.find(d => d.files.includes("")) || {}).brands || [], story: "" });
     });
+  FROM_POSTS.forEach(o => {
+    if (!byId[o.chapter]) return;
+    const ps = o.files.map(f => { const t = "thumbs/" + f; return { src: f + ".jpg", thumb: t + "-600.webp", thumb2: t + "-1200.webp", chapter: o.chapter, credit: o.credit, date: o.date }; });
+    const at = cards.findIndex(c => ORDER.indexOf(c.ps[0].chapter) > ORDER.indexOf(o.chapter));
+    cards.splice(at < 0 ? cards.length : at, 0, { k: o.chapter, ps, ...o, keep: true });
+  });
   cards.forEach((cd, n) => {
     const ps = cd.ps, c = byId[ps[0].chapter], box = el("section", "look");
     box.dataset.ch = c.id; box.style.setProperty("--cc", c.bg); box.style.setProperty("--cf", c.fg);
     const head = el("div", "lhead"), h = el("h2", null, (cd.title || c.label).replace(/\.?\s*$/, "."));
-    head.append(el("span", "lnum", String(n + 1).padStart(2, "0")), h);
+    head.append(el("span", "lnum", String(cards.length - n).padStart(2, "0")), h);   /* counted from the oldest outfit: the newest has the highest number */
     const who = (ps[0].credit || "").replace(/\s*@\S+/, "");
     const meta = el("div", "meta"); meta.append(el("span", "chip", c.label));
     if (ps[0].date) meta.append(el("span", null, ps[0].date));
@@ -187,8 +199,8 @@ loadPhotos().then(list => {
     else if (cd.photos) credit(cd.photos[0], cd.photos[1]);   /* credit set on the outfit itself: ["name", "link"] */
     head.append(meta); box.append(head);
     const faced = ps.filter(p => p.f), pool = (faced.length ? faced : ps).slice().sort((a, b) => (a.f ? a.f[2] : 1) - (b.f ? b.f[2] : 1));   /* smallest face first = most of the outfit */
-    const pick = pool.filter(dedupe).slice(0, 3), g = el("div", "pics n" + pick.length);
-    pick.forEach((p, i) => { const im = el("img"); im.alt = (cd.title || c.label) + " outfit"; im.loading = "lazy"; im.decoding = "async"; if (p.f) im.style.objectPosition = (p.f[0] * 100) + "% " + Math.min(100, p.f[1] * 100 + 25) + "%"; im.src = (i === 0 ? big(p) : p.thumb || p.src); im.onclick = () => zoom(big(p), im.alt); g.append(im); });
+    const pick = (cd.keep ? ps : pool.filter(dedupe)).slice(0, 3), g = el("div", "pics n" + pick.length);
+    pick.forEach((p, i) => { const im = el("img"); im.alt = (cd.title || c.label) + " outfit"; im.loading = "lazy"; im.decoding = "async"; if (p.f) im.style.objectPosition = (p.f[0] * 100) + "% " + Math.min(100, p.f[1] * 100 + 25) + "%"; else if (cd.keep) im.style.objectPosition = "50% 35%"; im.src = (i === 0 ? big(p) : p.thumb || p.src); im.onclick = () => zoom(big(p), im.alt); g.append(im); });
     box.append(g);
     const ft = el("div", "lfoot");
     if (cd.story) { const d = el("details", "story"); d.append(el("summary", null, "the story")); cd.story.split("\n\n").forEach(t => d.append(el("p", null, t))); ft.append(d); }

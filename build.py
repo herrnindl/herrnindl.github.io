@@ -528,6 +528,15 @@ _posts = sets["posts"]
 _pages = [f for f in _glob.glob("*.html") if f not in ("404.html", "web.html", "lebenslauf.html")]
 _scripts = _glob.glob("*.js")
 _kb = sum(os.path.getsize(f) for ext in ("*.html", "*.js", "*.css") for f in _glob.glob(ext)) // 1024
+# how small the start page is: index.html, its scripts and styles (sent compressed, like the server does) and its fonts, without photos
+import gzip as _gz
+_ih = open("index.html", encoding="utf-8").read()
+_refs = set(re.findall(r'(?:src|href)="([\w./-]+\.(?:js|css))(?:\?[^"]*)?"', _ih))
+_fonts = set(re.findall(r'url\("?([\w./-]+\.woff2?)"?\)', _ih))
+for _c in [r for r in _refs if r.endswith(".css") and os.path.exists(r)]:
+    _fonts |= set(re.findall(r'url\("?([\w./-]+\.woff2?)"?\)', open(_c, encoding="utf-8").read()))
+_start_kb = (len(_gz.compress(_ih.encode("utf-8"))) + sum(len(_gz.compress(open(r, "rb").read())) for r in _refs if os.path.exists(r))
+             + sum(os.path.getsize(f) for f in _fonts if os.path.exists(f))) // 1024
 _games = len(re.findall(r'class="card" data-go=', open("play.html", encoding="utf-8").read()))
 stats = {
     "updates": len(updates),
@@ -542,7 +551,7 @@ stats = {
         "journal": len(sets.get("journal", [])), "photographers": len(_cred), "brands": len(_brands),
         "chapters": len([c for c in CHAPTERS if c != "digitals"]), "lines_of_code": _code,
     },
-    "site": {"pages": len(_pages), "scripts": len(_scripts), "kb_of_code": _kb, "lines_of_code": _code, "languages": 2, "games": _games, "chapters": len([c for c in CHAPTERS if c != "digitals"])},
+    "site": {"start_kb": _start_kb, "pages": len(_pages), "scripts": len(_scripts), "kb_of_code": _kb, "lines_of_code": _code, "languages": 2, "games": _games, "chapters": len([c for c in CHAPTERS if c != "digitals"])},
 }
 with open("stats.json", "w", encoding="utf-8") as f:
     json.dump(stats, f, ensure_ascii=False, indent=1)

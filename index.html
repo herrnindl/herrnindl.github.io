@@ -433,6 +433,8 @@ body.mini .topdot { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 /* ===== award round ===== */
 .subnav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+/* about. · inspirations. · faq. and sedcard. · lebenslauf.: as much room under the tabs as above them */
+#subnav { margin-bottom: clamp(28px, 5vw, 44px); }
 .subnav a { font-size: 14px; font-weight: 500; letter-spacing: -.01em; line-height: 1.45; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); text-decoration: none; }
 .subnav a[aria-current="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .subnav button { font: inherit; font-size: 14px; font-weight: 500; letter-spacing: -.01em; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--soft); cursor: pointer; }
@@ -933,6 +935,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .s700 small { display: block; font-size: 11px; letter-spacing: .24em; color: var(--soft); }
 .s700 b { display: block; font: 500 clamp(84px, 22vw, 190px)/.9 var(--serif, "Bodoni Moda", Georgia, serif); letter-spacing: -.01em; margin-top: 10px; }
 .s700 .s7l { display: block; font-weight: 800; font-size: clamp(20px, 4.4vw, 30px); letter-spacing: -.04em; margin-top: 4px; }
+.s700 .s7l .mnlogo { font-size: 1.12em; letter-spacing: .04em; vertical-align: -.04em; }
 .s700 .s7dots { display: flex; justify-content: center; gap: 6px; margin: 16px 0 14px; }
 .s700 .s7dots i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); animation: s7pop .5s cubic-bezier(.2,.7,.2,1.5) both; }
 @keyframes s7pop { from { transform: translateY(-14px) scale(.2); opacity: 0; } }
@@ -1905,7 +1908,7 @@ function seven00() {
   const b = el("div", "s700"); b.dataset.notr = "";
   const dots = el("span", "s7dots"); [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = (i * 70) + "ms"; dots.append(d); });
   b.append(el("small", null, (n === 699 ? (de ? "MORGEN · " : "TOMORROW · ") : n === 700 ? (de ? "HEUTE · " : "TODAY · ") : "") + "01.01.2025 – 01.12.2026"),
-    el("b", null, "700"), el("span", "s7l", de ? "tage MN." : "days of MN."), dots,
+    el("b", null, "700"), (() => { const l = el("span", "s7l", de ? "tage " : "days of "); l.append(el("span", "mnlogo", "MN.")); return l; })(), dots,
     el("p", null, n === 699 ? (de ? "morgen geht die seite online. danke, dass du da bist." : "the site opens tomorrow. thank you for being here.") : (window.MN_OPEN ? (de ? "die seite ist offen. danke, dass du da bist." : "the site is open. thank you for being here.") : (de ? "danke, dass du da bist." : "thank you for being here."))),
     el("p", "s7r", (de ? "und red. beginnt in " : "and red. starts in ") + left + (de ? (left === 1 ? " tag." : " tagen.") : (left === 1 ? " day." : " days."))));
   return b;

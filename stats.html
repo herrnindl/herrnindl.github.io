@@ -86,7 +86,8 @@ LAUNCH-PREVIEW-->
   const ddmmyyyy = d => String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear();
   const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   const num = n => Number(n).toLocaleString("de-AT");
-  fetch("stats.json", { cache: "no-cache" }).then(r => r.json()).then(S => {
+  const loaded = new Promise(ok => { const go = () => setTimeout(ok, 0); document.readyState === "complete" ? go() : addEventListener("load", go); });   /* the load time is only known once the page has loaded */
+  Promise.all([fetch("stats.json", { cache: "no-cache" }).then(r => r.json()), loaded]).then(([S]) => {
     const now = new Date(), day = 864e5;
     const live = Math.floor((now - LAUNCH) / day) + 1;
     const last = S.last_update ? new Date(S.last_update) : null;
@@ -119,7 +120,9 @@ LAUNCH-PREVIEW-->
     if (busy) { $("calBusy").textContent = T("busiest day: ", "meiste an einem tag: ") + ddmmyyyy(new Date(busy.day + "T12:00:00")) + " · " + busy.n; $("calBusy").dataset.notr = ""; }
 
     /* only the site itself: the photos, posts and people are counted in about. */
-    const C = S.site || {}, rows = [
+    const C = S.site || {}, nav = performance.getEntriesByType("navigation")[0], ms = nav && nav.loadEventEnd > 0 ? Math.round(nav.loadEventEnd) : null, rows = [
+      [ms, T("milliseconds this page took to load, on your device", "millisekunden hat diese seite auf deinem gerät zum laden gebraucht")],
+      [C.start_kb, T("kilobytes for the start page, without photos", "kilobyte für die startseite, ohne fotos")],
       [C.pages, T("pages", "seiten")], [C.lines_of_code, T("lines of code", "zeilen code")], [C.kb_of_code, T("kilobytes of code", "kilobyte code")],
       [C.scripts, T("scripts", "skripte")], [C.languages, T("languages · en, de", "sprachen · en, de")], [C.chapters, T("colours to click through", "farben zum durchklicken")],
       [C.games, T("games in play.", "spiele in play.")], ["1", T("person who built it", "person, die sie gebaut hat")],
