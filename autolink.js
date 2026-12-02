@@ -90,7 +90,7 @@
   var css = document.createElement("style");
   css.textContent =
     ".al-src{display:none!important}" +
-    "a.chpill{display:inline-block;padding:.02em .5em .1em;margin:0 .04em;border-radius:999px;font-size:.92em;line-height:1.25;text-decoration:none;white-space:nowrap;vertical-align:baseline;transition:transform .2s ease}" +
+    "a.chpill{display:inline-block;font-weight:800;padding:.02em .5em .1em;margin:0 .04em;border-radius:999px;font-size:.92em;line-height:1.25;text-decoration:none;white-space:nowrap;vertical-align:baseline;transition:transform .2s ease}" +
     "a.chpill:hover{transform:translateY(-1px)}" +
     "a.brandln{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}" +
     "a.brandln:hover{text-decoration-color:currentColor}";

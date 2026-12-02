@@ -33,9 +33,9 @@ LAUNCH-PREVIEW-->
 /* the chapters as a filter: one tap shows only that chapter's outfits */
 .wrap > .wfilter { max-width: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 18px; padding: 2px 18px 4px; }
 .wfilter::-webkit-scrollbar { display: none; }
-.wfilter button { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 500 13px/1 Inter, sans-serif; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.wfilter button { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 800 13px/1 Inter, sans-serif; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .wfilter button i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
-.wfilter button small { font-size: 11px; opacity: .55; letter-spacing: .04em; }
+.wfilter button small { font-size: 11px; font-weight: 500; opacity: .55; letter-spacing: .04em; }
 .wfilter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 /* every outfit: a card tinted in its chapter's colour, a number, one big photo and two small ones */
 .wrap > #looks { max-width: none; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
@@ -221,7 +221,7 @@ loadPhotos().then(list => {
 </script>
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261130a"></script>
-<script src="autolink.js?v=20261130c"></script>
+<script src="autolink.js?v=20261202a"></script>
 <script src="lang.js?v=20261130a"></script>
 <script src="fittabs.js?v=20261128g"></script>
 <script src="tapfix.js?v=20261130a"></script>
