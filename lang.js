@@ -38,6 +38,7 @@
     "anything. no name needed.": "alles. ohne namen.", "nothing goes online right away:": "nichts geht sofort online:",
     "i read every question and answer the best ones here.": "ich lese jede frage und beantworte die besten hier.", "send.": "senden.",
     "only your question is saved, no name, no e-mail. details in the": "gespeichert wird nur deine frage, kein name, keine e-mail. mehr dazu im",
+    "ASK ME THINGS LIKE": "FRAG MICH ZUM BEISPIEL", "why colours?": "warum farben?", "what is red.?": "was ist red.?", "how did you start modeling?": "wie hast du mit dem modeln angefangen?",
     "ANSWERED": "BEANTWORTET", "no answers yet. be the first.": "noch keine antworten. sei die erste person.",
     /* leave a dot */
     "pick the chapter that feels like you.": "such dir das kapitel aus, das sich nach dir anfühlt.", "one dot a day. no name, no text.": "ein punkt am tag. kein name, kein text.",

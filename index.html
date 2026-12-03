@@ -1069,7 +1069,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 #lebenslauf .cvsub li > div { grid-column: 2; }
 .explain { margin: 0 0 18px; font-size: clamp(16px, 2.2vw, 19px); line-height: 1.45; max-width: 34ch; color: var(--fg); }
 .jmood i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.14); }
-/* red. — its own chapter page, like ember. or ber.: what it is made of, the word, the twelve months */
+/* red. — its own chapter page, like ember. or ber.: what it is made of, the motto, the four quarters */
 .chred { margin-top: 26px; display: grid; gap: clamp(40px, 7vw, 80px); }
 .chred .k { margin: 0 0 10px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); }
 .chred h3 { margin: 0 0 18px; font: 800 clamp(32px, 7vw, 56px)/.95 var(--sans); letter-spacing: -.05em; }
@@ -1093,8 +1093,8 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .chred .smile h3 { margin: 6px 0 14px; }
 .chred .smile p:not(.k) { margin: 0 0 6px; font-size: 17px; }
 .chred .smile p:last-child { font-weight: 700; }
-.chred .months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-.chred .months div { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; border: 1px dashed rgba(255,248,187,.45); display: grid; place-items: center; font: 500 clamp(13px, 2.6vw, 20px) var(--serif); }
+.chred .months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.chred .months div { position: relative; aspect-ratio: 1; border-radius: 10px; border: 1px dashed rgba(255,248,187,.45); display: grid; place-items: center; font: 500 clamp(20px, 4.5vw, 40px) var(--serif); }
 .chred .months div.on { border-style: solid; background: var(--fg); color: var(--bg); }
 .chred .note { font-size: 13px; opacity: .7; margin: 14px 0 0; }
 .hlring.soonring { cursor: default; }
@@ -1102,7 +1102,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 @media (min-width: 860px) {
   .chred .flame { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
   .chred .fig { max-width: none; }
-  .chred .months { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .chred .months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .chred .fl { animation: none; } }
 .nextbtn { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 28px 24px; border: 0; border-radius: 4px; background: var(--c); text-align: left; }
@@ -1678,8 +1678,8 @@ const CHAPTERS = [
   { id: "origin",    name: "origin",     bg: "#000000", fg: "#FFFFFF", dates: "26.08.24 – 02.03.25", line: "my 22nd birthday", place: "pinzgau",
     notes: ["instagram opened", "3 platzhirsch articles", "MN. 01.01.25", "the first pictures"] },
   { id: "white",     name: "white",      bg: "#FFFFFF", fg: "#1A1A1A", dates: "03.03. – 22.05.25", line: "my first photoshoot", place: "neukirchen" },
-  { id: "baby-blue", name: "baby blue",  bg: "#91B2EB", fg: "#1D2547", dates: "23.05. – 23.06.25", line: "the beginning", place: "fürstenfeld · graz" },
-  { id: "lavendel",  name: "lavendel",   bg: "#BAB6DE", fg: "#2A2342", dates: "07.07. – 07.09.25", line: "love", place: "italia" },
+  { id: "baby-blue", name: "baby blue",  bg: "#91B2EB", fg: "#1D2547", dates: "23.05. – 30.06.25", line: "the beginning", place: "fürstenfeld · graz" },
+  { id: "lavendel",  name: "lavendel",   bg: "#BAB6DE", fg: "#2A2342", dates: "01.07. – 07.09.25", line: "love", place: "italia" },
   { id: "navy-blue", name: "navy blue",  bg: "#343A4E", fg: "#E8EAF0", dates: "21.10. – 21.12.25", line: "the end?", place: "dublin" },
   { id: "grey",      name: "grey",       bg: "#A9A9A9", fg: "#262626", dates: "01.01. – 31.03.26", line: "searching for vanilla", place: "munich" },
   { id: "vanilla",   name: "vanilla",    bg: "#FFF8BB", fg: "#1C1C14", dates: "01.04. – 22.06.26", line: "a new colour", place: "france" },
@@ -1941,7 +1941,7 @@ function seven00() {
 }
 
 /* the timeline: every chapter as wide as it lasted, from 26.08.2024 on */
-const TL = [["origin","2024-08-26"],["white","2025-03-03"],["baby-blue","2025-05-23"],["lavendel","2025-07-07"],["navy-blue","2025-10-21"],["grey","2026-01-01"],["vanilla","2026-04-01"],["vanilla-2","2026-06-23"],["ber","2026-09-01"],["ember","2026-11-01"],["red","2027-01-01"]];
+const TL = [["origin","2024-08-26"],["white","2025-03-03"],["baby-blue","2025-05-23"],["lavendel","2025-07-01"],["navy-blue","2025-10-21"],["grey","2026-01-01"],["vanilla","2026-04-01"],["vanilla-2","2026-06-23"],["ber","2026-09-01"],["ember","2026-11-01"],["red","2027-01-01"]];
 { const nc = document.getElementById("nowCh"); if (nc && byId[nowId()]) nc.textContent = byId[nowId()].label; }   /* about: "now." always shows today's chapter */
 const TL_END = "2028-01-01", PAST_END = "2027-01-01";   /* the bar shows the colours up to 31.12.26; red. is not on it */
 function renderTimeline() {
@@ -2900,15 +2900,20 @@ function recapMonths() {
   const have = {}; sets.recaps.forEach(r => have[r.id] = r);
   const ys = sets.recaps.map(r => +r.id.slice(0, 4)).concat([2026, new Date().getFullYear()]);
   const out = [];
-  for (let y = Math.max(...ys); y >= 2026; y--) for (let m = 12; m >= 1; m--) {
+  for (let y = Math.max(...ys); y >= 2026; y--) {
+    if (y >= 2027) { for (let q = 4; q >= 1; q--) {   /* from red. on: one recap a quarter, Q1 to Q4 */
+      const id = y + "-q" + q; if (have[id]) { out.push(have[id]); continue; }
+      out.push({ id, chapter: chapterAt(y + "-" + String(q * 3 - 1).padStart(2, "0") + "-15"), number: "Q" + q + "/" + String(y).slice(2), quarter: q, placeholder: true, images: [] });
+    } continue; }
+    for (let m = 12; m >= 1; m--) {
     const id = y + "-" + String(m).padStart(2, "0");
     if (have[id]) { out.push(have[id]); continue; }
     const ch = chapterAt(id + "-15");
     out.push({ id, chapter: ch, look: RECAP_LOOK[id], number: String(m).padStart(2, "0") + "/" + String(y).slice(2), placeholder: true, images: [] });
-  }
+  } }
   /* number the months of each chapter 01, 02 …; every second one is the dark version (like 08 → 09) */
   const n = {};
-  out.slice().reverse().forEach(r => { n[r.chapter] = (n[r.chapter] || 0) + 1; if (r.placeholder) { r.big = String(n[r.chapter]).padStart(2, "0"); r.dark = r.look ? r.look[1] : n[r.chapter] % 2 === 0; } });
+  out.slice().reverse().forEach(r => { n[r.chapter] = (n[r.chapter] || 0) + 1; if (r.placeholder) { r.big = r.quarter ? "Q" + r.quarter : String(n[r.chapter]).padStart(2, "0"); r.dark = r.look ? r.look[1] : n[r.chapter] % 2 === 0; } });
   return out;
 }
 function recapTile(r, small) {
@@ -3008,13 +3013,13 @@ function renderChRed() {
   sm.append(el("p", "k", "the smile."), el("h3", null, "you haven't seen me smile in a long time."));
   /* the twelve months: filled in as they happen */
   const tl = el("section"), ms = el("div", "months"), now = new Date();
-  ms.setAttribute("aria-label", "twelve months of red.");
-  for (let m = 1; m <= 12; m++) {
-    const d = el("div", null, String(m).padStart(2, "0") + "/27");
-    if (now >= new Date(2027, m - 1, 1)) d.classList.add("on");
+  ms.setAttribute("aria-label", "four quarters of red.");
+  for (let q = 1; q <= 4; q++) {   /* red. gets a recap every quarter, not every month */
+    const d = el("div", null, "Q" + q);
+    if (now >= new Date(2027, q * 3 - 3, 1)) d.classList.add("on");
     ms.append(d);
   }
-  tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, el("p", "note", "trips, posts, stories and recaps fill in here month by month, like in every other chapter."));
+  tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, el("p", "note", "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter."));
   box.append(fl, w, sm, tl);
   return 1;
 }
@@ -3833,7 +3838,7 @@ const DE = {
   "the weekends, back in hospitality.": "die wochenenden, zurück in der gastronomie.", "every day, the base everything stands on.": "jeden tag, das fundament, auf dem alles steht.",
   "the motto.": "das motto.", "making it look easy.": "es leicht aussehen lassen.",
   "the smile.": "das lächeln.", "you haven't seen me smile in a long time.": "ihr habt mich lange nicht lächeln gesehen.",
-  "trips, posts, stories and recaps fill in here month by month, like in every other chapter.": "reisen, beiträge, storys und rückblicke kommen hier monat für monat dazu, wie in jedem kapitel.",
+  "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter.": "ein rückblick pro quartal.  reisen, beiträge und storys kommen dazu, wie in jedem anderen kapitel.",
   "01.01. – 31.12.27 · two years of MN.": "01.01. – 31.12.27 · zwei jahre MN.", "orange.": "orange.",
   "scroll →": "scrollen →", "close ✕": "schließen ✕", "next room": "nächster raum", "close.": "schließen.",
   /* page titles and their lines */

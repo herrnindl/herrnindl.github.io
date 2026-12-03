@@ -153,6 +153,7 @@ print(f"{len(out)} photos")
 
 # ---- recaps/ and posts/ -> sets.json -------------------------------------
 # recaps/2026-10/      one folder per month, images in the order they should show
+# recaps/2027-q1/      from red. (2027) on: one recap per quarter, q1 to q4
 # posts/2026-10-27/    one folder per Instagram post (add -2 etc. for two posts a day)
 # Optional info.txt in each folder, one "key: value" per line:
 #   title: ber.          (recaps: shown on the cover)
@@ -169,9 +170,9 @@ import datetime
 import re
 
 STARTS = [("origin", "2024-08-26"), ("white", "2025-03-03"), ("baby-blue", "2025-05-23"),
-          ("lavendel", "2025-07-07"), ("navy-blue", "2025-10-21"), ("grey", "2026-01-01"),
+          ("lavendel", "2025-07-01"), ("navy-blue", "2025-10-21"), ("grey", "2026-01-01"),
           ("vanilla", "2026-04-01"), ("vanilla-2", "2026-06-23"), ("ber", "2026-09-01"),
-          ("ember", "2026-11-01")]
+          ("ember", "2026-11-01"), ("red", "2027-01-01")]
 
 
 def chapter_for(day):
@@ -224,12 +225,14 @@ def read_set(base, name, day):
 sets = {"recaps": [], "posts": []}
 if os.path.isdir("recaps"):
     for name in sorted(os.listdir("recaps"), reverse=True):
-        m = re.match(r"^(\d{4})-(\d{2})", name)
+        m = re.match(r"^(\d{4})-(?:(\d{2})|[qQ]([1-4]))", name)
         if not m or not os.path.isdir(os.path.join("recaps", name)):
             continue
-        s = read_set("recaps", name, datetime.date(int(m[1]), int(m[2]), 15))
+        month = int(m[2]) if m[2] else int(m[3]) * 3 - 1   # a quarter counts from its middle month
+        s = read_set("recaps", name, datetime.date(int(m[1]), month, 15))
         if s:
-            s["number"] = f"{m[2]}/{m[1][2:]}"
+            s["number"] = f"{m[2]}/{m[1][2:]}" if m[2] else f"Q{m[3]}/{m[1][2:]}"
+            s["id"] = name.lower() if m[3] else s["id"]
             sets["recaps"].append(s)
 if os.path.isdir("posts"):
     for name in sorted(os.listdir("posts"), reverse=True):

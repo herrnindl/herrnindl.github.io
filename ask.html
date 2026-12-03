@@ -31,6 +31,9 @@ LAUNCH-PREVIEW-->
 .qa .a { margin: 0; }
 .qa .when { margin-top: 8px; }
 form { margin: 0 0 36px; }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.ideas button { background: none; color: var(--fg); border: 1px solid var(--fg); border-radius: 999px; padding: 8px 14px; font: 800 14px/1.1 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; cursor: pointer; }
+.ideas button:hover { background: var(--fg); color: var(--bg); }
 .count { text-align: right; }
 </style>
 <link rel="stylesheet" href="menu.css?v=20261128c">
@@ -43,6 +46,8 @@ form { margin: 0 0 36px; }
   <h1>ask me.</h1>
   <p class="sub">anything. no name needed.</p>
   <p class="subnote">nothing goes online right away:<br>i read every question and answer the best ones here.</p>
+  <div class="small" style="margin-bottom:8px">ASK ME THINGS LIKE</div>
+  <div class="ideas" id="ideas"><button type="button">why colours?</button><button type="button">what is red.?</button><button type="button">how did you start modeling?</button></div>
   <form id="f">
     <textarea id="q" maxlength="300" placeholder="your question …" aria-label="your question"></textarea>
     <div class="small count" id="n">0 / 300</div>
@@ -64,6 +69,8 @@ const ANSWERS = [
 if (!ANSWERS.length) $("list").append(el("p", "sub", "no answers yet. be the first."));
 ANSWERS.forEach(x => { const d = el("div", "qa"); d.append(el("p", "q", x.q), el("p", "a", x.a)); if (x.date) d.append(el("div", "small when", x.date)); $("list").append(d); });
 $("q").addEventListener("input", () => $("n").textContent = $("q").value.length + " / 300");
+/* the examples: a tap puts the question in the box, ready to send or to change */
+$("ideas").querySelectorAll("button").forEach(b => b.onclick = () => { if ($("q").disabled) return; $("q").value = b.textContent; $("q").dispatchEvent(new Event("input")); $("q").focus(); });
 if (!API) { $("q").disabled = $("send").disabled = true; $("q").placeholder = "opens soon."; $("info").hidden = true; }
 $("f").onsubmit = async e => {
   e.preventDefault();
