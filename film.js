@@ -71,7 +71,8 @@ window.MN_BEST = {"origin": ["origin-06.jpg", "origin-02.jpg", "origin-08.jpg"],
    fade  – one colour melts into the next            blind – the next colour comes down like a blind
    dim   – the lights go down and come back up        morph – the word stays and becomes the next word
    Everything moves with transform and opacity only, and the next photo is loaded before its turn, so nothing stutters or pops. */
-const FILM_TRANS = { "baby-blue>lavendel": "fade", "lavendel>navy-blue": "blind", "navy-blue>grey": "dim" };
+/* mirror – ember. → red.: "em" burns away, "ber" turns around (ber mirrored is red), goes red, and red. takes over */
+const FILM_TRANS = { "baby-blue>lavendel": "fade", "lavendel>navy-blue": "blind", "navy-blue>grey": "dim", "ember>red": "mirror" };
 function playFilm() {
   if (filmOn) return;
   const f = el("div", "film"); f.setAttribute("role", "dialog"); f.setAttribute("aria-label", "my life in colours. — tap to stop");
@@ -170,6 +171,46 @@ function playFilm() {
       const w = layer("fwash", c.bg, 0);
       await fin(w.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, easing: "ease-in-out", fill: "forwards" }));
       if (dead) return k; swap(w); f.insertBefore(k.box, hint); enter(k, 0);
+    } else if (kind === "mirror") {
+      /* 1. "em" burns away and leaves a few embers behind */
+      const RED = c.bg, L = old.toks.filter(t => t !== old.dot), at = L.length - 3;   /* the last three letters: b e r */
+      const gone = L.slice(0, at), ber = L.slice(at), rest = ber.concat(old.dot);
+      leave(old.meta, 520);
+      gone.forEach((x, n) => {
+        const r = x.getBoundingClientRect();
+        for (let s = 0; s < 9; s++) {
+          const sp = el("i", "fspark"), size = 2 + Math.random() * 4;
+          sp.style.cssText = `left:${r.left + Math.random() * r.width}px;top:${r.top + r.height * (.3 + Math.random() * .6)}px;width:${size}px;height:${size}px;background:${Math.random() < .5 ? "#FFF8BB" : "#F6C46A"}`;
+          f.insertBefore(sp, hint);
+          sp.animate([{ transform: "translate(0,0)", opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${(Math.random() - .5) * 90}px, ${-(60 + Math.random() * H * .3)}px)`, opacity: 0 }], { duration: 1300 + Math.random() * 1000, delay: 120 + n * 90 + Math.random() * 300, easing: "cubic-bezier(.2,.5,.3,1)", fill: "both" }).onfinish = () => sp.remove();
+        }
+        x.animate([{ color: old.c.fg }, { color: "#FFE9B0", opacity: 1, transform: "none", offset: .35 }, { color: "#FFE9B0", opacity: 0, transform: "translateY(-.35em) scale(.7)" }], { duration: 650, delay: 150 + n * 110, easing: "ease-in", fill: "forwards" });
+      });
+      await wait(150 + gone.length * 110 + 700); if (dead) return k;
+      /* 2. "ber." closes the gap and stands in the middle */
+      const before = rest.map(x => x.getBoundingClientRect().left);
+      gone.forEach(x => { x.getAnimations().forEach(a => a.cancel()); x.style.display = "none"; });
+      rest.forEach((x, n) => x.animate([{ transform: `translateX(${before[n] - x.getBoundingClientRect().left}px)` }, { transform: "none" }], { duration: 650, easing: MOVE }));
+      await wait(800); if (dead) return k;
+      /* 3. "ber" turns around: mirrored, it reads red, and it goes red */
+      const turn = el("span"); turn.style.cssText = "display:inline-block;white-space:pre;transform-origin:50% 50%";
+      ber[0].before(turn); turn.append(...ber);
+      old.b.animate([{ color: old.c.fg }, { color: RED }], { duration: 1000, delay: 200, easing: "ease-in-out", fill: "forwards" });
+      await fin(turn.animate([{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(180deg)" }], { duration: 1200, easing: MOVE, fill: "forwards" }));
+      if (dead) return k;
+      await wait(650); if (dead) return k;
+      /* 4. the real red. takes its place, red floods out from the word, the letters turn vanilla */
+      const a0 = turn.getBoundingClientRect(), ay = old.b.getBoundingClientRect().top;
+      f.insertBefore(k.box, hint);
+      const b0 = k.toks[0].getBoundingClientRect(), by = k.b.getBoundingClientRect().top;
+      old.b.style.visibility = "hidden";
+      k.b.animate([{ transform: `translate(${a0.left - b0.left}px, ${ay - by}px)` }, { transform: "none" }], { duration: 1100, delay: 250, easing: MOVE, fill: "backwards" });
+      k.b.animate([{ color: RED }, { color: RED, offset: .2 }, { color: c.fg }], { duration: 1400, easing: "ease-in-out", fill: "backwards" });
+      k.meta.forEach((x, n) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, {}], { duration: 800, delay: 1100 + n * 110, easing: IN, fill: "backwards" }));
+      const ox = a0.left + a0.width / 2, oy = a0.top + a0.height / 2, big = 2 * Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 40;
+      const w = layer("fbomb", RED, 0); w.style.cssText += `;left:${ox}px;top:${oy}px;width:${big}px;height:${big}px`;
+      await fin(w.animate([{ transform: "translate(-50%,-50%) scale(0)" }, { transform: "translate(-50%,-50%) scale(1)" }], { duration: 1300, delay: 200, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }));
+      if (dead) return k; swap(w); await wait(500);
     } else if (kind === "morph") {
       /* the word stays where it is, the colour changes around it, and the new letters join it */
       const at = k.str.indexOf(old.str); f.insertBefore(k.box, hint);
