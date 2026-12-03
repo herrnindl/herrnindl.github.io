@@ -56,9 +56,9 @@ const de = new URLSearchParams(location.search).get("lang") === "de";
 const b = new Date(2002, 7, 26), n = new Date();
 let age = n.getFullYear() - b.getFullYear(); if (n.getMonth() < 7 || (n.getMonth() === 7 && n.getDate() < 26)) age--;
 const S = de
-  ? [["größe", "185 cm"], ["gewicht", "75 kg"], ["brust", "46"], ["taille", "88"], ["hüfte", "90"], ["konfektion", "M (50)"],
+  ? [["größe", "185 cm"], ["gewicht", "75 kg"], ["brust", "94"], ["taille", "88"], ["hüfte", "90"], ["konfektion", "M (50)"],
      ["alter", age], ["haare", "dunkelblond"], ["augen", "grün · blau · grau · gelb", 2], ["haut", "hell"], ["schuhe", "43,5 (43/44)"]]
-  : [["height", "185 cm"], ["weight", "75 kg"], ["chest", "46"], ["waist", "88"], ["hips", "90"], ["size", "M (50)"],
+  : [["height", "185 cm"], ["weight", "75 kg"], ["chest", "94"], ["waist", "88"], ["hips", "90"], ["size", "M (50)"],
      ["age", age], ["hair", "dark blonde"], ["eyes", "green · blue · grey · yellow", 2], ["skin", "fair"], ["shoes", "43.5 (43/44)"]];
 S.forEach(([k, v, w]) => { const d = document.createElement("div"); if (w) d.className = "w2"; d.innerHTML = "<small></small><b></b>"; d.firstChild.textContent = k; d.lastChild.textContent = v; document.getElementById("stats").append(d); });
 document.getElementById("foot").textContent = de ? "HERRNINDL.COM · @HERRNINDL · PINZGAU, ÖSTERREICH" : "HERRNINDL.COM · @HERRNINDL · PINZGAU, AUSTRIA";
