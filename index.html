@@ -946,7 +946,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .burn .bt { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; pointer-events: none; color: #FFF8BB; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
 .burn .bt b { display: block; font: 800 clamp(28px, 7vw, 72px)/1 Inter, sans-serif; letter-spacing: -.05em; will-change: opacity, transform; background: #1C1C14; padding: .22em .42em .3em; border-radius: 6px; backface-visibility: hidden; }
 .burn .bt b.rd { background: none; padding: 0; font-size: clamp(72px, 18vw, 190px); text-shadow: none; }   /* red.: one size from the start, only opacity and scale move (smooth on phones) */
-.burn .bt small { display: block; margin-top: 14px; font: 400 clamp(22px, 5vw, 40px)/1 "Bodoni Moda", Didot, Georgia, serif; letter-spacing: .01em; opacity: .95; will-change: opacity, transform; }
+.burn .bt small { display: block; margin-top: 14px; font-family: var(--sans); font-weight: 400; font-size: clamp(14px, 2.4vw, 18px); line-height: 1.45; letter-spacing: .16em; opacity: .8; text-shadow: none; will-change: opacity, transform; }   /* the fire. looks like the line of every other chapter (.intro span) */
 .burn .bskip { position: fixed; right: 18px; top: calc(18px + env(safe-area-inset-top, 0px));   /* at the top: the names of the colours sit at the bottom */ font: 500 11px/1 Inter, sans-serif; letter-spacing: .2em; color: #FFF8BB; opacity: .7; text-transform: uppercase; }
 
 /* hall of fame: every chapter as a tile in its colour */

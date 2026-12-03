@@ -11,6 +11,7 @@
 03.12.2026 | changed | recaps ↓ shows every month of the chapter. | recaps ↓ zeigt jeden monat des kapitels.
 03.12.2026 | changed | red.: the door says the fire., sprezzatura. is red.'s motto. | red.: die tür sagt das feuer., sprezzatura. ist das motto von red.
 03.12.2026 | changed | the film: ember. loses its em, ber turns around and becomes red. | der film: ember. verliert sein em, ber dreht sich um und wird zu red.
+03.12.2026 | fixed | the fire. under red. in the same font as the other chapters. | das feuer. unter red. in derselben schrift wie die anderen kapitel.
 03.12.2026 | changed | sedcard: chest 94. | sedcard: brust 94.
 03.12.2026 | changed | lebenslauf: sundaze, rechtegg and sonnalm hang under the post, like the timeline in the chapters. | lebenslauf: sundaze, rechtegg und sonnalm hängen unter der post, wie die timeline in den kapiteln.
 03.12.2026 | changed | lavendel. starts on 01.07.25, baby blue. ends on 30.06.25. | lavendel. beginnt am 01.07.25, baby blue. endet am 30.06.25.
