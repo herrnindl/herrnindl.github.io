@@ -6,3 +6,6 @@
 02.12.2026 | added | a new outfit in wardrobe.: the blue flannel. | ein neues outfit in wardrobe.: das blaue flanellhemd.
 02.12.2026 | changed | wardrobe. counts from the first outfit on. | wardrobe. zählt jetzt ab dem ersten outfit.
 02.12.2026 | added | stats.: how fast the site loads and how small it is. | stats.: wie schnell die seite lädt und wie klein sie ist.
+03.12.2026 | added | 18 new stories in ember. | 18 neue stories in ember.
+03.12.2026 | changed | red.: the colours fall in with their names, then the fire. | red.: die farben fallen mit ihren namen herein, dann das feuer.
+03.12.2026 | changed | recaps ↓ shows every month of the chapter. | recaps ↓ zeigt jeden monat des kapitels.
