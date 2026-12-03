@@ -941,13 +941,13 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .hof > .dooryr { display: block; margin: 0 0 18px; padding: 0; }   /* "2027" under red. */
 @media (prefers-reduced-motion: reduce) { .reddoor::before { animation: none; } }
 /* the burn reaches well past the screen at the top and bottom: on iphones the page shows through behind the status bar and the browser bar otherwise */
-.burn { position: fixed; left: 0; right: 0; top: -30vh; bottom: -30vh; z-index: 90; background: #1C1C14; cursor: pointer; touch-action: none; overscroll-behavior: none; }
+.burn { position: fixed; left: 0; width: 100vw; top: -30vh; bottom: -30vh; z-index: 90; background: #1C1C14; cursor: pointer; touch-action: none; overscroll-behavior: none; }
 .burn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .burn .bt { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; pointer-events: none; color: #FFF8BB; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
 .burn .bt b { display: block; font: 800 clamp(28px, 7vw, 72px)/1 Inter, sans-serif; letter-spacing: -.05em; will-change: opacity, transform; background: #1C1C14; padding: .22em .42em .3em; border-radius: 6px; backface-visibility: hidden; }
 .burn .bt b.rd { background: none; padding: 0; font-size: clamp(72px, 18vw, 190px); text-shadow: none; }   /* red.: one size from the start, only opacity and scale move (smooth on phones) */
 .burn .bt small { display: block; margin-top: 14px; font: 400 clamp(22px, 5vw, 40px)/1 "Bodoni Moda", Didot, Georgia, serif; letter-spacing: .01em; opacity: .95; will-change: opacity, transform; }
-.burn .bskip { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font: 500 11px/1 Inter, sans-serif; letter-spacing: .2em; color: #FFF8BB; opacity: .7; text-transform: uppercase; }
+.burn .bskip { position: fixed; right: 18px; top: calc(18px + env(safe-area-inset-top, 0px));   /* at the top: the names of the colours sit at the bottom */ font: 500 11px/1 Inter, sans-serif; letter-spacing: .2em; color: #FFF8BB; opacity: .7; text-transform: uppercase; }
 
 /* hall of fame: every chapter as a tile in its colour */
 .hof { display: grid; gap: 18px; margin-top: 18px; }   /* one row per year, newest on top */
@@ -1208,10 +1208,9 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 .endrecaps .hofhead small { opacity: .6; letter-spacing: .04em; text-transform: none; }
 .rcpill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 9px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
 .rcpill i { display: flex; }
-.rcpill img { width: 18px; height: 24px; object-fit: cover; border-radius: 2px; margin-right: -6px; box-shadow: 0 0 0 1.5px var(--bg); }
-.rcpill img:last-child { margin-right: 2px; }
-.rcpill b { display: block; width: 18px; height: 24px; border-radius: 2px; margin-right: -6px; box-shadow: 0 0 0 1.5px var(--bg); }
-.rcpill b:last-child { margin-right: 2px; }
+.rcpill i { gap: 3px; margin-right: 2px; }   /* side by side, like small recap covers: every number stays readable */
+.rcpill img { width: 19px; height: 24px; object-fit: cover; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+.rcpill b { display: grid; place-content: center; width: 19px; height: 24px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); font: 800 9px/1 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.04em; }
 /* a trip page */
 .sheet .imgs.trip { grid-template-columns: 1fr 1fr; gap: 6px; }
 .sheet .imgs.trip > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
@@ -1866,8 +1865,8 @@ function renderCard() {
   if (c.id in SONGS && !SONGS[c.id]) { const s = el("span", "song soon", "song"); s.append(el("small", null, "soon")); meta.append(s); }   /* chosen later: shows "song · soon" */
   if ([].concat(SONGS[c.id] || []).some(x => x.id) && !soundOn) meta.append(el("span", "spotnote", "tap to play via spotify · spotify sets cookies"));
   const acts = el("div", "mact"); meta.append(acts);   /* recaps and walk through. always on their own line, under the song */
-  { const all = recapMonths().filter(r => r.chapter === c.id), real = all.filter(r => !r.placeholder), rc = real.length ? real : all;   /* how many recaps, at first sight; they sit at the end of the page. none out yet (ember.): the months to come, as colour */
-    if (rc.length) { const b = el("button", "rcpill"), i = el("i"); b.type = "button"; rc.slice(0, 3).forEach(r => { if (r.placeholder) { const k = r.look ? byId[r.look[0]] : c, sw = el("b"); sw.style.background = r.dark ? k.fg : k.bg; i.append(sw); return; } const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); }); b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓"); b.onclick = () => { const t = $("chRecaps"); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); }; acts.append(b); } }
+  { const rc = recapMonths().filter(r => r.chapter === c.id);   /* every month of the chapter, like the recaps at the end of the page: the ones out with their cover, the ones to come as their small number cover (ber.: 10 · 09, ember.: 12 · 11) */
+    if (rc.length) { const b = el("button", "rcpill"), i = el("i"); b.type = "button"; rc.slice(0, 3).forEach(r => { if (r.placeholder) { const k = r.look ? byId[r.look[0]] : c, sw = el("b", null, r.number.slice(0, 2)); sw.style.background = r.dark ? k.fg : k.bg; sw.style.color = r.dark ? "#FFF8BB" : k.fg; i.append(sw); return; } const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); }); b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓"); b.onclick = () => { const t = $("chRecaps"); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); }; acts.append(b); } }
   { const H = (sets.highlights || {})[c.id] || [];   /* the chapter's instagram highlight: every story, in the story player */
     const old = $("hlRing"); if (old) old.remove();
     if (H.length) {
@@ -3930,7 +3929,7 @@ function trNode(n) {
 
 /* ---------- red. ----------
    red. is not one more chapter. The ten colours before it are the past ("the colours."); red. is the fire,
-   with orange and vanilla, and its word is sprezzatura. Every way in (the door, the timeline, a red. link, #red)
+   with orange and vanilla. Every way in (the door, the timeline, a red. link, #red)
    goes through burnToRed(): the colours as ten stripes, fire rises in vanilla, orange and red and burns them, then red. The first time in a
    visit it takes about three seconds, after that about one. A tap or Esc skips it. */
 function redDoor(top) {
@@ -3976,21 +3975,22 @@ function fireSound(T, seen) {
     return { end() { const now = actx.currentTime; out.gain.cancelScheduledValues(now); out.gain.setValueAtTime(out.gain.value, now); out.gain.exponentialRampToValueAtTime(.0001, now + .9); setTimeout(() => out.disconnect(), 1000); } };
   } catch (e) { return none; }
 }
+const FIREWORD = () => LANG === "de" ? "das feuer." : "the fire.";   /* the word under red. when the colours have burned */
 function burnToRed() {
   const go = () => { if (!$("lb").hidden) $("lb").hidden = true; if (!$("sheet").hidden) closeSet(); select("red"); window.scrollTo({ top: 0 }); };
   let seen = false; try { seen = sessionStorage.getItem("mn-burned") === "1"; sessionStorage.setItem("mn-burned", "1"); } catch (e) {}
   const o = el("div", "burn"); o.setAttribute("role", "presentation");
   const cv = document.createElement("canvas"), g = cv.getContext("2d"), tx = el("div", "bt");
-  const line = el("b", null, LANG === "de" ? "die farben." : "the colours.");
+  const title = LANG === "de" ? "die farben." : "the colours.", line = el("b");
   tx.append(line); o.append(cv, tx);
   if (!seen) { const sk = el("span", "bskip", LANG === "de" ? "tippen zum überspringen" : "tap to skip"); o.append(sk); }
-  document.body.append(o); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; document.documentElement.style.backgroundColor = "#B3202A";   /* the scrollbar strip burns too */
+  document.body.append(o); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; document.documentElement.style.backgroundColor = calm() ? "#B3202A" : "#1C1C14";   /* the scrollbar strip: dark with the colours, red with red. */
   /* W × H is the screen you see; the canvas reaches E px above it and further below (behind the phone's bars), so the drawing is shifted by E */
   const ob = o.getBoundingClientRect(), W = innerWidth, H = innerHeight, E = Math.max(0, Math.round(-ob.top)), CH = Math.max(H, Math.round(ob.height)), BOT = CH - E;   /* the fire is soft anyway: 1x keeps it smooth on phones */
   cv.width = W; cv.height = CH; g.translate(0, E);
   const past = CHAPTERS.filter(c => c.id !== "red");   /* oldest left, newest right */
   /* s: the ten colours are laid down one by one · a: the fire starts · b: it has eaten everything · c: red. stands, then it fades */
-  const T = calm() ? { s: 0, a: 0, b: 0, c: 1 } : seen ? { s: 300, a: 500, b: 1700, c: 2500 } : { s: 1500, a: 2300, b: 5400, c: 7600 };
+  const T = calm() ? { s: 0, a: 0, b: 0, c: 1 } : seen ? { s: 300, a: 500, b: 1700, c: 2500 } : { s: 2100, a: 2900, b: 5700, c: 7700 };
   const t0 = performance.now(); let done = false, raf = 0, lit = false; const snd = fireSound(T, seen);
   const sparks = Array.from({ length: 160 }, () => ({ x: Math.random() * W, y: H + Math.random() * H * .5, v: .25 + Math.random() * .9, r: .8 + Math.random() * 2.8, c: Math.random() < .5 ? "#FFF8BB" : "#D04A25" }));
   const noise = (x, t) => Math.sin(x * .021 + t * .006) * 22 + Math.sin(x * .053 - t * .011) * 12 + Math.sin(x * .11 + t * .017) * 6;
@@ -3999,30 +3999,46 @@ function burnToRed() {
     if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener("keydown", key); cv.style.transform = ""; snd.end();
     go();
     if (line.textContent !== "red.") { line.textContent = "red."; line.classList.add("rd"); }
-    if (!tx.querySelector("small")) tx.append(el("small", null, "sprezzatura."));
-    line.style.opacity = 1; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH);
+    if (!tx.querySelector("small")) tx.append(el("small", null, FIREWORD()));
+    line.style.opacity = 1; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); document.documentElement.style.backgroundColor = "#B3202A";
     o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm() ? 450 : 700, delay: calm() ? 200 : 300, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; };
   };
   const key = e => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } };
   addEventListener("keydown", key); o.onclick = finish;
   const sm3 = k => k * k * (3 - 2 * k), cl = v => Math.max(0, Math.min(1, v));
   line.style.opacity = 0;
+  const lblSize = Math.round(Math.max(10, Math.min(15, W / past.length * .3)));
   const frame = now => {
     const t = now - t0, sw = W / past.length;
     g.fillStyle = "#1C1C14"; g.fillRect(0, -E, W, CH);
-    /* the past: ten stripes, dropping in one after the other, oldest first */
-    past.forEach((c, i) => { const q = sm3(cl((t - i * T.s / (past.length + 2)) / Math.max(1, T.s / 3.5))); if (q <= 0) return; g.fillStyle = c.bg; g.fillRect(Math.floor(i * sw), -E, Math.ceil(sw) + 1, CH * q); });
-    if (t < T.b) line.style.opacity = String(cl((t - T.s * .45) / Math.max(1, T.s * .4)) * (1 - cl((t - T.a - (T.b - T.a) * .35) / 300)));
+    /* "the colours." stands alone on the dark first, then the ten colours fall over it, oldest first, each with its name */
+    if (T.s > 400) { g.save(); g.globalAlpha = cl(t / (T.s * .18)); g.fillStyle = "#FFF8BB"; g.font = `800 ${Math.round(Math.max(30, Math.min(76, W * .075)))}px Inter, sans-serif`;
+      g.textAlign = "center"; g.textBaseline = "middle"; try { g.letterSpacing = "-0.04em"; } catch (e) {} g.fillText(title, W / 2, H / 2); g.restore(); }
+    const st0 = T.s > 400 ? T.s * .3 : 0, span = T.s - st0, each = Math.max(1, span * .42), gap = (span - each) / Math.max(1, past.length - 1);
+    const fade = 1 - cl((t - T.a) / 500);   /* the names go when the fire comes */
+    past.forEach((c, i) => {
+      const k = cl((t - st0 - i * gap) / each); if (k <= 0) return;
+      const q = 1 - Math.pow(1 - k, 3), x = Math.round(i * sw), w = Math.round((i + 1) * sw) - x;   /* falls fast, lands soft */
+      g.fillStyle = c.bg; g.fillRect(x, -E, w, (H + E) * q);
+      if (i && past[i - 1].bg !== c.bg) { g.fillStyle = "rgba(28,28,20,.10)"; g.fillRect(x, -E, 1, (H + E) * q); }   /* a hairline between two colours */
+      if (T.s > 400 && fade > 0) { const la = cl((t - st0 - i * gap - each * .7) / 350) * fade; if (la > 0) {
+        g.save(); g.globalAlpha = la; g.translate(x + w / 2, H - 48 - (1 - la) * 10); g.rotate(-Math.PI / 2); g.fillStyle = c.fg;
+        g.font = `800 ${lblSize}px Inter, sans-serif`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(c.label, 0, 0); g.restore(); } }
+    });
+    if (H + E < CH) { past.forEach((c, i) => { const x = Math.round(i * sw); g.fillStyle = c.bg; if (t > st0 + i * gap + each) g.fillRect(x, H, Math.round((i + 1) * sw) - x + 1, CH - E - H); }); }   /* behind the phone's bars */
     const k = cl((t - T.a) / Math.max(1, T.b - T.a)), ease = k * k * (3 - 2 * k);
-    /* before the fire: the bottom starts to glow */
-    if (t > T.s * .7) { const gl = cl((t - T.s * .7) / Math.max(1, T.a - T.s * .7)); const gr = g.createLinearGradient(0, H, 0, H * .55); gr.addColorStop(0, `rgba(208,74,37,${.55 * gl})`); gr.addColorStop(1, "rgba(208,74,37,0)"); g.fillStyle = gr; g.fillRect(0, -E, W, CH); }
+    /* before the fire: the bottom starts to glow, light, not muddy */
+    if (t > T.a - 450) { const gl = cl((t - T.a + 450) / 750); const gr = g.createLinearGradient(0, H, 0, H * .78);   /* the colours stay pure while they are shown */
+      gr.addColorStop(0, `rgba(233,110,50,${.8 * gl})`); gr.addColorStop(1, "rgba(233,110,50,0)"); g.save(); g.globalCompositeOperation = "screen"; g.fillStyle = gr; g.fillRect(0, H * .76, W, CH); g.restore(); }
     if (k > 0) {
       if (!lit) { lit = true; }
       const base = H + 80 - ease * (H + 140), amp = 1 + ease * 1.6;   /* the flames reach the top right as the fire ends */
-      /* the colours above the fire char and darken */
-      const ch = g.createLinearGradient(0, base - 40, 0, base - 420); ch.addColorStop(0, `rgba(28,10,8,${.75 * Math.min(1, ease * 2.5)})`); ch.addColorStop(1, "rgba(28,10,8,0)");
+      /* the heat just above the flames: the colours glow orange, then scorch to deep red */
+      const ht = g.createLinearGradient(0, base - 30, 0, base - 300); ht.addColorStop(0, `rgba(233,110,50,${.8 * Math.min(1, ease * 3)})`); ht.addColorStop(1, "rgba(233,110,50,0)");
+      g.save(); g.globalCompositeOperation = "screen"; g.fillStyle = ht; g.fillRect(0, -E, W, CH); g.restore();
+      const ch = g.createLinearGradient(0, base - 10, 0, base - 200); ch.addColorStop(0, `rgba(120,18,24,${.55 * Math.min(1, ease * 2.5)})`); ch.addColorStop(1, "rgba(120,18,24,0)");
       g.fillStyle = ch; g.fillRect(0, -E, W, CH);
-      g.fillStyle = "rgba(28,28,20,.35)"; g.beginPath(); g.moveTo(0, BOT);   /* smoke just above the flames */
+      g.fillStyle = "rgba(208,74,37,.42)"; g.beginPath(); g.moveTo(0, BOT);   /* a hot orange haze just above the flames */
       for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, base - 70 - tongue(x, t) * amp * .6 + noise(x, t) * 1.4); g.lineTo(W, BOT); g.closePath(); g.fill();
       [["#FFF8BB", 0], ["#D04A25", 22], ["#B3202A", 54]].forEach(([col, off]) => {   /* vanilla tip, orange (sundaze), red */
         g.fillStyle = col; g.beginPath(); g.moveTo(0, BOT);
@@ -4033,14 +4049,14 @@ function burnToRed() {
       /* the ground shakes while it burns */
       const sh = calm() ? 0 : Math.sin(Math.PI * k) * 3, ph = t * .045; cv.style.transform = sh ? `translate(${(Math.sin(ph) * sh).toFixed(2)}px, ${(Math.cos(ph * 1.3) * sh).toFixed(2)}px)` : "";   /* a slow sway, no jitter */
     }
-    /* everything is red: a flash, then red. lands big and settles; sprezzatura. follows */
+    /* everything is red: a flash, then red. lands big and settles; the fire. follows */
     if (t >= T.b && line.textContent !== "red.") {
-      cv.style.transform = ""; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH);
+      cv.style.transform = ""; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); document.documentElement.style.backgroundColor = "#B3202A";
       o.animate([{ backgroundColor: "#FFF8BB" }, { backgroundColor: "#B3202A" }], { duration: seen ? 250 : 600, easing: "ease-out" });
       cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: seen ? 250 : 600, easing: "ease-out" });
       line.textContent = "red."; line.classList.add("rd"); line.style.opacity = 1;
       if (!calm()) line.animate([{ transform: "scale(1.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: seen ? 400 : 1000, easing: "cubic-bezier(.16,1,.3,1)" });   /* only scale and opacity: no blur, no letter spacing, so phones draw it smoothly */
-      const sm = el("small", null, "sprezzatura."); if (!tx.querySelector("small")) { tx.append(sm); if (!calm()) sm.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 0, offset: .45 }, { opacity: 1, transform: "none" }], { duration: seen ? 500 : 1600, easing: "ease-out", fill: "backwards" }); }
+      const sm = el("small", null, FIREWORD()); if (!tx.querySelector("small")) { tx.append(sm); if (!calm()) sm.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 0, offset: .45 }, { opacity: 1, transform: "none" }], { duration: seen ? 500 : 1600, easing: "ease-out", fill: "backwards" }); }
     }
     if (t >= T.b) { g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); }
     if (t >= T.c) { finish(); return; }

@@ -97,7 +97,7 @@ LAUNCH-PREVIEW-->
       live > 0 ? [num(live), T(live === 1 ? "day online" : "days online", live === 1 ? "tag online" : "tage online")]
                : [num(Math.ceil((LAUNCH - now) / day)), T("days to launch", "tage bis zum start")],
       [lastTxt, T("last update", "letztes update")],
-      [num(S.updates_since_launch), T("updates since launch", "updates seit dem start")],
+      [num((S.site || {}).lines_of_code || 0), T("lines of code", "zeilen code")],
     ];
     big.forEach(([n, l]) => { const d = el("div"), b = el("b", null, n); if (String(n).length > 7) b.className = "long"; d.append(b, el("span", null, l)); d.dataset.notr = ""; $("big").append(d); });
 
@@ -123,9 +123,7 @@ LAUNCH-PREVIEW-->
     const C = S.site || {}, nav = performance.getEntriesByType("navigation")[0], ms = nav && nav.loadEventEnd > 0 ? Math.round(nav.loadEventEnd) : null, rows = [
       [ms, T("milliseconds this page took to load, on your device", "millisekunden hat diese seite auf deinem gerät zum laden gebraucht")],
       [C.start_kb, T("kilobytes for the start page, without photos", "kilobyte für die startseite, ohne fotos")],
-      [C.pages, T("pages", "seiten")], [C.lines_of_code, T("lines of code", "zeilen code")], [C.kb_of_code, T("kilobytes of code", "kilobyte code")],
-      [C.scripts, T("scripts", "skripte")], [C.languages, T("languages · en, de", "sprachen · en, de")], [C.chapters, T("colours to click through", "farben zum durchklicken")],
-      [C.games, T("games in play.", "spiele in play.")], ["1", T("person who built it", "person, die sie gebaut hat")],
+      ["1", T("person who built it", "person, die sie gebaut hat")],   /* only what is worth a look: how fast, how light, who */
     ].filter(r => r[0] != null);
     rows.forEach(([n, l]) => { const li = el("li"), b = el("b", null, "0"); li.dataset.notr = ""; li.dataset.n = n; li.append(el("span", null, l), b); $("counts").append(li); });
     /* a little life: the numbers count up and the week bars grow when they come into view */
