@@ -2991,7 +2991,7 @@ function renderChRed() {
   });
   txt.append(el("p", "k", "three colours, one fire"), h, ol); fl.append(fig, txt);
   /* the word */
-  const w = el("section", "word"); w.append(el("p", "k", "the word for red."), el("b", null, "sprezzatura."), el("span", null, "making it look easy."));
+  const w = el("section", "word"); w.append(el("p", "k", "the motto."), el("b", null, "sprezzatura."), el("span", null, "making it look easy."));
   /* the smile: why there wasn't one for so long */
   const sm = el("section", "smile");
   sm.append(el("p", "k", "the smile."), el("h3", null, "you haven't seen me smile in a long time."));
@@ -3820,7 +3820,7 @@ const DE = {
   "the post. every day, the base everything stands on.": "die post. jeden tag, das fundament, auf dem alles steht.",
   "modeling.": "modeln.", "sundaze.": "sundaze.", "the post.": "die post.", "the part you see first.": "der teil, den man zuerst sieht.",
   "the weekends, back in hospitality.": "die wochenenden, zurück in der gastronomie.", "every day, the base everything stands on.": "jeden tag, das fundament, auf dem alles steht.",
-  "the word for red.": "das wort für red.", "making it look easy.": "es leicht aussehen lassen.",
+  "the motto.": "das motto.", "making it look easy.": "es leicht aussehen lassen.",
   "the smile.": "das lächeln.", "you haven't seen me smile in a long time.": "ihr habt mich lange nicht lächeln gesehen.",
   "trips, posts, stories and recaps fill in here month by month, like in every other chapter.": "reisen, beiträge, storys und rückblicke kommen hier monat für monat dazu, wie in jedem kapitel.",
   "01.01. – 31.12.27 · two years of MN.": "01.01. – 31.12.27 · zwei jahre MN.", "orange.": "orange.",
@@ -3932,11 +3932,12 @@ function trNode(n) {
    with orange and vanilla. Every way in (the door, the timeline, a red. link, #red)
    goes through burnToRed(): the colours as ten stripes, fire rises in vanilla, orange and red and burns them, then red. The first time in a
    visit it takes about three seconds, after that about one. A tap or Esc skips it. */
+const FIREWORD = () => LANG === "de" ? "das feuer." : "the fire.";   /* the word under red. when the colours have burned */
 function redDoor(top) {
   const b = el("a", "reddoor"); b.href = "#red";   /* a link: #red works anywhere, and it is not styled like the chapter buttons */
   const soon = Date.now() < Date.parse("2027-01-01T00:00:00+01:00");
   const sm = el("small"); sm.append(chText(top || (LANG === "de" ? "nach den farben" : "after the colours"))); b.append(sm, el("b", null, "red."));
-  const g = el("span", "go"); g.append("sprezzatura. ", el("i", null, "→")); b.append(g);
+  const g = el("span", "go"); g.append(FIREWORD() + " ", el("i", null, "→"));   /* the door says what the animation ends on; sprezzatura. stays red.'s motto on its page */ b.append(g);
   b.setAttribute("aria-label", "red. " + (soon ? "starts 01.01.27" : byId.red.dates) + ", step in");
   b.onclick = e => { e.preventDefault(); burnToRed(); };
   return b;
@@ -3975,7 +3976,6 @@ function fireSound(T, seen) {
     return { end() { const now = actx.currentTime; out.gain.cancelScheduledValues(now); out.gain.setValueAtTime(out.gain.value, now); out.gain.exponentialRampToValueAtTime(.0001, now + .9); setTimeout(() => out.disconnect(), 1000); } };
   } catch (e) { return none; }
 }
-const FIREWORD = () => LANG === "de" ? "das feuer." : "the fire.";   /* the word under red. when the colours have burned */
 function burnToRed() {
   const go = () => { if (!$("lb").hidden) $("lb").hidden = true; if (!$("sheet").hidden) closeSet(); select("red"); window.scrollTo({ top: 0 }); };
   let seen = false; try { seen = sessionStorage.getItem("mn-burned") === "1"; sessionStorage.setItem("mn-burned", "1"); } catch (e) {}
