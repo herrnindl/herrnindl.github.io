@@ -14,11 +14,22 @@
     });
   }
   window.mnFitTabs = fit;
-  window.addEventListener("resize", fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var soon = function () { cancelAnimationFrame(soon.r); soon.r = requestAnimationFrame(fit); };
+  window.addEventListener("resize", soon);
   window.addEventListener("load", fit);
+  window.addEventListener("pageshow", fit);
+  /* the first fit can run while the phone still shows its own font (Inter not loaded yet): that font is wider,
+     so the tabs came out too small until the next resize (scrolling). Fit again as soon as any font arrives,
+     and whenever a tab or the bar changes its width. */
+  if (document.fonts) {
+    if (document.fonts.ready) document.fonts.ready.then(fit);
+    if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", soon);
+    if (document.fonts.load) document.fonts.load('500 15px "Inter"').then(soon, function () {});
+  }
+  [300, 1000, 2500].forEach(function (t) { setTimeout(fit, t); });
   /* tabs appear later (posts.) or change language: fit again */
   var mo = new MutationObserver(function () { clearTimeout(mo.t); mo.t = setTimeout(fit, 30); });
-  var watch = function () { document.querySelectorAll("nav.views, nav.mn-views").forEach(function (n) { mo.observe(n, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] }); }); fit(); };
+  var ro = window.ResizeObserver ? new ResizeObserver(soon) : null;
+  var watch = function () { document.querySelectorAll("nav.views, nav.mn-views").forEach(function (n) { mo.observe(n, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] }); if (ro) ro.observe(n); }); fit(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
 })();

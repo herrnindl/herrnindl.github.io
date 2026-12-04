@@ -30,3 +30,7 @@
 04.12.2026 | fixed | the same space under every chapter name, also under grey. and navy blue. | derselbe abstand unter jedem kapitelnamen, auch unter grey. und navy blue.
 04.12.2026 | fixed | v and y in navy blue. never touch. | v und y in navy blue. berühren sich nie.
 04.12.2026 | changed | red.: the whole fire, every time, on every device. | red.: das ganze feuer, jedes mal, auf jedem gerät.
+04.12.2026 | fixed | the menu on phones: the tabs in full size from the first moment, not only after scrolling. | das menü am handy: die tabs von anfang an in voller größe, nicht erst nach dem scrollen.
+04.12.2026 | changed | the start page: a line between ember. and next. | die startseite: ein strich zwischen ember. und next.
+04.12.2026 | changed | colours.: the note about monthly updates under the chapters is gone. | colours.: der hinweis zu den monatlichen updates unter den kapiteln ist weg.
+04.12.2026 | fixed | red.: the site no longer shows at the bottom while the fire plays, and no pale flash before red. | red.: unten scheint die seite nicht mehr durch, während das feuer läuft, und kein heller blitz vor red.

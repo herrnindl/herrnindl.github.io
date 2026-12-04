@@ -970,6 +970,10 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 /* the burn reaches well past the screen at the top and bottom: on iphones the page shows through behind the status bar and the browser bar otherwise */
 .burn { position: fixed; left: 0; width: 100vw; top: -30vh; bottom: -30vh; z-index: 90; background: #1C1C14; cursor: pointer; touch-action: none; overscroll-behavior: none; }
 .burn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* while the fire plays the page behind it is hidden: on the iPhone the strip under the address bar showed the site through.
+   now it shows only the colour of the burn (dark, then red) */
+body.burning > *:not(.burn) { visibility: hidden !important; }
+body.burning { background: var(--burnbg, #1C1C14) !important; }
 .burn .bt { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; pointer-events: none; color: #FFF8BB; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
 .burn .bt b { display: block; font: 800 clamp(28px, 7vw, 72px)/1 Inter, sans-serif; letter-spacing: -.05em; will-change: opacity, transform; background: #1C1C14; padding: .22em .42em .3em; border-radius: 6px; backface-visibility: hidden; }
 .burn .bt b.rd { background: none; padding: 0; font-size: clamp(72px, 18vw, 190px); text-shadow: none; }   /* red.: one size from the start, only opacity and scale move (smooth on phones) */
@@ -1081,6 +1085,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
 @media (max-width: 699px) { .moods .mline span { display: block; margin-top: 12px; font-size: clamp(11px, 3.6vw, 15px); line-height: 20px; overflow: hidden; } }   /* phone: the line sits under the word, always one line */
 .moods .mline small { display: block; margin-top: 6px; font-size: 13px; color: var(--soft); }
 .sheet.jsheet::before { content: attr(data-mood); position: fixed; right: -.04em; bottom: -.12em; font: italic 500 clamp(90px, 26vw, 260px)/1 var(--serif); color: var(--sfg); opacity: .1; pointer-events: none; white-space: nowrap; }
+.nxsep { opacity: .45; font-weight: 400; }
 .updnote { margin: 16px 0 0; max-width: 100%; font-size: 14px; line-height: 1.6; color: var(--soft); }
 /* lebenslauf: several items under one heading, one per line */
 #lebenslauf .what .ln { display: block; }
@@ -1349,7 +1354,6 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
   <div class="hofhead" id="tlHead" hidden>the timeline.</div>
   <div class="tl" id="tl" hidden></div>
   <div class="hof" id="hof" hidden></div>
-  <p class="updnote" id="updNote" hidden>new photos, stories and posts from my instagram come on the 1st of every month. only the current chapter grows. finished chapters stay as they are.</p>
   <div class="ticker" id="ticker" hidden aria-hidden="true"></div>
   <div class="hofhead sec whead" id="wallHead" hidden><h2><b>03</b>every photo.</h2><span class="wtools"><span class="sizes" id="sizes" role="group" aria-label="photo size"><button type="button" data-s="s" aria-label="small photos">S</button><button type="button" data-s="m" aria-label="medium photos">M</button><button type="button" data-s="l" aria-label="large photos">L</button><button type="button" data-s="1" aria-label="one photo at a time">1</button><button type="button" data-s="t" class="tbl" aria-label="table: prints to drag around">table</button></span><button class="shufbtn" id="shuf" type="button">shuffle.</button></span></div>
   <div class="chred" id="chRed" hidden></div>
@@ -1382,7 +1386,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
     <h2>about<span class="dot">.</span></h2>
     <figure class="aboutpic facesplit" id="faceSplit" style="--x: 50%"><div class="fs" role="slider" tabindex="0" aria-label="then and now: drag to compare, long hair 2025 and short hair 2026" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="then" src="about/then-600.webp" srcset="about/then-600.webp 600w, about/then-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with long hair, 2025" width="600" height="750" decoding="async"><img class="nw" src="about/now-600.webp" srcset="about/now-600.webp 600w, about/now-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with short hair in tracht, 2026" width="600" height="750" decoding="async"><i class="fsline" aria-hidden="true"><b></b></i><span class="fsl">then.</span><span class="fsr">now.</span></div><figcaption><span>then: daniel breuer · alpindis, 02/25</span><span>now: marla pilz, 07/26</span></figcaption></figure>
     <span class="sig sig-about" role="img" aria-label="Markus Nindl signature"></span>
-    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> <b>next<i>.</i></b>&nbsp;<a class="szpill" href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">wildkogel sundaze</a><span class="nxd"> · 18.–20.12.</span></span></p>
+    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> <span class="nxsep">|</span> <b>next<i>.</i></b>&nbsp;<a class="szpill" href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">wildkogel sundaze</a><span class="nxd"> · 18.–20.12.</span></span></p>
     <p class="text">model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.</p>
     <div class="facts"><span>based in pinzgau</span><span>german · english</span></div>
     <div class="plabel">MN. IN NUMBERS</div>
@@ -1749,7 +1753,7 @@ function sundazeBit() {   /* the same words on the start page and in about. */
   const t = Date.now(), sz = el("span", "szbit"), a = el("a", "szpill", "wildkogel sundaze");
   a.href = "https://www.wildkogelresorts.at/de/sundaze"; a.target = "_blank"; a.rel = "noopener";
   if (t < SUNDAZE_TO) { const bx = el("b", null, t < SUNDAZE_FROM ? "next" : "now"); bx.append(el("i", null, "."));
-    sz.append(" ", bx, " ", a, el("span", "nxd", t < SUNDAZE_FROM ? " · 18.–20.12." : " · opening weekend")); }
+    sz.append(" ", el("span", "nxsep", "|"), " ", bx, " ", a, el("span", "nxd", t < SUNDAZE_FROM ? " · 18.–20.12." : " · opening weekend")); }
   else sz.append(" ", a);
   return sz;
 }
@@ -2544,7 +2548,7 @@ function renderWrapCard() { $("wrapCard").hidden = $("playCard").hidden = !(view
 
 function renderHof() {
   const g = $("hof"), show = view === "colours" && filter === "all";
-  g.hidden = $("updNote").hidden = $("hofHead").hidden = $("wallHead").hidden = $("tl").hidden = $("tlHead").hidden = !show; if (!show) return;
+  g.hidden = $("hofHead").hidden = $("wallHead").hidden = $("tl").hidden = $("tlHead").hidden = !show; if (!show) return;
   renderTimeline();
   g.textContent = "";
   const counts = {}; photos.forEach(p => counts[p.chapter] = (counts[p.chapter] || 0) + 1);
@@ -4078,7 +4082,9 @@ function burnToRed() {
   const title = LANG === "de" ? "die farben." : "the colours.", line = el("b");
   tx.append(line); o.append(cv, tx);
   if (!seen) { const sk = el("span", "bskip", LANG === "de" ? "tippen zum überspringen" : "tap to skip"); o.append(sk); }
-  document.body.append(o); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; document.documentElement.style.backgroundColor = "#1C1C14";   /* the scrollbar strip: dark with the colours, red with red. */
+  if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });   /* at the top the phone shows its whole address bar, like on the red. page after */
+  const burnBg = c => { document.documentElement.style.backgroundColor = c; document.documentElement.style.setProperty("--burnbg", c); };
+  document.body.append(o); document.body.classList.add("burning"); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; burnBg("#1C1C14");   /* the scrollbar strip: dark with the colours, red with red. */
   /* W × H is the screen you see; the canvas reaches E px above it and further below (behind the phone's bars), so the drawing is shifted by E */
   const ob = o.getBoundingClientRect(), W = innerWidth, H = innerHeight, E = Math.max(0, Math.round(-ob.top)), CH = Math.max(H, Math.round(ob.height)), BOT = CH - E;   /* the fire is soft anyway: 1x keeps it smooth on phones */
   cv.width = W; cv.height = CH; g.translate(0, E);
@@ -4094,8 +4100,9 @@ function burnToRed() {
     go();
     if (line.textContent !== "red.") { line.textContent = "red."; line.classList.add("rd"); }
     if (!tx.querySelector("small")) tx.append(el("small", null, FIREWORD()));
-    line.style.opacity = 1; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); document.documentElement.style.backgroundColor = "#B3202A";
-    o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 300, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; };
+    line.style.opacity = 1; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); burnBg("#B3202A");
+    document.body.classList.remove("burning");   /* the red. page is ready underneath before the fire fades */
+    o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 300, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; document.documentElement.style.removeProperty("--burnbg"); };
   };
   const key = e => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } };
   addEventListener("keydown", key); o.onclick = finish;
@@ -4141,13 +4148,11 @@ function burnToRed() {
       });
       sparks.forEach(p => { p.y -= p.v * 9 * (.5 + ease * 1.3); if (p.y < base - 260 - Math.random() * 300) p.y = base + 40 + Math.random() * 80; g.globalAlpha = .9; g.fillStyle = p.c; g.beginPath(); g.arc(p.x + Math.sin(p.y * .03 + p.r) * 8, p.y, p.r, 0, 7); g.fill(); g.globalAlpha = 1; });
       /* the ground shakes while it burns */
-      const sh = calm() ? 0 : Math.sin(Math.PI * k) * 3, ph = t * .045; cv.style.transform = sh ? `translate(${(Math.sin(ph) * sh).toFixed(2)}px, ${(Math.cos(ph * 1.3) * sh).toFixed(2)}px)` : "";   /* a slow sway, no jitter */
+      const sh = calm() ? 0 : Math.sin(Math.PI * k) * 3, ph = t * .045; cv.style.transform = sh ? `translate(${(Math.sin(ph) * sh).toFixed(2)}px, ${(Math.cos(ph * 1.3) * sh).toFixed(2)}px) scale(1.03)` : "";   /* a touch bigger while it shakes, so no dark edge shows at the sides */   /* a slow sway, no jitter */
     }
     /* everything is red: a flash, then red. lands big and settles; the fire. follows */
     if (t >= T.b && line.textContent !== "red.") {
-      cv.style.transform = ""; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); document.documentElement.style.backgroundColor = "#B3202A";
-      o.animate([{ backgroundColor: "#FFF8BB" }, { backgroundColor: "#B3202A" }], { duration: seen ? 250 : 600, easing: "ease-out" });
-      cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: seen ? 250 : 600, easing: "ease-out" });
+      cv.style.transform = ""; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); burnBg("#B3202A"); o.style.background = "#B3202A";   /* straight on from the flames: no flash in between */
       line.textContent = "red."; line.classList.add("rd"); line.style.opacity = 1;
       line.animate([{ transform: "scale(1.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: seen ? 400 : 1000, easing: "cubic-bezier(.16,1,.3,1)" });   /* only scale and opacity: no blur, no letter spacing, so phones draw it smoothly */
       const sm = el("small", null, FIREWORD()); if (!tx.querySelector("small")) { tx.append(sm); sm.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 0, offset: .45 }, { opacity: 1, transform: "none" }], { duration: seen ? 500 : 1600, easing: "ease-out", fill: "backwards" }); }
@@ -4230,7 +4235,7 @@ if (document.documentElement.classList.contains("welcome")) {
 </script>
 <script src="egg.js?v=20261128d"></script>
 <script src="new.js?v=20261128c"></script>
-<script src="fittabs.js?v=20261128g"></script>
+<script src="fittabs.js?v=20261204a"></script>
 <script src="tapfix.js?v=20261130a"></script>
 </body>
 </html>
