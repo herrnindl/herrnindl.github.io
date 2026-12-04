@@ -5,12 +5,12 @@
   /* like an iceberg: the important things on top, the extras under more., the workshop (made by MN.) in the footer */
   var MAIN = [["./", "colours."], ["./#posts", "posts.", "posts"], ["./#about", "about."], ["./#sedcard", "for brands."],
               ["./#booking", "book."], ["./#journal", "more.", "more"]];   /* more. opens on its first tab: journal. */
-  var SUB = [["./#journal", "journal.", "journal"], ["play.html", "play."], ["wardrobe.html", "wardrobe."], ["./#recaps", "recaps."],
+  var SUB = [["./#journal", "journal.", "journal"], ["play.html", "play."], ["wardrobe.html", "wardrobe."], ["./#recaps", "recaps."], ["./#exclusives", "exclusives."],
              ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
   /* german, like the start page (same switch, remembered on this device) */
   var de = false; try { de = localStorage.getItem("mn-lang") === "de"; } catch (e) {}   /* english unless german was chosen */
   var DE = { "colours.": "fotos.", "posts.": "beiträge.", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.", "journal.": "tagebuch.",
-    "more.": "mehr.", "leave a dot.": "gästebuch.", "play.": "spiele.", "wardrobe.": "outfits.", "recaps.": "rückblicke.", "glow up.": "glow-up.", "ask me.": "frag mich.", "stats.": "statistik." };
+    "more.": "mehr.", "leave a dot.": "gästebuch.", "play.": "spiele.", "wardrobe.": "outfits.", "recaps.": "rückblicke.", "glow up.": "glow-up.", "ask me.": "frag mich.", "stats.": "statistik.", "exclusives.": "exklusiv." };
   var L = function (t) { return de && DE[t] ? DE[t] : t; };
   if (de) document.documentElement.lang = "de";
   var inSub = SUB.some(function (s) { return s[0] === here; });
@@ -45,6 +45,7 @@
       var a = document.createElement("a"); a.href = s[0]; a.textContent = L(s[1]);
       if (s[0] === here) a.setAttribute("aria-current", "page");
       if (s[2]) a.dataset.new = s[2];
+      if (s[1] === "exclusives.") { a.hidden = true; a.dataset.ex = "1"; }   /* only once there is an exclusive photo */
       sub.appendChild(a);
     });
     nav.after(sub);
@@ -57,6 +58,7 @@
 
   fetch("sets.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (s) {
     if (s.posts && s.posts.length) { nav.querySelector("[data-posts]").hidden = false; fade(); }
+    if (s.exclusives) { var ex = document.querySelector(".mn-sub [data-ex]"); if (ex) ex.hidden = false; }
     if (window.mnNew) window.mnNew(s, inSub ? "more" : null);
   }).catch(function () {});
 
