@@ -268,20 +268,41 @@ function playFilm() {
       old.b.animate([{ color: old.c.fg }, { color: RED }], { duration: 1200, delay: 200, easing: "ease-in-out", fill: "forwards" });
       await fin(turn.animate([{ transform: "perspective(1400px) rotateY(0deg)" }, { transform: "perspective(1400px) rotateY(180deg)" }], { duration: 1600, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }));
       if (dead) return k;
-      /* mirrored, b already reads as d, but r and e stand backwards: each of them turns around on its own, softly, r first */
-      const back = [ber[2], ber[1]].map((x, n) => { x.style.transformOrigin = "50% 50%";
-        return x.animate([{ transform: "perspective(600px) rotateY(0deg)" }, { transform: "perspective(600px) rotateY(180deg)" }], { duration: 900, delay: n * 140, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }); });
-      await Promise.all(back.map(fin)); if (dead) return k;
-      await wait(350); if (dead) return k;
-      /* 4. the real red. takes its place: every letter starts exactly where its turned letter stands (r, e, the mirrored b as d, the dot)
-         and glides to its own spot, so nothing jumps. the letters go vanilla first, then red floods out from the word behind them
-         (red letters on the red flood would vanish and look like a blot between e and d) */
-      const from = [ber[2], ber[1], ber[0], old.dot].map(x => x.getBoundingClientRect()), a0 = turn.getBoundingClientRect();
-      put(k);
+      /* mirrored, b already reads as d, but r and e stand backwards. From here every letter is its own piece, laid exactly over
+         the turned word (same place, same mirrored look), so each one can move freely: r and e turn around, softly, r first,
+         and while they turn, r, e, d and the dot glide to the exact spots of the real red. (measured, ink to ink).
+         Nothing jumps: not between e and d, not at the end, when the real red. takes over pixel for pixel. */
+      const cs = getComputedStyle(old.b), cv = document.createElement("canvas").getContext("2d");   /* its own canvas: the shared one gets another font while red. is laid out */
+      cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      const half = ch => { const m = cv.measureText(ch); return (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2; };   /* ink centre, from the letter's own start */
+      const parts = [[ber[2], "r", true], [ber[1], "e", true], [ber[0], "b", true], [old.dot, ".", false]].map(([x, ch, mir]) => ({ ch, mir, r: x.getBoundingClientRect() }));
+      put(k); k.box.style.visibility = "hidden";
       const to = k.toks.map(x => x.getBoundingClientRect());
+      const span = rs => [Math.min(...rs.map(r => r.left)), Math.max(...rs.map(r => r.right))];
+      const [f0, f1] = span(parts.map(p => p.r)), [t0, t1] = span(to);
+      const sx = (f0 + f1) / 2 - (t0 + t1) / 2, sy = parts[0].r.top - to[0].top;   /* the real red., standing where ber. stands now */
+      const ghost = el("div"); ghost.style.cssText = "position:absolute;inset:0;z-index:2;pointer-events:none";
+      const a0 = turn.getBoundingClientRect();
+      const pcs = parts.map((p, n) => {
+        const g = el("span", null, p.ch);
+        g.style.cssText = `position:absolute;left:${p.r.left}px;top:${p.r.top}px;width:${p.r.width}px;height:${p.r.height}px;font:${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily};line-height:${p.r.height}px;white-space:pre;letter-spacing:${cs.letterSpacing};color:${RED};transform-origin:50% 50%;transform:${p.mir ? "perspective(600px) rotateY(180deg)" : "none"}`;
+        ghost.append(g);
+        const now = p.mir ? p.r.right - half(p.ch) : p.r.left + half(p.ch);   /* where its ink stands now */
+        const goal = to[n].left + sx + half(n === 2 ? "d" : p.ch);             /* where the ink of the real letter will stand */
+        return { g, dx: goal - now, dy: to[n].top + sy - p.r.top, turns: n < 2 };
+      });
+      f.insertBefore(ghost, hint);
       old.b.style.visibility = "hidden";
-      k.toks.forEach((x, n) => { const s0 = from[n] || from[from.length - 1], s1 = to[n];
-        x.animate([{ transform: `translate(${(s0.left + s0.width / 2) - (s1.left + s1.width / 2)}px, ${(s0.top + s0.height / 2) - (s1.top + s1.height / 2)}px)` }, { transform: "none" }], { duration: 1100, delay: 250, easing: MOVE, fill: "backwards" }); });
+      const moves = pcs.map((p, n) => {
+        const end = `translate(${p.dx}px, ${p.dy}px) perspective(600px) rotateY(${p.turns ? 0 : n === 2 ? 180 : 0}deg)`, start = `translate(0px, 0px) perspective(600px) rotateY(${n < 3 ? 180 : 0}deg)`;
+        return p.g.animate([{ transform: start }, { transform: end }], { duration: p.turns ? 900 : 760, delay: p.turns ? n * 140 : 120, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
+      });
+      await Promise.all(moves.map(fin)); if (dead) { ghost.remove(); return k; }
+      await wait(350); if (dead) { ghost.remove(); return k; }
+      /* 4. the real red. takes over exactly where the pieces stand, then moves to its own place. the letters go vanilla first,
+         then red floods out from the word behind them (red letters on the red flood would vanish and look like a blot) */
+      ghost.remove(); k.box.style.visibility = "";
+      k.b.animate([{ transform: `translate(${sx}px, ${sy}px)` }, { transform: "none" }], { duration: 1100, delay: 250, easing: MOVE, fill: "backwards" });
       k.b.animate([{ color: RED }, { color: RED, offset: .15 }, { color: c.fg, offset: .32 }, { color: c.fg }], { duration: 1400, easing: "ease-in-out", fill: "backwards" });
       k.meta.forEach((x, n) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, {}], { duration: 800, delay: 1100 + n * 110, easing: IN, fill: "backwards" }));
       const ox = a0.left + a0.width / 2, oy = a0.top + a0.height / 2, big = 2 * Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 40;

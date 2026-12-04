@@ -26,7 +26,7 @@
 04.12.2026 | changed | the film: ber turns around softly into red. | der film: ber dreht sich sanft um zu red.
 04.12.2026 | changed | stats.: the five newest changes, the rest behind show more. | stats.: die fünf neuesten änderungen, der rest hinter mehr zeigen.
 04.12.2026 | fixed | the dark tape on the start page: MN., my life in colours and the dots in one even rhythm. | das dunkle band auf der startseite: MN., my life in colours und die punkte in einem gleichmäßigen takt.
-04.12.2026 | fixed | the film: ember. to red. without the red blot between e and d, every letter glides into place. | der film: ember. zu red. ohne roten fleck zwischen e und d, jeder buchstabe gleitet an seinen platz.
+04.12.2026 | fixed | the film: ember. to red. without a jump: r and e turn around while every letter glides into its place. | der film: ember. zu red. ohne sprung: r und e drehen sich um, während jeder buchstabe an seinen platz gleitet.
 04.12.2026 | fixed | the same space under every chapter name, also under grey. and navy blue. | derselbe abstand unter jedem kapitelnamen, auch unter grey. und navy blue.
 04.12.2026 | fixed | v and y in navy blue. never touch. | v und y in navy blue. berühren sich nie.
 04.12.2026 | changed | red.: the whole fire, every time, on every device. | red.: das ganze feuer, jedes mal, auf jedem gerät.
