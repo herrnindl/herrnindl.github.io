@@ -24,7 +24,7 @@ LAUNCH-PREVIEW-->
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="extra.css?v=20261128c">
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261203b"></script>
+<script src="film.js?v=20261204a"></script>
 <style>
 .big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 30px; }
 .big div { border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 14px; }
@@ -47,6 +47,10 @@ LAUNCH-PREVIEW-->
 .k.added { background: #B8C98B; color: #234C3D; } .k.changed { background: #91B2EB; color: #1D2547; }
 .k.removed { background: #E9A283; color: #3A1E14; } .k.fixed { background: #BAB6DE; color: #2A2342; }
 .empty { color: var(--soft); }
+.log li[hidden] { display: none; }
+.logmore { display: inline-flex; align-items: baseline; gap: 8px; margin: 14px 0 0; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--fg); font: 800 14px/1 var(--sans, Inter, sans-serif); letter-spacing: -.01em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.logmore small { font-size: 12px; font-weight: 500; opacity: .6; font-variant-numeric: tabular-nums; }
+.logmore:hover { background: var(--fg); color: var(--bg); }
 @media (max-width: 420px) { .log li { grid-template-columns: 4.9em 1fr; } .log li .k { grid-column: 2; justify-self: start; padding: 3px 9px 4px; } .log li span:last-child { grid-column: 1 / -1; } }
 </style>
 <link rel="stylesheet" href="menu.css?v=20261128c">
@@ -138,18 +142,24 @@ LAUNCH-PREVIEW-->
     const K = { added: T("added", "neu"), changed: T("changed", "geändert"), removed: T("removed", "entfernt"), fixed: T("fixed", "repariert") };
     const done = S.changes.filter(c => c.date <= iso(now));
     if (!done.length) { const li = el("li", "empty", T("the list starts on launch day, 01.12.2026.", "die liste beginnt am starttag, 01.12.2026.")); li.style.display = "block"; li.dataset.notr = ""; $("log").append(li); }
-    done.forEach(c => {
-      const li = el("li"); li.dataset.notr = "";
+    done.forEach((c, n) => {   /* the newest five; the rest behind "show more." */
+      const li = el("li"); li.dataset.notr = ""; if (n >= 5) li.hidden = true;
       const t = el("time", null, ddmmyyyy(new Date(c.date + "T12:00:00"))); t.dateTime = c.date;
       li.append(t, el("span", "k " + (K[c.kind] ? c.kind : "changed"), K[c.kind] || c.kind), el("span", null, de ? c.de : c.en));
       $("log").append(li);
     });
+    if (done.length > 5) {
+      const more = el("button", "logmore", T("show more.", "mehr zeigen.")), rest = done.length - 5; more.type = "button"; more.dataset.notr = "";
+      more.append(el("small", null, "+" + rest));
+      more.onclick = () => { $("log").querySelectorAll("li[hidden]").forEach((li, n) => { li.hidden = false; if (li.animate && !calm) li.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: Math.min(n, 12) * 35, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }); }); more.remove(); };
+      $("log").after(more);
+    }
   }).catch(() => { $("big").append(el("p", "empty", T("the numbers are on their way.", "die zahlen sind unterwegs."))); });
 })();
 </script>
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261130a"></script>
-<script src="autolink.js?v=20261202a"></script>
+<script src="autolink.js?v=20261204a"></script>
 <script src="lang.js?v=20261130a"></script>
 <script src="fittabs.js?v=20261128g"></script>
 <script src="tapfix.js?v=20261130a"></script>

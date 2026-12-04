@@ -31,6 +31,7 @@
     ["grey.", "grey", "#A9A9A9", "#262626"], ["vanilla.", "vanilla", "#FFF8BB", "#1C1C14"],
     ["ember.", "ember", "#E9A283", "#3A1E14"], ["ber.", "ber", "#B8C98B", "#234C3D"], ["red.", "red", "#B3202A", "#FFF8BB"]
   ];
+  var SZ = /^wildkogel[ \u00a0]sundaze$/i;   /* #D04A25, the orange of the flame on the red. page */
   var esc = function (s) { return s.replace(/[.*+?^${}()[\]\\]/g, "\\$&"); };
   var url = {}, chap = {}, parts = [];
   BRANDS.forEach(function (b) { b[0].split("|").forEach(function (n) { var k = n.replace(/\\/g, ""); url[k] = b[1]; parts.push(esc(k).replace(/ /g, "[ \\u00a0]")); }); });
@@ -56,6 +57,9 @@
         node.href = (onIndex ? "" : "/") + "#" + c[1];
         node.style.background = c[2]; node.style.color = c[3];
         if (c[1] === "white") node.style.boxShadow = "inset 0 0 0 1px rgba(0,0,0,.18)";
+      } else if (SZ.test(t)) {   /* wildkogel sundaze: in its own colour, like a chapter box */
+        node = document.createElement("a"); node.className = "szpill"; node.textContent = t;
+        node.href = url[key]; node.target = "_blank"; node.rel = "noopener";
       } else {
         node = document.createElement("a"); node.className = "brandln"; node.textContent = t;
         node.href = url[key]; node.target = "_blank"; node.rel = "noopener";
@@ -92,6 +96,8 @@
     ".al-src{display:none!important}" +
     "a.chpill{display:inline-block;font-weight:800;padding:.02em .5em .1em;margin:0 .04em;border-radius:999px;font-size:.92em;line-height:1.25;text-decoration:none;white-space:nowrap;vertical-align:baseline;transition:transform .2s ease}" +
     "a.chpill:hover{transform:translateY(-1px)}" +
+    "a.szpill{display:inline-block;font-weight:800;padding:.02em .5em .1em;margin:0 .04em;border-radius:999px;font-size:.92em;line-height:1.25;text-decoration:none;white-space:nowrap;vertical-align:baseline;background:#D04A25;color:#FFFFFF;transition:transform .2s ease}" +
+    "a.szpill:hover{transform:translateY(-1px)}" +
     "a.brandln{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}" +
     "a.brandln:hover{text-decoration-color:currentColor}";
   document.head.append(css);

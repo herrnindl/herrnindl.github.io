@@ -24,7 +24,7 @@ LAUNCH-PREVIEW-->
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="extra.css?v=20261128c">
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261203b"></script>
+<script src="film.js?v=20261204a"></script>
 <style>
 .brands { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 26px; }
 .brands a, .tags a { color: inherit; text-decoration: none; }
@@ -35,7 +35,6 @@ LAUNCH-PREVIEW-->
 .wfilter::-webkit-scrollbar { display: none; }
 .wfilter button { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 800 13px/1 Inter, sans-serif; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .wfilter button i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
-.wfilter button small { font-size: 11px; font-weight: 500; opacity: .55; letter-spacing: .04em; }
 .wfilter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 /* every outfit: a card tinted in its chapter's colour, a number, one big photo and two small ones */
 .wrap > #looks { max-width: none; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
@@ -211,8 +210,8 @@ loadPhotos().then(list => {
   /* the filter: all, then every chapter that has outfits, newest first */
   const f = $("wfilter"), looks = [...document.querySelectorAll(".look")];
   const chs = ORDER.filter(id => looks.some(l => l.dataset.ch === id));
-  const btn = (id, label, num) => { const b = el("button"); b.type = "button"; b.dataset.ch = id; if (id !== "all") { const i = el("i"); i.style.background = byId[id].bg; b.append(i); } b.append(label, el("small", null, String(num))); b.setAttribute("aria-pressed", String(id === "all")); return b; };
-  f.append(btn("all", "all", looks.length)); chs.forEach(id => f.append(btn(id, byId[id].label, looks.filter(l => l.dataset.ch === id).length)));
+  const btn = (id, label) => { const b = el("button"); b.type = "button"; b.dataset.ch = id; if (id !== "all") { const i = el("i"); i.style.background = byId[id].bg; b.append(i); } b.append(label);   /* no counter: just the chapter */ b.setAttribute("aria-pressed", String(id === "all")); return b; };
+  f.append(btn("all", "all")); chs.forEach(id => f.append(btn(id, byId[id].label)));
   f.hidden = chs.length < 2;
   f.onclick = e => { const b = e.target.closest("button"); if (!b) return; const id = b.dataset.ch;
     f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
@@ -221,7 +220,7 @@ loadPhotos().then(list => {
 </script>
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261130a"></script>
-<script src="autolink.js?v=20261202a"></script>
+<script src="autolink.js?v=20261204a"></script>
 <script src="lang.js?v=20261130a"></script>
 <script src="fittabs.js?v=20261128g"></script>
 <script src="tapfix.js?v=20261130a"></script>

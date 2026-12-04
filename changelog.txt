@@ -14,6 +14,14 @@
 03.12.2026 | fixed | the fire. under red. in the same font as the other chapters. | das feuer. unter red. in derselben schrift wie die anderen kapitel.
 03.12.2026 | changed | sedcard: chest 94. | sedcard: brust 94.
 03.12.2026 | changed | lebenslauf: sundaze, rechtegg and sonnalm hang under the post, like the timeline in the chapters. | lebenslauf: sundaze, rechtegg und sonnalm hängen unter der post, wie die timeline in den kapiteln.
-03.12.2026 | changed | lavendel. starts on 01.07.25, baby blue. ends on 30.06.25. | lavendel. beginnt am 01.07.25, baby blue. endet am 30.06.25.
 03.12.2026 | added | ask me.: questions to start with. | ask me.: fragen zum anfangen.
 03.12.2026 | changed | red. gets a recap every quarter: Q1 to Q4. | red. bekommt einen rückblick pro quartal: Q1 bis Q4.
+04.12.2026 | changed | lavendel. runs from 07.07. to 07.09.25 again, the teaser from 03.07. stays in it. | lavendel. geht wieder vom 07.07. bis 07.09.25, der teaser vom 03.07. bleibt drin.
+04.12.2026 | changed | wildkogel sundaze in its own colour, everywhere. | wildkogel sundaze überall in seiner eigenen farbe.
+04.12.2026 | added | ber. has its place: oberpinzgau. | ber. hat seinen ort: oberpinzgau.
+04.12.2026 | changed | about.: the photographers' cards in the colours of their chapters. | about.: die karten der fotograf:innen in den farben ihrer kapitel.
+04.12.2026 | changed | faq.: every question in the colour of a chapter. | faq.: jede frage in der farbe eines kapitels.
+04.12.2026 | changed | the dot drops in on every chapter, not only on red. | der punkt fällt bei jedem kapitel herein, nicht nur bei red.
+04.12.2026 | fixed | the film: the same space under every chapter name. | der film: unter jedem kapitelnamen derselbe abstand.
+04.12.2026 | changed | the film: ber turns around softly into red. | der film: ber dreht sich sanft um zu red.
+04.12.2026 | changed | stats.: the five newest changes, the rest behind show more. | stats.: die fünf neuesten änderungen, der rest hinter mehr zeigen.

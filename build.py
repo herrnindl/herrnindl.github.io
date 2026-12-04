@@ -170,7 +170,7 @@ import datetime
 import re
 
 STARTS = [("origin", "2024-08-26"), ("white", "2025-03-03"), ("baby-blue", "2025-05-23"),
-          ("lavendel", "2025-07-01"), ("navy-blue", "2025-10-21"), ("grey", "2026-01-01"),
+          ("lavendel", "2025-07-07"), ("navy-blue", "2025-10-21"), ("grey", "2026-01-01"),
           ("vanilla", "2026-04-01"), ("vanilla-2", "2026-06-23"), ("ber", "2026-09-01"),
           ("ember", "2026-11-01"), ("red", "2027-01-01")]
 
@@ -515,7 +515,7 @@ if os.path.exists("changelog.txt"):
         try: d = _dt.datetime.strptime(p[0], "%d.%m.%Y").date()
         except ValueError: continue
         changes.append({"date": d.isoformat(), "kind": p[1].lower(), "en": p[2], "de": p[3] if len(p) > 3 else p[2]})
-changes.sort(key=lambda c: c["date"], reverse=True)
+changes = [c for _, c in sorted(enumerate(changes), key=lambda x: (x[1]["date"], x[0]), reverse=True)]   # newest day first, and on one day the line written last comes first
 try: _photos = json.load(open("photos.json", encoding="utf-8"))
 except Exception: _photos = []
 _photos = [p for p in _photos if p.get("chapter") != "digitals"] + sets.get("postphotos", [])   # like about: chapter photos + photos only in posts

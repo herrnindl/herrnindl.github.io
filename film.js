@@ -9,13 +9,13 @@ window.MN_BEST = {"origin": ["origin-06.jpg", "origin-02.jpg", "origin-08.jpg"],
     { id: "origin",    name: "origin",     bg: "#000000", fg: "#FFFFFF", dates: "26.08.24 – 02.03.25", line: "my 22nd birthday", place: "pinzgau",
       notes: ["instagram opened", "3 platzhirsch articles", "MN. 01.01.25", "the first pictures"] },
     { id: "white",     name: "white",      bg: "#FFFFFF", fg: "#1A1A1A", dates: "03.03. – 22.05.25", line: "my first photoshoot", place: "neukirchen" },
-    { id: "baby-blue", name: "baby blue",  bg: "#91B2EB", fg: "#1D2547", dates: "23.05. – 30.06.25", line: "the beginning", place: "fürstenfeld · graz" },
-    { id: "lavendel",  name: "lavendel",   bg: "#BAB6DE", fg: "#2A2342", dates: "01.07. – 07.09.25", line: "love", place: "italia" },
+    { id: "baby-blue", name: "baby blue",  bg: "#91B2EB", fg: "#1D2547", dates: "23.05. – 23.06.25", line: "the beginning", place: "fürstenfeld · graz" },
+    { id: "lavendel",  name: "lavendel",   bg: "#BAB6DE", fg: "#2A2342", dates: "07.07. – 07.09.25", line: "love", place: "italia" },
     { id: "navy-blue", name: "navy blue",  bg: "#343A4E", fg: "#E8EAF0", dates: "21.10. – 21.12.25", line: "the end?", place: "dublin" },
     { id: "grey",      name: "grey",       bg: "#A9A9A9", fg: "#262626", dates: "01.01. – 31.03.26", line: "searching for vanilla", place: "munich" },
     { id: "vanilla",   name: "vanilla",    bg: "#FFF8BB", fg: "#1C1C14", dates: "01.04. – 22.06.26", line: "a new colour", place: "france" },
     { id: "vanilla-2", name: "vanilla",    suffix: " II", bg: "#B8B05F", fg: "#24220F", dates: "23.06. – 31.08.26", line: "i mog di", place: "königsleiten · salzburg" },
-    { id: "ber",       name: "ber",        bg: "#B8C98B", fg: "#234C3D", dates: "01.09. – 31.10.26", line: "septem·ber to decem·ber", vanilla: true },
+    { id: "ber",       name: "ber",        bg: "#B8C98B", fg: "#234C3D", dates: "01.09. – 31.10.26", line: "septem·ber to decem·ber", place: "oberpinzgau", vanilla: true },
     { id: "ember",     name: "ember",      bg: "#E9A283", fg: "#3A1E14", dates: "01.11. – 31.12.26", line: "the spark", place: "wildkogel", vanilla: true },
     { id: "red",       name: "red",        bg: "#B3202A", fg: "#FFF8BB", dates: "01.01. – 31.12.27", line: "the fire", vanilla: true },
   ];
@@ -139,6 +139,21 @@ function playFilm() {
     const m = cv.measureText(".");
     return { x: r.left + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, y: base + (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2, d: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
   };
+  /* the same space under every name: from the lowest ink of the name (the tail of a y or g, or the foot of the letters)
+     to the top of the line below, always .27 of the name's size. "baby blue." and "lavendel." stand the same way */
+  const baseOf = e => { const pr = el("span"); pr.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; e.prepend(pr); const y = pr.getBoundingClientRect().bottom; pr.remove(); return y; };
+  const evenGap = k => {
+    const line = k.box.querySelector(".fline"); if (!line) return;
+    try {
+      const cv = dotInk.cv || (dotInk.cv = document.createElement("canvas").getContext("2d"));
+      const cs = getComputedStyle(k.b), fs = parseFloat(cs.fontSize); cv.font = cs.fontWeight + " " + fs + "px " + cs.fontFamily;
+      const inkB = baseOf(k.b) + Math.max(0, cv.measureText(k.str).actualBoundingBoxDescent);
+      const ls = getComputedStyle(line); cv.font = ls.fontWeight + " " + ls.fontSize + " " + ls.fontFamily;
+      const inkT = baseOf(line) - cv.measureText(line.textContent).actualBoundingBoxAscent;
+      line.style.marginTop = (parseFloat(line.style.marginTop) || 0) + fs * .27 - (inkT - inkB) + "px";
+    } catch (e) {}
+  };
+  const put = k => { f.insertBefore(k.box, hint); evenGap(k); };
   const leave = (els, ms = 460) => els.map((x, n) => x.animate([{}, { opacity: 0, transform: "translateY(-12px)" }], { duration: ms, delay: n * 40, easing: OUT, fill: "forwards" }));
   const layer = (cls, bg, z) => { const w = el("div", cls); w.style.background = bg; w.style.zIndex = z; f.insertBefore(w, hint); return w; };
 
@@ -153,24 +168,24 @@ function playFilm() {
       const w = layer("fbomb", c.bg, 3); w.style.cssText += `;left:${ox}px;top:${oy}px;width:${big}px;height:${big}px`;
       const T = "translate(-50%,-50%) scale(";
       await fin(w.animate([{ transform: T + s0 + ")", opacity: 0 }, { transform: T + s0 + ")", opacity: 1, offset: .14 }, { transform: T + s0 * 2.4 + ")", opacity: 1, offset: .36, easing: "cubic-bezier(.7,0,.25,1)" }, { transform: T + "1)", opacity: 1 }], { duration: 1500, fill: "forwards" }));
-      if (dead) return k; swap(w); f.insertBefore(k.box, hint); enter(k, 60);
+      if (dead) return k; swap(w); put(k); enter(k, 60);
     } else if (kind === "blind") {
       const w = layer("fwash", c.bg, 3);
       await fin(w.animate([{ transform: "translateY(-101%)" }, { transform: "none" }], { duration: 1100, easing: MOVE, fill: "forwards" }));
-      if (dead) return k; swap(w); f.insertBefore(k.box, hint); enter(k, 60);
+      if (dead) return k; swap(w); put(k); enter(k, 60);
     } else if (kind === "dim") {
       /* the lights go down … */
       leave(old.meta.concat(old.b), 700);
       const w = layer("fwash", "#000", 3);
       await fin(w.animate([{ opacity: 0 }, { opacity: .62 }], { duration: 760, easing: "ease-in", fill: "forwards" }));
-      if (dead) return k; paint(c); old.box.remove(); f.insertBefore(k.box, hint); enter(k, 420);
+      if (dead) return k; paint(c); old.box.remove(); put(k); enter(k, 420);
       /* … and come back up in the next colour */
       fin(w.animate([{ opacity: .62 }, { opacity: 0 }], { duration: 900, easing: "ease-out", fill: "forwards" })).then(() => w.remove());
     } else if (kind === "fade") {
       leave(old.meta.concat(old.b), 520);
       const w = layer("fwash", c.bg, 0);
       await fin(w.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, easing: "ease-in-out", fill: "forwards" }));
-      if (dead) return k; swap(w); f.insertBefore(k.box, hint); enter(k, 0);
+      if (dead) return k; swap(w); put(k); enter(k, 0);
     } else if (kind === "mirror") {
       /* 1. "em" burns away and leaves a few embers behind */
       const RED = c.bg, L = old.toks.filter(t => t !== old.dot), at = L.length - 3;   /* the last three letters: b e r */
@@ -195,13 +210,17 @@ function playFilm() {
       /* 3. "ber" turns around: mirrored, it reads red, and it goes red */
       const turn = el("span"); turn.style.cssText = "display:inline-block;white-space:pre;transform-origin:50% 50%";
       ber[0].before(turn); turn.append(...ber);
-      old.b.animate([{ color: old.c.fg }, { color: RED }], { duration: 1000, delay: 200, easing: "ease-in-out", fill: "forwards" });
-      await fin(turn.animate([{ transform: "perspective(900px) rotateY(0deg)" }, { transform: "perspective(900px) rotateY(180deg)" }], { duration: 1200, easing: MOVE, fill: "forwards" }));
+      old.b.animate([{ color: old.c.fg }, { color: RED }], { duration: 1200, delay: 200, easing: "ease-in-out", fill: "forwards" });
+      await fin(turn.animate([{ transform: "perspective(1400px) rotateY(0deg)" }, { transform: "perspective(1400px) rotateY(180deg)" }], { duration: 1600, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }));
       if (dead) return k;
-      await wait(650); if (dead) return k;
+      /* mirrored, b already reads as d, but r and e stand backwards: each of them turns around on its own, softly, r first */
+      const back = [ber[2], ber[1]].map((x, n) => { x.style.transformOrigin = "50% 50%";
+        return x.animate([{ transform: "perspective(600px) rotateY(0deg)" }, { transform: "perspective(600px) rotateY(180deg)" }], { duration: 900, delay: n * 140, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }); });
+      await Promise.all(back.map(fin)); if (dead) return k;
+      await wait(350); if (dead) return k;
       /* 4. the real red. takes its place, red floods out from the word, the letters turn vanilla */
       const a0 = turn.getBoundingClientRect(), ay = old.b.getBoundingClientRect().top;
-      f.insertBefore(k.box, hint);
+      put(k);
       const b0 = k.toks[0].getBoundingClientRect(), by = k.b.getBoundingClientRect().top;
       old.b.style.visibility = "hidden";
       k.b.animate([{ transform: `translate(${a0.left - b0.left}px, ${ay - by}px)` }, { transform: "none" }], { duration: 1100, delay: 250, easing: MOVE, fill: "backwards" });
@@ -213,7 +232,7 @@ function playFilm() {
       if (dead) return k; swap(w); await wait(500);
     } else if (kind === "morph") {
       /* the word stays where it is, the colour changes around it, and the new letters join it */
-      const at = k.str.indexOf(old.str); f.insertBefore(k.box, hint);
+      const at = k.str.indexOf(old.str); put(k);
       const a0 = old.toks[0].getBoundingClientRect(), b0 = k.toks[at].getBoundingClientRect();
       old.b.style.visibility = "hidden"; leave(old.meta);
       const w = layer("fwash", c.bg, 0); w.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, easing: "ease-in-out", fill: "forwards" });
@@ -233,7 +252,7 @@ function playFilm() {
         f.insertBefore(sp, hint);
         sp.animate([{ transform: "translate(0,0)", opacity: 0 }, { opacity: 1, offset: .18 }, { transform: `translate(${(Math.random() - .5) * 140}px, ${-far}px)`, opacity: 0 }], { duration: 1700 + Math.random() * 1500, delay: 200 + Math.random() * 1100, easing: "cubic-bezier(.2,.5,.3,1)", fill: "both" }).onfinish = () => sp.remove();
       }
-      await wait(1500); if (dead) return k; swap(null); f.insertBefore(k.box, hint);
+      await wait(1500); if (dead) return k; swap(null); put(k);
       k.b.animate([{ transform: "scale(.9)" }, { transform: "none" }], { duration: 900, easing: IN });
       enter(k, 0); await wait(420); w.remove();
     }
@@ -246,7 +265,7 @@ function playFilm() {
     let i = Math.max(0, chapters().findIndex(x => x.id === from)), c = chapters()[i]; paint(c);
     f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" });
     let cur = card(c, await pick(c)); if (dead) return;
-    f.insertBefore(cur.box, hint); enter(cur, 350);
+    put(cur); enter(cur, 350);
     while (!dead) {
       const nx = chapters()[++i % chapters().length], im = pick(nx);
       await wait(3900); if (dead) return;

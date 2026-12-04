@@ -28,9 +28,9 @@ LAUNCH-PREVIEW-->
 <meta name="apple-mobile-web-app-title" content="MN.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261203b"></script>
+<script src="film.js?v=20261204a"></script>
 <script src="mail.js?v=20261128c" defer></script>
-<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261202a"></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261204a"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -296,18 +296,23 @@ a.view { text-decoration: none; display: inline-block; }
 .faq { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
 .faq h2 { margin: 0; font-weight: 800; font-size: clamp(36px, 7vw, 64px); letter-spacing: -.05em; line-height: .95; }
 .faq h2 .dot { color: inherit; }
-.qs { max-width: 640px; }
-.q { border-top: 1px solid var(--line); }
-.q:last-child { border-bottom: 1px solid var(--line); }
-.q summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 14px; font-weight: 500; font-size: 17px; letter-spacing: -.015em; }
+/* faq: ten questions, ten chapters. every question wears one colour, newest first: ember. on top, origin. at the bottom */
+.qs { max-width: 680px; display: grid; gap: 8px; counter-reset: q; }
+.q { --qc: #E9A283; --qf: #3A1E14; counter-increment: q; border-radius: 14px; background: color-mix(in srgb, var(--qc) 16%, transparent); box-shadow: inset 4px 0 0 var(--qc); padding: 0 16px 0 20px; transition: background .25s ease; }
+.q:nth-child(2) { --qc: #B8C98B; --qf: #234C3D; } .q:nth-child(3) { --qc: #B8B05F; --qf: #24220F; } .q:nth-child(4) { --qc: #FFF8BB; --qf: #1C1C14; }
+.q:nth-child(5) { --qc: #A9A9A9; --qf: #262626; } .q:nth-child(6) { --qc: #343A4E; --qf: #E8EAF0; } .q:nth-child(7) { --qc: #BAB6DE; --qf: #2A2342; }
+.q:nth-child(8) { --qc: #91B2EB; --qf: #1D2547; } .q:nth-child(9) { --qc: #FFFFFF; --qf: #1A1A1A; } .q:nth-child(10) { --qc: #000000; --qf: #FFFFFF; }
+.q:hover, .q[open] { background: color-mix(in srgb, var(--qc) 30%, transparent); }
+.q summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding-block: 14px; font-weight: 500; font-size: 17px; letter-spacing: -.015em; }
 .q summary::-webkit-details-marker { display: none; }
-.q summary::after { content: "+"; font-weight: 400; font-size: 20px; color: var(--soft); flex: none; transition: transform .2s ease; }
+.q summary::before { content: counter(q, decimal-leading-zero); flex: none; min-width: 2.3em; padding: 3px 0 4px; border-radius: 999px; background: var(--qc); color: var(--qf); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); font: 800 12px/1.2 var(--sans); letter-spacing: .02em; text-align: center; font-variant-numeric: tabular-nums; }
+.q summary::after { content: "+"; margin-left: auto; font-weight: 400; font-size: 20px; line-height: 1; color: var(--fg); opacity: .6; flex: none; transition: transform .2s ease; }
 .q[open] summary::after { transform: rotate(45deg); }
-.q .a { padding-bottom: 16px; display: grid; gap: 10px; color: var(--soft); }
+.q .a { padding: 0 0 18px 42px; display: grid; gap: 10px; color: var(--soft); }
 .q .a p { margin: 0; max-width: 58ch; }
 .q .a p:first-child { color: var(--fg); }
 .q .a a { color: var(--fg); }
-@media (prefers-reduced-motion: reduce) { .q summary::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .q summary::after, .q { transition: none; } }
 .booking { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
 .booking h2 { margin: 0; font-weight: 800; font-size: clamp(36px, 7vw, 64px); letter-spacing: -.05em; line-height: .95; }
 .booking h2 .dot { color: inherit; }
@@ -597,13 +602,17 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .nums span { font-size: 12px; letter-spacing: .18em; color: var(--soft); }
 /* photographers, built from the credits */
 .phgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; max-width: 900px; }
-.ph { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ph { display: grid; grid-template-columns: 64px minmax(0, max-content) 1fr; gap: 10px; align-items: stretch; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform .2s ease; }
+.ph:hover { transform: translateY(-2px); }
+/* the card is filled with the colours of the chapters they shot; name, count and dots sit on a calm panel so they always read */
+.ph > div { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 6px 14px; border-radius: 9px; background: var(--bg); color: var(--fg); min-width: 0; }
+.ph img { align-self: center; }
 .ph img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; display: block; }
 .ph b { display: block; font-weight: 800; letter-spacing: -.03em; font-size: 17px; }
 .ph small { display: block; font-size: 12px; color: var(--soft); }
 .ph .chs { display: flex; gap: 4px; margin-top: 5px; }
-.ph .chs i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
-.ph a { color: inherit; font-size: 12px; text-decoration: none; border-bottom: 1px solid var(--line); }
+.ph .chs i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); }
+.ph a { color: inherit; font-size: 12px; text-decoration: none; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; align-self: flex-start; }
 /* places: home in the middle, every chapter at its real direction and distance */
 .places { max-width: 560px; width: 100%; }
 .places svg { display: block; width: 100%; height: auto; overflow: hidden; }
@@ -615,6 +624,7 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .places .zoom { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
 .places .lead { stroke: var(--fg); stroke-width: .8; stroke-dasharray: 2 3; opacity: .6; }
 .places .pl.sm { font-size: 11.5px; }
+.places .pl.sm.lc { font-size: 10.5px; }
 .places .rl { font-size: 10px; letter-spacing: .14em; fill: var(--soft); }
 .places .pl { font-size: 15px; font-weight: 500; fill: var(--fg); letter-spacing: -.01em; }
 .places .pd { cursor: pointer; }
@@ -821,6 +831,9 @@ html.locked body { background: #FFF8BB; color: #1C1C14; }
 /* now. */
 .now { margin: 0; font-size: 14px; color: var(--soft); }
 .now b { color: var(--fg); font-weight: 800; letter-spacing: -.02em; margin-right: 2px; }
+/* wildkogel sundaze in its own colour, like a chapter box (the orange of the flame on the red. page) */
+a.szpill { display: inline-block; font-weight: 800; padding: .02em .5em .1em; margin: 0 .04em; border-radius: 999px; font-size: .92em; line-height: 1.25; text-decoration: none; white-space: nowrap; vertical-align: baseline; background: #D04A25; color: #FFFFFF; transition: transform .2s ease; }
+a.szpill:hover { transform: translateY(-1px); }
 /* soundtrack */
 .song { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; text-decoration: none; padding: 3px 12px 3px 10px; border-radius: 999px; border: 1px solid var(--line); }
 .song::before { content: "\266A"; font-size: 12px; }
@@ -1354,7 +1367,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
     <h2>about<span class="dot">.</span></h2>
     <figure class="aboutpic facesplit" id="faceSplit" style="--x: 50%"><div class="fs" role="slider" tabindex="0" aria-label="then and now: drag to compare, long hair 2025 and short hair 2026" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="then" src="about/then-600.webp" srcset="about/then-600.webp 600w, about/then-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with long hair, 2025" width="600" height="750" decoding="async"><img class="nw" src="about/now-600.webp" srcset="about/now-600.webp 600w, about/now-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with short hair in tracht, 2026" width="600" height="750" decoding="async"><i class="fsline" aria-hidden="true"><b></b></i><span class="fsl">then.</span><span class="fsr">now.</span></div><figcaption><span>then: daniel breuer · alpindis, 02/25</span><span>now: marla pilz, 07/26</span></figcaption></figure>
     <span class="sig sig-about" role="img" aria-label="Markus Nindl signature"></span>
-    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> <b>next<i>.</i></b>&nbsp;<a href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">wildkogel sundaze</a><span class="nxd"> · 18.–20.12.</span></span></p>
+    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> <b>next<i>.</i></b>&nbsp;<a class="szpill" href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">wildkogel sundaze</a><span class="nxd"> · 18.–20.12.</span></span></p>
     <p class="text">model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.</p>
     <div class="facts"><span>based in pinzgau</span><span>german · english</span></div>
     <div class="plabel">MN. IN NUMBERS</div>
@@ -1419,7 +1432,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
     <h2>Model &amp; MN.</h2>
     <div class="row"><div class="when">01/2025 – heute</div><div class="what"><b>MN.</b><span>Eigene Marke als Model und Creator</span></div></div>
     <div class="row"><div class="when">10/2026</div><div class="what"><b>Erster Catwalk</b><span>s.Oliver Modenschau bei INTERSPORT Harms, Neukirchen</span></div></div>
-    <div class="row"><div class="when">2024 – 2026</div><div class="what"><b>Presse</b><span class="ln">Platzhirsch · Mächtige Mähnen, 08/2024</span><span class="ln">Platzhirsch · Single des Monats, 11/2024</span><span class="ln">Platzhirsch · Leserecho, 02/2025</span><span class="ln">Bezirkszeitung · s.Oliver Modenschau, 11/2026</span></div></div>
+    <div class="row"><div class="when">2024 – 2026</div><div class="what"><b>Presse</b><span class="ln">Bezirkszeitung · s.Oliver Modenschau, 11/2026</span><span class="ln">Platzhirsch · Leserecho, 02/2025</span><span class="ln">Platzhirsch · Single des Monats, 11/2024</span><span class="ln">Platzhirsch · Mächtige Mähnen, 08/2024</span></div></div>
     </div>
     <div class="cvsec">
     <h2>Berufserfahrung</h2>
@@ -1678,13 +1691,13 @@ const CHAPTERS = [
   { id: "origin",    name: "origin",     bg: "#000000", fg: "#FFFFFF", dates: "26.08.24 – 02.03.25", line: "my 22nd birthday", place: "pinzgau",
     notes: ["instagram opened", "3 platzhirsch articles", "MN. 01.01.25", "the first pictures"] },
   { id: "white",     name: "white",      bg: "#FFFFFF", fg: "#1A1A1A", dates: "03.03. – 22.05.25", line: "my first photoshoot", place: "neukirchen" },
-  { id: "baby-blue", name: "baby blue",  bg: "#91B2EB", fg: "#1D2547", dates: "23.05. – 30.06.25", line: "the beginning", place: "fürstenfeld · graz" },
-  { id: "lavendel",  name: "lavendel",   bg: "#BAB6DE", fg: "#2A2342", dates: "01.07. – 07.09.25", line: "love", place: "italia" },
+  { id: "baby-blue", name: "baby blue",  bg: "#91B2EB", fg: "#1D2547", dates: "23.05. – 23.06.25", line: "the beginning", place: "fürstenfeld · graz" },
+  { id: "lavendel",  name: "lavendel",   bg: "#BAB6DE", fg: "#2A2342", dates: "07.07. – 07.09.25", line: "love", place: "italia" },
   { id: "navy-blue", name: "navy blue",  bg: "#343A4E", fg: "#E8EAF0", dates: "21.10. – 21.12.25", line: "the end?", place: "dublin" },
   { id: "grey",      name: "grey",       bg: "#A9A9A9", fg: "#262626", dates: "01.01. – 31.03.26", line: "searching for vanilla", place: "munich" },
   { id: "vanilla",   name: "vanilla",    bg: "#FFF8BB", fg: "#1C1C14", dates: "01.04. – 22.06.26", line: "a new colour", place: "france" },
   { id: "vanilla-2", name: "vanilla",    suffix: " II", bg: "#B8B05F", fg: "#24220F", dates: "23.06. – 31.08.26", line: "i mog di", place: "königsleiten · salzburg" },
-  { id: "ber",       name: "ber",        bg: "#B8C98B", fg: "#234C3D", dates: "01.09. – 31.10.26", line: "septem·ber to decem·ber", vanilla: true },
+  { id: "ber",       name: "ber",        bg: "#B8C98B", fg: "#234C3D", dates: "01.09. – 31.10.26", line: "septem·ber to decem·ber", place: "oberpinzgau", vanilla: true },
   { id: "ember",     name: "ember",      bg: "#E9A283", fg: "#3A1E14", dates: "01.11. – 31.12.26", line: "the spark", place: "wildkogel", vanilla: true },
   { id: "red",       name: "red",        bg: "#B3202A", fg: "#FFF8BB", dates: "01.01. – 31.12.27", line: "the fire", vanilla: true },
 ];
@@ -1712,13 +1725,20 @@ const SONGS = {
   red: null   /* not chosen yet: the red. page shows "song · soon" */
 };
 /* "next." on the start page. Change the text when the next thing changes. */
-/* wildkogel sundaze opening weekend 18.–20.12.2026: "next." before, "now." during, gone after */
+/* wildkogel sundaze, always in its own colour (#D04A25, the orange of the flame on the red. page):
+   before 18.12.2026   now. ember.  next. [wildkogel sundaze] · 18.–20.12.
+   18.–20.12.2026      now. ember.  now. [wildkogel sundaze] · opening weekend
+   from 21.12.2026     now. ember. [wildkogel sundaze]   (no "next.", no date: it stays for the whole season, maybe the summer too) */
 const SUNDAZE_FROM = Date.parse("2026-12-18T00:00:00+01:00"), SUNDAZE_TO = Date.parse("2026-12-21T00:00:00+01:00");
-const NEXT_LABEL = Date.now() < SUNDAZE_FROM ? "next" : "now";
-{ const ns = document.getElementById("nowSundaze");   /* about: "now. ember." + sundaze, same timing */
-  if (ns && Date.now() >= SUNDAZE_TO) ns.remove();
-  else if (ns && Date.now() >= SUNDAZE_FROM) { ns.querySelector("b").firstChild.textContent = "now"; ns.querySelector(".nxd").textContent = " · opening weekend"; } }   /* the same words as "next." on the start page */
-const NEXT = Date.now() < SUNDAZE_FROM ? "wildkogel sundaze · 18.–20.12." : Date.now() < SUNDAZE_TO ? "wildkogel sundaze · opening weekend" : "";
+function sundazeBit() {   /* the same words on the start page and in about. */
+  const t = Date.now(), sz = el("span", "szbit"), a = el("a", "szpill", "wildkogel sundaze");
+  a.href = "https://www.wildkogelresorts.at/de/sundaze"; a.target = "_blank"; a.rel = "noopener";
+  if (t < SUNDAZE_TO) { const bx = el("b", null, t < SUNDAZE_FROM ? "next" : "now"); bx.append(el("i", null, "."));
+    sz.append(" ", bx, " ", a, el("span", "nxd", t < SUNDAZE_FROM ? " · 18.–20.12." : " · opening weekend")); }
+  else sz.append(" ", a);
+  return sz;
+}
+{ const ns = document.getElementById("nowSundaze"); if (ns) ns.replaceWith(sundazeBit()); }   /* about: "now. ember." + sundaze */
 const nowId = () => { const n = new Date(), t = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");   /* local day, so red. starts at midnight in austria */
    let id = "origin"; TL.forEach(([i, d]) => { if (d <= t) id = i; }); return id; };   /* the chapter we are in today */
 const INFO = { about: "who i am.", inspirations: "where MN. comes from.", digitals: "as i am today.", sedcard: "the numbers.", lebenslauf: "the whole story.", faq: "you asked.", booking: "let's work." };
@@ -1839,9 +1859,7 @@ function renderCard() {
       const cn = byId[nowId()], pill = el("a", "chpill", cn.label); pill.href = "#" + cn.id; pill.style.background = cn.bg; pill.style.color = cn.fg;
       pill.onclick = e => { e.preventDefault(); if (window.mnGoChapter) mnGoChapter(cn.id); else location.hash = cn.id; };
       n.append(el("b", null, "now."), "\u00a0", pill);
-      if (Date.now() < SUNDAZE_TO) { const sz = el("span"), bx = el("b", null, Date.now() < SUNDAZE_FROM ? "next" : "now"); bx.append(el("i", null, "."));
-        const a = el("a", null, "wildkogel sundaze"); a.href = "https://www.wildkogelresorts.at/de/sundaze"; a.target = "_blank"; a.rel = "noopener";
-        sz.append(" ", bx, "\u00a0", a, el("span", "nxd", Date.now() < SUNDAZE_FROM ? " · 18.–20.12." : " · opening weekend")); n.append(sz); }
+      n.append(sundazeBit());
       $("player").append(n); }
     return; }
   const c = byId[filter];
@@ -1941,7 +1959,7 @@ function seven00() {
 }
 
 /* the timeline: every chapter as wide as it lasted, from 26.08.2024 on */
-const TL = [["origin","2024-08-26"],["white","2025-03-03"],["baby-blue","2025-05-23"],["lavendel","2025-07-01"],["navy-blue","2025-10-21"],["grey","2026-01-01"],["vanilla","2026-04-01"],["vanilla-2","2026-06-23"],["ber","2026-09-01"],["ember","2026-11-01"],["red","2027-01-01"]];
+const TL = [["origin","2024-08-26"],["white","2025-03-03"],["baby-blue","2025-05-23"],["lavendel","2025-07-07"],["navy-blue","2025-10-21"],["grey","2026-01-01"],["vanilla","2026-04-01"],["vanilla-2","2026-06-23"],["ber","2026-09-01"],["ember","2026-11-01"],["red","2027-01-01"]];
 { const nc = document.getElementById("nowCh"); if (nc && byId[nowId()]) nc.textContent = byId[nowId()].label; }   /* about: "now." always shows today's chapter */
 const TL_END = "2028-01-01", PAST_END = "2027-01-01";   /* the bar shows the colours up to 31.12.26; red. is not on it */
 function renderTimeline() {
@@ -2010,7 +2028,10 @@ function renderPhotographers() {
     const img = el("img"); setImg(img, c.list[0], "64px"); img.alt = ""; img.loading = "lazy";
     const t = el("div"); t.append(el("b", null, c.name.toLowerCase()));
     t.append(el("small", null, c.list.length + " photos"));
-    const chs = el("span", "chs"); [...new Set(c.list.map(p => p.chapter))].forEach(id => { const i = el("i"); i.style.background = byId[id].bg; i.title = byId[id].label; chs.append(i); }); t.append(chs);
+    /* the chapters they shot, newest first: a dot each, and the card itself is filled with those colours */
+    const ids = [...new Set(c.list.map(p => p.chapter))].filter(id => byId[id]).sort((a, z) => CHAPTERS.findIndex(x => x.id === z) - CHAPTERS.findIndex(x => x.id === a));
+    const chs = el("span", "chs"); ids.forEach(id => { const i = el("i"); i.style.background = byId[id].bg; i.title = byId[id].label; chs.append(i); }); t.append(chs);
+    b.style.background = "linear-gradient(90deg, " + ids.map((id, k) => byId[id].bg + " " + (k / ids.length * 100).toFixed(2) + "% " + ((k + 1) / ids.length * 100).toFixed(2) + "%").join(", ") + ")";
     if (c.handle) { const a = el("a", null, "@" + c.handle); a.href = "https://instagram.com/" + c.handle; a.target = "_blank"; a.rel = "noopener"; a.onclick = e => e.stopPropagation(); t.append(a); }
     b.append(img, t);
     b.onclick = () => open(c.list, 0);
@@ -2029,6 +2050,7 @@ const PLACES = [
   { id: "vanilla", name: "france", lat: 48.86, lon: 2.35,   /* paris and saint-denis (the airbnb) in their own close-up; guldental and nürnberg on the way */
     via: [["guldental", 49.87, 7.86], ["nürnberg", 49.45, 11.08]] },
   { id: "vanilla-2", name: "königsleiten", lat: 47.21, lon: 12.10, via: [["salzburg", 47.80, 13.04]] },   /* königsleiten in the close-up, salzburg on the map */
+  { id: "ber", name: "oberpinzgau", lat: 47.28, lon: 12.48 },   /* the dot on mittersill, the heart of the oberpinzgau */
   { id: "ember", name: "wildkogel", lat: 47.30, lon: 12.31 },
 ];
 /* the close-up of france: saint-denis (where the airbnb was) and paris */
@@ -2041,13 +2063,13 @@ function euXY(lat, lon) {
   const k = Math.sqrt(2 / (1 + Math.cos(p0) * Math.cos(p) * Math.cos(l - l0) + Math.sin(p0) * Math.sin(p)));
   return [(k * Math.cos(p) * Math.sin(l - l0) - EU.x0) * EU.s, (-k * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l - l0)) - EU.y0) * EU.s];
 }
-const LOCAL = new Set(["origin", "vanilla-2", "ember"]);
+const LOCAL = new Set(["origin", "vanilla-2", "ber", "ember"]);
 /* where each name sits next to its dot: [dx, dy, anchor]. Every name and dot has its own space, nothing touches. */
 const MAPLAB = {
   dublin: [-11, 5, "end"], howth: [11, 5, "start"], hamburg: [-7, 4, "end"], guldental: [-4, -7, "end"], "nürnberg": [6, 4, "start"],
   munich: [-10, 5, "end"], salzburg: [5, -7, "start"], graz: [0, 21, "middle"], "fürstenfeld": [5, -6, "start"], france: [0, 23, "middle"],
   italia: [-10, 5, "end"], florence: [6, 4, "start"], tuscany: [6, 4, "start"], rome: [10, 3, "start"], "vatican city": [10, 16, "start"],
-  wildkogel: [0, -10, "middle"], niedernsill: [20, 17, "end"], "königsleiten": [-3, 15, "start"], "saint-denis": [0, -10, "middle"], paris: [0, 18, "middle"],
+  wildkogel: [-6, -11, "middle"], oberpinzgau: [6, 16, "middle"], niedernsill: [-3, -10, "middle"], "königsleiten": [-3, 15, "start"], "saint-denis": [0, -10, "middle"], paris: [0, 18, "middle"],
 };
 /* a few dots moved a hair from their real spot, so neighbours never overlap at this size (graz/fürstenfeld, florence/tuscany, salzburg/home) */
 const MAPNUDGE = { "fürstenfeld": [8, 0], tuscany: [-5.7, 4.3], salzburg: [2.7, -2.9] };
@@ -2066,7 +2088,7 @@ function renderPlaces() {
   const label = (n, X, Y, sm) => { const [dx, dy, an] = MAPLAB[n] || [8, 4, "start"]; const t = mk("text", { class: "pl" + (sm ? " sm" : ""), x: X + dx, y: Y + dy, "text-anchor": an }); t.textContent = n; return t; };
   const nudge = (n, xy) => { const d = MAPNUDGE[n]; return d ? [xy[0] + d[0], xy[1] + d[1]] : xy; };
   /* close-up 1: home and the places around it, 2 px per km, out east where the map is empty */
-  const C = [380, 316], CR = 62, KM = 2, CH = [C[0] - 26, C[1] + 2];
+  const C = [380, 316], CR = 65, KM = 2, CH = [C[0] - 20, C[1] + 2];
   svg.append(mk("circle", { class: "zoom", cx: C[0], cy: C[1], r: CR }));
   const zl = mk("text", { class: "rl", x: C[0], y: C[1] - CR - 7, "text-anchor": "middle" }); zl.textContent = "AROUND HOME"; svg.append(zl);
   const local = p => [CH[0] + (p.lon - HOME.lon) * Math.cos(HOME.lat * Math.PI / 180) * 111.32 * KM, CH[1] - (p.lat - HOME.lat) * 110.57 * KM];
@@ -2092,7 +2114,8 @@ function renderPlaces() {
   PLACES.forEach(p => {
     const c = byId[p.id], [X, Y] = nudge(p.name, at(p)), d = km(p), sm = LOCAL.has(p.id);
     const g = mk("g", { class: "pd", tabindex: 0, role: "button", "aria-label": p.name + " · " + c.label });
-    g.append(mk("circle", { cx: X, cy: Y, r: sm ? 5 : 6.5, fill: c.bg }), label(p.name, X, Y, sm));
+    const lb = label(p.name, X, Y, sm); if (sm) lb.classList.add("lc");   /* around home: four names close together, a size smaller */
+    g.append(mk("circle", { cx: X, cy: Y, r: sm ? 5 : 6.5, fill: c.bg }), lb);
     const ttl = mk("title", {}); ttl.textContent = p.name + " · " + c.label + " · " + Math.round(d).toLocaleString("de-AT") + " km"; g.append(ttl);
     g.addEventListener("click", e => enterChapter(c, e));
     g.addEventListener("keydown", e => { if (e.key === "Enter") enterChapter(c, e); });
@@ -3648,6 +3671,7 @@ function enterChapter(c, e, stay) {
     go();
     t.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
     setTimeout(() => {
+      if (view === "colours" && filter === c.id) animateCard();   /* the title rises and the dot drops in as the colour lifts, like after the fire on red. (under the flood it would happen unseen) */
       t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).onfinish = () => t.remove();
       f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, delay: 120, fill: "forwards" }).onfinish = () => f.remove();
     }, 1050);
