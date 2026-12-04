@@ -28,7 +28,7 @@ LAUNCH-PREVIEW-->
 <meta name="apple-mobile-web-app-title" content="MN.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261204a"></script>
+<script src="film.js?v=20261204b"></script>
 <script src="mail.js?v=20261128c" defer></script>
 <script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261204a"></script>
 <script>
@@ -1855,7 +1855,8 @@ function postsUpdated() {
   const th = d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th";
   return "last updated: " + ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"][mo] + " " + d + th + ".";
 }
-function renderCard() {
+function renderCard() { renderCardInner(); titleGap(); }
+function renderCardInner() {
   const title = $("title"), meta = $("meta");
   title.textContent = ""; meta.textContent = ""; $("dates").textContent = ""; $("player").textContent = "";
   { const r = $("hlRing"); if (r) r.remove(); }
@@ -1940,6 +1941,13 @@ function renderCard() {
   if (soundOn) { const first = [].concat(SONGS[c.id] || []).find(x => x.id); if (first) playSong(first); else hushSong(); }   /* a chapter without its own song is quiet */
 }
 
+/* the line under the big title: the same space under every name, whether it has a g or y hanging down or not (window.mnDescent, film.js) */
+function titleGap() {
+  const t = $("title"), l = $("line"); if (!t || !l || !window.mnDescent) return;
+  l.style.marginTop = ""; const d = mnDescent(t); if (d > .5) l.style.marginTop = (parseFloat(getComputedStyle(l).marginTop) || 0) + d + "px";
+}
+window.addEventListener("resize", () => requestAnimationFrame(titleGap));
+if (document.fonts) document.fonts.ready.then(titleGap);
 function animateCard() {
   [$("title"), $("line")].forEach(e => { e.classList.remove("anim"); void e.offsetWidth; e.classList.add("anim"); });
 }
@@ -3702,7 +3710,7 @@ function flood(color, e, done) {
 
 /* Entering a chapter: the colour floods in, its name and line show for a moment, then the photos. */
 function enterChapter(c, e, stay) {
-  if (c.id === "red" && filter !== "red") { burnToRed(); return; }
+  if (c.id === "red") { burnToRed(); return; }   /* red. always through the whole fire, even from red. itself */
   const go = () => { select(c.id); if (!stay) window.scrollTo({ top: 0 }); };
   /* every chapter gets the swoosh, also vanilla. on the vanilla start page: the colour circle covers the page it leaves */
   if (calm() || !document.body.animate || (view === "colours" && filter === c.id)) { go(); return; }
@@ -3711,7 +3719,8 @@ function enterChapter(c, e, stay) {
   const f = el("div", "flood"); f.style.cssText = `left:${x}px;top:${y}px;width:${big}px;height:${big}px;background:${c.bg}`; document.body.append(f); sfx("whoosh");
   const t = el("div", "intro"); t.style.color = c.fg;
   const nm = el("b", null, c.name); const dt = el("i", null, "."); dt.style.cssText = "font-style:normal;color:" + c.dot; nm.append(dt); if (c.suffix) nm.append(c.suffix);
-  t.append(nm, setLine(el("span"), c.line, 450)); t.style.opacity = 0; document.body.append(t);
+  const ln = setLine(el("span"), c.line, 450); t.append(nm, ln); t.style.opacity = 0; document.body.append(t);
+  { const d = window.mnDescent ? mnDescent(nm) : 0; if (d > .5) ln.style.marginTop = (parseFloat(getComputedStyle(ln).marginTop) || 0) + d + "px"; }   /* grey. and navy blue.: their g and y don't sit on the line below */
   f.animate([{ transform: "translate(-50%,-50%) scale(.01)" }, { transform: "translate(-50%,-50%) scale(1)" }], { duration: 480, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).onfinish = () => {
     go();
     t.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
@@ -4015,8 +4024,8 @@ function trNode(n) {
 /* ---------- red. ----------
    red. is not one more chapter. The ten colours before it are the past ("the colours."); red. is the fire,
    with orange and vanilla. Every way in (the door, the timeline, a red. link, #red)
-   goes through burnToRed(): the colours as ten stripes, fire rises in vanilla, orange and red and burns them, then red. The first time in a
-   visit it takes about three seconds, after that about one. A tap or Esc skips it. */
+   goes through burnToRed(): the colours as ten stripes, fire rises in vanilla, orange and red and burns them, then red. It plays whole every
+   time (about eight seconds), on every device. A tap or Esc skips it. */
 const FIREWORD = () => LANG === "de" ? "das feuer." : "the fire.";   /* the word under red. when the colours have burned */
 function redDoor(top) {
   const b = el("a", "reddoor"); b.href = "#red";   /* a link: #red works anywhere, and it is not styled like the chapter buttons */
@@ -4031,7 +4040,7 @@ function redDoor(top) {
    only while the sound button is on (sound off = a silent site); never with reduced motion */
 function fireSound(T, seen) {
   const none = { end() {} };
-  if (calm() || !soundOn) return none;
+  if (!soundOn) return none;   /* the fire always plays whole, so its sound does too (when sound is on) */
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === "suspended") actx.resume();
@@ -4063,19 +4072,19 @@ function fireSound(T, seen) {
 }
 function burnToRed() {
   const go = () => { if (!$("lb").hidden) $("lb").hidden = true; if (!$("sheet").hidden) closeSet(); select("red"); window.scrollTo({ top: 0 }); };
-  let seen = false; try { seen = sessionStorage.getItem("mn-burned") === "1"; sessionStorage.setItem("mn-burned", "1"); } catch (e) {}
+  const seen = false;   /* every tap on red. plays the whole fire, every time, on the phone and on the computer (no shorter second time) */
   const o = el("div", "burn"); o.setAttribute("role", "presentation");
   const cv = document.createElement("canvas"), g = cv.getContext("2d"), tx = el("div", "bt");
   const title = LANG === "de" ? "die farben." : "the colours.", line = el("b");
   tx.append(line); o.append(cv, tx);
   if (!seen) { const sk = el("span", "bskip", LANG === "de" ? "tippen zum überspringen" : "tap to skip"); o.append(sk); }
-  document.body.append(o); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; document.documentElement.style.backgroundColor = calm() ? "#B3202A" : "#1C1C14";   /* the scrollbar strip: dark with the colours, red with red. */
+  document.body.append(o); document.body.style.overflow = "hidden"; const htmlBg = document.documentElement.style.backgroundColor; document.documentElement.style.backgroundColor = "#1C1C14";   /* the scrollbar strip: dark with the colours, red with red. */
   /* W × H is the screen you see; the canvas reaches E px above it and further below (behind the phone's bars), so the drawing is shifted by E */
   const ob = o.getBoundingClientRect(), W = innerWidth, H = innerHeight, E = Math.max(0, Math.round(-ob.top)), CH = Math.max(H, Math.round(ob.height)), BOT = CH - E;   /* the fire is soft anyway: 1x keeps it smooth on phones */
   cv.width = W; cv.height = CH; g.translate(0, E);
   const past = CHAPTERS.filter(c => c.id !== "red");   /* oldest left, newest right */
   /* s: the ten colours are laid down one by one · a: the fire starts · b: it has eaten everything · c: red. stands, then it fades */
-  const T = calm() ? { s: 0, a: 0, b: 0, c: 1 } : seen ? { s: 300, a: 500, b: 1700, c: 2500 } : { s: 2100, a: 2900, b: 5700, c: 7700 };
+  const T = { s: 2100, a: 2900, b: 5700, c: 7700 };   /* always the whole animation, also with "reduce motion" on the phone: red. is only ever opened by a tap */
   const t0 = performance.now(); let done = false, raf = 0, lit = false; const snd = fireSound(T, seen);
   const sparks = Array.from({ length: 160 }, () => ({ x: Math.random() * W, y: H + Math.random() * H * .5, v: .25 + Math.random() * .9, r: .8 + Math.random() * 2.8, c: Math.random() < .5 ? "#FFF8BB" : "#D04A25" }));
   const noise = (x, t) => Math.sin(x * .021 + t * .006) * 22 + Math.sin(x * .053 - t * .011) * 12 + Math.sin(x * .11 + t * .017) * 6;
@@ -4086,7 +4095,7 @@ function burnToRed() {
     if (line.textContent !== "red.") { line.textContent = "red."; line.classList.add("rd"); }
     if (!tx.querySelector("small")) tx.append(el("small", null, FIREWORD()));
     line.style.opacity = 1; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); document.documentElement.style.backgroundColor = "#B3202A";
-    o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm() ? 450 : 700, delay: calm() ? 200 : 300, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; };
+    o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 300, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; };
   };
   const key = e => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } };
   addEventListener("keydown", key); o.onclick = finish;
@@ -4140,8 +4149,8 @@ function burnToRed() {
       o.animate([{ backgroundColor: "#FFF8BB" }, { backgroundColor: "#B3202A" }], { duration: seen ? 250 : 600, easing: "ease-out" });
       cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: seen ? 250 : 600, easing: "ease-out" });
       line.textContent = "red."; line.classList.add("rd"); line.style.opacity = 1;
-      if (!calm()) line.animate([{ transform: "scale(1.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: seen ? 400 : 1000, easing: "cubic-bezier(.16,1,.3,1)" });   /* only scale and opacity: no blur, no letter spacing, so phones draw it smoothly */
-      const sm = el("small", null, FIREWORD()); if (!tx.querySelector("small")) { tx.append(sm); if (!calm()) sm.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 0, offset: .45 }, { opacity: 1, transform: "none" }], { duration: seen ? 500 : 1600, easing: "ease-out", fill: "backwards" }); }
+      line.animate([{ transform: "scale(1.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: seen ? 400 : 1000, easing: "cubic-bezier(.16,1,.3,1)" });   /* only scale and opacity: no blur, no letter spacing, so phones draw it smoothly */
+      const sm = el("small", null, FIREWORD()); if (!tx.querySelector("small")) { tx.append(sm); sm.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 0, offset: .45 }, { opacity: 1, transform: "none" }], { duration: seen ? 500 : 1600, easing: "ease-out", fill: "backwards" }); }
     }
     if (t >= T.b) { g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); }
     if (t >= T.c) { finish(); return; }
@@ -4149,7 +4158,7 @@ function burnToRed() {
   };
   raf = requestAnimationFrame(frame);
 }
-window.mnGoChapter = id => { if (!byId[id]) return; if (id === "red" && filter !== "red") { burnToRed(); return; } if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); window.scrollTo({ top: 0 }); };
+window.mnGoChapter = id => { if (!byId[id]) return; if (id === "red") { burnToRed(); return; } if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); window.scrollTo({ top: 0 }); };
 function trTree(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) trNode(n); }
 function trFaq() {
   document.querySelectorAll("#faq details.q").forEach((d, i) => {
@@ -4183,7 +4192,7 @@ bkLang = LANG; bkApply();
 trFaq(); sedLang(); trTree(document.body);
 
 render();
-if (filter === "red") { let seen = false; try { seen = sessionStorage.getItem("mn-burned") === "1"; } catch (e) {} if (!seen) requestAnimationFrame(() => burnToRed()); }   /* a link straight to red. still burns the past first */
+if (filter === "red") requestAnimationFrame(() => burnToRed());   /* a link straight to red. (or a reload on it) always burns the past first */
 /* Press entries with scans in press/<id>/ become tappable and open the pages. */
 function wirePress(press) {
   document.querySelectorAll(".press li[data-press]").forEach(li => {

@@ -3,6 +3,60 @@
    Not loaded on impressum, datenschutz and lebenslauf on purpose.
    It waits while someone is typing, while a game is running (play.html) or while a photo or sheet is open (start page). */
 window.MN_BEST = {"origin": ["origin-06.jpg", "origin-02.jpg", "origin-08.jpg"], "white": ["250223-Studioportrait-alpindis.at-0292-Bearbeitet.jpg", "lake-00275.jpg", "lake-00301.jpg"], "baby-blue": ["wekreat-01b.jpg", "wekreat-05b.jpg", "wekreat-07b.jpg"], "lavendel": ["0V4A0304.jpg", "2025-06-17_00009.jpg", "0V4A0231.jpg"], "navy-blue": ["0V4A9118x_1.jpg", "0V4A9324x_1.jpg", "0V4A9240x_1x.jpg"], "vanilla-2": ["2026-07-08_033.jpg", "MP_2026_Brand-Shootings_Markus-Nindl_072.jpg", "MP_2026_Brand-Shootings_Markus-Nindl_046.jpg"], "ber": ["2026-07-08_154.jpg", "MP_2026_Brand-Shootings_Markus-Nindl_012.jpg", "2026-07-08_178.jpg"]};
+/* Letter pairs that collide in the big bold names. With the tight letter spacing of the titles, v and y in "navy blue."
+   run into each other (the small chapter buttons are fine, their spacing is wider), and so do s and t in "posts.".
+   Measured on the real font, ink to ink, without kerning, at -0.06em: the gap each pair has. A pair gets just enough room
+   to stand like the pairs around it (by, ey, my: .035em). Works for every big title by itself (also new ones).
+   The letter sits in its own little <mn-k> tag, so no style meant for spans or i's ever touches it. */
+/* How far the ink of a big name reaches below its baseline on its last line (the tail of a g or y), in px.
+   The line under a name moves down by exactly that much, so the space between name and line is the same for every chapter:
+   grey. and navy blue. stand like white. or ember. */
+window.mnDescent = el => {
+  try {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange(), chars = []; let n;
+    while ((n = w.nextNode())) for (let i = 0; i < n.data.length; i++) { r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); if (b.height) chars.push([n.data[i], b.top]); }
+    if (!chars.length) return 0;
+    const last = Math.max(...chars.map(c => c[1])), txt = chars.filter(c => Math.abs(c[1] - last) < 4).map(c => c[0]).join("");
+    const cs = getComputedStyle(el), cv = window.mnDescent.cv || (window.mnDescent.cv = document.createElement("canvas").getContext("2d"));
+    cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    return Math.max(0, cv.measureText(txt).actualBoundingBoxDescent);
+  } catch (e) { return 0; }
+};
+(function () {
+  const GAP = { vy: -0.065, st: -0.015 }, WANT = { vy: 0.035, st: 0.02 };
+  /* the extra room (in em) a pair needs at letter spacing ls (in em), or 0 */
+  window.mnKernPair = (pair, ls) => GAP[pair] == null ? 0 : Math.max(0, +(WANT[pair] - (GAP[pair] + ls + .06)).toFixed(3));
+  const SEL = ".card h1, .intro b, .wslide h2, .wslide h3, .sheet h2, .sheet .big, .rintro h2, .rcover b, .wtxt b, .wpname, .rlabel b, .selgrid .all b, .about h2, .faq h2, .booking h2, .gate h1, .exchip, .burn .bt b, .hof b, .film b";
+  const kern = root => {
+    if (root.closest && root.closest(".film b")) return;   /* the film sets its own letters (film.js card) */
+    const fs = parseFloat(getComputedStyle(root).fontSize) || 1, ls = (parseFloat(getComputedStyle(root).letterSpacing) || 0) / fs;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = []; let n;
+    while ((n = w.nextNode())) if (n.parentNode.localName !== "mn-k") nodes.push(n);
+    nodes.forEach(t => {
+      let i = 1;
+      while (t && i < t.data.length) {
+        const m = mnKernPair((t.data[i - 1] + t.data[i]).toLowerCase(), ls);
+        if (!m) { i++; continue; }
+        const rest = t.splitText(i), sp = document.createElement("mn-k"); sp.style.marginLeft = m + "em";
+        const after = rest.data.length > 1 ? rest.splitText(1) : null; rest.before(sp); sp.append(rest); t = after; i = 1;
+      }
+    });
+  };
+  let mo;
+  const scan = list => { list.forEach(kern); if (mo) mo.takeRecords(); };
+  const all = () => scan(document.querySelectorAll(SEL));
+  const start = () => {
+    all();
+    mo = new MutationObserver(rs => { const hit = new Set();
+      rs.forEach(r => { const t = r.target.nodeType === 1 ? r.target : r.target.parentElement; if (!t) return;
+        const up = t.closest && t.closest(SEL); if (up) hit.add(up);
+        r.addedNodes && r.addedNodes.forEach(x => { if (x.nodeType === 1) { if (x.matches(SEL)) hit.add(x); x.querySelectorAll && x.querySelectorAll(SEL).forEach(y => hit.add(y)); } }); });
+      if (hit.size) scan([...hit]); });
+    mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  if (document.fonts) document.fonts.ready.then(all);
+})();
 (function () {
   /* the chapters, oldest first: the start page uses its own list, the small pages this copy (keep it the same as CHAPTERS in index.html) */
   const OWN = [
@@ -105,6 +159,7 @@ function playFilm() {
     const box = el("div", "fin"); box.style.color = c.fg;
     const b = el("b"), toks = [], add = (ch, cls) => { const x = el(cls ? "i" : "span", "fc" + (cls ? " " + cls : ""), ch); b.append(x); toks.push(x); return x; };
     [...c.name].forEach(ch => add(ch)); const dot = add(".", "fdot"); if (c.suffix) [...c.suffix].forEach(ch => add(ch));
+    toks.forEach((x, n) => { const m = n && window.mnKernPair ? mnKernPair((toks[n - 1].textContent + x.textContent).toLowerCase(), -.06) : 0; if (m) x.style.marginLeft = m + "em"; });   /* v and y in navy blue. never touch */
     const meta = [];
     if (im) { const ph = el("div", "fph"); ph.append(im); box.append(ph); meta.push(ph); }
     const dates = el("small", "fdates", c.dates.toUpperCase()), line = el("span", "fline", c.line);
@@ -218,17 +273,20 @@ function playFilm() {
         return x.animate([{ transform: "perspective(600px) rotateY(0deg)" }, { transform: "perspective(600px) rotateY(180deg)" }], { duration: 900, delay: n * 140, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }); });
       await Promise.all(back.map(fin)); if (dead) return k;
       await wait(350); if (dead) return k;
-      /* 4. the real red. takes its place, red floods out from the word, the letters turn vanilla */
-      const a0 = turn.getBoundingClientRect(), ay = old.b.getBoundingClientRect().top;
+      /* 4. the real red. takes its place: every letter starts exactly where its turned letter stands (r, e, the mirrored b as d, the dot)
+         and glides to its own spot, so nothing jumps. the letters go vanilla first, then red floods out from the word behind them
+         (red letters on the red flood would vanish and look like a blot between e and d) */
+      const from = [ber[2], ber[1], ber[0], old.dot].map(x => x.getBoundingClientRect()), a0 = turn.getBoundingClientRect();
       put(k);
-      const b0 = k.toks[0].getBoundingClientRect(), by = k.b.getBoundingClientRect().top;
+      const to = k.toks.map(x => x.getBoundingClientRect());
       old.b.style.visibility = "hidden";
-      k.b.animate([{ transform: `translate(${a0.left - b0.left}px, ${ay - by}px)` }, { transform: "none" }], { duration: 1100, delay: 250, easing: MOVE, fill: "backwards" });
-      k.b.animate([{ color: RED }, { color: RED, offset: .2 }, { color: c.fg }], { duration: 1400, easing: "ease-in-out", fill: "backwards" });
+      k.toks.forEach((x, n) => { const s0 = from[n] || from[from.length - 1], s1 = to[n];
+        x.animate([{ transform: `translate(${(s0.left + s0.width / 2) - (s1.left + s1.width / 2)}px, ${(s0.top + s0.height / 2) - (s1.top + s1.height / 2)}px)` }, { transform: "none" }], { duration: 1100, delay: 250, easing: MOVE, fill: "backwards" }); });
+      k.b.animate([{ color: RED }, { color: RED, offset: .15 }, { color: c.fg, offset: .32 }, { color: c.fg }], { duration: 1400, easing: "ease-in-out", fill: "backwards" });
       k.meta.forEach((x, n) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, {}], { duration: 800, delay: 1100 + n * 110, easing: IN, fill: "backwards" }));
       const ox = a0.left + a0.width / 2, oy = a0.top + a0.height / 2, big = 2 * Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 40;
       const w = layer("fbomb", RED, 0); w.style.cssText += `;left:${ox}px;top:${oy}px;width:${big}px;height:${big}px`;
-      await fin(w.animate([{ transform: "translate(-50%,-50%) scale(0)" }, { transform: "translate(-50%,-50%) scale(1)" }], { duration: 1300, delay: 200, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }));
+      await fin(w.animate([{ transform: "translate(-50%,-50%) scale(0)" }, { transform: "translate(-50%,-50%) scale(1)" }], { duration: 1300, delay: 300, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" }));
       if (dead) return k; swap(w); await wait(500);
     } else if (kind === "morph") {
       /* the word stays where it is, the colour changes around it, and the new letters join it */
