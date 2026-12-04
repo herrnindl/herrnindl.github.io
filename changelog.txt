@@ -25,3 +25,4 @@
 04.12.2026 | fixed | the film: the same space under every chapter name. | der film: unter jedem kapitelnamen derselbe abstand.
 04.12.2026 | changed | the film: ber turns around softly into red. | der film: ber dreht sich sanft um zu red.
 04.12.2026 | changed | stats.: the five newest changes, the rest behind show more. | stats.: die fünf neuesten änderungen, der rest hinter mehr zeigen.
+04.12.2026 | fixed | the dark tape on the start page: MN., my life in colours and the dots in one even rhythm. | das dunkle band auf der startseite: MN., my life in colours und die punkte in einem gleichmäßigen takt.

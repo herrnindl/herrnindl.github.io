@@ -137,6 +137,19 @@ html[data-view="page"] .duo, html[data-view="page"] #chRow, html[data-view="page
 .tile.fit img, .tile.fit video { height: 100%; object-fit: cover; object-position: 50% 28%; }
 .tile:hover img { transform: scale(1.02); }
 .tag { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.86); color: #1C1C14; font-size: 12px; font-weight: 500; padding: 3px 9px 3px 6px; border-radius: 999px; }
+/* website exclusives: a little star in the corner */
+.exs { position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(28,28,20,.62); color: #FFF8BB; font-size: 14px; line-height: 1; box-shadow: 0 2px 10px rgba(0,0,0,.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; }
+.wall.s .exs { width: 20px; height: 20px; font-size: 11px; top: 5px; right: 5px; }
+.view .exstar { font-style: normal; font-size: .7em; margin-left: .15em; vertical-align: .35em; opacity: .75; }
+.exlist { display: grid; gap: clamp(28px, 4vw, 44px); }
+.exintro { color: var(--soft); max-width: 560px; margin: 0; }
+.exch { display: grid; gap: 14px; }
+.exhd { display: flex; align-items: baseline; gap: 12px; }
+.exchip { border: 0; cursor: pointer; font: 800 clamp(22px, 3vw, 30px)/1.1 var(--sans); letter-spacing: -.04em; padding: .1em .55em .18em; border-radius: 999px; background: var(--c); color: var(--t); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.excount { color: var(--soft); font-size: 13px; letter-spacing: .04em; }
+.exgrid { columns: 3 160px; column-gap: 10px; }
+.extile { position: relative; display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--c); cursor: zoom-in; break-inside: avoid; }
+.extile img, .extile video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tag .sw { width: 9px; height: 9px; }
 .empty { margin-top: 28px; padding: 36px 0 8px; font-weight: 800; font-size: clamp(26px, 6vw, 40px); letter-spacing: -.045em; line-height: 1; color: var(--fg); }
 
@@ -577,8 +590,10 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .ticker .blk:hover { filter: brightness(1.06); }
 .ticker .blk i { font-style: normal; color: var(--d); }
 .ticker .blk small { font-size: .32em; letter-spacing: .14em; font-weight: 400; opacity: .7; margin-left: .9em; align-self: center; }
-.ticker .tape.b span { display: inline-flex; align-items: center; gap: .6em; white-space: nowrap; font-size: clamp(13px, 1.6vw, 16px); letter-spacing: .32em; padding: 14px 1.4em; }
-.ticker .tape.b b { font-family: var(--serif, "Bodoni Moda", Georgia, serif); font-weight: 500; letter-spacing: .06em; font-size: 1.2em; }
+/* one even rhythm: MN. · MY LIFE IN COLOURS · the dots · MN. … (the letter-spacing after the last letter is taken back, so no hidden gaps) */
+.ticker .tape.b span { display: inline-flex; align-items: center; gap: 1.4em; white-space: nowrap; font-size: clamp(13px, 1.6vw, 16px); letter-spacing: .32em; padding: 14px 0; margin-right: 1.4em; }
+.ticker .tape.b span u { text-decoration: none; margin-right: -.32em; }
+.ticker .tape.b b { font-family: var(--serif, "Bodoni Moda", Georgia, serif); font-weight: 500; letter-spacing: .06em; font-size: 1.2em; margin-right: calc(-.06em - .5em); }
 .ticker .tape.b em { display: inline-flex; gap: 5px; font-style: normal; }
 .ticker .tape.b em i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 @keyframes tick { to { transform: translateX(-50%); } }
@@ -1302,6 +1317,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
   <nav class="views" aria-label="Sections">
     <button class="view" data-view="colours">colours.</button>
     <button class="view" data-view="posts" data-new="posts">posts.</button>
+    <button class="view" data-view="exclusives" hidden>exclusives.<i class="exstar" aria-hidden="true">★</i></button>
     <button class="view" data-view="about" data-group="about">about.</button>
     <button class="view" data-view="sedcard" data-group="brands">for brands.</button>
     <button class="view" data-view="booking">book.</button>
@@ -1360,6 +1376,7 @@ a.reddoor .go i { font-style: normal; display: inline-block; transition: transfo
   <div id="postAlt" hidden></div>
   <div class="moods" id="moods" hidden></div>
   <div class="jlist" id="journalList" hidden></div>
+  <div class="exlist" id="exList" hidden></div>
   <div class="empty" id="empty" hidden></div>
   <div class="nextch" id="nextch" hidden></div>
 
@@ -1742,7 +1759,7 @@ function sundazeBit() {   /* the same words on the start page and in about. */
 const nowId = () => { const n = new Date(), t = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");   /* local day, so red. starts at midnight in austria */
    let id = "origin"; TL.forEach(([i, d]) => { if (d <= t) id = i; }); return id; };   /* the chapter we are in today */
 const INFO = { about: "who i am.", inspirations: "where MN. comes from.", digitals: "as i am today.", sedcard: "the numbers.", lebenslauf: "the whole story.", faq: "you asked.", booking: "let's work." };
-const VIEWS = ["colours", "recaps", "posts", "journal", ...Object.keys(INFO)];
+const VIEWS = ["colours", "recaps", "posts", "exclusives", "journal", ...Object.keys(INFO)];
 let photos = [], sets = { recaps: [], posts: [], journal: [] }, view = "colours", filter = "all", list = [], idx = -1;
 (function readHash() {
   const h = location.hash.slice(1);
@@ -1852,6 +1869,7 @@ function renderCard() {
   const dot = () => el("span", "dot", ".");
   if (view === "recaps") { setTheme(ALL); title.append("recaps", dot()); $("line").textContent = "month by month."; return; }
   if (view === "posts") { setTheme(ALL); title.append("posts", dot()); $("line").textContent = "straight from the grid."; const u = postsUpdated(); if (u) meta.append(el("span", "upd", u)); return; }
+  if (view === "exclusives") { setTheme(ALL); title.append("exclusives", dot()); $("line").textContent = "only here. never on instagram."; return; }
   if (view === "journal") { setTheme(ALL); title.append("journal", dot()); $("line").textContent = "notes on getting better."; return; }
   if (INFO[view]) { setTheme(ALL); title.append(view, dot()); $("line").textContent = INFO[view]; return; }
   if (filter === "all") { setTheme(ALL); title.append("my life"); $("line").textContent = "in colours."; meta.append(el("span", "place", "model from pinzgau, austria")); const g = fillSig(el("span", "sig")); g.setAttribute("role", "img"); g.setAttribute("aria-label", "Markus Nindl signature"); $("player").textContent = ""; $("player").append(el("p", "explain", "every colour is a chapter of my life. tap one to step in."), g);
@@ -2347,7 +2365,7 @@ function renderTicker() {
   dragTape(a, ta);
   /* back tape: dark, running the other way */
   const bt = el("div", "tape b"), tb = el("div", "tr");
-  for (let k = 0; k < 8; k++) { const sp = el("span"); const em = el("em"); [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach(c => { const d = el("i"); d.style.background = c.bg; em.append(d); });   /* the colours only, red. is not one of the dots */ sp.append(el("b", null, "MN."), "MY LIFE IN COLOURS", em); tb.append(sp); }
+  for (let k = 0; k < 8; k++) { const sp = el("span"); const em = el("em"); [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach(c => { const d = el("i"); d.style.background = c.bg; em.append(d); });   /* the colours only, red. is not one of the dots */ sp.append(el("b", null, "MN."), el("u", null, "MY LIFE IN COLOURS"), em); tb.append(sp); }
   bt.append(tb);
   t.append(bt, a);
 }
@@ -2807,7 +2825,7 @@ function makeTile(it) {
   const tag = () => { if (filter === "all") { const t = el("span", "tag"); t.append(sw(byId[p.chapter]), el("span", null, byId[p.chapter].label)); b.append(t); } };
   if (p.video) {
     const v = el("video"); v.src = p.src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm(); v.preload = "metadata"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-label", byId[p.chapter].label + " video");
-    b.append(v); b.onclick = () => { v.paused ? v.play() : v.pause(); }; tag();
+    b.append(v); b.onclick = () => { v.paused ? v.play() : v.pause(); }; tag(); exStar(b, p);
     return [b, 1.25];
   }
   const img = el("img"); setImg(img, p, wallSize === "s" ? "(max-width: 600px) 50vw, 20vw" : wallSize === "l" ? "(max-width: 800px) 100vw, 50vw" : undefined);
@@ -2815,7 +2833,7 @@ function makeTile(it) {
   b.append(img);
   const alt = it.alt;
   if (alt) { const a = el("img", "alt"); a.alt = ""; a.loading = "lazy"; a.decoding = "async"; facePos(a, alt); a.src = alt.thumb || alt.src; if (alt.thumb2) { a.srcset = alt.thumb + " 600w, " + alt.thumb2 + " 1200w"; a.sizes = img.sizes; } b.append(a, el("span", "two")); b.title = "two versions"; }
-  tag();
+  tag(); exStar(b, p);
   b.onclick = () => { const L = list.filter(x => !x.video); open(L, L.indexOf(p), img); };
   return [b, p.w && p.h ? p.h / p.w : 1.25];
 }
@@ -2901,6 +2919,31 @@ $("topDot").onclick = () => window.scrollTo({ top: 0, behavior: calm() ? "auto" 
 
 /* small sign on a post tile: ▶ for a reel, the stack for a carousel */
 function postMark(b, p) { p = p || b._s; if (p.pinned && b.parentElement !== $("chPosts")) b.append(el("span", "pinmark")); if (p.kind === "reel") b.append(el("span", "reelmark")); else if (p.images.length > 1) b.append(el("span", "multi")); }
+/* ---------- website exclusives: photos that were never on instagram, only here ----------
+   folder photos/<chapter>/exclusive/ → a little star in the corner wherever they show, and all of them in "exclusives." */
+function exStar(b, p) { if (!p.ex) return; const s = el("span", "exs", "★"); s.title = LANG === "de" ? "nur hier, nie auf instagram" : "website exclusive: never on instagram"; s.setAttribute("aria-label", s.title); b.append(s); }
+function renderExclusives() {
+  const box = $("exList"); box.textContent = "";
+  const ex = photos.filter(p => p.ex);
+  box.append(el("p", "exintro", LANG === "de" ? "fotos, die nie auf instagram waren. manche ergeben erst jetzt einen sinn." : "photos that never made it to instagram. some of them only make sense now."));
+  if (!ex.length) { box.append(el("p", "empty", LANG === "de" ? "noch nichts hier." : "nothing here yet.")); return; }
+  [...CHAPTERS].reverse().forEach(c => {   /* newest chapter first */
+    const L = ex.filter(p => p.chapter === c.id); if (!L.length) return;
+    const sec = el("section", "exch"); sec.style.setProperty("--c", c.bg); sec.style.setProperty("--t", c.fg);
+    const hd = el("div", "exhd"), pill = el("button", "exchip", c.label); pill.type = "button";
+    pill.onclick = () => { select(c.id); window.scrollTo({ top: 0 }); };
+    hd.append(pill, el("span", "excount", L.length + (LANG === "de" ? (L.length === 1 ? " foto" : " fotos") : (L.length === 1 ? " photo" : " photos"))));
+    const g = el("div", "exgrid"), still = L.filter(x => !x.video);
+    L.forEach(p => {
+      const b = el("button", "extile"); b.type = "button"; b.dataset.k = p.src;
+      if (p.video) { const v = el("video"); v.src = p.src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm(); v.preload = "metadata"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); b.append(v); b.onclick = () => { v.paused ? v.play() : v.pause(); }; }
+      else { const img = el("img"); setImg(img, p, "(max-width: 600px) 50vw, 33vw"); img.alt = p.caption || (c.label + " photo"); if (p.w && p.h) b.style.aspectRatio = p.w + " / " + p.h; b.append(img); b.onclick = () => open(still, still.indexOf(p), img); }
+      exStar(b, p); g.append(b);
+    });
+    sec.append(hd, g); box.append(sec);
+  });
+}
+
 function setTile(s, extra) {
   const c = byId[s.chapter];
   const b = el("button", "set");
@@ -3447,6 +3490,8 @@ function render() {
   if (window.mnNew && sets.loaded) mnNew(sets, view === "recaps" ? "more" : ["journal", "posts"].includes(view) ? view : null);
   /* sections without anything in them stay out of the menu until the first post */
   document.querySelector('.view[data-view="posts"]').hidden = !sets.posts.length;
+  document.querySelector('.view[data-view="exclusives"]').hidden = !photos.some(p => p.ex);   /* the tab comes with the first exclusive photo */
+  $("exList").hidden = view !== "exclusives";
   $("recapGrid").hidden = view !== "recaps";
   $("postGrid").hidden = view !== "posts"; if (view !== "posts") { $("postAlt").hidden = true; $("postTools").hidden = true; }
   $("journalList").hidden = view !== "journal"; $("moods").hidden = view !== "journal";
@@ -3466,6 +3511,7 @@ function render() {
   if (view === "recaps") renderRecaps();
   if (view === "posts") renderPosts();
   if (view === "journal") renderJournal();
+  if (view === "exclusives") renderExclusives();
   animateCard();
   revealAll();
   if (window.fadeViews) { fadeViews(); fadeChips(); }
@@ -3574,6 +3620,7 @@ function open(arr, i, from) {
     subEl.append(pill);
   }
   const bits = [];
+  if (p.ex) bits.push("★ " + (LANG === "de" ? "nur hier" : "website exclusive"));
   if (p.date) bits.push(p.date);
   if (bits.length) subEl.append(bits.join("  ·  "));
   if (p.credit) {
@@ -3821,7 +3868,7 @@ $("gateForm").addEventListener("submit", async e => {
    inspirations stories stay in their own words. To translate something new: add "english text": "deutscher text" below. */
 const DE = {
   /* menu, header, footer */
-  "colours.": "fotos.", "posts.": "beiträge.", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.",
+  "colours.": "fotos.", "posts.": "beiträge.", "exclusives.": "exklusiv.", "exclusives": "exklusiv", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.",
   "journal.": "tagebuch.", "stats.": "statistik.", "more.": "mehr.", "leave a dot.": "gästebuch.", "off": "aus", "on": "an",   /* "sound" stays "sound", like in the datenschutz */
   "play.": "spiele.", "wardrobe.": "outfits.", "recaps.": "rückblicke.", "glow up.": "glow-up.", "ask me.": "frag mich.",
   "skip to the photos": "direkt zu den fotos", "designed & built by": "gestaltet & gebaut von",
@@ -3871,7 +3918,7 @@ const DE = {
   "inspirations.": "inspiration.", "faq.": "fragen.", "sedcard.": "sedcard.", "digitals.": "digitals.", "lebenslauf.": "lebenslauf.",
   "who i am.": "wer ich bin.", "where MN. comes from.": "woher MN. kommt.", "as i am today.": "so, wie ich heute bin.",
   "the numbers.": "die maße.", "the whole story.": "die ganze geschichte.", "you asked.": "ihr habt gefragt.", "let's work.": "lass uns zusammenarbeiten.",
-  "month by month.": "monat für monat.", "straight from the grid.": "direkt vom profil.", "notes on getting better.": "notizen übers besserwerden.",
+  "month by month.": "monat für monat.", "straight from the grid.": "direkt vom profil.", "only here. never on instagram.": "nur hier. nie auf instagram.", "notes on getting better.": "notizen übers besserwerden.",
   "No journal posts yet.": "Noch keine Einträge.", "No posts yet.": "Noch keine Beiträge.", "No recaps yet.": "Noch keine Rückblicke.",
   /* about */
   "model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.":

@@ -6,6 +6,8 @@ Optional captions/credits: put an info.txt in a chapter folder with lines like
 Use * for every photo, or a pattern like name* for some of them:
     * | | Daniel Breuer @alpindis
 Videos (.mp4) in a chapter folder show as silent looping clips between the photos.
+Website exclusives: photos that were never on instagram go into photos/<chapter>/exclusive/ (an info.txt works there too).
+    They show in their chapter with a little star in the corner, and all together in the "exclusives." tab.
 photos/digitals/   plain, unedited photos (front, side, waist-up, headshot) -> digitals page
 photos/selected.txt  one photo per line (e.g. white/photo.jpg); the first is the big photo on the start page
 """
@@ -25,8 +27,11 @@ if os.path.exists(os.path.join("photos", "dates.json")):
         DATES = json.load(f)
 
 out = []
+FOLDERS = []
 for ch in CHAPTERS:
-    folder = os.path.join("photos", ch)
+    FOLDERS.append((ch, os.path.join("photos", ch), False))
+    FOLDERS.append((ch, os.path.join("photos", ch, "exclusive"), True))   # only on the website
+for ch, folder, exclusive in FOLDERS:
     if not os.path.isdir(folder):
         continue
     info = {}
@@ -63,15 +68,18 @@ for ch in CHAPTERS:
             m = re.match(r"(20\d\d)-(\d\d)-(\d\d)", name)
             if m:
                 taken = f"{m.group(3)}.{m.group(2)}.{m.group(1)}"
+        rel = folder.replace(os.sep, "/") + "/" + name
         entry = {
-            "date": taken or DATES.get(f"photos/{ch}/{name}", ""),
-            "src": f"photos/{ch}/{name}",
+            "date": taken or DATES.get(rel, ""),
+            "src": rel,
             "chapter": ch,
             "caption": pick(1),
             "credit": pick(2),
         }
         if name.lower().endswith(VIDEO):
             entry["video"] = True
+        if exclusive:
+            entry["ex"] = True
         out.append(entry)
 
 SIZES = {}
