@@ -159,7 +159,6 @@ function playFilm() {
     const box = el("div", "fin"); box.style.color = c.fg;
     const b = el("b"), toks = [], add = (ch, cls) => { const x = el(cls ? "i" : "span", "fc" + (cls ? " " + cls : ""), ch); b.append(x); toks.push(x); return x; };
     [...c.name].forEach(ch => add(ch)); const dot = add(".", "fdot"); if (c.suffix) [...c.suffix].forEach(ch => add(ch));
-    toks.forEach((x, n) => { const m = n && window.mnKernPair ? mnKernPair((toks[n - 1].textContent + x.textContent).toLowerCase(), -.06) : 0; if (m) x.style.marginLeft = m + "em"; });   /* v and y in navy blue. never touch */
     const meta = [];
     if (im) { const ph = el("div", "fph"); ph.append(im); box.append(ph); meta.push(ph); }
     const dates = el("small", "fdates", c.dates.toUpperCase()), line = el("span", "fline", c.line);
@@ -208,7 +207,22 @@ function playFilm() {
       line.style.marginTop = (parseFloat(line.style.marginTop) || 0) + fs * .27 - (inkT - inkB) + "px";
     } catch (e) {}
   };
-  const put = k => { f.insertBefore(k.box, hint); evenGap(k); };
+  /* every letter is its own piece (so it can move), but the word must look exactly like the plain word: the font's own
+     kerning between two pieces is measured (pair minus the two letters alone) and given back as a margin. r. and e m stand
+     as they do in normal text. On top, v and y in navy blue. never touch (mnKernPair) */
+  const kernUp = k => {
+    try {
+      const cs = getComputedStyle(k.b), fs = parseFloat(cs.fontSize), cv = kernUp.cv || (kernUp.cv = document.createElement("canvas").getContext("2d"));
+      cv.font = cs.fontWeight + " " + fs + "px " + cs.fontFamily; if ("fontKerning" in cv) cv.fontKerning = "normal";
+      const w = t => cv.measureText(t).width;
+      k.toks.forEach((x, n) => {
+        if (!n) return; const a = k.toks[n - 1].textContent, c = x.textContent;
+        const kern = (w(a + c) - w(a) - w(c)) / fs, extra = window.mnKernPair ? mnKernPair((a + c).toLowerCase(), -.06) : 0;
+        const m = kern + extra; x.style.marginLeft = Math.abs(m) > .001 ? m.toFixed(4) + "em" : "";
+      });
+    } catch (e) {}
+  };
+  const put = k => { f.insertBefore(k.box, hint); kernUp(k); evenGap(k); };
   const leave = (els, ms = 460) => els.map((x, n) => x.animate([{}, { opacity: 0, transform: "translateY(-12px)" }], { duration: ms, delay: n * 40, easing: OUT, fill: "forwards" }));
   const layer = (cls, bg, z) => { const w = el("div", cls); w.style.background = bg; w.style.zIndex = z; f.insertBefore(w, hint); return w; };
 
@@ -264,7 +278,17 @@ function playFilm() {
       await wait(800); if (dead) return k;
       /* 3. "ber" turns around: mirrored, it reads red, and it goes red */
       const turn = el("span"); turn.style.cssText = "display:inline-block;white-space:pre;transform-origin:50% 50%";
+      const ink = (() => { const cs0 = getComputedStyle(old.b), cv0 = document.createElement("canvas").getContext("2d"); cv0.font = cs0.fontWeight + " " + cs0.fontSize + " " + cs0.fontFamily; return ch => cv0.measureText(ch); })();
+      const rB = ber[0].getBoundingClientRect(), rR = ber[2].getBoundingClientRect(), rD = old.dot.getBoundingClientRect();
+      const gap0 = (rD.left - ink(".").actualBoundingBoxLeft) - (rR.left + ink("r").actualBoundingBoxRight);   /* ink of r to ink of the dot */
       ber[0].before(turn); turn.append(...ber);
+      const tb = turn.getBoundingClientRect(), dInkR = tb.left + tb.right - (rB.left - ink("b").actualBoundingBoxLeft);   /* mirrored, the foot of b is the right edge of d */
+      const cs1 = getComputedStyle(old.b), ls1 = parseFloat(cs1.letterSpacing) || 0, kc = document.createElement("canvas").getContext("2d");
+      kc.font = cs1.fontWeight + " " + cs1.fontSize + " " + cs1.fontFamily; if ("fontKerning" in kc) kc.fontKerning = "normal";
+      const gapRed = kc.measureText("d.").width - kc.measureText(".").width + ls1 - kc.measureText(".").actualBoundingBoxLeft - kc.measureText("d").actualBoundingBoxRight;   /* the gap of d. in the real red. */
+      const dDot = dInkR + (isFinite(gapRed) ? gapRed : gap0) - (old.dot.getBoundingClientRect().left - ink(".").actualBoundingBoxLeft);
+      /* the dot slides along while ber turns, so it always sits right after the word: no hole between d and the dot */
+      old.dot.animate([{ transform: "none" }, { transform: `translateX(${dDot}px)` }], { duration: 1600, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
       old.b.animate([{ color: old.c.fg }, { color: RED }], { duration: 1200, delay: 200, easing: "ease-in-out", fill: "forwards" });
       await fin(turn.animate([{ transform: "perspective(1400px) rotateY(0deg)" }, { transform: "perspective(1400px) rotateY(180deg)" }], { duration: 1600, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }));
       if (dead) return k;
@@ -303,11 +327,13 @@ function playFilm() {
          then red floods out from the word behind them (red letters on the red flood would vanish and look like a blot) */
       ghost.remove(); k.box.style.visibility = "";
       k.b.animate([{ transform: `translate(${sx}px, ${sy}px)` }, { transform: "none" }], { duration: 1100, delay: 250, easing: MOVE, fill: "backwards" });
-      k.b.animate([{ color: RED }, { color: RED, offset: .15 }, { color: c.fg, offset: .32 }, { color: c.fg }], { duration: 1400, easing: "ease-in-out", fill: "backwards" });
+      k.b.animate([{ color: RED }, { color: c.fg }], { duration: 450, easing: "ease-in-out", fill: "backwards" });
       k.meta.forEach((x, n) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, {}], { duration: 800, delay: 1100 + n * 110, easing: IN, fill: "backwards" }));
       const ox = a0.left + a0.width / 2, oy = a0.top + a0.height / 2, big = 2 * Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 40;
+      /* the red starts already wider than the word, behind letters that are vanilla by then: it never sits inside a letter */
+      const s0 = Math.min(1, (a0.width * 1.35 + 40) / big), Tt = "translate(-50%,-50%) scale(";
       const w = layer("fbomb", RED, 0); w.style.cssText += `;left:${ox}px;top:${oy}px;width:${big}px;height:${big}px`;
-      await fin(w.animate([{ transform: "translate(-50%,-50%) scale(0)" }, { transform: "translate(-50%,-50%) scale(1)" }], { duration: 1300, delay: 300, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" }));
+      await fin(w.animate([{ transform: Tt + s0 + ")", opacity: 0 }, { transform: Tt + s0 * 1.1 + ")", opacity: 1, offset: .06 }, { transform: Tt + "1)", opacity: 1 }], { duration: 1400, delay: 520, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" }));
       if (dead) return k; swap(w); await wait(500);
     } else if (kind === "morph") {
       /* the word stays where it is, the colour changes around it, and the new letters join it */

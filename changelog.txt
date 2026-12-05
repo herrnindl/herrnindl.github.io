@@ -1,6 +1,10 @@
 # What changed on herrnindl.com after launch. Shown on stats.html under "what changed."
 # One line per change:  date | added / changed / removed / fixed | what, in a few words | the same in german
 # Newest can go anywhere, the page sorts by date. Lines starting with # are notes and stay hidden.
+05.12.2026 | fixed | the film: ember. to red. without the red blot, the letters turn vanilla before the red comes in. | der film: ember. zu red. ohne roten fleck, die buchstaben werden vanille, bevor das rot kommt.
+05.12.2026 | fixed | the film: the dot stays right after the word while ber turns into red. | der film: der punkt bleibt direkt hinter dem wort, während ber sich zu red. dreht.
+05.12.2026 | fixed | the film: every name looks like normal text, also while it moves (ember., r and the dot). | der film: jeder name sieht aus wie normaler text, auch wenn er sich bewegt (ember., r und der punkt).
+05.12.2026 | added | red.: the drink. aperol, lemon, ice. | red.: der drink. aperol, zitrone, eis.
 01.12.2026 | added | herrnindl.com goes live. | herrnindl.com ist online.
 01.12.2026 | added | a small arrow on the first photo on phones. | ein kleiner pfeil auf dem ersten foto am handy.
 02.12.2026 | added | a new outfit in wardrobe.: the blue flannel. | ein neues outfit in wardrobe.: das blaue flanellhemd.

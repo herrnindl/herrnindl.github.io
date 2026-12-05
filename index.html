@@ -28,7 +28,7 @@ LAUNCH-PREVIEW-->
 <meta name="apple-mobile-web-app-title" content="MN.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261204c"></script>
+<script src="film.js?v=20261205a"></script>
 <script src="mail.js?v=20261128c" defer></script>
 <script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261204a"></script>
 <script>
@@ -1132,6 +1132,15 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .chred .word { text-align: center; padding-block: clamp(8px, 4vw, 40px); }
 .chred .word b { display: block; font: 500 clamp(44px, 12vw, 120px)/1 var(--serif); letter-spacing: .01em; }
 .chred .word > span { display: block; margin-top: 12px; font-size: 17px; opacity: .85; }
+.chred .drink { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }   /* the drink: aperol, lemon, ice */
+.chred .drink .fig { max-width: 180px; aspect-ratio: 200 / 280; }
+.chred .drink .rec span { white-space: nowrap; }
+.chred .drink .rec { margin: -6px 0 18px; font-size: 15px; letter-spacing: .04em; opacity: .85; font-variant-numeric: tabular-nums; }
+.chred .bits { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.chred .bits li { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 14px; align-items: baseline; }
+.chred .bits .sw { width: 14px; height: 14px; border-radius: 50%; align-self: center; grid-row: span 2; box-shadow: 0 0 0 2px var(--fg); }
+.chred .bits b { font-size: 20px; letter-spacing: -.03em; font-weight: 800; }
+.chred .bits li > span:last-child { opacity: .85; }
 .chred .smile { text-align: center; max-width: 560px; margin-inline: auto; }   /* why there was no smile */
 .chred .smile h3 { margin: 6px 0 14px; }
 .chred .smile p:not(.k) { margin: 0 0 6px; font-size: 17px; }
@@ -1145,6 +1154,8 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 @media (min-width: 860px) {
   .chred .flame { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
   .chred .fig { max-width: none; }
+  .chred .drink { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 56px; }
+  .chred .drink .fig { order: 2; max-width: 240px; }
   .chred .months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .chred .fl { animation: none; } }
@@ -3085,6 +3096,16 @@ const RED_FLAME = '<svg viewBox="0 0 300 400" aria-hidden="true"><defs><radialGr
   + '<path class="fl r" fill="#B3202A" stroke="#FFF8BB" stroke-opacity=".25" stroke-width="2" d="M150 22 C 178 86 252 140 248 250 C 244 330 202 382 150 382 C 98 382 56 330 52 250 C 48 176 104 148 120 88 C 132 122 140 132 150 22 Z"/>'
   + '<path class="fl o" fill="#D04A25" d="M150 118 C 170 168 214 204 210 272 C 207 332 182 366 150 366 C 118 366 93 332 90 272 C 88 228 118 206 128 168 C 136 190 142 196 150 118 Z"/>'
   + '<path class="fl v" fill="url(#rgv)" d="M150 214 C 162 246 186 268 184 308 C 182 342 168 356 150 356 C 132 356 118 342 116 308 C 115 284 134 268 140 248 C 144 258 147 262 150 214 Z"/></svg>';
+const RED_DRINK = '<svg viewBox="0 0 200 280" aria-hidden="true">'
+  + '<ellipse cx="100" cy="270" rx="58" ry="6" fill="#2A0A0D" opacity=".25"/>'
+  + '<path d="M52 92 L148 92 L141 262 L59 262 Z" fill="#E8742A"/>'
+  + '<path d="M52 92 L148 92 L147.2 112 L52.8 112 Z" fill="#F29A4A"/>'
+  + '<g fill="#FFFFFF" fill-opacity=".32" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.5"><rect x="66" y="100" width="40" height="38" rx="6" transform="rotate(-8 86 119)"/><rect x="96" y="132" width="38" height="36" rx="6" transform="rotate(10 115 150)"/><rect x="68" y="168" width="36" height="34" rx="6" transform="rotate(4 86 185)"/></g>'
+  + '<g><circle cx="118" cy="214" r="20" fill="#F4D03F" opacity=".9"/><circle cx="118" cy="214" r="16" fill="#FBE989" opacity=".9"/><g stroke="#F4D03F" stroke-width="1.6"><line x1="118" y1="198" x2="118" y2="230"/><line x1="102" y1="214" x2="134" y2="214"/><line x1="107" y1="203" x2="129" y2="225"/><line x1="129" y1="203" x2="107" y2="225"/></g></g>'
+  + '<circle cx="78" cy="236" r="2.5" fill="#FFFFFF" opacity=".55"/><circle cx="130" cy="246" r="2" fill="#FFFFFF" opacity=".55"/><circle cx="70" cy="150" r="1.8" fill="#FFFFFF" opacity=".55"/>'
+  + '<path d="M44 40 L156 40 L146 266 L54 266 Z" fill="none" stroke="#FFF8BB" stroke-width="3" stroke-linejoin="round"/>'
+  + '<path d="M58 56 L64 246" stroke="#FFF8BB" stroke-width="4" stroke-linecap="round" opacity=".3"/>'
+  + '<g><circle cx="152" cy="46" r="28" fill="#F4D03F"/><circle cx="152" cy="46" r="23" fill="#FBE989"/><g stroke="#F4D03F" stroke-width="2"><line x1="152" y1="24" x2="152" y2="68"/><line x1="130" y1="46" x2="174" y2="46"/><line x1="136" y1="30" x2="168" y2="62"/><line x1="168" y1="30" x2="136" y2="62"/></g><circle cx="152" cy="46" r="3" fill="#FFF8BB"/></g></svg>';
 function renderChRed() {
   const box = $("chRed"); box.textContent = "";
   const on = view === "colours" && filter === "red";
@@ -3100,6 +3121,14 @@ function renderChRed() {
   txt.append(el("p", "k", "three colours, one fire"), h, ol); fl.append(fig, txt);
   /* the word */
   const w = el("section", "word"); w.append(el("p", "k", "the motto."), el("b", null, "sprezzatura."), el("span", null, "making it look easy."));
+  /* the drink: aperol, lemon, ice, and the fire on top later */
+  const dk = el("section", "drink"), dfig = el("div", "fig"); dfig.setAttribute("role", "img"); dfig.setAttribute("aria-label", "a tall glass of aperol with ice and a lemon wheel on the rim"); dfig.innerHTML = RED_DRINK;
+  const dtx = el("div"), bits = el("ul", "bits");
+  [["#F4D03F", "lemon.", "italia and sprezzatura in a glass.  and water with lemon, every day."], ["#EAF4F7", "ice.", "on my face before going out.  in the glass, it makes you feel alive."], ["#E8742A", "fire.", "a flamed peel on top.  coming soon."]].forEach(([c, n, t]) => {
+    const li = el("li"), sw = el("span", "sw"); sw.style.background = c; li.append(sw, el("b", null, n), el("span", null, t)); bits.append(li);
+  });
+  const rec = el("p", "rec"); rec.append(el("span", null, "6 cl aperol · half a lemon · ice ·"), " ", el("span", null, "water up to 0,5 l"));
+  dtx.append(el("p", "k", "the drink."), el("h3", null, "aperol. lemon. ice."), rec, bits); dk.append(dfig, dtx);
   /* the smile: why there wasn't one for so long */
   const sm = el("section", "smile");
   sm.append(el("p", "k", "the smile."), el("h3", null, "you haven't seen me smile in a long time."));
@@ -3112,7 +3141,7 @@ function renderChRed() {
     ms.append(d);
   }
   tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, el("p", "note", "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter."));
-  box.append(fl, w, sm, tl);
+  box.append(fl, w, dk, sm, tl);
   return 1;
 }
 
@@ -3934,6 +3963,11 @@ const DE = {
   "modeling.": "modeln.", "sundaze.": "sundaze.", "the post.": "die post.", "the part you see first.": "der teil, den man zuerst sieht.",
   "the weekends, back in hospitality.": "die wochenenden, zurück in der gastronomie.", "every day, the base everything stands on.": "jeden tag, das fundament, auf dem alles steht.",
   "the motto.": "das motto.", "making it look easy.": "es leicht aussehen lassen.",
+  "the drink.": "der drink.", "aperol. lemon. ice.": "aperol. zitrone. eis.", "6 cl aperol · half a lemon · ice ·": "6 cl aperol · eine halbe zitrone · eis ·", "water up to 0,5 l": "mit wasser auf 0,5 l",
+  "lemon.": "zitrone.", "ice.": "eis.", "fire.": "feuer.",
+  "italia and sprezzatura in a glass.  and water with lemon, every day.": "italia und sprezzatura im glas.  und wasser mit zitrone, jeden tag.",
+  "on my face before going out.  in the glass, it makes you feel alive.": "aufs gesicht, bevor ich ausgehe.  im glas fühlt man sich lebendig.",
+  "a flamed peel on top.  coming soon.": "eine geflämmte schale obendrauf.  kommt bald.",
   "the smile.": "das lächeln.", "you haven't seen me smile in a long time.": "ihr habt mich lange nicht lächeln gesehen.",
   "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter.": "ein rückblick pro quartal.  reisen, beiträge und storys kommen dazu, wie in jedem anderen kapitel.",
   "01.01. – 31.12.27 · two years of MN.": "01.01. – 31.12.27 · zwei jahre MN.", "orange.": "orange.",
