@@ -1135,6 +1135,7 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .chred .drink { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }   /* the drink: aperol, lemon, ice */
 .chred .drink .fig { max-width: 180px; aspect-ratio: 200 / 280; }
 .chred .drink .rec span { white-space: nowrap; }
+.chred .drink .sub { margin: -4px 0 14px; font-weight: 700; letter-spacing: -.01em; }
 .chred .drink .rec { margin: -6px 0 18px; font-size: 15px; letter-spacing: .04em; opacity: .85; font-variant-numeric: tabular-nums; }
 .chred .bits { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .chred .bits li { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 14px; align-items: baseline; }
@@ -3128,7 +3129,7 @@ function renderChRed() {
     const li = el("li"), sw = el("span", "sw"); sw.style.background = c; li.append(sw, el("b", null, n), el("span", null, t)); bits.append(li);
   });
   const rec = el("p", "rec"); rec.append(el("span", null, "6 cl aperol · half a lemon · ice ·"), " ", el("span", null, "water up to 0,5 l"));
-  dtx.append(el("p", "k", "the drink."), el("h3", null, "aperol. lemon. ice."), rec, bits); dk.append(dfig, dtx);
+  dtx.append(el("p", "k", "the drink."), el("h3", null, "fuoco."), el("p", "sub", "italian for fire."), rec, bits); dk.append(dfig, dtx);
   /* the smile: why there wasn't one for so long */
   const sm = el("section", "smile");
   sm.append(el("p", "k", "the smile."), el("h3", null, "you haven't seen me smile in a long time."));
@@ -3963,7 +3964,7 @@ const DE = {
   "modeling.": "modeln.", "sundaze.": "sundaze.", "the post.": "die post.", "the part you see first.": "der teil, den man zuerst sieht.",
   "the weekends, back in hospitality.": "die wochenenden, zurück in der gastronomie.", "every day, the base everything stands on.": "jeden tag, das fundament, auf dem alles steht.",
   "the motto.": "das motto.", "making it look easy.": "es leicht aussehen lassen.",
-  "the drink.": "der drink.", "aperol. lemon. ice.": "aperol. zitrone. eis.", "6 cl aperol · half a lemon · ice ·": "6 cl aperol · eine halbe zitrone · eis ·", "water up to 0,5 l": "mit wasser auf 0,5 l",
+  "the drink.": "der drink.", "italian for fire.": "italienisch für feuer.", "6 cl aperol · half a lemon · ice ·": "6 cl aperol · eine halbe zitrone · eis ·", "water up to 0,5 l": "mit wasser auf 0,5 l",
   "lemon.": "zitrone.", "ice.": "eis.", "fire.": "feuer.",
   "italia and sprezzatura in a glass.  and water with lemon, every day.": "italia und sprezzatura im glas.  und wasser mit zitrone, jeden tag.",
   "on my face before going out.  in the glass, it makes you feel alive.": "aufs gesicht, bevor ich ausgehe.  im glas fühlt man sich lebendig.",
