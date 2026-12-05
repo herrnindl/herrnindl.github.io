@@ -1852,8 +1852,9 @@ function heroFit() { const h = $("cardHero"); if (!h || h.hidden) return; const 
 window.addEventListener("scroll", () => { document.documentElement.classList.toggle("scrolled", scrollY > 40); }, { passive: true });
 { let hw = innerWidth; window.addEventListener("resize", () => { if (innerWidth === hw) return; hw = innerWidth; heroFit(); }); }   /* only when the width changes: on phones the browser bar shows and hides while scrolling */
 /* posts.: "last updated: december 1st." from highlights/info.txt (posts and stories come from the same monthly instagram export) */
+/* pinned: until 01.01.2027 posts. always says december 1st, whatever changes in between */
 function postsUpdated() {
-  const m = String((sets.highlights_info || {}).updated || "").match(/^(\d\d)\.(\d\d)\./); if (!m) return "";
+  const m = new Date() < new Date(2027, 0, 1) ? [null, "01", "12"] : String((sets.highlights_info || {}).updated || "").match(/^(\d\d)\.(\d\d)\./); if (!m) return "";
   const d = +m[1], mo = +m[2] - 1;
   if (LANG === "de") return "zuletzt aktualisiert: " + d + ". " + ["jänner", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"][mo] + ".";
   const th = d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th";
