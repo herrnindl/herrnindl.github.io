@@ -266,7 +266,9 @@ a.view { text-decoration: none; display: inline-block; }
 /* about: the old facebook covers, newest first (nostalgia) */
 .octxt { margin: 0; color: var(--soft); max-width: 46ch; }
 .oldcovers { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; margin-inline: -2px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-.oc { flex: none; margin: 0; scroll-snap-align: start; display: grid; gap: 34px; }
+.oc { flex: none; margin: 0; scroll-snap-align: start; display: grid; gap: 7px; }
+.oc figcaption { padding-left: calc(14px + clamp(58px, 9vw, 78px) + 12px) !important; min-height: 22px; }   /* the name sits next to the round picture, like on facebook, so no empty band under it */
+@media (max-width: 599px) { .oldcovers { padding-bottom: 2px; } }
 .ocb { position: relative; height: clamp(150px, 26vw, 210px); aspect-ratio: calc(var(--w) / 480); }
 .occ { display: block; width: 100%; height: 100%; border-radius: 10px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
 .ocp { position: absolute; left: 14px; bottom: -28px; width: clamp(58px, 9vw, 78px); height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--bg); box-shadow: 0 1px 0 1px var(--line); }

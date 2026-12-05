@@ -36,3 +36,4 @@
 04.12.2026 | fixed | red.: the site no longer shows at the bottom while the fire plays, and no pale flash before red. | red.: unten scheint die seite nicht mehr durch, während das feuer läuft, und kein heller blitz vor red.
 05.12.2026 | added | about.: the old covers. the facebook profile pictures and banners from origin. to navy blue. | about.: die alten cover. die facebook-profilbilder und -banner von origin. bis navy blue.
 05.12.2026 | added | the old covers.: vanilla., the last one. | die alten cover: vanilla., das letzte.
+05.12.2026 | fixed | about.: less empty space under the old covers on phones. | about.: weniger leerer platz unter den alten covern am handy.
