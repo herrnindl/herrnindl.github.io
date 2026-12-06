@@ -44,3 +44,5 @@
 05.12.2026 | added | about.: the old covers. the facebook profile pictures and banners from origin. to navy blue. | about.: die alten cover. die facebook-profilbilder und -banner von origin. bis navy blue.
 05.12.2026 | added | the old covers.: vanilla., the last one. | die alten cover: vanilla., das letzte.
 05.12.2026 | fixed | the old covers sit close together on iphone. | die alten cover stehen am iphone eng beieinander.
+07.12.2026 | changed | red.: the page is made of glass now, with shine on every button. | red.: die seite ist jetzt aus glas, mit glanz auf jedem knopf.
+07.12.2026 | changed | the red. door on the start page shines like glass. | die red.-tür auf der startseite glänzt wie glas.

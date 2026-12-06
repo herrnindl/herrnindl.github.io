@@ -1340,6 +1340,22 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .spl, .spr { position: absolute; top: 0; bottom: 0; z-index: 1; border: 0; background: none; cursor: pointer; }
 .spl { left: 0; width: 34%; } .spr { right: 0; width: 66%; }
 .spn { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 2; text-align: center; color: #fff; font-size: 12px; letter-spacing: .2em; opacity: .7; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+/* ---------- red. in glass (frutiger aero): gloss and shine, no bubbles. only on red. and its door ---------- */
+body:has(#chRed:not([hidden])){background:radial-gradient(140% 560px at 50% -120px,rgba(255,150,160,.55),rgba(255,150,160,0) 72%),linear-gradient(#B3202A 0,#B3202A 900px,#8e1820 100%) !important;}
+body:has(#chRed:not([hidden])) :is(.lang,.sound,.darkbtn,.pill,.song,.chip,.bookfab){overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 55%,rgba(0,0,0,.08)) !important;border:1px solid rgba(255,248,187,.55) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px rgba(120,0,10,.25),0 6px 16px rgba(60,0,6,.35) !important;}
+body:has(#chRed:not([hidden])) :is(.pill,.bookfab){background:linear-gradient(180deg,#fffef0 0%,#FFF8BB 48%,#ecd77a 52%,#fff3a6 100%) !important;}
+body:has(#chRed:not([hidden])) :is(.lang,.sound,.darkbtn,.pill,.song,.chip,.bookfab)::after{content:"";position:absolute;left:6%;right:6%;top:1px;height:46%;border-radius:999px 999px 45% 45%;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.05));pointer-events:none}
+body:has(#chRed:not([hidden])) .lang button:first-child{background:linear-gradient(180deg,#fffef0,#FFF8BB 50%,#ecd77a 52%,#fff3a6) !important}
+body:has(#chRed:not([hidden])) #hlRing .hlr{border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff 0%,#FFF8BB 30%,#f0d66e 75%,#c9a640 100%) !important;box-shadow:inset 0 -10px 20px rgba(150,90,0,.35),inset 0 6px 10px rgba(255,255,255,.9),0 10px 28px rgba(60,0,6,.45) !important}
+body:has(#chRed:not([hidden])) #title{text-shadow:0 2px 0 rgba(255,255,255,.35),0 8px 22px rgba(60,0,6,.55)}
+body:has(#chRed:not([hidden])) #strip{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border-color:rgba(255,248,187,.35) !important;backdrop-filter:blur(8px)}
+body:has(#chRed:not([hidden])) #chRed > section{margin:18px 0;padding:22px 18px;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) !important;border:1px solid rgba(255,248,187,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(50,0,6,.4)}
+body:has(#chRed:not([hidden])) .three > li{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 16px rgba(0,0,0,.15),0 8px 18px rgba(50,0,6,.35)}
+body:has(#chRed:not([hidden])) .three > li::after{content:"";position:absolute;left:3%;right:3%;top:2px;height:45%;border-radius:14px 14px 50% 50%/14px 14px 22px 22px;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
+body:has(#chRed:not([hidden])) :is(.lang,.sound,.darkbtn,.pill,.song,.chip){position:relative}
+.reddoor{border-radius:18px;background:radial-gradient(120% 90% at 50% -20%,#e9707a 0%,#c42a35 35%,#B3202A 60%,#7a121b 100%);border:1px solid rgba(255,248,187,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -10px 22px rgba(70,0,8,.35),0 10px 24px rgba(120,10,20,.28)}
+.reddoor::after{content:"";position:absolute;z-index:-1;left:2%;right:2%;top:1px;height:48%;border-radius:16px 16px 50% 50%/16px 16px 26px 26px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.04));pointer-events:none}
+a.reddoor b{text-shadow:0 2px 0 rgba(255,255,255,.3),0 6px 16px rgba(60,0,6,.5)}
 </style>
 </head>
 <body>
