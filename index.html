@@ -4287,7 +4287,7 @@ bkLang = LANG; bkApply();
 trFaq(); sedLang(); trTree(document.body);
 
 render();
-if (filter === "red") requestAnimationFrame(() => burnToRed());   /* a link straight to red. (or a reload on it) always burns the past first */
+/* opening or reloading the site on #red shows red. straight away; the fire only plays when red. is tapped */
 /* Press entries with scans in press/<id>/ become tappable and open the pages. */
 function wirePress(press) {
   document.querySelectorAll(".press li[data-press]").forEach(li => {
