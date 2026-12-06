@@ -45,3 +45,5 @@
 05.12.2026 | added | the old covers.: vanilla., the last one. | die alten cover: vanilla., das letzte.
 05.12.2026 | fixed | the old covers sit close together on iphone. | die alten cover stehen am iphone eng beieinander.
 07.12.2026 | changed | red.: the page is made of glass now, with shine on every button. | red.: die seite ist jetzt aus glas, mit glanz auf jedem knopf.
+07.12.2026 | changed | the fire: the colours fall like the menu, origin. on the right, ember. on the left. | das feuer: die farben fallen wie im menü, origin. rechts, ember. links.
+07.12.2026 | changed | the fire: the fire under red. without a dot. | das feuer: das feuer unter red. ohne punkt.

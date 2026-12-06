@@ -4226,7 +4226,8 @@ function burnToRed() {
   /* W × H is the screen you see; the canvas reaches E px above it and further below (behind the phone's bars), so the drawing is shifted by E */
   const ob = o.getBoundingClientRect(), W = innerWidth, H = innerHeight, E = Math.max(0, Math.round(-ob.top)), CH = Math.max(H, Math.round(ob.height)), BOT = CH - E;   /* the fire is soft anyway: 1x keeps it smooth on phones */
   cv.width = W; cv.height = CH; g.translate(0, E);
-  const past = CHAPTERS.filter(c => c.id !== "red");   /* oldest left, newest right */
+  const past = CHAPTERS.filter(c => c.id !== "red");   /* laid down oldest first, but placed like the menu: origin. on the right, ember. on the left */
+  const col = i => past.length - 1 - i;
   /* s: the ten colours are laid down one by one · a: the fire starts · b: it has eaten everything · c: red. stands, then it fades */
   const T = { s: 2100, a: 2900, b: 5700, c: 7700 };   /* always the whole animation, also with "reduce motion" on the phone: red. is only ever opened by a tap */
   const t0 = performance.now(); let done = false, raf = 0, lit = false; const snd = fireSound(T, seen);
@@ -4237,7 +4238,7 @@ function burnToRed() {
     if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener("keydown", key); cv.style.transform = ""; snd.end();
     go();
     if (line.textContent !== "red.") { line.textContent = "red."; line.classList.add("rd"); }
-    if (!tx.querySelector("small")) tx.append(el("small", null, FIREWORD()));
+    if (!tx.querySelector("small")) tx.append(el("small", null, FIREWORD().replace(/\.$/, "")));
     line.style.opacity = 1; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); burnBg("#B3202A");
     document.body.classList.remove("burning");   /* the red. page is ready underneath before the fire fades */
     o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 300, easing: "ease", fill: "forwards" }).onfinish = () => { o.remove(); document.body.style.overflow = ""; document.documentElement.style.backgroundColor = htmlBg; document.documentElement.style.removeProperty("--burnbg"); };
@@ -4257,14 +4258,14 @@ function burnToRed() {
     const fade = 1 - cl((t - T.a) / 500);   /* the names go when the fire comes */
     past.forEach((c, i) => {
       const k = cl((t - st0 - i * gap) / each); if (k <= 0) return;
-      const q = 1 - Math.pow(1 - k, 3), x = Math.round(i * sw), w = Math.round((i + 1) * sw) - x;   /* falls fast, lands soft */
+      const j = col(i), q = 1 - Math.pow(1 - k, 3), x = Math.round(j * sw), w = Math.round((j + 1) * sw) - x;   /* falls fast, lands soft */
       g.fillStyle = c.bg; g.fillRect(x, -E, w, (H + E) * q);
-      if (i && past[i - 1].bg !== c.bg) { g.fillStyle = "rgba(28,28,20,.10)"; g.fillRect(x, -E, 1, (H + E) * q); }   /* a hairline between two colours */
+      if (i && past[i - 1].bg !== c.bg) { g.fillStyle = "rgba(28,28,20,.10)"; g.fillRect(x + w, -E, 1, (H + E) * q); }   /* a hairline between two colours */
       if (T.s > 400 && fade > 0) { const la = cl((t - st0 - i * gap - each * .7) / 350) * fade; if (la > 0) {
         g.save(); g.globalAlpha = la; g.translate(x + w / 2, H - 48 - (1 - la) * 10); g.rotate(-Math.PI / 2); g.fillStyle = c.fg;
         g.font = `800 ${lblSize}px Inter, sans-serif`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(c.label, 0, 0); g.restore(); } }
     });
-    if (H + E < CH) { past.forEach((c, i) => { const x = Math.round(i * sw); g.fillStyle = c.bg; if (t > st0 + i * gap + each) g.fillRect(x, H, Math.round((i + 1) * sw) - x + 1, CH - E - H); }); }   /* behind the phone's bars */
+    if (H + E < CH) { past.forEach((c, i) => { const j = col(i), x = Math.round(j * sw); g.fillStyle = c.bg; if (t > st0 + i * gap + each) g.fillRect(x, H, Math.round((j + 1) * sw) - x + 1, CH - E - H); }); }   /* behind the phone's bars */
     const k = cl((t - T.a) / Math.max(1, T.b - T.a)), ease = k * k * (3 - 2 * k);
     /* before the fire: the bottom starts to glow, light, not muddy */
     if (t > T.a - 450) { const gl = cl((t - T.a + 450) / 750); const gr = g.createLinearGradient(0, H, 0, H * .78);   /* the colours stay pure while they are shown */
@@ -4293,7 +4294,7 @@ function burnToRed() {
       cv.style.transform = ""; g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); burnBg("#B3202A"); o.style.background = "#B3202A";   /* straight on from the flames: no flash in between */
       line.textContent = "red."; line.classList.add("rd"); line.style.opacity = 1;
       line.animate([{ transform: "scale(1.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: seen ? 400 : 1000, easing: "cubic-bezier(.16,1,.3,1)" });   /* only scale and opacity: no blur, no letter spacing, so phones draw it smoothly */
-      const sm = el("small", null, FIREWORD()); if (!tx.querySelector("small")) { tx.append(sm); sm.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 0, offset: .45 }, { opacity: 1, transform: "none" }], { duration: seen ? 500 : 1600, easing: "ease-out", fill: "backwards" }); }
+      const sm = el("small", null, FIREWORD().replace(/\.$/, ""));   /* in the fire it stands without a dot */ if (!tx.querySelector("small")) { tx.append(sm); sm.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 0, offset: .45 }, { opacity: 1, transform: "none" }], { duration: seen ? 500 : 1600, easing: "ease-out", fill: "backwards" }); }
     }
     if (t >= T.b) { g.fillStyle = "#B3202A"; g.fillRect(0, -E, W, CH); }
     if (t >= T.c) { finish(); return; }
