@@ -4,6 +4,7 @@
 05.12.2026 | fixed | the film: ember. to red. without the red blot, the letters turn vanilla before the red comes in. | der film: ember. zu red. ohne roten fleck, die buchstaben werden vanille, bevor das rot kommt.
 05.12.2026 | fixed | the film: the dot stays right after the word while ber turns into red. | der film: der punkt bleibt direkt hinter dem wort, während ber sich zu red. dreht.
 05.12.2026 | fixed | the film: every name looks like normal text, also while it moves (ember., r and the dot). | der film: jeder name sieht aus wie normaler text, auch wenn er sich bewegt (ember., r und der punkt).
+06.12.2026 | changed | red.: the steps for fuoco. fold away, tap how to make it. to open them. | red.: die schritte für fuoco. klappen ein, tipp auf so geht's. zum öffnen.
 06.12.2026 | added | red.: the spider lily, the flower of the other shore. | red.: die spinnenlilie, die blume vom anderen ufer.
 05.12.2026 | added | red.: the drink, fuoco., with every step, also the flamed peel. | red.: der drink, fuoco., mit jedem schritt, auch der geflämmten schale.
 01.12.2026 | added | herrnindl.com goes live. | herrnindl.com ist online.

@@ -1143,6 +1143,11 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .chred .bits b { font-size: 20px; letter-spacing: -.03em; font-weight: 800; }
 .chred .bits li > span:last-child { opacity: .85; }
 .chred .drink .howk { margin-top: 30px; }
+.chred .steps summary { list-style: none; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; margin-bottom: 0; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--fg); color: var(--fg); -webkit-tap-highlight-color: transparent; }
+.chred .steps summary::-webkit-details-marker { display: none; }
+.chred .steps summary i { font-style: normal; letter-spacing: 0; transition: transform .25s ease; }
+.chred .steps[open] summary i { transform: rotate(180deg); }
+.chred .steps[open] summary { margin-bottom: 18px; }
 .chred .how { margin: 0; padding: 0; list-style: none; counter-reset: how; display: grid; gap: 12px; }
 .chred .how li { counter-increment: how; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px; }
 .chred .how li::before { content: counter(how, decimal-leading-zero); font-weight: 800; font-size: 13px; letter-spacing: .02em; opacity: .7; padding-top: 3px; }
@@ -3141,7 +3146,9 @@ function renderChRed() {
   });
   const rec = el("p", "rec"); rec.append(el("span", null, "6 cl aperol · half a lemon · ice ·"), " ", el("span", null, "water up to 0,5 l"));
   const how = el("ol", "how"); ["fill a tall glass with big ice cubes.", "pour in 6 cl aperol.", "squeeze in half a lemon.", "top up with water to 0,5 l and stir once.", "cut a round piece of lemon peel, the size of a 2-euro coin.", "hold a lit lighter just above the glass.  warm the skin of the peel in the flame for a few seconds.", "peel on top, flame in the middle, drink below, skin facing the flame.  pinch the peel hard and fast.  the oil flashes through the flame onto the drink.", "rub the peel around the rim and drop it in."].forEach(t => how.append(el("li", null, t)));
-  dtx.append(el("p", "k", "the drink."), el("h3", null, "fuoco."), el("p", "sub", "italian for fire."), rec, bits, el("p", "k howk", "how to make it."), how, el("p", "tip", "keep your face and hair back, and the bottle away from the flame.  try the peel over the sink first.")); dk.append(dfig, dtx);
+  const steps = el("details", "steps"), sum = el("summary", "k howk");   /* the steps fold away: tap "how to make it." to open them */
+  sum.append(el("span", null, "how to make it."), el("i", null, "↓")); steps.append(sum, how, el("p", "tip", "keep your face and hair back, and the bottle away from the flame.  try the peel over the sink first."));
+  dtx.append(el("p", "k", "the drink."), el("h3", null, "fuoco."), el("p", "sub", "italian for fire."), rec, bits, steps); dk.append(dfig, dtx);
   /* the flower: the spider lily, higanbana */
   const lf = el("section", "flower"), lfig = el("div", "fig"); lfig.setAttribute("role", "img"); lfig.setAttribute("aria-label", "red spider lilies: curled red petals and long stamens on a bare green stem"); lfig.innerHTML = RED_LILY;
   const ltx = el("div"), lbits = el("ul", "bits");
