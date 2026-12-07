@@ -50,3 +50,4 @@
 07.12.2026 | changed | red.: the back-to-top dot is glass too. | red.: der nach-oben-punkt ist auch aus glas.
 07.12.2026 | changed | the back-to-top arrow sits in the middle on every phone. | der nach-oben-pfeil sitzt auf jedem handy in der mitte.
 07.12.2026 | removed | the small arrow on the first photo. | der kleine pfeil auf dem ersten foto.
+07.12.2026 | changed | red.: the smile is as wide as every other box, the words in the middle. | red.: das lächeln ist so breit wie jede andere box, die worte in der mitte.
