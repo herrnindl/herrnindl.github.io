@@ -90,14 +90,6 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
 .cardhero img.on { opacity: 1; }
 @media (hover: hover) and (pointer: fine) { .cardhero button:hover img { transform: scale(1.015); } }   /* phones: no hover zoom (a scroll that starts on the photo counted as hover) */
 .card:has(.cardhero:not([hidden])) { padding-top: 14px; }
-/* phone: a small arrow at the bottom of the photo, so people know "my life" waits below. gone once they scroll */
-@media (max-width: 899px) {
-  .cardhero { position: relative; }
-  .cardhero::after { content: "↓"; position: absolute; left: 50%; bottom: 16px; width: 34px; height: 34px; margin-left: -17px; display: grid; place-items: center; border-radius: 50%; background: rgba(28, 26, 20, .55); color: #FFF8BB; font-size: 17px; line-height: 1; pointer-events: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: heronudge 2.4s ease-in-out 1.2s infinite; transition: opacity .4s ease; }
-  html.scrolled .cardhero::after { opacity: 0; animation: none; }
-}
-@keyframes heronudge { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(5px); } 90% { transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .cardhero::after { animation: none; } }
 @media (min-width: 900px) {
   .card:has(.cardhero:not([hidden])) { position: relative; padding-top: clamp(44px, 8vw, 88px); min-height: calc(min(32vw, 420px) * 1.25 + 40px); }
   .cardhero { position: absolute; right: 0; top: 28px; width: min(32vw, 420px); margin: 0; }
@@ -450,7 +442,7 @@ body::before { content: ""; position: fixed; inset: -50%; z-index: -1; pointer-e
   background: conic-gradient(from -90deg, transparent calc(var(--p, 0) * 1turn), rgba(28,28,20,.14) 0), conic-gradient(from -90deg, #000 0 10%, #FFF 10% 20%, #91B2EB 20% 30%, #BAB6DE 30% 40%, #343A4E 40% 50%, #A9A9A9 50% 60%, #FFF8BB 60% 70%, #B8B05F 70% 80%, #B8C98B 80% 90%, #E9A283 90% 100%);   /* the ten colours, every chapter the same size (no red.) */
   box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
 .topdot::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--fg); }
-.topdot span { position: relative; color: var(--bg); font-weight: 800; font-size: 18px; line-height: 1; }
+.topdot span { position: relative; width: 15px; height: 15px; font-size: 0; background: var(--bg); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M12 21V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M12 21V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat; }   /* the arrow is drawn, so it sits in the middle on every phone */
 .topdot[hidden] { display: grid; opacity: 0; transform: scale(.4); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
 body.mini .topdot { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .wrap > footer { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
@@ -1359,7 +1351,7 @@ body:has(#chRed:not([hidden])) .nextbtn > *{position:relative;z-index:1}
 body:has(#chRed:not([hidden])) .topdot{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(255,248,187,.55),0 10px 26px rgba(50,0,6,.45)}
 body:has(#chRed:not([hidden])) .topdot::before{background:radial-gradient(circle at 35% 28%,#ffffff 0%,#FFF8BB 32%,#f0d66e 78%,#c9a640 100%);box-shadow:inset 0 -4px 8px rgba(150,90,0,.3)}
 body:has(#chRed:not([hidden])) .topdot::after{content:"";position:absolute;left:10px;right:10px;top:7px;height:16px;border-radius:50%;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none;z-index:1}
-body:has(#chRed:not([hidden])) .topdot span{z-index:2;font-size:0;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3202A' stroke-width='3.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M12 21V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat}   /* the bold arrow drawn: the iPhone showed a thin one */
+body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
 </style>
 </head>
 <body>

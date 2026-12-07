@@ -48,3 +48,5 @@
 07.12.2026 | changed | the fire: the colours fall like the menu, origin. on the right, ember. on the left. | das feuer: die farben fallen wie im menü, origin. rechts, ember. links.
 07.12.2026 | changed | the fire: the fire under red. without a dot. | das feuer: das feuer unter red. ohne punkt.
 07.12.2026 | changed | red.: the back-to-top dot is glass too. | red.: der nach-oben-punkt ist auch aus glas.
+07.12.2026 | changed | the back-to-top arrow sits in the middle on every phone. | der nach-oben-pfeil sitzt auf jedem handy in der mitte.
+07.12.2026 | removed | the small arrow on the first photo. | der kleine pfeil auf dem ersten foto.
