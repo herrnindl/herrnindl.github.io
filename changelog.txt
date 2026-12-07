@@ -2,6 +2,7 @@
 # One line per change:  date | added / changed / removed / fixed | what, in a few words | the same in german
 # Newest can go anywhere, the page sorts by date. Lines starting with # are notes and stay hidden.
 05.12.2026 | fixed | the film: ember. to red. without the red blot, the letters turn vanilla before the red comes in. | der film: ember. zu red. ohne roten fleck, die buchstaben werden vanille, bevor das rot kommt.
+07.12.2026 | fixed | the fire: on phones the strip behind the bottom bar turns red with the flames. | das feuer: am handy wird der streifen hinter der unteren leiste mit den flammen rot.
 07.12.2026 | changed | red.: dark glass on near-black red, ember light from below and slow smoke behind. | red.: dunkles glas auf fast schwarzem rot, glutlicht von unten und langsamer rauch dahinter.
 05.12.2026 | fixed | the film: the dot stays right after the word while ber turns into red. | der film: der punkt bleibt direkt hinter dem wort, während ber sich zu red. dreht.
 05.12.2026 | fixed | the film: every name looks like normal text, also while it moves (ember., r and the dot). | der film: jeder name sieht aus wie normaler text, auch wenn er sich bewegt (ember., r und der punkt).

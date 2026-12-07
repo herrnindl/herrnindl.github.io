@@ -4277,7 +4277,7 @@ function burnToRed() {
     if (t > T.a - 450) { const gl = cl((t - T.a + 450) / 750); const gr = g.createLinearGradient(0, H, 0, H * .78);   /* the colours stay pure while they are shown */
       gr.addColorStop(0, `rgba(233,110,50,${.8 * gl})`); gr.addColorStop(1, "rgba(233,110,50,0)"); g.save(); g.globalCompositeOperation = "screen"; g.fillStyle = gr; g.fillRect(0, H * .76, W, CH); g.restore(); }
     if (k > 0) {
-      if (!lit) { lit = true; }
+      if (!lit) { lit = true; burnBg("#B3202A"); o.style.background = "#B3202A"; }   /* the fire comes up from below: the strip behind the phone bars turns red with it */
       const base = H + 80 - ease * (H + 140), amp = 1 + ease * 1.6;   /* the flames reach the top right as the fire ends */
       /* the heat just above the flames: the colours glow orange, then scorch to deep red */
       const ht = g.createLinearGradient(0, base - 30, 0, base - 300); ht.addColorStop(0, `rgba(233,110,50,${.8 * Math.min(1, ease * 3)})`); ht.addColorStop(1, "rgba(233,110,50,0)");
