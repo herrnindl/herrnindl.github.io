@@ -125,7 +125,7 @@ window.mnDescent = el => {
    fade  – one colour melts into the next            blind – the next colour comes down like a blind
    dim   – the lights go down and come back up        morph – the word stays and becomes the next word
    Everything moves with transform and opacity only, and the next photo is loaded before its turn, so nothing stutters or pops. */
-/* mirror – ember. → red.: "em" burns away, "ber" turns around (ber mirrored is red), goes red, and red. takes over */
+/* mirror – ember. → red.: "em" burns away, "ber." turns away like a card, red. turns in from the other side and opens up */
 const FILM_TRANS = { "baby-blue>lavendel": "fade", "lavendel>navy-blue": "blind", "navy-blue>grey": "dim", "ember>red": "mirror" };
 function playFilm() {
   if (filmOn) return;
@@ -276,86 +276,42 @@ function playFilm() {
       gone.forEach(x => { x.getAnimations().forEach(a => a.cancel()); x.style.display = "none"; });
       rest.forEach((x, n) => x.animate([{ transform: `translateX(${before[n] - x.getBoundingClientRect().left}px)` }, { transform: "none" }], { duration: 650, easing: MOVE }));
       await wait(800); if (dead) return k;
-      /* 3. "ber" turns around: mirrored, it reads red, and it goes red */
+      /* 3. "ber." turns away like a card and goes red on the way. When only its edge is left, the real red. turns in from
+         the other side, already reading the right way. No mirrored letters, no letters turning on their own, nothing handed
+         over: the word that turns in is the real red., so nothing can jump (iPhone, desktop, any browser) */
       const turn = el("span"); turn.style.cssText = "display:inline-block;white-space:pre;transform-origin:50% 50%";
-      const ink = (() => { const cs0 = getComputedStyle(old.b), cv0 = document.createElement("canvas").getContext("2d"); cv0.font = cs0.fontWeight + " " + cs0.fontSize + " " + cs0.fontFamily; return ch => cv0.measureText(ch); })();
-      const rB = ber[0].getBoundingClientRect(), rR = ber[2].getBoundingClientRect(), rD = old.dot.getBoundingClientRect();
-      const gap0 = (rD.left - ink(".").actualBoundingBoxLeft) - (rR.left + ink("r").actualBoundingBoxRight);   /* ink of r to ink of the dot */
-      ber[0].before(turn); turn.append(...ber);
-      const tb = turn.getBoundingClientRect(), dInkR = tb.left + tb.right - (rB.left - ink("b").actualBoundingBoxLeft);   /* mirrored, the foot of b is the right edge of d */
-      const cs1 = getComputedStyle(old.b), ls1 = parseFloat(cs1.letterSpacing) || 0, kc = document.createElement("canvas").getContext("2d");
-      kc.font = cs1.fontWeight + " " + cs1.fontSize + " " + cs1.fontFamily; if ("fontKerning" in kc) kc.fontKerning = "normal";
-      const gapRed = kc.measureText("d.").width - kc.measureText(".").width + ls1 - kc.measureText(".").actualBoundingBoxLeft - kc.measureText("d").actualBoundingBoxRight;   /* the gap of d. in the real red. */
-      const dDot = dInkR + (isFinite(gapRed) ? gapRed : gap0) - (old.dot.getBoundingClientRect().left - ink(".").actualBoundingBoxLeft);
-      /* the dot rides on the right edge of the turning word, frame by frame: while ber gets narrow (side on) and wide again,
-         the dot stays right after it, so there is never a hole between the word and the dot */
-      old.b.animate([{ color: old.c.fg }, { color: RED }], { duration: 1200, delay: 200, easing: "ease-in-out", fill: "forwards" });
-      /* Worked out, not followed: the turn and the dot are laid down as the same 60 steps, so they move as one (no frame of lag).
-         Before the side-on moment the right ink edge is the foot of r, after it the (mirrored) foot of b, each seen through the
-         same perspective as the turn. The gap after it goes from the gap of r. to the gap of d. in the real red. */
-      const P = 1400, cx = (tb.left + tb.right) / 2;
-      const aR = rR.left + ink("r").actualBoundingBoxRight - cx, aB = cx - (rB.left - ink("b").actualBoundingBoxLeft);
-      const dotInk0 = rD.left - ink(".").actualBoundingBoxLeft, gR = isFinite(gapRed) ? gapRed : gap0;
-      const bez = (x1, y1, x2, y2) => x => { let t = x; for (let i = 0; i < 12; i++) { const u = 1 - t, xt = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t - x, dx = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2); if (Math.abs(xt) < 1e-6 || !dx) break; t = Math.max(0, Math.min(1, t - xt / dx)); } const u = 1 - t; return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t; };
-      const ease = bez(.45, 0, .2, 1), N = 60, turnK = [], dotK = [];
-      for (let i = 0; i <= N; i++) {
-        const e = ease(i / N), th = Math.PI * e, c0 = Math.cos(th), s0 = Math.sin(th);
-        const edge = th <= Math.PI / 2 ? aR * c0 * P / (P + aR * s0) : -aB * c0 * P / (P - aB * s0);   /* the right ink edge, seen in perspective */
-        turnK.push({ offset: i / N, transform: `perspective(${P}px) rotateY(${(180 * e).toFixed(3)}deg)` });
-        dotK.push({ offset: i / N, transform: `translateX(${(cx + edge + gap0 + (gR - gap0) * e - dotInk0).toFixed(2)}px)` });
-      }
-      dotK[N].transform = `translateX(${dDot}px)`;
-      old.dot.animate(dotK, { duration: 1600, easing: "linear", fill: "forwards" });
-      await fin(turn.animate(turnK, { duration: 1600, easing: "linear", fill: "forwards" }));
+      ber[0].before(turn); turn.append(...rest);
+      const tr = turn.getBoundingClientRect();
+      const FLIP = "perspective(1400px) rotateY(";
+      old.b.animate([{ color: old.c.fg }, { color: RED }], { duration: 650, easing: "ease-in", fill: "forwards" });
+      await fin(turn.animate([{ transform: FLIP + "0deg)" }, { transform: FLIP + "90deg)" }], { duration: 650, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" }));
       if (dead) return k;
-      /* mirrored, b already reads as d, but r and e stand backwards. From here every letter is its own piece, laid exactly over
-         the turned word (same place, same mirrored look), so each one can move freely: r and e turn around, softly, r first,
-         and while they turn, r, e, d and the dot glide to the exact spots of the real red. (measured, ink to ink).
-         Nothing jumps: not between e and d, not at the end, when the real red. takes over pixel for pixel. */
-      const cs = getComputedStyle(old.b), cv = document.createElement("canvas").getContext("2d");   /* its own canvas: the shared one gets another font while red. is laid out */
-      cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-      const half = ch => { const m = cv.measureText(ch); return (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2; };   /* ink centre, from the letter's own start */
-      const parts = [[ber[2], "r", true], [ber[1], "e", true], [ber[0], "b", true], [old.dot, ".", false]].map(([x, ch, mir]) => ({ ch, mir, r: x.getBoundingClientRect() }));
-      put(k); k.box.style.visibility = "hidden";
-      const to = k.toks.map(x => x.getBoundingClientRect());
-      const span = rs => [Math.min(...rs.map(r => r.left)), Math.max(...rs.map(r => r.right))];
-      const [f0, f1] = span(parts.map(p => p.r)), [t0, t1] = span(to);
-      const sx = (f0 + f1) / 2 - (t0 + t1) / 2, sy = parts[0].r.top - to[0].top;   /* the real red., standing where ber. stands now */
-      const ghost = el("div"); ghost.style.cssText = "position:absolute;inset:0;z-index:2;pointer-events:none";
-      const a0 = turn.getBoundingClientRect();
-      const pcs = parts.map((p, n) => {
-        const g = el("span", null, p.ch);
-        g.style.cssText = `position:absolute;left:${p.r.left}px;top:${p.r.top}px;width:${p.r.width}px;height:${p.r.height}px;font:${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily};line-height:${p.r.height}px;white-space:pre;letter-spacing:${cs.letterSpacing};color:${RED};transform-origin:50% 50%;transform:${p.mir ? "perspective(600px) rotateY(180deg)" : "none"}`;
-        ghost.append(g);
-        const now = p.mir ? p.r.right - half(p.ch) : p.r.left + half(p.ch);   /* where its ink stands now */
-        const goal = to[n].left + sx + half(n === 2 ? "d" : p.ch);             /* where the ink of the real letter will stand */
-        return { g, dx: goal - now, dy: to[n].top + sy - p.r.top, turns: n < 2 };
-      });
-      f.insertBefore(ghost, hint);
       old.b.style.visibility = "hidden";
-      const moves = pcs.map((p, n) => {
-        const end = `translate(${p.dx}px, ${p.dy}px) perspective(600px) rotateY(${p.turns ? 0 : n === 2 ? 180 : 0}deg)`, start = `translate(0px, 0px) perspective(600px) rotateY(${n < 3 ? 180 : 0}deg)`;
-        return p.g.animate([{ transform: start }, { transform: end }], { duration: p.turns ? 900 : 760, delay: p.turns ? n * 140 : 120, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
-      });
-      await Promise.all(moves.map(fin)); if (dead) { ghost.remove(); return k; }
-      await wait(350); if (dead) { ghost.remove(); return k; }
-      /* 4. the real red. takes over exactly where the pieces stand (red letters on ember), then moves to its own place.
-         red. opens up from the middle of the word: inside a growing circle everything is already the new card (vanilla
-         letters on red), outside it is still red letters on ember. Two layers, cut by the same circle, so the word never
-         fades through a colour close to ember, no circle shows up before it grows, and no red ever sits on red letters */
-      ghost.remove(); k.box.style.visibility = "";
+      put(k);
+      const kr = k.b.getBoundingClientRect();
+      const sx = (tr.left + tr.right) / 2 - (kr.left + kr.right) / 2, sy = tr.top - kr.top;   /* red. turns in exactly where ber. stood */
+      /* 4. red. stands, then moves to its own place. red. opens up from the middle of the word: inside a growing circle
+         everything is already the new card (vanilla letters on red), outside it is still red letters on ember. Two layers,
+         cut by the same circle, so the word never fades through a colour close to ember and no circle shows before it grows */
       const under = k.box.cloneNode(true);   /* the red word on ember, outside the circle */
       under.querySelectorAll(".fph, .fdates, .fline").forEach(x => x.style.visibility = "hidden");
       const ub = under.querySelector("b"); ub.style.color = RED; under.style.zIndex = 1;
       f.insertBefore(under, k.box); k.box.style.zIndex = 3;
-      const w = layer("fbomb", RED, 2);       /* the red, inside the circle, under the new card: a plain circle that only scales (smooth on every phone) */
-      [k.b, ub].forEach(x => x.animate([{ transform: `translate(${sx}px, ${sy}px)` }, { transform: "none" }], { duration: 1100, delay: 250, easing: MOVE, fill: "backwards" }));
-      k.meta.forEach((x, n) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, {}], { duration: 800, delay: 1100 + n * 110, easing: IN, fill: "backwards" }));
-      const ox = a0.left + a0.width / 2, oy = a0.top + a0.height / 2, rad = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 20;
-      const bb = k.box.getBoundingClientRect(), cut = (x, y, r) => `circle(${r}px at ${x}px ${y}px)`;
-      const open = { duration: 1500, delay: 400, easing: "cubic-bezier(.55,0,.35,1)", fill: "both" };
-      const boxCut = k.box.animate([{ clipPath: cut(ox - bb.left, oy - bb.top, 0) }, { clipPath: cut(ox - bb.left, oy - bb.top, rad) }], open);
-      w.style.cssText += `;left:${ox}px;top:${oy}px;width:${2 * rad}px;height:${2 * rad}px`;   /* scale grows exactly like the cut's radius: same easing, same size */
+      const there = `translate(${sx}px, ${sy}px) `, home = "translate(0px, 0px) ";
+      const path = [
+        { transform: there + FLIP + "-90deg)", easing: "cubic-bezier(.1,.4,.5,1)" },
+        { transform: there + FLIP + "0deg)", offset: .3 },
+        { transform: there + FLIP + "0deg)", offset: .5, easing: MOVE },
+        { transform: home + FLIP + "0deg)" }
+      ];
+      [k.b, ub].forEach(x => x.animate(path, { duration: 2200, fill: "backwards" }));
+      k.meta.forEach((x, n) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, {}], { duration: 800, delay: 1500 + n * 110, easing: IN, fill: "backwards" }));
+      const ox = (tr.left + tr.right) / 2, oy = (tr.top + tr.bottom) / 2, rad = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 20;
+      const w = layer("fbomb", RED, 2);       /* the red, inside the circle, under the new card: a plain circle that only scales */
+      w.style.cssText += `;left:${ox}px;top:${oy}px;width:${2 * rad}px;height:${2 * rad}px`;
+      const bb = k.box.getBoundingClientRect(), cut = r => `circle(${r}px at ${ox - bb.left}px ${oy - bb.top}px)`;
+      const open = { duration: 1500, delay: 900, easing: "cubic-bezier(.55,0,.35,1)", fill: "both" };
+      const boxCut = k.box.animate([{ clipPath: cut(0) }, { clipPath: cut(rad) }], open);
       await fin(w.animate([{ transform: "translate(-50%,-50%) scale(0)" }, { transform: "translate(-50%,-50%) scale(1)" }], open));
       if (dead) return k;
       swap(w); under.remove(); boxCut.cancel(); k.box.style.zIndex = ""; await wait(500);
