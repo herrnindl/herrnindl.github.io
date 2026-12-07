@@ -1334,8 +1334,9 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .spn { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 2; text-align: center; color: #fff; font-size: 12px; letter-spacing: .2em; opacity: .7; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 /* ---------- red. in glass (frutiger aero): gloss and shine, no bubbles. only on the red. page ---------- */
 /* frutevil: the glass glows on near-black red, ember light from below, slow smoke behind (07.12.2026) */
+/* the smoke is pinned to the screen (fixed): it drifts and grows behind everything, but never makes the page longer (08.12.2026) */
 body:has(#chRed:not([hidden])){position:relative;background:radial-gradient(130% 620px at 50% -160px,rgba(179,32,42,.95),rgba(179,32,42,.35) 45%,rgba(179,32,42,0) 75%),radial-gradient(100% 700px at 50% 100%,rgba(208,74,37,.28),rgba(208,74,37,0) 70%),linear-gradient(#2a0407 0,#170203 900px,#0b0102 100%) !important;background-color:#0b0102 !important;color:#FFF8BB}
-body:has(#chRed:not([hidden]))::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 900px at 15% 85%,rgba(233,162,131,.14),transparent 70%),radial-gradient(35% 800px at 85% 55%,rgba(233,162,131,.11),transparent 70%),radial-gradient(30% 700px at 50% 25%,rgba(255,248,187,.05),transparent 70%);animation:rsmoke 16s ease-in-out infinite alternate}
+body:has(#chRed:not([hidden]))::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(40% 900px at 15% 85%,rgba(233,162,131,.14),transparent 70%),radial-gradient(35% 800px at 85% 55%,rgba(233,162,131,.11),transparent 70%),radial-gradient(30% 700px at 50% 25%,rgba(255,248,187,.05),transparent 70%);animation:rsmoke 16s ease-in-out infinite alternate}
 html:has(#chRed:not([hidden])){background:#0b0102 !important}
 body:has(#chRed:not([hidden])) #dates{color:#E9A283 !important;opacity:1}
 @keyframes rsmoke{to{transform:translateY(-80px) scale(1.08)}}

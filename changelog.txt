@@ -56,3 +56,4 @@
 07.12.2026 | fixed | the film: the dot stays right after ber while it turns, also when it stands side on. | der film: der punkt bleibt direkt hinter ber, während es sich dreht, auch wenn es seitlich steht.
 07.12.2026 | fixed | the film: red. opens up from the middle of the word, no red circle before it grows, the word never fades away. | der film: red. öffnet sich aus der mitte des wortes, kein roter kreis vor dem wachsen, das wort verblasst nie.
 08.12.2026 | changed | the film: ber. turns away like a card and red. turns in from the other side, no letters turning on their own. | der film: ber. dreht sich weg wie eine karte und red. dreht sich von der anderen seite herein, keine buchstaben drehen sich einzeln.
+08.12.2026 | fixed | red.: the page ends after the footer, no more endless scrolling. | red.: die seite endet nach der fußzeile, kein endloses scrollen mehr.
