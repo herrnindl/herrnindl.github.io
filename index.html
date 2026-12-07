@@ -1356,6 +1356,10 @@ body:has(#chRed:not([hidden])) :is(.lang,.sound,.darkbtn,.pill,.song,.chip){posi
 body:has(#chRed:not([hidden])) .nextbtn{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#fffef0 0%,#FFF8BB 46%,#f1de86 54%,#fff4ae 100%) !important;border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,inset 0 -10px 20px rgba(150,100,0,.18),0 12px 28px rgba(50,0,6,.4)}
 body:has(#chRed:not([hidden])) .nextbtn::after{content:"";position:absolute;left:2%;right:2%;top:1px;height:46%;border-radius:16px 16px 50% 50%/16px 16px 24px 24px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.05));pointer-events:none}
 body:has(#chRed:not([hidden])) .nextbtn > *{position:relative;z-index:1}
+body:has(#chRed:not([hidden])) .topdot{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(255,248,187,.55),0 10px 26px rgba(50,0,6,.45)}
+body:has(#chRed:not([hidden])) .topdot::before{background:radial-gradient(circle at 35% 28%,#ffffff 0%,#FFF8BB 32%,#f0d66e 78%,#c9a640 100%);box-shadow:inset 0 -4px 8px rgba(150,90,0,.3)}
+body:has(#chRed:not([hidden])) .topdot::after{content:"";position:absolute;left:10px;right:10px;top:7px;height:16px;border-radius:50%;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none;z-index:1}
+body:has(#chRed:not([hidden])) .topdot span{z-index:2}
 </style>
 </head>
 <body>
