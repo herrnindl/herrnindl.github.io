@@ -1092,6 +1092,10 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .moods .mline span { font-size: 16px; color: var(--soft); white-space: nowrap !important; }
 @media (max-width: 699px) { .moods .mline span { display: block; margin-top: 12px; font-size: clamp(11px, 3.6vw, 15px); line-height: 20px; overflow: hidden; } }   /* phone: the line sits under the word, always one line */
 .moods .mline small { display: block; margin-top: 6px; font-size: 13px; color: var(--soft); }
+.jentry.mood.duo { background: linear-gradient(115deg, color-mix(in srgb, var(--jb) 70%, #fff) 0%, var(--jb) 30%, var(--jb2) 72%, color-mix(in srgb, var(--jb2) 82%, #000) 100%); }
+.jentry.mood.duo .mw2 { right: auto; left: -.04em; top: auto; bottom: -.2em; }
+.jentry.mood.duo:hover .mw2 { transform: translateX(14px); }
+.sheet.jsheet.duo { background: linear-gradient(160deg, var(--sbg) 0%, var(--sbg) 25%, var(--sbg2) 100%) fixed; }
 .sheet.jsheet::before { content: attr(data-mood); position: fixed; right: -.04em; bottom: -.12em; font: italic 500 clamp(90px, 26vw, 260px)/1 var(--serif); color: var(--sfg); opacity: .1; pointer-events: none; white-space: nowrap; }
 .nxsep { opacity: .45; font-weight: 400; }
 .updnote { margin: 16px 0 0; max-width: 100%; font-size: 14px; line-height: 1.6; color: var(--soft); }
@@ -3513,12 +3517,14 @@ const MOODS = {
   ember:       { w: "spark.",       de: "funke.",         en: "now. making things on my own.",                               dl: "jetzt. dinge selbst erschaffen." },
   red:         { w: "balance.",     de: "balance.",       en: "two jobs, modelling, and finding out how it all fits.",       dl: "zwei jobs, modeln, und herausfinden, wie alles zusammenpasst." }
 };
+const jMoods = j => (j.moods && j.moods.length ? j.moods : [j.chapter]);   /* an entry can have two moods: "lavendel + vanilla-2" */
+const moodWords = j => jMoods(j).map(moodWord).filter(Boolean).join(" · ");
 const moodWord = id => MOODS[id] ? (LANG === "de" ? MOODS[id].de : MOODS[id].w) : "";
 const moodLine = id => MOODS[id] ? (LANG === "de" ? MOODS[id].dl : MOODS[id].en) : "";
 let moodPick = null;
 function renderMoods() {
   const box = $("moods"); box.textContent = ""; box.hidden = view !== "journal"; if (box.hidden) return;
-  const n = {}; JENTRIES.forEach(j => n[j.chapter] = (n[j.chapter] || 0) + 1);
+  const n = {}; JENTRIES.forEach(j => jMoods(j).forEach(m => n[m] = (n[m] || 0) + 1));
   const intro = el("p", "mintro"); intro.append(el("b", null, "every entry has a mood."), " ", el("span", null, "each mood is a colour from my life. tap one."));
   const row = el("div", "mrow"), line = el("p", "mline"); line.dataset.spl = "keep"; line.dataset.nosp = "";   /* the mood text stays on one line: no line break after a sentence, so nothing jumps on hover */
   const show = id => { line.textContent = ""; if (!id) return; const w = el("b", null, moodWord(id)); w.style.setProperty("--mc", byId[id].bg); const sp = el("span", null, moodLine(id).replace(/([.!?]) (?=\S)/g, "$1\u00a0 ")); sp.dataset.spl = "keep"; line.append(w, sp);   /* two spaces between sentences, never a line break */
@@ -3543,10 +3549,12 @@ function renderJournal() {
   $("empty").textContent = "No journal posts yet.";
   $("empty").hidden = JENTRIES.length > 0 || !sets.loaded;
   renderMoods();
-  JENTRIES.filter(j => !moodPick || j.chapter === moodPick).forEach(j => {
+  JENTRIES.filter(j => !moodPick || jMoods(j).includes(moodPick)).forEach(j => {
     const b = el("button", "jentry");
     { const mc = byId[j.chapter]; if (mc) { b.classList.add("mood"); if (mc.id === "white" || mc.id === "vanilla") b.classList.add("light"); b.style.setProperty("--jb", mc.bg); b.style.setProperty("--jf", mc.fg); b.style.setProperty("--js", soften(mc.fg, .8));
-      const mw = el("span", "mw", moodWord(mc.id)); mw.dataset.notr = ""; mw.setAttribute("aria-hidden", "true"); b.append(mw); b.setAttribute("aria-label", moodWord(mc.id) + " " + (j.title || "")); } }
+      const mc2 = jMoods(j)[1] && byId[jMoods(j)[1]];
+      if (mc2) { b.classList.add("duo"); b.style.setProperty("--jb2", mc2.bg); const m2 = el("span", "mw mw2", moodWord(mc2.id)); m2.dataset.notr = ""; m2.setAttribute("aria-hidden", "true"); b.append(m2); }   /* two moods: the card fades from one colour into the other, a word on each side */
+      const mw = el("span", "mw", moodWord(mc.id)); mw.dataset.notr = ""; mw.setAttribute("aria-hidden", "true"); b.append(mw); b.setAttribute("aria-label", moodWords(j) + " " + (j.title || "")); } }
     if (j.cover) { const th = el("div", "th"); const i = el("img"); setImg(i, j, "88px"); i.loading = "lazy"; i.alt = ""; th.append(i); b.append(th); } else b.classList.add("noimg");
     const t = el("div"); const meta = el("small", "jmood"); meta.append(el("span", null, "ENTRY"), " " + String(j.n || (JENTRIES.length - JENTRIES.indexOf(j))).padStart(2, "0") + " · " + j.date);
     t.append(meta, jTitle(el("b"), j.title, (byId[j.chapter] || ALL).bg)); if (j.caption) t.append(el("p", null, j.caption)); b.append(t);
@@ -3721,8 +3729,9 @@ function openSet(s, nb) {
   $("sNum").textContent = s.number || s.date || "";
   const sc = $("sChap"); sc.hidden = !byId[s.chapter];
   if (byId[s.chapter]) { sc.textContent = "→ " + c.label; sc.onclick = () => { closeSet(); select(c.id); window.scrollTo({ top: 0 }); }; }
-  if (s.journal) { sc.hidden = true; $("sNum").textContent = (s.date || "") + "  ·  " + moodWord(s.chapter); }   /* a journal entry shows its mood, not a chapter */
-  sh.classList.toggle("jsheet", !!s.journal); sh.dataset.mood = s.journal ? moodWord(s.chapter) : "";
+  if (s.journal) { sc.hidden = true; $("sNum").textContent = (s.date || "") + "  ·  " + moodWords(s); }   /* a journal entry shows its mood, not a chapter */
+  sh.classList.toggle("jsheet", !!s.journal); sh.dataset.mood = s.journal ? moodWords(s) : "";
+  { const m2 = s.journal && jMoods(s)[1] && byId[jMoods(s)[1]]; sh.classList.toggle("duo", !!m2); if (m2) sh.style.setProperty("--sbg2", m2.bg); else sh.style.removeProperty("--sbg2"); }   /* two moods: the page fades from one into the other */
   $("sBig").textContent = s.big || ""; $("sBig").hidden = !s.big;
   const isRecap = (sets.recaps || []).includes(s);   /* a recap shows its own title on the cover: no second one above it */
   $("sTitle").textContent = s.title || ""; $("sTitle").hidden = !s.title || isRecap;

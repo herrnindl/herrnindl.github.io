@@ -4,6 +4,7 @@
 # Each post starts with a line: date | title | mood
 # The mood is a chapter colour: origin, white, baby-blue, lavendel, navy-blue, grey,
 # vanilla, vanilla-2, ber, ember or red. Leave it out and the entry takes the chapter of its date.
+# Two moods in one entry: join them with +, for example: lavendel + vanilla-2
 # Then your text. Separate posts with a line of three dashes: ---
 # Lines starting with # are notes like this one and never show on the site.
 #
@@ -16,7 +17,13 @@
 # your face will thank you.
 # ---
 
-08.12.2026 | on love. | ember
+08.12.2026 | on love. | lavendel + vanilla-2
+two weeks ago, i went out.
+it felt like most people were only there to get drunk,
+or to find someone who won't matter two days later.
+all i wanted was to dance.
+
+today i read a quote that said:
 people who don't care about love aren't scared of finding it.
 ---
 

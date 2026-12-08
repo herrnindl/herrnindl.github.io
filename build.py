@@ -339,7 +339,8 @@ for cand in (() if os.path.exists(jlock) else (jfile, jfile + ".txt")):
                 continue
             day = datetime.date(int(m[3]), int(m[2]), int(m[1]))
             head = [x.strip() for x in m[4].split("|")]
-            mood = head[1] if len(head) > 1 and head[1] in CHAPTERS else ""   # date | title | mood (a chapter colour)
+            moods = [x for x in re.split(r"\s*\+\s*", head[1]) if x in CHAPTERS] if len(head) > 1 else []   # date | title | mood (a chapter colour), two moods joined with +
+            mood = moods[0] if moods else ""
             folder = os.path.join("journal", day.isoformat())
             imgs = sorted(n for n in os.listdir(folder) if n.lower().endswith(EXT)) if os.path.isdir(folder) else []
             sets["journal"].append({
@@ -349,6 +350,8 @@ for cand in (() if os.path.exists(jlock) else (jfile, jfile + ".txt")):
                 "images": [f"journal/{day.isoformat()}/{n}" for n in imgs],
                 "credit": "", "big": "",
             })
+            if len(moods) > 1:
+                sets["journal"][-1]["moods"] = moods[:2]
         break
 sets["journal"].sort(key=lambda j: j["id"][:10], reverse=True)
 # entry number: counted over all entries, hidden ones included (so hiding 02 keeps 03 as 03)

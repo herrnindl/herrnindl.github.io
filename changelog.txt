@@ -66,3 +66,4 @@
 08.12.2026 | fixed | exclusives: the little star sits right in the middle of its circle. | exklusiv: der kleine stern sitzt genau in der mitte seines kreises.
 08.12.2026 | fixed | exclusives: the star is centred on its own middle, every tip the same distance from the circle. | exklusiv: der stern ist auf seine eigene mitte zentriert, jede spitze gleich weit vom kreis.
 08.12.2026 | fixed | recaps: no thin light lines at the edges of the new covers while they tilt, and the star stays sharp. | rückblicke: keine dünnen hellen linien mehr an den rändern der neuen cover beim kippen, und der stern bleibt scharf.
+08.12.2026 | new | journal: an entry can have two moods. the card fades from one colour into the other. | journal: ein eintrag kann zwei stimmungen haben. die karte geht von einer farbe in die andere über.
