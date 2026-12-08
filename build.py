@@ -607,8 +607,10 @@ if os.environ.get("GITHUB_ACTIONS") == "true" and datetime.datetime.now(datetime
             f.write(html)
         public.append("https://herrnindl.com/" + ("" if page == "index.html" else page))
     with open("robots.txt", "w") as f:
+        # lebenslauf.html is NOT blocked here on purpose: Google has to be able to read its noindex tag,
+        # a blocked page can still show up in Google as a bare link. cv.html (the CV text) stays blocked.
         # also kept out of Google: the journal text (sets.json holds it too), the build scripts and the worker code
-        f.write("User-agent: *\nDisallow: /lebenslauf.html\nDisallow: /cv.html\n"
+        f.write("User-agent: *\nDisallow: /cv.html\n"
                 "Disallow: /README.md\nDisallow: /build.py\nDisallow: /make_thumbs.py\nDisallow: /cloudflare/\n\nSitemap: https://herrnindl.com/sitemap.xml\n")
     with open("sitemap.xml", "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
