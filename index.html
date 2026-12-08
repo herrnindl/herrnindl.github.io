@@ -1820,14 +1820,15 @@ const SONGS = {
 /* "next." on the start page. Change the text when the next thing changes. */
 /* wildkogel sundaze, always in its own colour (#D04A25, the orange of the flame on the red. page):
    before 18.12.2026   now. ember.  next. [wildkogel sundaze] · 18.–20.12.
-   18.–20.12.2026      now. ember.  now. [wildkogel sundaze] · opening weekend
+   18.–20.12.2026      now. ember. [wildkogel sundaze] · opening weekend   (one "now." for both)
    from 21.12.2026     now. ember. [wildkogel sundaze]   (no "next.", no date: it stays for the whole season, maybe the summer too) */
 const SUNDAZE_FROM = Date.parse("2026-12-18T00:00:00+01:00"), SUNDAZE_TO = Date.parse("2026-12-21T00:00:00+01:00");
 function sundazeBit() {   /* the same words on the start page and in about. */
   const t = Date.now(), sz = el("span", "szbit"), a = el("a", "szpill", "wildkogel sundaze");
   a.href = "https://www.wildkogelresorts.at/de/sundaze"; a.target = "_blank"; a.rel = "noopener";
-  if (t < SUNDAZE_TO) { const bx = el("b", null, t < SUNDAZE_FROM ? "next" : "now"); bx.append(el("i", null, "."));
-    sz.append(" ", el("span", "nxsep", "|"), " ", bx, " ", a, el("span", "nxd", t < SUNDAZE_FROM ? " · 18.–20.12." : " · opening weekend")); }
+  if (t < SUNDAZE_FROM) { const bx = el("b", null, "next"); bx.append(el("i", null, "."));
+    sz.append(" ", el("span", "nxsep", "|"), " ", bx, " ", a, el("span", "nxd", " · 18.–20.12.")); }
+  else if (t < SUNDAZE_TO) sz.append(" ", a, el("span", "nxd", " · opening weekend"));   /* one "now." for both: the chapter and sundaze side by side */
   else sz.append(" ", a);
   return sz;
 }
@@ -4010,7 +4011,7 @@ const DE = {
   "every colour is a chapter of my life. tap one to step in.": "jede farbe ist ein kapitel meines lebens. tipp eine an und schau hinein.",
   "days of MN.": "tage MN.", "posts": "beiträge", "chapters": "kapitel", "photos": "fotos", "photographers": "fotografen", "times in print": "mal in der zeitung",
   "runway": "laufsteg", "runways": "laufstege", "next:": "als nächstes:",
-  "next": "als nächstes", "now": "jetzt", "now.": "jetzt.", "selected.": "ausgewählt.", "the chapters.": "die kapitel.", "the timeline.": "der zeitstrahl.",
+  "next": "als nächstes", "now": "jetzt", "· opening weekend": "· eröffnungswochenende", "now.": "jetzt.", "selected.": "ausgewählt.", "the chapters.": "die kapitel.", "the timeline.": "der zeitstrahl.",
   "every photo.": "alle fotos.", "shuffle.": "mischen.", "table": "tisch", "show more.": "mehr zeigen.", "show more": "mehr zeigen",
   "my year in colours. tap to play.": "mein jahr in farben. zum abspielen tippen.", "WRAPPED": "RÜCKBLICK",
   "the daily dot.": "der tägliche punkt.", "a new photo every day. and four more games.": "jeden tag ein neues foto. und vier weitere spiele.",

@@ -59,3 +59,4 @@
 08.12.2026 | fixed | red.: the page ends after the footer, no more endless scrolling. | red.: die seite endet nach der fußzeile, kein endloses scrollen mehr.
 08.12.2026 | changed | red.: the light and dark switch steps aside, red. is always dark. | red.: der hell-dunkel-schalter tritt zur seite, red. ist immer dunkel.
 08.12.2026 | fixed | sedcard: the pdf and its preview say chest 94 too. | sedcard: das pdf und seine vorschau sagen jetzt auch brust 94.
+08.12.2026 | changed | the opening weekend: one now. for ember. and wildkogel sundaze, side by side. | das eröffnungswochenende: ein jetzt. für ember. und wildkogel sundaze, nebeneinander.
