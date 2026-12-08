@@ -60,3 +60,5 @@
 08.12.2026 | changed | red.: the light and dark switch steps aside, red. is always dark. | red.: der hell-dunkel-schalter tritt zur seite, red. ist immer dunkel.
 08.12.2026 | fixed | sedcard: the pdf and its preview say chest 94 too. | sedcard: das pdf und seine vorschau sagen jetzt auch brust 94.
 08.12.2026 | changed | the opening weekend: one now. for ember. and wildkogel sundaze, side by side. | das eröffnungswochenende: ein jetzt. für ember. und wildkogel sundaze, nebeneinander.
+08.12.2026 | changed | the film: outside the chapters it starts with today's chapter. | der film: außerhalb der kapitel beginnt er mit dem kapitel von heute.
+08.12.2026 | changed | red.: light mode is the bright red glass again, dark mode stays frutevil, the switch is back. | red.: der helle modus ist wieder das hellrote glas, der dunkle bleibt frutevil, der schalter ist zurück.

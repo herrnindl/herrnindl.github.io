@@ -77,6 +77,14 @@ window.mnDescent = el => {
   const BEST = window.MN_BEST;
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const facePos = (img, it) => { if (it && it.f) img.style.objectPosition = Math.round(it.f[0] * 100) + "% " + Math.round(it.f[1] * 100) + "%"; };
+  /* today's chapter: the last one whose first day has come. "01.11. – 31.12.26" starts 01.11.26, "26.08.24 – 02.03.25" starts 26.08.24 */
+  const todayChapter = () => {
+    if (window.mnNowId) return window.mnNowId();
+    const t = new Date(), today = t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate(); let id = null;
+    chapters().forEach(x => { const m = /^(\d\d)\.(\d\d)\.(\d\d)?.*?(\d\d)$/.exec(x.dates || ""); if (!m) return;
+      if ((2000 + +(m[3] || m[4])) * 10000 + +m[2] * 100 + +m[1] <= today) id = x.id; });
+    return id;
+  };
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const st = document.createElement("style");
@@ -346,7 +354,8 @@ function playFilm() {
 
   (async () => {
     /* on a chapter of the start page, the film begins with that chapter */
-    const from = window.mnFilmFrom && window.mnFilmFrom();
+    /* anywhere else (about., posts., the small pages) it begins with the chapter we are in today: ember. now, red. from 01.01.27 (08.12.2026) */
+    const from = (window.mnFilmFrom && window.mnFilmFrom()) || todayChapter();
     let i = Math.max(0, chapters().findIndex(x => x.id === from)), c = chapters()[i]; paint(c);
     f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" });
     let cur = card(c, await pick(c)); if (dead) return;

@@ -28,7 +28,7 @@ LAUNCH-PREVIEW-->
 <meta name="apple-mobile-web-app-title" content="MN.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261208a"></script>
+<script src="film.js?v=20261208b"></script>
 <script src="mail.js?v=20261128c" defer></script>
 <script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261204a"></script>
 <script>
@@ -1333,12 +1333,18 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .spl { left: 0; width: 34%; } .spr { right: 0; width: 66%; }
 .spn { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 2; text-align: center; color: #fff; font-size: 12px; letter-spacing: .2em; opacity: .7; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 /* ---------- red. in glass (frutiger aero): gloss and shine, no bubbles. only on the red. page ---------- */
+/* light mode: the bright red glass from 07.12.2026 (dark mode keeps frutevil below) (08.12.2026) */
+body:has(#chRed:not([hidden])){background:radial-gradient(140% 560px at 50% -120px,rgba(255,150,160,.55),rgba(255,150,160,0) 72%),linear-gradient(#B3202A 0,#B3202A 900px,#8e1820 100%) !important;}
+body:has(#chRed:not([hidden])) #title{text-shadow:0 2px 0 rgba(255,255,255,.35),0 8px 22px rgba(60,0,6,.55)}
+body:has(#chRed:not([hidden])) #strip{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border-color:rgba(255,248,187,.35) !important;backdrop-filter:blur(8px)}
+body:has(#chRed:not([hidden])) #chRed > section{margin:18px 0;padding:22px 18px;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) !important;border:1px solid rgba(255,248,187,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(50,0,6,.4)}
+body:has(#chRed:not([hidden])) .three > li{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 16px rgba(0,0,0,.15),0 8px 18px rgba(50,0,6,.35)}
 /* frutevil: the glass glows on near-black red, ember light from below, slow smoke behind (07.12.2026) */
 /* the smoke is pinned to the screen (fixed): it drifts and grows behind everything, but never makes the page longer (08.12.2026) */
-body:has(#chRed:not([hidden])){position:relative;background:radial-gradient(130% 620px at 50% -160px,rgba(179,32,42,.95),rgba(179,32,42,.35) 45%,rgba(179,32,42,0) 75%),radial-gradient(100% 700px at 50% 100%,rgba(208,74,37,.28),rgba(208,74,37,0) 70%),linear-gradient(#2a0407 0,#170203 900px,#0b0102 100%) !important;background-color:#0b0102 !important;color:#FFF8BB}
-body:has(#chRed:not([hidden]))::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(40% 900px at 15% 85%,rgba(233,162,131,.14),transparent 70%),radial-gradient(35% 800px at 85% 55%,rgba(233,162,131,.11),transparent 70%),radial-gradient(30% 700px at 50% 25%,rgba(255,248,187,.05),transparent 70%);animation:rsmoke 16s ease-in-out infinite alternate}
-html:has(#chRed:not([hidden])){background:#0b0102 !important}
-body:has(#chRed:not([hidden])) #dates{color:#E9A283 !important;opacity:1}
+html.dark body:has(#chRed:not([hidden])){position:relative;background:radial-gradient(130% 620px at 50% -160px,rgba(179,32,42,.95),rgba(179,32,42,.35) 45%,rgba(179,32,42,0) 75%),radial-gradient(100% 700px at 50% 100%,rgba(208,74,37,.28),rgba(208,74,37,0) 70%),linear-gradient(#2a0407 0,#170203 900px,#0b0102 100%) !important;background-color:#0b0102 !important;color:#FFF8BB}
+html.dark body:has(#chRed:not([hidden]))::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(40% 900px at 15% 85%,rgba(233,162,131,.14),transparent 70%),radial-gradient(35% 800px at 85% 55%,rgba(233,162,131,.11),transparent 70%),radial-gradient(30% 700px at 50% 25%,rgba(255,248,187,.05),transparent 70%);animation:rsmoke 16s ease-in-out infinite alternate}
+html.dark:has(#chRed:not([hidden])){background:#0b0102 !important}
+html.dark body:has(#chRed:not([hidden])) #dates{color:#E9A283 !important;opacity:1}
 @keyframes rsmoke{to{transform:translateY(-80px) scale(1.08)}}
 @media (prefers-reduced-motion: reduce){body:has(#chRed:not([hidden]))::before{animation:none}}
 body:has(#chRed:not([hidden])) :is(.lang,.sound,.darkbtn,.pill,.song,.chip,.bookfab){overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 55%,rgba(0,0,0,.08)) !important;border:1px solid rgba(255,248,187,.55) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px rgba(120,0,10,.25),0 6px 16px rgba(60,0,6,.35) !important;}
@@ -1346,14 +1352,14 @@ body:has(#chRed:not([hidden])) :is(.pill,.bookfab){background:linear-gradient(18
 body:has(#chRed:not([hidden])) :is(.lang,.sound,.darkbtn,.pill,.song,.chip,.bookfab)::after{content:"";position:absolute;left:6%;right:6%;top:1px;height:46%;border-radius:999px 999px 45% 45%;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.05));pointer-events:none}
 body:has(#chRed:not([hidden])) .lang button:first-child{background:linear-gradient(180deg,#fffef0,#FFF8BB 50%,#ecd77a 52%,#fff3a6) !important}
 body:has(#chRed:not([hidden])) #hlRing .hlr{border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff 0%,#FFF8BB 30%,#f0d66e 75%,#c9a640 100%) !important;box-shadow:inset 0 -10px 20px rgba(150,90,0,.35),inset 0 6px 10px rgba(255,255,255,.9),0 10px 28px rgba(60,0,6,.45) !important}
-body:has(#chRed:not([hidden])) #title{text-shadow:0 0 28px rgba(179,32,42,.9),0 0 60px rgba(233,162,131,.35),0 2px 0 rgba(255,255,255,.25)}
-body:has(#chRed:not([hidden])) #strip{background:linear-gradient(180deg,rgba(179,32,42,.28),rgba(20,1,3,.45)) !important;border-color:rgba(233,162,131,.32) !important;backdrop-filter:blur(8px)}
-body:has(#chRed:not([hidden])) #chRed > section{margin:18px 0;padding:22px 18px;border-radius:26px;background:linear-gradient(180deg,rgba(179,32,42,.40),rgba(60,4,8,.55) 55%,rgba(20,1,3,.72)) !important;border:1px solid rgba(233,162,131,.38);box-shadow:inset 0 1px 0 rgba(255,220,200,.45),inset 0 -44px 60px -24px rgba(233,120,80,.24),0 0 40px rgba(179,32,42,.22),0 18px 40px rgba(0,0,0,.6)}
-body:has(#chRed:not([hidden])) .three > li{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -12px 22px rgba(0,0,0,.3),0 0 22px rgba(179,32,42,.3),0 10px 22px rgba(0,0,0,.55)}
-body:has(#chRed:not([hidden])) .three > li:first-child{background:linear-gradient(180deg,#d8323d 0%,#B3202A 50%,#8a1219 100%) !important;box-shadow:inset 0 0 0 1px rgba(255,200,190,.55),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -14px 24px rgba(60,0,6,.45),0 0 30px rgba(220,40,50,.45),0 10px 22px rgba(0,0,0,.6)}
-body:has(#chRed:not([hidden])) .three > li:first-child::after{background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0))}
-body:has(#chRed:not([hidden])) .chred .k{color:#E9A283;opacity:1}
-body:has(#chRed:not([hidden])) .chred .three small{opacity:.8}
+html.dark body:has(#chRed:not([hidden])) #title{text-shadow:0 0 28px rgba(179,32,42,.9),0 0 60px rgba(233,162,131,.35),0 2px 0 rgba(255,255,255,.25)}
+html.dark body:has(#chRed:not([hidden])) #strip{background:linear-gradient(180deg,rgba(179,32,42,.28),rgba(20,1,3,.45)) !important;border-color:rgba(233,162,131,.32) !important;backdrop-filter:blur(8px)}
+html.dark body:has(#chRed:not([hidden])) #chRed > section{margin:18px 0;padding:22px 18px;border-radius:26px;background:linear-gradient(180deg,rgba(179,32,42,.40),rgba(60,4,8,.55) 55%,rgba(20,1,3,.72)) !important;border:1px solid rgba(233,162,131,.38);box-shadow:inset 0 1px 0 rgba(255,220,200,.45),inset 0 -44px 60px -24px rgba(233,120,80,.24),0 0 40px rgba(179,32,42,.22),0 18px 40px rgba(0,0,0,.6)}
+html.dark body:has(#chRed:not([hidden])) .three > li{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -12px 22px rgba(0,0,0,.3),0 0 22px rgba(179,32,42,.3),0 10px 22px rgba(0,0,0,.55)}
+html.dark body:has(#chRed:not([hidden])) .three > li:first-child{background:linear-gradient(180deg,#d8323d 0%,#B3202A 50%,#8a1219 100%) !important;box-shadow:inset 0 0 0 1px rgba(255,200,190,.55),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -14px 24px rgba(60,0,6,.45),0 0 30px rgba(220,40,50,.45),0 10px 22px rgba(0,0,0,.6)}
+html.dark body:has(#chRed:not([hidden])) .three > li:first-child::after{background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0))}
+html.dark body:has(#chRed:not([hidden])) .chred .k{color:#E9A283;opacity:1}
+html.dark body:has(#chRed:not([hidden])) .chred .three small{opacity:.8}
 body:has(#chRed:not([hidden])) .three > li::after{content:"";position:absolute;left:3%;right:3%;top:2px;height:45%;border-radius:14px 14px 50% 50%/14px 14px 22px 22px;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
 body:has(#chRed:not([hidden])) :is(.lang,.sound,.darkbtn,.pill,.song,.chip){position:relative}
 body:has(#chRed:not([hidden])) .nextbtn{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#fffef0 0%,#FFF8BB 46%,#f1de86 54%,#fff4ae 100%) !important;border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,inset 0 -10px 20px rgba(150,100,0,.18),0 12px 28px rgba(50,0,6,.4)}
@@ -1363,8 +1369,6 @@ body:has(#chRed:not([hidden])) .topdot{box-shadow:inset 0 1px 0 rgba(255,255,255
 body:has(#chRed:not([hidden])) .topdot::before{background:radial-gradient(circle at 35% 28%,#ffffff 0%,#FFF8BB 32%,#f0d66e 78%,#c9a640 100%);box-shadow:inset 0 -4px 8px rgba(150,90,0,.3)}
 body:has(#chRed:not([hidden])) .topdot::after{content:"";position:absolute;left:10px;right:10px;top:7px;height:16px;border-radius:50%;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none;z-index:1}
 body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
-/* red. is always dark: the light/dark switch has nothing to do there, so it steps aside on red. and comes back everywhere else (08.12.2026) */
-body:has(#chRed:not([hidden])) .darkbtn{display:none !important}
 </style>
 </head>
 <body>
@@ -2494,6 +2498,7 @@ const BEST = window.MN_BEST || {};
    Here it waits while a photo or a sheet is open, and on a chapter it begins with that chapter. */
 window.mnFilmBlock = () => !$("lb").hidden || !$("sheet").hidden;
 window.mnFilmFrom = () => view === "colours" && filter !== "all" ? filter : null;
+window.mnNowId = nowId;   /* the film starts with today's chapter when you are not on one */
 
 /* Lebenslauf: after launch its text lives in cv.html (kept out of Google) and is loaded when the tab opens */
 (function () {
