@@ -489,7 +489,8 @@ for s_ in sets["posts"]:
         if who and who != "same":   # "= same": the photo is already in a chapter, cropped so differently that make_thumbs.py missed it
             sets["postphotos"].append(dict({"src": src, "chapter": s_["chapter"], "credit": by_handle.get(who.lstrip("@").lower(), who), "date": s_.get("date", ""), "post": s_["id"]}, **thumb(src)))
 
-sets["exclusives"] = sum(1 for p in out if p.get("ex"))   # the small pages show "exclusives." under more. only once there is one
+_exr = re.search(r"const EX_RECAPS = new Set\(\[([^\]]*)\]\)", open("index.html", encoding="utf-8").read())   # exclusive recaps count too
+sets["exclusives"] = sum(1 for p in out if p.get("ex")) + (len(re.findall(r'"[^"]+"', _exr.group(1))) if _exr else 0)   # the small pages show "exclusives." under more. only once there is one
 
 with open("sets.json", "w", encoding="utf-8") as f:
     json.dump(sets, f, ensure_ascii=False, indent=1)

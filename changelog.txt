@@ -62,3 +62,4 @@
 08.12.2026 | changed | the opening weekend: one now. for ember. and wildkogel sundaze, side by side. | das eröffnungswochenende: ein jetzt. für ember. und wildkogel sundaze, nebeneinander.
 08.12.2026 | changed | the film: outside the chapters it starts with today's chapter. | der film: außerhalb der kapitel beginnt er mit dem kapitel von heute.
 08.12.2026 | changed | red.: light mode is the bright red glass again, dark mode stays frutevil, the switch is back. | red.: der helle modus ist wieder das hellrote glas, der dunkle bleibt frutevil, der schalter ist zurück.
+08.12.2026 | new | recaps.: 10/26, 11/26 and 12/26 are website exclusives, with the little star in the corner and their own section at the bottom of exclusives. | rückblicke.: 10/26, 11/26 und 12/26 sind website-exklusiv, mit dem kleinen stern in der ecke und einem eigenen bereich ganz unten bei exklusiv.
