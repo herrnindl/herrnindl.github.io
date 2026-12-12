@@ -1183,14 +1183,14 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 @media (min-width: 860px) {
   .chred .flame { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
   .chred .fig { max-width: none; }
-  .chred .drink { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 56px; }
-  .chred .drink .fig { order: 2; max-width: 240px; }
+  .chred .drink { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 56px; }   /* phoenix right, lily left, garnet right, drink left */
+  .chred .drink .fig { max-width: 240px; }
   .chred .flower { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 56px; }
   .chred .flower .fig { max-width: 260px; }
   .chred .phoenix { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 56px; }
   .chred .phoenix .fig { order: 2; max-width: 280px; }
-  .chred .garnet { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 56px; }
-  .chred .garnet .fig { max-width: 220px; }
+  .chred .garnet { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 56px; }
+  .chred .garnet .fig { order: 2; max-width: 220px; }
   .chred .months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .chred .fl { animation: none; } }
@@ -3262,7 +3262,7 @@ function renderChRed() {
     ms.append(d);
   }
   tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, el("p", "note", "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter."));
-  box.append(fl, two, w, dk, lf, px, gs, sm, tl);
+  box.append(fl, two, w, px, lf, gs, dk, sm, tl);   /* the story: what red. is, why now, the feeling, what it leaves behind, what carries it, every day */
   return 1;
 }
 
