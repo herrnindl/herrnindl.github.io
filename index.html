@@ -1160,6 +1160,16 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .chred .phoenix .fig { max-width: 220px; aspect-ratio: 270 / 280; }
 .chred .garnet .fig { max-width: 180px; aspect-ratio: 1; }
 .chred .phoenix .sub, .chred .garnet .sub { margin: -4px 0 18px; font-weight: 700; letter-spacing: -.01em; }
+.chred .two { text-align: center; }   /* two years of MN.: red. is MN.'s second birthday, like the 700 days on the start page */
+.chred .two .tn { display: block; font: 500 clamp(96px, 26vw, 220px)/.85 var(--serif); letter-spacing: -.01em; }
+.chred .two .tyl { display: block; margin-top: 6px; font-weight: 800; font-size: clamp(22px, 5vw, 34px); letter-spacing: -.04em; }
+.chred .two .tyl .mnlogo { font-size: 1.12em; letter-spacing: .04em; vertical-align: -.04em; }
+.chred .two .td { display: flex; justify-content: center; gap: 7px; margin: 18px 0 16px; }
+.chred .two .td i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,248,187,.35); animation: pop 2.4s ease-in-out infinite; }
+.chred .two p:not(.k) { margin: 0 0 6px; font-size: 17px; }
+.chred .two p .mnlogo { font-size: 1.12em; letter-spacing: .04em; vertical-align: -.04em; }
+.chred .two .tdates { margin-top: 10px; font-size: 12px; letter-spacing: .2em; opacity: .7; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .chred .two .td i { animation: none; } }
 .chred .smile { text-align: center; }   /* why there was no smile. as wide as every other box, words in the middle */
 .chred .smile h3 { margin: 6px 0 14px; }
 .chred .smile p:not(.k) { margin: 0 0 6px; font-size: 17px; }
@@ -3199,6 +3209,13 @@ function renderChRed() {
     tx.append(el("b", null, w), el("span", null, t), el("small", null, n + " · " + c)); li.append(sw, tx); ol.append(li);
   });
   txt.append(el("p", "k", "three colours, one fire."), h, ol); fl.append(fig, txt);
+  /* two years of MN.: MN. started on 01.01.25, red. starts on 01.01.27 */
+  const two = el("section", "two"), tl2 = el("span", "tyl", "years of "), td = el("span", "td");
+  tl2.append(el("span", "mnlogo", "MN."));
+  const mnp = (a, b) => { const q = el("p"); q.append(a, el("span", "mnlogo", "MN."), b); return q; };   /* MN. in the logo font, also mid-sentence */
+  const DC = CHAPTERS.filter(c => c.id !== "red"); if (DC[0].id !== "ember") DC.reverse();   /* the ten chapters, ember. first, like the menu */
+  DC.forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = ((DC.length - 1 - i) * .12).toFixed(2) + "s"; td.append(d); });
+  two.append(el("p", "k", "the anniversary."), el("b", "tn", "2"), tl2, td, mnp("on 01.01.25, ", " started with a facebook page."), mnp("on 01.01.27, red. starts and ", " turns two."), el("p", "tdates", "01.01.25 – 01.01.27"));
   /* the word */
   const w = el("section", "word"); w.append(el("p", "k", "the motto."), el("b", null, "sprezzatura."), el("span", null, "making it look easy."));
   /* the drink: aperol, lemon, ice, and the fire on top later */
@@ -3245,7 +3262,7 @@ function renderChRed() {
     ms.append(d);
   }
   tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, el("p", "note", "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter."));
-  box.append(fl, w, dk, lf, px, gs, sm, tl);
+  box.append(fl, two, w, dk, lf, px, gs, sm, tl);
   return 1;
 }
 
@@ -4099,6 +4116,7 @@ const DE = {
   "peel on top, flame in the middle, drink below, skin facing the flame.  pinch the peel hard and fast.  the oil flashes through the flame onto the drink.": "oben die schale, in der mitte die flamme, unten der drink, die außenseite zur flamme.  drück die schale schnell und fest zusammen.  das öl blitzt durch die flamme auf den drink.",
   "rub the peel around the rim and drop it in.": "reib die schale um den rand und wirf sie hinein.",
   "keep your face and hair back, and the bottle away from the flame.  try the peel over the sink first.": "gesicht und haare zurück, die flasche weg von der flamme.  probier die schale zuerst über dem waschbecken.",
+  "the anniversary.": "das jubiläum.", "years of": "jahre", "on 01.01.25,": "am 01.01.25 begann", "started with a facebook page.": "mit einer facebook-seite.", "on 01.01.27, red. starts and": "am 01.01.27 beginnt red. und", "turns two.": "wird zwei.",
   "the smile.": "das lächeln.", "you haven't seen me smile in a long time.": "ihr habt mich lange nicht lächeln gesehen.",
   "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter.": "ein rückblick pro quartal.  reisen, beiträge und storys kommen dazu, wie in jedem anderen kapitel.",
   "01.01. – 31.12.27 · two years of MN.": "01.01. – 31.12.27 · zwei jahre MN.", "orange.": "orange.",
