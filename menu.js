@@ -5,8 +5,8 @@
   /* like an iceberg: the important things on top, the extras under more., the workshop (made by MN.) in the footer */
   var MAIN = [["./", "colours."], ["./#posts", "posts.", "posts"], ["./#about", "about."], ["./#sedcard", "for brands."],
               ["./#booking", "book."], ["./#journal", "more.", "more"]];   /* more. opens on its first tab: journal. */
-  var SUB = [["./#journal", "journal.", "journal"], ["play.html", "play."], ["wardrobe.html", "wardrobe."], ["./#recaps", "recaps."], ["./#exclusives", "exclusives."],
-             ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
+  var SUB = [["./#journal", "journal.", "journal"], ["./#recaps", "recaps."], ["./#exclusives", "exclusives."], ["wardrobe.html", "wardrobe."],
+             ["glowup.html", "glow up."], ["play.html", "play."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
   /* german, like the start page (same switch, remembered on this device) */
   var de = false; try { de = localStorage.getItem("mn-lang") === "de"; } catch (e) {}   /* english unless german was chosen */
   var DE = { "colours.": "fotos.", "posts.": "beiträge.", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.", "journal.": "tagebuch.",

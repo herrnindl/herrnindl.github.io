@@ -265,10 +265,12 @@ a.view { text-decoration: none; display: inline-block; }
 .press li { grid-template-columns: 4.5em 1fr auto; }
 /* about: the old facebook covers, newest first (nostalgia) */
 .octxt { margin: 0; color: var(--soft); max-width: 46ch; }
-.oldcovers { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; margin-inline: -2px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.oldcovers { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 10px; margin-inline: -2px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
 .oc { --h: clamp(150px, 26vw, 210px); flex: none; width: calc(var(--h) * var(--w) / 480); min-width: 0; margin: 0; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }   /* fixed width from the height: safari on iphone otherwise makes each card as wide as the full-size photo, with a big gap to the next one */
 .oc figcaption { padding-left: calc(14px + clamp(58px, 9vw, 78px) + 12px) !important; min-height: 22px; }   /* the name sits next to the round picture, like on facebook, so no empty band under it */
-@media (max-width: 599px) { .oldcovers { padding-bottom: 2px; } }
+@media (max-width: 599px) { .oldcovers { padding-bottom: 6px; } }
+.oldcovers.drift { scroll-snap-type: none; }   /* while it slides on its own */
+.oldcovers { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .ocb { position: relative; width: 100%; height: var(--h); }
 .occ { display: block; width: 100%; height: 100%; border-radius: 10px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
 .ocp { position: absolute; left: 14px; bottom: -28px; width: clamp(58px, 9vw, 78px); height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--bg); box-shadow: 0 1px 0 1px var(--line); }
@@ -626,7 +628,10 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .nums b { font-weight: 800; font-size: clamp(34px, 8vw, 54px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .nums span { font-size: 12px; letter-spacing: .18em; color: var(--soft); }
 /* photographers, built from the credits */
-.phgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; max-width: 900px; }
+.phgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 560px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }   /* so far: one block, a row per photographer */
+.phgrid .ph { border: 0; border-radius: 0; }
+.phgrid .ph + .ph { border-top: 1px solid rgba(0,0,0,.1); }
+.phgrid .ph:hover { transform: none; filter: brightness(1.03); }
 .ph { display: grid; grid-template-columns: 64px minmax(0, max-content) 1fr; gap: 10px; align-items: stretch; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform .2s ease; }
 .ph:hover { transform: translateY(-2px); }
 /* the card is filled with the colours of the chapters they shot; name, count and dots sit on a calm panel so they always read */
@@ -716,6 +721,28 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .gbform .go { padding: 9px 16px; border-radius: 999px; border: 0; background: var(--fg); color: var(--bg); font: inherit; font-weight: 500; cursor: pointer; }
 .gbnote { font-size: 12px; color: var(--soft); margin: 0; }
 /* inspirations: theirs next to mine */
+/* 01–03: three inspirations, one MN. they all lead to */
+.itrio .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.itrio .trio figure { margin: 0; display: grid; gap: 8px; }
+.itrio .trio .embed, .itrio .trio .stone, .itrio .trio .nametile { height: clamp(170px, 30vw, 260px); }
+.itrio .trio > figure { min-width: 0; }
+.itrio .trio .stone, .itrio .trio .nametile { width: 100%; container-type: inline-size; }
+.itrio .trio .stone span { font-size: 11.5cqi; letter-spacing: .06em; white-space: nowrap; }
+.itrio .trio .nametile span { font-size: 10cqi; white-space: nowrap; }
+.itrio .trio .reveal-btn b { font-size: 17cqi; }
+.itrio .trio .reveal-btn span { font-size: clamp(9px, 5.5cqi, 12px); letter-spacing: .1em; }
+.itrio .trio .nametile small { bottom: 12px; font-size: 11px; }
+.itrio .trio .reveal-btn { padding: 12px; }
+.itrio .trio .reveal-btn small { display: none; }
+.itrio .join { display: block; width: 100%; height: 34px; margin: -10px 0 -12px; }
+.itrio .join path { fill: none; stroke: var(--fg); stroke-opacity: .28; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.itrio > .mine { margin: 0; display: grid; gap: 8px; }
+.mntile.wide { height: clamp(200px, 34vw, 320px); }
+.itrio .istories { display: grid; gap: 26px; }
+@media (min-width: 900px) { .icard.itrio { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 900px) { .itrio .istories { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+@media (max-width: 599px) { .itrio .trio { gap: 6px; } .itrio .trio .embed, .itrio .trio .stone, .itrio .trio .nametile { height: auto; aspect-ratio: 3 / 4; } .itrio .trio figcaption { font-size: 9px; letter-spacing: .1em; } .itrio .trio .reveal-btn { padding: 8px; } .itrio .trio .reveal-btn em { font-size: 10px; padding: 4px 8px; margin-top: 6px; } .itrio .trio .nametile small { display: none; } }
+
 .insp { display: grid; gap: 40px; }
 .icard { display: grid; gap: 22px; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 0; }
@@ -891,13 +918,14 @@ button.song { background: none; color: inherit; font: inherit; font-size: 13px; 
 .card h1.anim { animation: titleIn .45s cubic-bezier(.2,.7,.2,1) both; }
 .card h1.anim .dot { display: inline-block; animation: dotDrop .5s .28s cubic-bezier(.3,.8,.3,1) both; }
 .card .line.anim { animation: titleIn .45s .08s cubic-bezier(.2,.7,.2,1) both; }
+.card .line.anim .dot { display: inline-block; animation: dotDrop .5s .36s cubic-bezier(.3,.8,.3,1) both; }
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 .flood { position: fixed; z-index: 25; pointer-events: none; border-radius: 50%; transform: translate(-50%,-50%) scale(.01); will-change: transform; backface-visibility: hidden; }
 .wave { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
 .wave i { position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scale(0); will-change: transform; backface-visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .card h1.anim, .card h1.anim .dot, .card .line.anim { animation: none; }
+  .card h1.anim, .card h1.anim .dot, .card .line.anim, .card .line.anim .dot { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
@@ -1178,8 +1206,10 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .chred .smile p:not(.k) { margin: 0 0 6px; font-size: 17px; }
 .chred .smile p:last-child { font-weight: 700; }
 .chred .months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.chred .months div { position: relative; aspect-ratio: 1; border-radius: 10px; border: 1px dashed rgba(255,248,187,.45); display: grid; place-items: center; font: 500 clamp(20px, 4.5vw, 40px) var(--serif); }
-.chred .months div.on { border-style: solid; background: var(--fg); color: var(--bg); }
+.chred .months div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.chred .months .qcv { container-type: inline-size; aspect-ratio: 3 / 4; border-radius: 10px; display: grid; place-items: center; background: #FFF8BB; color: #B3202A; overflow: hidden; }   /* the quarters get number covers like 10/26–12/26 */
+.chred .months .qcv b { font: 800 46cqw/.9 Inter, sans-serif; letter-spacing: -.04em; }
+.chred .months small { font: 400 12px/1.2 Inter, sans-serif; letter-spacing: .02em; opacity: .72; }
 .chred .note { font-size: 13px; opacity: .7; margin: 14px 0 0; }
 .hlring.soonring { cursor: default; }
 .hlring.soonring .hlr { display: grid; place-items: center; background: var(--fg); color: var(--bg); font: 800 30px/1 var(--sans); letter-spacing: -.04em; }
@@ -1462,9 +1492,9 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
   <div class="chrecaps endrecaps" id="chRecaps" hidden></div>
   <h2 class="hofhead sec" id="gbHead" hidden><b>04</b>more.</h2>
   <nav class="moregrid" id="gb" aria-label="More pages" hidden>
-    <a href="play.html"><small>PLAY.</small><b>five games<i>.</i></b><span>a new photo every day.</span></a>
     <a href="wardrobe.html"><small>WARDROBE.</small><b>what i wore<i>.</i></b><span>brands, chapter by chapter.</span></a>
     <a href="glowup.html"><small>GLOW UP.</small><b>origin. to now<i>.</i></b><span>drag through every chapter.</span></a>
+    <a href="play.html"><small>PLAY.</small><b>five games<i>.</i></b><span>a new photo every day.</span></a>
     <a href="ask.html"><small>ASK ME.</small><b>anything<i>.</i></b><span>i answer the best ones.</span></a>
     <a href="dots.html" class="mg-dot"><small>LEAVE A DOT.</small><b>one colour<i>.</i></b><span id="gbCount">one a day. no name.</span><em class="mgdots" id="gbDots" aria-hidden="true"></em></a>
     <a href="stats.html"><small>STATS.</small><b>the numbers<i>.</i></b><span>every update, counted.</span></a>
@@ -1592,61 +1622,48 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
 
   <section class="insp panel" id="inspirations" hidden>
     <h2>inspirations<span class="dot">.</span></h2>
-    <article class="icard">
-      <div class="pair">
-        <figure class="theirs">
-          <div class="embed" data-embed="https://open.spotify.com/embed/album/4eLPsYPBmXABThSJ821sqY?utm_source=generator" data-title="DAMN. by Kendrick Lamar">
-            <button class="reveal-btn" type="button"><b class="mnlogo">DAMN.</b><span>kendrick lamar · 2017</span><em>tap to see the cover</em><small>loads spotify · spotify sets cookies</small></button>
-          </div>
-          <figcaption>the inspiration</figcaption>
-        </figure>
-        <figure class="mine">
-          <div class="mntile" aria-label="MN. logo"><span>MN<i>.</i></span></div>
-          <figcaption>MN.</figcaption>
-        </figure>
+    <article class="icard itrio">
+      <div class="trio">
+            <figure class="theirs">
+            <div class="embed" data-embed="https://open.spotify.com/embed/album/4eLPsYPBmXABThSJ821sqY?utm_source=generator" data-title="DAMN. by Kendrick Lamar">
+              <button class="reveal-btn" type="button"><b class="mnlogo">DAMN.</b><span>kendrick lamar · 2017</span><em>tap to see the cover</em><small>loads spotify · spotify sets cookies</small></button>
+            </div>
+            <figcaption>the inspiration</figcaption>
+          </figure>
+            <figure class="theirs">
+            <div class="stone" aria-label="Roman capitals: S·P·Q·R"><span>S<i>·</i>P<i>·</i>Q<i>·</i>R</span></div>
+            <figcaption>the romans</figcaption>
+          </figure>
+            <figure class="theirs">
+            <a class="nametile" href="https://x.com/Harry_Styles" target="_blank" rel="noopener" aria-label="Harry Styles. on X (Twitter)"><span>Harry Styles<i>.</i></span><small>@Harry_Styles</small></a>
+            <figcaption>harry styles on twitter</figcaption>
+          </figure>
       </div>
-      <div class="istory">
-        <small>01 · the idea</small>
-        <h3 class="serif">DAMN<i>.</i> → MN<i>.</i></h3>
-        <p>the idea for the MN. logo comes from the cover of DAMN. by kendrick lamar. one short word in capitals. it doesn&#x27;t explain itself, it just stands there.</p>
-        <p>that&#x27;s what i wanted for MN.: my initials, and the rest is the work. at one point i even wanted ZE DAMN 1 as my licence plate. my car isn&#x27;t cool enough for that yet.</p>
-      </div>
-    </article>
-    <article class="icard">
-      <div class="pair">
-        <figure class="theirs">
-          <div class="stone" aria-label="Roman capitals: S·P·Q·R"><span>S<i>·</i>P<i>·</i>Q<i>·</i>R</span></div>
-          <figcaption>the romans</figcaption>
-        </figure>
-        <figure class="mine">
-          <div class="mntile light" aria-label="MN in the logo font"><span>MN</span></div>
-          <figcaption>the font</figcaption>
-        </figure>
-      </div>
-      <div class="istory">
-        <small>02 · the font</small>
-        <h3>roman capitals<i>.</i></h3>
-        <p>i&#x27;ve always had a thing for this kind of font, because of the romans. capital letters with thick and thin lines that look like they were cut into stone and made to last.</p>
-        <p>part of that comes from assassin&#x27;s creed. my brother got me to play the first one when it came out in 2007. old cities, history, names carved in stone. i was a kid, and that probably had a bigger impact on me than i knew back then.</p>
-        <p>that&#x27;s the feeling i want MN. to have.</p>
-      </div>
-    </article>
-    <article class="icard">
-      <div class="pair">
-        <figure class="theirs">
-          <a class="nametile" href="https://x.com/Harry_Styles" target="_blank" rel="noopener" aria-label="Harry Styles. on X (Twitter)"><span>Harry Styles<i>.</i></span><small>@Harry_Styles</small></a>
-          <figcaption>harry styles on twitter</figcaption>
-        </figure>
-        <figure class="mine">
-          <div class="mntile dotonly" aria-label="the MN. dot"><span>MN<i>.</i></span></div>
-          <figcaption>the dot</figcaption>
-        </figure>
-      </div>
-      <div class="istory">
-        <small>03 · the dot</small>
-        <h3>the dot<i>.</i></h3>
-        <p>the dot comes from harry styles. on twitter he had a dot after his name, and i always thought it stood out. a name, a dot, done.</p>
-        <p>so MN. got one too.</p>
+      <svg class="join" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 24 150 16 150 40 M150 0 V40 M250 0 C250 24 150 16 150 40"/></svg>
+      <figure class="mine">
+        <div class="mntile wide" aria-label="MN. logo: the word from DAMN., the font from the romans, the dot from harry styles"><span>MN<i>.</i></span></div>
+        <figcaption>MN. · the logo, the font, the dot</figcaption>
+      </figure>
+      <div class="istories">
+        <div class="istory">
+          <small>01 · the idea</small>
+          <h3 class="serif">DAMN<i>.</i> → MN<i>.</i></h3>
+          <p>the idea for the MN. logo comes from the cover of DAMN. by kendrick lamar. one short word in capitals. it doesn&#x27;t explain itself, it just stands there.</p>
+          <p>that&#x27;s what i wanted for MN.: my initials, and the rest is the work. at one point i even wanted ZE DAMN 1 as my licence plate. my car isn&#x27;t cool enough for that yet.</p>
+        </div>
+        <div class="istory">
+          <small>02 · the font</small>
+          <h3>roman capitals<i>.</i></h3>
+          <p>i&#x27;ve always had a thing for this kind of font, because of the romans. capital letters with thick and thin lines that look like they were cut into stone and made to last.</p>
+          <p>part of that comes from assassin&#x27;s creed. my brother got me to play the first one when it came out in 2007. old cities, history, names carved in stone. i was a kid, and that probably had a bigger impact on me than i knew back then.</p>
+          <p>that&#x27;s the feeling i want MN. to have.</p>
+        </div>
+        <div class="istory">
+          <small>03 · the dot</small>
+          <h3>the dot<i>.</i></h3>
+          <p>the dot comes from harry styles. on twitter he had a dot after his name, and i always thought it stood out. a name, a dot, done.</p>
+          <p>so MN. got one too.</p>
+        </div>
       </div>
     </article>
     <article class="icard">
@@ -1698,7 +1715,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
           <figcaption>the inspiration</figcaption>
         </figure>
         <figure class="mine">
-          <div class="typetile vantile" aria-label="vanilla. in bodoni"><small>BODONI · <b class="chw">vanilla.</b></small><span>MN<i>.</i></span><em>#FFF8BB</em></div>
+          <div class="typetile vantile" aria-label="the vanilla. theme"><small>THE THEME</small><span>Vanilla</span><em>#FFF8BB</em></div>
           <figcaption>vanilla.</figcaption>
         </figure>
       </div>
@@ -1980,7 +1997,7 @@ function renderCardInner() {
   if (view === "exclusives") { setTheme(ALL); title.append("exclusives", dot()); $("line").textContent = "only here. never on instagram."; return; }
   if (view === "journal") { setTheme(ALL); title.append("journal", dot()); $("line").textContent = "notes on getting better."; return; }
   if (INFO[view]) { setTheme(ALL); title.append(view, dot()); $("line").textContent = INFO[view]; return; }
-  if (filter === "all") { setTheme(ALL); title.append("my life"); $("line").textContent = "in colours."; meta.append(el("span", "place", "model from pinzgau, austria")); const g = fillSig(el("span", "sig")); g.setAttribute("role", "img"); g.setAttribute("aria-label", "Markus Nindl signature"); $("player").textContent = ""; $("player").append(el("p", "explain", "every colour is a chapter of my life. tap one to step in."), g);
+  if (filter === "all") { setTheme(ALL); title.append("my life"); $("line").textContent = "in colours"; $("line").append(el("span", "dot", "."));   /* its dot drops in like every other title */ meta.append(el("span", "place", "model from pinzgau, austria")); const g = fillSig(el("span", "sig")); g.setAttribute("role", "img"); g.setAttribute("aria-label", "Markus Nindl signature"); $("player").textContent = ""; $("player").append(el("p", "explain", "every colour is a chapter of my life. tap one to step in."), g);
     { const n = el("p", "now next"); n.dataset.nosp = "";   /* the same line as in about.: now. ember. next. wildkogel sundaze · 18.–20.12. */
       const cn = byId[nowId()], pill = el("a", "chpill", cn.label); pill.href = "#" + cn.id; pill.style.background = cn.bg; pill.style.color = cn.fg;
       pill.onclick = e => { e.preventDefault(); if (window.mnGoChapter) mnGoChapter(cn.id); else location.hash = cn.id; };
@@ -2171,6 +2188,31 @@ function renderPhotographers() {
     g.append(b);
   });
 }
+/* about: the old covers slide right to left on their own, endlessly (a quiet copy follows the last one);
+   touch, drag or scroll them and they wait, then slide on */
+(() => {
+  const box = document.querySelector(".oldcovers"); if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const orig = [...box.children];
+  orig.forEach(f => { const c = f.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.dataset.copy = ""; c.querySelectorAll("img").forEach(i => i.alt = ""); box.append(c); });
+  const loopW = () => box.children[orig.length].offsetLeft - orig[0].offsetLeft;
+  let x = 0, wait = 0, seen = false, last = 0;
+  const hold = () => { wait = performance.now() + 4000; box.classList.remove("drift"); };
+  ["pointerdown", "wheel", "touchstart", "keydown", "mouseenter"].forEach(ev => box.addEventListener(ev, hold, { passive: true }));
+  box.addEventListener("mouseleave", () => { wait = performance.now() + 1500; });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .2 }).observe(box);
+  const step = t => {
+    const dt = Math.min(t - last, 50); last = t;
+    if (seen && !document.hidden && t > wait && box.scrollWidth > box.clientWidth + 4) {
+      const L = loopW();
+      if (!box.classList.contains("drift")) { box.classList.add("drift"); x = box.scrollLeft % L; box.scrollLeft = x; }
+      x += dt * .035;   /* about 35 px a second, always right to left */
+      if (x >= L) x -= L;
+      box.scrollLeft = x;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(t => { last = t; step(t); });
+})();
 /* ---------- about: places around home ---------- */
 const HOME = { name: "neukirchen", lat: 47.25, lon: 12.28 };
 const PLACES = [
@@ -2382,8 +2424,8 @@ let digitals = [];
 const GROUPS = { about: ["about", "inspirations", "faq"], brands: ["sedcard", "lebenslauf", "digitals"] };
 const GROUP_OF = {}; Object.entries(GROUPS).forEach(([g, vs]) => vs.forEach(v => GROUP_OF[v] = g));
 /* more.: the extras under the surface. journal. and recaps. live on this page, the rest are their own pages */
-const MORE_TABS = [["#journal", "journal.", "journal"], ["play.html", "play."], ["wardrobe.html", "wardrobe."], ["#recaps", "recaps."], ["#exclusives", "exclusives."],
-                   ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
+const MORE_TABS = [["#journal", "journal.", "journal"], ["#recaps", "recaps."], ["#exclusives", "exclusives."], ["wardrobe.html", "wardrobe."],
+                   ["glowup.html", "glow up."], ["play.html", "play."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
 const IN_MORE = ["recaps", "journal", "exclusives"];   /* exclusives. sits under more.: the main menu stays as it is */
 function renderSubnav() {
   const n = $("subnav"), g = GROUP_OF[view];
@@ -3273,7 +3315,8 @@ function renderChRed() {
   const tl = el("section"), ms = el("div", "months"), now = new Date();
   ms.setAttribute("aria-label", "four quarters of red.");
   for (let q = 1; q <= 4; q++) {   /* red. gets a recap every quarter, not every month */
-    const d = el("div", null, "Q" + q);
+    const d = el("div"), cv = el("span", "qcv"); cv.append(el("b", null, "Q" + q));   /* a number cover like 12, 11, 10 */
+    d.append(cv, el("small", null, "Q" + q + "/27 · " + (LANG === "de" ? "bald." : "soon.")));
     if (now >= new Date(2027, q * 3 - 3, 1)) d.classList.add("on");
     ms.append(d);
   }
@@ -4072,7 +4115,7 @@ const DE = {
   "tap the MN. logo 5 times. something will happen.": "tipp 5-mal auf das MN.-logo. dann passiert etwas.",
   "book": "anfragen", "dark mode.": "dunkel.", "light mode.": "hell.",
   /* start page */
-  "my life": "mein leben", "in colours.": "in farben.", "model from pinzgau, austria": "model aus dem pinzgau, österreich",
+  "my life": "mein leben", "in colours.": "in farben.", "in colours": "in farben", "model from pinzgau, austria": "model aus dem pinzgau, österreich",
   "every colour is a chapter of my life. tap one to step in.": "jede farbe ist ein kapitel meines lebens. tipp eine an und schau hinein.",
   "days of MN.": "tage MN.", "posts": "beiträge", "chapters": "kapitel", "photos": "fotos", "photographers": "fotografen", "times in print": "mal in der zeitung",
   "runway": "laufsteg", "runways": "laufstege", "next:": "als nächstes:",
