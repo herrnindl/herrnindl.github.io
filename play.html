@@ -307,6 +307,18 @@ const ready = fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).th
 /* ---------- navigation ---------- */
 /* the film (film.js) only starts on the overview, never in the middle of a game */
 window.mnFilmBlock = () => !$("v-home").classList.contains("on");
+/* the title lands and its dot drops in, like on the other small pages (extra.js) */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate) return;
+  const h = document.querySelector("#v-home > h1"); if (!h || h.dataset.lived) return; h.dataset.lived = 1;
+  h.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" });
+  const t = h.lastChild;
+  if (t && t.nodeType === 3 && /\.$/.test(t.textContent)) {
+    t.textContent = t.textContent.slice(0, -1);
+    const d = document.createElement("span"); d.textContent = "."; d.style.display = "inline-block"; h.append(d);
+    d.animate([{ opacity: 0, transform: "translateY(-.6em)" }, { opacity: 1, transform: "translateY(.06em)", offset: .6 }, { opacity: 1, transform: "none" }], { duration: 700, delay: 380, easing: "ease-out", fill: "backwards" });
+  }
+})();
 function go(name) {
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + name));
   $("back").hidden = name === "home";

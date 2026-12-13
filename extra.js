@@ -20,10 +20,19 @@ const $ = id => document.getElementById(id);
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
 
 let painted = null;
+/* the dark version of a page colour: almost black with a hint of the colour, the light one of the pair as the text */
+function night(c) {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = h => { const [r, g, b] = rgb(h); return .2126 * r + .7152 * g + .0722 * b; };
+  const base = [28, 28, 20], k = rgb(c.bg), m = base.map((v, i) => Math.round(v * .86 + k[i] * .14));
+  return { bg: "#" + m.map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase(), fg: lum(c.bg) > lum(c.fg) ? c.bg : c.fg };
+}
 window.addEventListener("mn-dark", () => paint(painted));
 function paint(c) {
   painted = c || null;
-  c = c || (window.mnDark && mnDark() ? { bg: "#1C1C14", fg: "#FFF8BB" } : { bg: "#FFF8BB", fg: "#1C1C14" });
+  const dark = window.mnDark && mnDark();
+  c = c || (dark ? { bg: "#1C1C14", fg: "#FFF8BB" } : { bg: "#FFF8BB", fg: "#1C1C14" });
+  if (dark && painted) c = night(c);   /* a page in its own colour: in dark mode the same colour, at night */
   const h = c.fg, r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16), s = document.documentElement.style;
   s.setProperty("--bg", c.bg); s.setProperty("--fg", c.fg);
   s.setProperty("--soft", `rgba(${r},${g},${b},.62)`); s.setProperty("--line", `rgba(${r},${g},${b},.18)`);

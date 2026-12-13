@@ -53,7 +53,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
   <div class="row"><button class="btn" id="play">play</button></div>
   <footer class="foot"></footer>
 </div>
-<script src="extra.js?v=20261130c"></script>
+<script src="extra.js?v=20261213a"></script>
 <script>
 /* oldest chapter first; per chapter only the best photos (picked ones first), the face is kept at the same size */
 const ORDER = ["origin", "white", "baby-blue", "lavendel", "navy-blue", "grey", "vanilla", "vanilla-2", "ber", "ember"];
@@ -93,7 +93,7 @@ function place() {
 function show(k) {
   i = k; const p = pics[k]; if (!p) return;
   imgs.forEach((im, j) => im.classList.toggle("on", j === k));
-  const c = byId[p.chapter]; paint(c); $("stage").style.background = `color-mix(in srgb, ${c.fg} 10%, ${c.bg})`;
+  const c = byId[p.chapter]; paint(c); $("stage").style.background = "color-mix(in srgb, var(--fg) 10%, var(--bg))";   /* follows the page, also in dark mode */
   $("t").style.background = `linear-gradient(90deg, ${ORDER.filter(id => pics.some(q => q.chapter === id)).map(id => byId[id].bg).join(", ")})`;
   $("lab").textContent = c.label; $("when").textContent = p.date || "";
   $("t").value = k;
