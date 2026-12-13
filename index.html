@@ -324,9 +324,10 @@ a.view { text-decoration: none; display: inline-block; }
 /* faq: ten questions, ten chapters. every question wears one colour, newest first: ember. on top, origin. at the bottom */
 .qs { max-width: 680px; display: grid; gap: 8px; counter-reset: q; }
 .q { --qc: #E9A283; --qf: #3A1E14; counter-increment: q; border-radius: 14px; background: color-mix(in srgb, var(--qc) 16%, transparent); box-shadow: inset 4px 0 0 var(--qc); padding: 0 16px 0 20px; transition: background .25s ease; }
-.q:nth-child(2) { --qc: #B8C98B; --qf: #234C3D; } .q:nth-child(3) { --qc: #B8B05F; --qf: #24220F; } .q:nth-child(4) { --qc: #FFF8BB; --qf: #1C1C14; }
+.q:nth-child(2) { --qc: #B8C98B; --qf: #234C3D; } .q:nth-child(3) { --qc: #B8B05F; --qf: #24220F; } .q:nth-child(4) { --qc: #1C1C14; --qf: #FFF8BB; }
 .q:nth-child(5) { --qc: #A9A9A9; --qf: #262626; } .q:nth-child(6) { --qc: #343A4E; --qf: #E8EAF0; } .q:nth-child(7) { --qc: #BAB6DE; --qf: #2A2342; }
 .q:nth-child(8) { --qc: #91B2EB; --qf: #1D2547; } .q:nth-child(9) { --qc: #FFFFFF; --qf: #1A1A1A; } .q:nth-child(10) { --qc: #000000; --qf: #FFFFFF; }
+html.dark .q:nth-child(4) { --qc: #FFF8BB; --qf: #1C1C14; }   /* 04 (vanilla.) is always the opposite of the page */
 .q:hover, .q[open] { background: color-mix(in srgb, var(--qc) 30%, transparent); }
 .q summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding-block: 14px; font-weight: 500; font-size: 17px; letter-spacing: -.015em; }
 .q summary::-webkit-details-marker { display: none; }
@@ -734,6 +735,7 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .itrio .trio .nametile small { bottom: 12px; font-size: 11px; }
 .itrio .trio .reveal-btn { padding: 12px; }
 .itrio .trio .reveal-btn small { display: none; }
+.itrio .trioplay { height: 352px; margin-top: 2px; }
 .itrio .join { display: block; width: 100%; height: 34px; margin: -10px 0 -12px; }
 .itrio .join path { fill: none; stroke: var(--fg); stroke-opacity: .28; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .itrio > .mine { margin: 0; display: grid; gap: 8px; }
@@ -1107,6 +1109,11 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .jentry.mood b { font-size: clamp(24px, 5.4vw, 34px); margin: 6px 0 8px; }
 .jentry.mood small, .jentry.mood p { color: var(--js); }
 .jentry.mood b .jdot { color: inherit !important; }
+/* true self. (vanilla.) is always the opposite of the page: dark on vanilla, vanilla in dark mode */
+.jentry.mood.van { --jb: #1C1C14 !important; --jf: #FFF8BB !important; --js: rgba(255,248,187,.8) !important; }
+.jentry.mood.van2 { --jb2: #1C1C14 !important; }
+html.dark .jentry.mood.van { --jb: #FFF8BB !important; --jf: #1C1C14 !important; --js: rgba(28,28,20,.8) !important; }
+html.dark .jentry.mood.van2 { --jb2: #FFF8BB !important; }
 .moods { margin: 6px 0 22px; max-width: 720px; }
 .mintro { margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: var(--soft); }
 .mintro b { color: var(--fg); font-weight: 800; }
@@ -1209,7 +1216,9 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .chred .months div { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .chred .months .qcv { container-type: inline-size; aspect-ratio: 3 / 4; border-radius: 10px; display: grid; place-items: center; background: #FFF8BB; color: #B3202A; overflow: hidden; }   /* the quarters get number covers like 10/26–12/26 */
 .chred .months .qcv b { font: 800 46cqw/.9 Inter, sans-serif; letter-spacing: -.04em; }
-.chred .months small { font: 400 12px/1.2 Inter, sans-serif; letter-spacing: .02em; opacity: .72; }
+.chred .months .qcv { position: relative; border: 1px solid rgba(255,248,187,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -10px 22px rgba(120,0,10,.18), 0 10px 24px rgba(60,0,6,.35); }   /* glass, like every other red. button */
+.chred .months .qcv::after { content: ""; position: absolute; left: 6%; right: 6%; top: 1px; height: 42%; border-radius: 10px 10px 45% 45%; background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,0)); pointer-events: none; }
+html.dark .chred .months .qcv { box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -10px 22px rgba(120,0,10,.25), 0 0 26px rgba(233,162,131,.25), 0 12px 28px rgba(0,0,0,.55); }   /* frutevil: the glass glows */
 .chred .note { font-size: 13px; opacity: .7; margin: 14px 0 0; }
 .hlring.soonring { cursor: default; }
 .hlring.soonring .hlr { display: grid; place-items: center; background: var(--fg); color: var(--bg); font: 800 30px/1 var(--sans); letter-spacing: -.04em; }
@@ -2196,13 +2205,16 @@ function renderPhotographers() {
   orig.forEach(f => { const c = f.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.dataset.copy = ""; c.querySelectorAll("img").forEach(i => i.alt = ""); box.append(c); });
   const loopW = () => box.children[orig.length].offsetLeft - orig[0].offsetLeft;
   let x = 0, wait = 0, seen = false, last = 0;
+  let over = false;
   const hold = () => { wait = performance.now() + 4000; box.classList.remove("drift"); };
-  ["pointerdown", "wheel", "touchstart", "keydown", "mouseenter"].forEach(ev => box.addEventListener(ev, hold, { passive: true }));
-  box.addEventListener("mouseleave", () => { wait = performance.now() + 1500; });
+  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(ev => box.addEventListener(ev, hold, { passive: true }));
+  /* the mouse on the covers: back to the first one, and wait there until it leaves */
+  box.addEventListener("mouseenter", () => { over = true; box.classList.remove("drift"); x = 0; box.scrollTo({ left: 0, behavior: "smooth" }); });
+  box.addEventListener("mouseleave", () => { over = false; wait = performance.now() + 1500; });
   new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .2 }).observe(box);
   const step = t => {
     const dt = Math.min(t - last, 50); last = t;
-    if (seen && !document.hidden && t > wait && box.scrollWidth > box.clientWidth + 4) {
+    if (!over && seen && !document.hidden && t > wait && box.scrollWidth > box.clientWidth + 4) {
       const L = loopW();
       if (!box.classList.contains("drift")) { box.classList.add("drift"); x = box.scrollLeft % L; box.scrollLeft = x; }
       x += dt * .035;   /* about 35 px a second, always right to left */
@@ -3316,7 +3328,7 @@ function renderChRed() {
   ms.setAttribute("aria-label", "four quarters of red.");
   for (let q = 1; q <= 4; q++) {   /* red. gets a recap every quarter, not every month */
     const d = el("div"), cv = el("span", "qcv"); cv.append(el("b", null, "Q" + q));   /* a number cover like 12, 11, 10 */
-    d.append(cv, el("small", null, "Q" + q + "/27 · " + (LANG === "de" ? "bald." : "soon.")));
+    d.append(cv);
     if (now >= new Date(2027, q * 3 - 3, 1)) d.classList.add("on");
     ms.append(d);
   }
@@ -3627,9 +3639,9 @@ function renderJournal() {
   renderMoods();
   JENTRIES.filter(j => !moodPick || jMoods(j).includes(moodPick)).forEach(j => {
     const b = el("button", "jentry");
-    { const mc = byId[j.chapter]; if (mc) { b.classList.add("mood"); if (mc.id === "white" || mc.id === "vanilla") b.classList.add("light"); b.style.setProperty("--jb", mc.bg); b.style.setProperty("--jf", mc.fg); b.style.setProperty("--js", soften(mc.fg, .8));
+    { const mc = byId[j.chapter]; if (mc) { b.classList.add("mood"); if (mc.id === "white") b.classList.add("light"); if (mc.id === "vanilla") b.classList.add("van"); b.style.setProperty("--jb", mc.bg); b.style.setProperty("--jf", mc.fg); b.style.setProperty("--js", soften(mc.fg, .8));
       const mc2 = jMoods(j)[1] && byId[jMoods(j)[1]];
-      if (mc2) { b.classList.add("duo"); b.style.setProperty("--jb2", mc2.bg); const m2 = el("span", "mw mw2", moodWord(mc2.id)); m2.dataset.notr = ""; m2.setAttribute("aria-hidden", "true"); b.append(m2); }   /* two moods: the card fades from one colour into the other, a word on each side */
+      if (mc2) { b.classList.add("duo"); if (mc2.id === "vanilla") b.classList.add("van2"); b.style.setProperty("--jb2", mc2.bg); const m2 = el("span", "mw mw2", moodWord(mc2.id)); m2.dataset.notr = ""; m2.setAttribute("aria-hidden", "true"); b.append(m2); }   /* two moods: the card fades from one colour into the other, a word on each side */
       const mw = el("span", "mw", moodWord(mc.id)); mw.dataset.notr = ""; mw.setAttribute("aria-hidden", "true"); b.append(mw); b.setAttribute("aria-label", moodWords(j) + " " + (j.title || "")); } }
     if (j.cover) { const th = el("div", "th"); const i = el("img"); setImg(i, j, "88px"); i.loading = "lazy"; i.alt = ""; th.append(i); b.append(th); } else b.classList.add("noimg");
     const t = el("div"); const meta = el("small", "jmood"); meta.append(el("span", null, "ENTRY"), " " + String(j.n || (JENTRIES.length - JENTRIES.indexOf(j))).padStart(2, "0") + " · " + j.date);
@@ -3983,6 +3995,15 @@ function bananaRain() { if (window.mnEgg) window.mnEgg(); }   /* the dots form M
 
 /* Inspirations: the artist's own player loads after one tap (or straight away when sound is on). */
 function loadEmbed(box) {
+  const trio = box.closest(".itrio");
+  if (trio) {   /* inspirations 01–03: the player opens full width under the three tiles, the cover stays */
+    let slot = trio.querySelector(".trioplay"); if (slot) return;
+    slot = el("div", "embed trioplay"); trio.querySelector(".trio").after(slot);
+    const f = el("iframe"); f.src = box.dataset.embed; f.title = box.dataset.title || "";
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"; f.loading = "lazy"; slot.append(f);
+    box.classList.add("playing"); const em = box.querySelector("em"); if (em) em.textContent = LANG === "de" ? "läuft unten ↓" : "playing below ↓";
+    return;
+  }
   if (box.querySelector("iframe")) return;
   const f = el("iframe"); f.src = box.dataset.embed; f.title = box.dataset.title || "";
   f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"; f.loading = "lazy";
