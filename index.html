@@ -740,7 +740,10 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .itrio .join path { fill: none; stroke: var(--fg); stroke-opacity: .28; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .itrio > .mine { margin: 0; display: grid; gap: 8px; }
 .mntile.wide { height: clamp(200px, 34vw, 320px); }
-.itrio .istories { display: grid; gap: 26px; }
+.itrio .istories { display: grid; gap: 12px; }
+.itrio .istories .istory { max-width: none; padding: 18px 18px 20px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 5%, var(--bg)); border: 1px solid var(--line); align-content: start; }   /* each story in its own box, numbered like its tile */
+.itrio .trio > figure { position: relative; }
+.itrio .trio .tnum { position: absolute; z-index: 2; top: 8px; left: 8px; min-width: 2.3em; padding: 3px 0 4px; border-radius: 999px; background: var(--fg); color: var(--bg); font: 800 12px/1.2 Inter, sans-serif; text-align: center; pointer-events: none; }
 @media (min-width: 900px) { .icard.itrio { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 900px) { .itrio .istories { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
 @media (max-width: 599px) { .itrio .trio { gap: 6px; } .itrio .trio .embed, .itrio .trio .stone, .itrio .trio .nametile { height: auto; aspect-ratio: 3 / 4; } .itrio .trio figcaption { font-size: 9px; letter-spacing: .1em; } .itrio .trio .reveal-btn { padding: 8px; } .itrio .trio .reveal-btn em { font-size: 10px; padding: 4px 8px; margin-top: 6px; } .itrio .trio .nametile small { display: none; } }
@@ -761,6 +764,9 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .reveal-btn .singles i { font-style: normal; white-space: nowrap; }
 .reveal-btn em { font-style: normal; margin-top: 14px; padding: 7px 14px; border-radius: 999px; background: #FFF8BB; color: #1C1C14; font-size: 13px; font-weight: 500; }
 .reveal-btn small { font-size: 12px; letter-spacing: .08em; opacity: .5; margin-top: 4px; }
+/* the spotify boxes are always the opposite of the page: dark on vanilla, vanilla in dark mode */
+html.dark .embed, html.dark .reveal-btn { background: #FFF8BB; color: #1C1C14; }
+html.dark .reveal-btn em { background: #1C1C14; color: #FFF8BB; }
 .mntile { background: var(--fg); color: var(--bg); display: grid; place-items: center; }
 .mntile span { font-family: "Bodoni Moda", "Didot", Georgia, serif; font-weight: 500; font-size: clamp(54px, 15vw, 120px); letter-spacing: .06em; line-height: 1; }
 .mntile i { font-style: normal; color: inherit; }
@@ -795,7 +801,8 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .hltile .rings i { width: 54px; height: 54px; border-radius: 50%; background: #FFF8BB; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px #E6DC8A; }   /* her highlights: vanilla */
 .hltile b { font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
 .hltile small { font-size: 12px; letter-spacing: .24em; color: #8A8574; }
-.vantile { background: #FFF8BB; color: #1C1C14; }
+.vantile { background: #1C1C14; color: #FFF8BB; box-shadow: none; }   /* vanilla. is the opposite of the page: vanilla letters on dark, */
+html.dark .vantile { background: #FFF8BB; color: #1C1C14; }   /* a vanilla tile in dark mode */
 .vantile span { font-family: "Bodoni Moda", "Didot", Georgia, serif; font-weight: 500; letter-spacing: .06em; }
 /* 07: where the colours came from */
 .icard.solo { grid-template-columns: minmax(0, 1fr); }
@@ -1216,6 +1223,7 @@ html.dark .jentry.mood.van2 { --jb2: #FFF8BB !important; }
 .chred .months div { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .chred .months .qcv { container-type: inline-size; aspect-ratio: 3 / 4; border-radius: 10px; display: grid; place-items: center; background: #FFF8BB; color: #B3202A; overflow: hidden; }   /* the quarters get number covers like 10/26–12/26 */
 .chred .months .qcv b { font: 800 46cqw/.9 Inter, sans-serif; letter-spacing: -.04em; }
+.chred .months .qcv.glow b { text-shadow: 0 0 18px rgba(255,90,79,.55), 0 0 4px rgba(255,90,79,.6); }
 .chred .months .qcv { position: relative; border: 1px solid rgba(255,248,187,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -10px 22px rgba(120,0,10,.18), 0 10px 24px rgba(60,0,6,.35); }   /* glass, like every other red. button */
 .chred .months .qcv::after { content: ""; position: absolute; left: 6%; right: 6%; top: 1px; height: 42%; border-radius: 10px 10px 45% 45%; background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,0)); pointer-events: none; }
 html.dark .chred .months .qcv { box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -10px 22px rgba(120,0,10,.25), 0 0 26px rgba(233,162,131,.25), 0 12px 28px rgba(0,0,0,.55); }   /* frutevil: the glass glows */
@@ -1633,17 +1641,17 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
     <h2>inspirations<span class="dot">.</span></h2>
     <article class="icard itrio">
       <div class="trio">
-            <figure class="theirs">
+            <figure class="theirs"><span class="tnum" aria-hidden="true">01</span>
             <div class="embed" data-embed="https://open.spotify.com/embed/album/4eLPsYPBmXABThSJ821sqY?utm_source=generator" data-title="DAMN. by Kendrick Lamar">
               <button class="reveal-btn" type="button"><b class="mnlogo">DAMN.</b><span>kendrick lamar · 2017</span><em>tap to see the cover</em><small>loads spotify · spotify sets cookies</small></button>
             </div>
             <figcaption>the inspiration</figcaption>
           </figure>
-            <figure class="theirs">
+            <figure class="theirs"><span class="tnum" aria-hidden="true">02</span>
             <div class="stone" aria-label="Roman capitals: S·P·Q·R"><span>S<i>·</i>P<i>·</i>Q<i>·</i>R</span></div>
             <figcaption>the romans</figcaption>
           </figure>
-            <figure class="theirs">
+            <figure class="theirs"><span class="tnum" aria-hidden="true">03</span>
             <a class="nametile" href="https://x.com/Harry_Styles" target="_blank" rel="noopener" aria-label="Harry Styles. on X (Twitter)"><span>Harry Styles<i>.</i></span><small>@Harry_Styles</small></a>
             <figcaption>harry styles on twitter</figcaption>
           </figure>
@@ -2208,8 +2216,7 @@ function renderPhotographers() {
   let over = false;
   const hold = () => { wait = performance.now() + 4000; box.classList.remove("drift"); };
   ["pointerdown", "wheel", "touchstart", "keydown"].forEach(ev => box.addEventListener(ev, hold, { passive: true }));
-  /* the mouse on the covers: back to the first one, and wait there until it leaves */
-  box.addEventListener("mouseenter", () => { over = true; box.classList.remove("drift"); x = 0; box.scrollTo({ left: 0, behavior: "smooth" }); });
+  box.addEventListener("mouseenter", () => { over = true; });   /* the mouse on the covers: they just stop where they are */
   box.addEventListener("mouseleave", () => { over = false; wait = performance.now() + 1500; });
   new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .2 }).observe(box);
   const step = t => {
@@ -3328,6 +3335,8 @@ function renderChRed() {
   ms.setAttribute("aria-label", "four quarters of red.");
   for (let q = 1; q <= 4; q++) {   /* red. gets a recap every quarter, not every month */
     const d = el("div"), cv = el("span", "qcv"); cv.append(el("b", null, "Q" + q));   /* a number cover like 12, 11, 10 */
+    const QC = [["#B3202A", "#FFF8BB"], ["#7E141C", "#FFF8BB"], ["#3E070C", "#E9A283"], ["#160203", "#FF5A4F"]][q - 1];   /* into the night: red gets darker, the number starts to glow */
+    cv.style.background = QC[0]; cv.style.color = QC[1]; if (q === 4) cv.classList.add("glow");
     d.append(cv);
     if (now >= new Date(2027, q * 3 - 3, 1)) d.classList.add("on");
     ms.append(d);
@@ -3997,11 +4006,12 @@ function bananaRain() { if (window.mnEgg) window.mnEgg(); }   /* the dots form M
 function loadEmbed(box) {
   const trio = box.closest(".itrio");
   if (trio) {   /* inspirations 01–03: the player opens full width under the three tiles, the cover stays */
-    let slot = trio.querySelector(".trioplay"); if (slot) return;
+    let slot = trio.querySelector(".trioplay");
+    if (slot) { slot.remove(); box.classList.remove("playing"); const em = box.querySelector("em"); if (em) em.textContent = "tap to see the cover"; return; }   /* tap again: closed */
     slot = el("div", "embed trioplay"); trio.querySelector(".trio").after(slot);
     const f = el("iframe"); f.src = box.dataset.embed; f.title = box.dataset.title || "";
     f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"; f.loading = "lazy"; slot.append(f);
-    box.classList.add("playing"); const em = box.querySelector("em"); if (em) em.textContent = LANG === "de" ? "läuft unten ↓" : "playing below ↓";
+    box.classList.add("playing"); const em = box.querySelector("em"); if (em) em.textContent = "close ×";
     return;
   }
   if (box.querySelector("iframe")) return;
@@ -4010,7 +4020,7 @@ function loadEmbed(box) {
   box.textContent = ""; box.append(f);
 }
 document.querySelectorAll(".embed").forEach(b => { b.querySelector(".reveal-btn").onclick = () => loadEmbed(b); });
-function autoEmbeds() { let on = false; try { on = soundOn; } catch (e) {} if (on && (view === "inspirations" || view === "about")) document.querySelectorAll(".embed").forEach(loadEmbed); }
+function autoEmbeds() { let on = false; try { on = soundOn; } catch (e) {} if (on && (view === "inspirations" || view === "about")) document.querySelectorAll(".embed").forEach(b => { if (!(b.closest(".itrio") && b.closest(".itrio").querySelector(".trioplay")) && !b.classList.contains("trioplay")) loadEmbed(b); }); }
 
 /* Booking form: builds the mail, the visitor's own mail app sends it. */
 $("bform").addEventListener("submit", e => {
