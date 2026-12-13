@@ -741,7 +741,8 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .itrio > .mine { margin: 0; display: grid; gap: 8px; }
 .mntile.wide { height: clamp(200px, 34vw, 320px); }
 .itrio .istories { display: grid; gap: 12px; }
-.itrio .istories .istory { max-width: none; padding: 18px 18px 20px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 5%, var(--bg)); border: 1px solid var(--line); align-content: start; }   /* each story in its own box, numbered like its tile */
+.itrio .istories .istory { max-width: none; padding: 18px 18px 20px; border-radius: 14px; background: var(--fg); color: var(--bg); align-content: start; }   /* the opposite of the page: dark boxes on vanilla, vanilla boxes in dark mode */
+.itrio .istories .istory small, .itrio .istories .istory p { color: color-mix(in srgb, var(--bg) 78%, transparent); }   /* each story in its own box, numbered like its tile */
 .itrio .trio > figure { position: relative; }
 .itrio .trio .tnum { position: absolute; z-index: 2; top: 8px; left: 8px; min-width: 2.3em; padding: 3px 0 4px; border-radius: 999px; background: var(--fg); color: var(--bg); font: 800 12px/1.2 Inter, sans-serif; text-align: center; pointer-events: none; }
 @media (min-width: 900px) { .icard.itrio { grid-template-columns: minmax(0, 1fr); } }
@@ -787,6 +788,8 @@ html.dark .reveal-btn em { background: #1C1C14; color: #FFF8BB; }
 .istory h3 i { font-style: normal; color: inherit; }
 .typetile { position: relative; height: 380px; border-radius: 14px; overflow: hidden; background: #FFFFFF; color: #1C1C14; box-shadow: inset 0 0 0 1px rgba(28,28,20,.1); display: grid; place-items: center; box-sizing: border-box; }
 .typetile { container-type: inline-size; }
+.typetile:not(.vantile), .hltile { background: #1C1C14 !important; color: #FFF8BB !important; box-shadow: none !important; }   /* white tiles become the opposite of the page: dark on vanilla, */
+html.dark .typetile:not(.vantile), html.dark .hltile { background: #FFF8BB !important; color: #1C1C14 !important; }   /* vanilla in dark mode */
 .typetile span { font-weight: 800; font-size: clamp(40px, 24cqi, 120px); letter-spacing: -.045em; line-height: 1; }
 .typetile i { font-style: normal; color: inherit; }
 .typetile small, .typetile em { position: absolute; left: 0; right: 0; text-align: center; font-style: normal; font-size: 12px; letter-spacing: .24em; opacity: .55; }
@@ -801,6 +804,9 @@ html.dark .reveal-btn em { background: #1C1C14; color: #FFF8BB; }
 .hltile .rings i { width: 54px; height: 54px; border-radius: 50%; background: #FFF8BB; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px #E6DC8A; }   /* her highlights: vanilla */
 .hltile b { font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
 .hltile small { font-size: 12px; letter-spacing: .24em; color: #8A8574; }
+.hltile small { color: currentColor; opacity: .55; }
+.hltile .rings i { box-shadow: 0 0 0 2px #1C1C14, 0 0 0 3px rgba(255,248,187,.55); }   /* on the dark tile */
+html.dark .hltile .rings i { box-shadow: 0 0 0 2px #FFF8BB, 0 0 0 3.5px #1C1C14; }   /* on the vanilla tile */
 .vantile { background: #1C1C14; color: #FFF8BB; box-shadow: none; }   /* vanilla. is the opposite of the page: vanilla letters on dark, */
 html.dark .vantile { background: #FFF8BB; color: #1C1C14; }   /* a vanilla tile in dark mode */
 .vantile span { font-family: "Bodoni Moda", "Didot", Georgia, serif; font-weight: 500; letter-spacing: .06em; }
@@ -1221,12 +1227,17 @@ html.dark .jentry.mood.van2 { --jb2: #FFF8BB !important; }
 .chred .smile p:last-child { font-weight: 700; }
 .chred .months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .chred .months div { display: grid; gap: 6px; align-content: start; min-width: 0; }
-.chred .months .qcv { container-type: inline-size; aspect-ratio: 3 / 4; border-radius: 10px; display: grid; place-items: center; background: #FFF8BB; color: #B3202A; overflow: hidden; }   /* the quarters get number covers like 10/26–12/26 */
-.chred .months .qcv b { font: 800 46cqw/.9 Inter, sans-serif; letter-spacing: -.04em; }
-.chred .months .qcv.glow b { text-shadow: 0 0 18px rgba(255,90,79,.55), 0 0 4px rgba(255,90,79,.6); }
-.chred .months .qcv { position: relative; border: 1px solid rgba(255,248,187,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -10px 22px rgba(120,0,10,.18), 0 10px 24px rgba(60,0,6,.35); }   /* glass, like every other red. button */
-.chred .months .qcv::after { content: ""; position: absolute; left: 6%; right: 6%; top: 1px; height: 42%; border-radius: 10px 10px 45% 45%; background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,0)); pointer-events: none; }
-html.dark .chred .months .qcv { box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -10px 22px rgba(120,0,10,.25), 0 0 26px rgba(233,162,131,.25), 0 12px 28px rgba(0,0,0,.55); }   /* frutevil: the glass glows */
+.chred .months .qcv { --c: #B3202A; --n: #FFF8BB; container-type: inline-size; position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; display: grid; place-items: center; isolation: isolate;
+  background: radial-gradient(90% 55% at 50% 112%, rgba(233,162,131,.55), rgba(233,162,131,0) 70%), radial-gradient(120% 80% at 50% -10%, color-mix(in srgb, var(--c) 70%, #fff) 0%, var(--c) 55%), linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 55%, #000));
+  border: 1px solid rgba(255,248,187,.42);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -22px 34px rgba(0,0,0,.45), inset 0 10px 24px rgba(255,255,255,.08), 0 0 34px rgba(233,162,131,.22), 0 16px 34px rgba(0,0,0,.55); }   /* frutevil glass: gloss on top, ember light from below */
+.chred .months .qcv::before { content: ""; position: absolute; z-index: 2; left: 5%; right: 5%; top: 3px; height: 46%; border-radius: 13px 13px 60% 60% / 13px 13px 22% 22%; background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.18) 55%, rgba(255,255,255,.02)); pointer-events: none; }
+.chred .months .qcv::after { content: ""; position: absolute; z-index: 2; left: 18%; right: 18%; bottom: 6px; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,220,190,.5), transparent); filter: blur(2px); pointer-events: none; }
+.chred .months .qcv b { position: relative; z-index: 1; font: 800 40cqw/.9 Inter, sans-serif; letter-spacing: -.04em; background: linear-gradient(180deg, color-mix(in srgb, var(--n) 55%, #fff) 0%, var(--n) 55%, color-mix(in srgb, var(--n) 75%, #000) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--n) 45%, transparent)) drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+.chred .months .qcv i { position: absolute; z-index: 0; width: 4px; height: 4px; border-radius: 50%; background: #ffb38a; box-shadow: 0 0 6px #ff8a5a; opacity: 0; animation: qember 5s linear infinite; }   /* embers rising, one more each quarter */
+@keyframes qember { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translateY(-60cqw); } }
+@media (prefers-reduced-motion: reduce) { .chred .months .qcv i { animation: none; opacity: .7; } }
 .chred .note { font-size: 13px; opacity: .7; margin: 14px 0 0; }
 .hlring.soonring { cursor: default; }
 .hlring.soonring .hlr { display: grid; place-items: center; background: var(--fg); color: var(--bg); font: 800 30px/1 var(--sans); letter-spacing: -.04em; }
@@ -3336,7 +3347,8 @@ function renderChRed() {
   for (let q = 1; q <= 4; q++) {   /* red. gets a recap every quarter, not every month */
     const d = el("div"), cv = el("span", "qcv"); cv.append(el("b", null, "Q" + q));   /* a number cover like 12, 11, 10 */
     const QC = [["#B3202A", "#FFF8BB"], ["#7E141C", "#FFF8BB"], ["#3E070C", "#E9A283"], ["#160203", "#FF5A4F"]][q - 1];   /* into the night: red gets darker, the number starts to glow */
-    cv.style.background = QC[0]; cv.style.color = QC[1]; if (q === 4) cv.classList.add("glow");
+    cv.style.setProperty("--c", QC[0]); cv.style.setProperty("--n", QC[1]);
+    for (let k = 0; k < q + 1; k++) { const e = el("i"); e.style.left = (12 + (k * 37 + q * 19) % 76) + "%"; e.style.bottom = (6 + (k * 13) % 20) + "%"; e.style.animationDelay = (-(k * 1.7 + q * .6) % 5).toFixed(2) + "s"; cv.append(e); }
     d.append(cv);
     if (now >= new Date(2027, q * 3 - 3, 1)) d.classList.add("on");
     ms.append(d);
