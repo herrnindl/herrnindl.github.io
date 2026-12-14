@@ -85,3 +85,5 @@
 14.12.2026 | fixed | the link preview: everything sits in the middle, so square previews like whatsapp show it whole. | die link-vorschau: alles steht in der mitte, damit auch quadratische vorschauen wie whatsapp sie ganz zeigen.
 14.12.2026 | changed | lebenslauf: weiszhaus 02/2023 hangs under sonnalm, three jobs at the same time | lebenslauf: weiszhaus 02/2023 hängt unter der sonnalm, drei jobs gleichzeitig
 14.12.2026 | fixed | iphone no longer turns dates into phone numbers to call | iphone macht aus daten keine telefonnummern mehr zum anrufen
+14.12.2026 | added | glow up.: habits. – 18 small things i do every day, in four groups: debloat., body., food. and no. | glow-up.: gewohnheiten. – 18 kleine dinge, die ich jeden tag mache, in vier gruppen: debloat., körper., essen. und nein.
+14.12.2026 | fixed | glow up.: on big screens everything sits in one centred column under the photo. | glow-up.: auf großen bildschirmen steht alles in einer spalte mittig unter dem foto.

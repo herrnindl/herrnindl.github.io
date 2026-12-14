@@ -34,6 +34,17 @@
     "· photos:": "· fotos:", "the story": "die geschichte", "photos:": "fotos:", "all": "alle",
     /* glow up */
     "from origin. to now. drag.": "von origin. bis heute. zieh.", "NOW.": "HEUTE.",
+    "habits.": "gewohnheiten.", "18 small things. every day.": "18 kleine dinge. jeden tag.", "body.": "körper.", "food.": "essen.", "no.": "nein.",
+    "coconut water.": "kokoswasser.", "the holy debloat.": "heiliger debloat.", "banana.": "banane.", "potassium. the easy one.": "kalium. das einfachste.",
+    "water.": "wasser.", "more than you think.": "mehr, als du denkst.", "less salt.": "weniger salz.", "the real debloat.": "der echte debloat.",
+    "less alcohol.": "weniger alkohol.", "less puff. more face.": "weniger schwammig. mehr gesicht.", "ice cubes.": "eiswürfel.", "on my face. wakes it up.": "aufs gesicht. weckt es auf.",
+    "15–20k steps.": "15–20k schritte.", "every day at the post.": "jeden tag bei der post.", "posture.": "haltung.", "stand like you mean it.": "steh, als meinst du es ernst.",
+    "the lion cut.": "der löwenschnitt.", "long to short. now it grows.": "von lang zu kurz. jetzt wächst es.", "less sun.": "weniger sonne.", "shade on the face.": "schatten fürs gesicht.",
+    "brows. eyes. cheekbones. lips. wrists.": "brauen. augen. wangen. lippen. handgelenke.", "cold showers.": "kalt duschen.", "the ice cubes, but everywhere.": "die eiswürfel, nur überall.",
+    "meat.": "fleisch.", "a lot of it.": "viel davon.", "less fast food.": "weniger fast food.", "the real debloat, part two.": "der echte debloat, teil zwei.",
+    "real food.": "echtes essen.", "an apple has no label.": "ein apfel hat kein etikett.", "no soda.": "keine limo.", "not even coke zero.": "nicht mal coke zero.",
+    "no shortcuts.": "keine abkürzungen.", "skinny teas. pills. powders. all scams.": "abnehm-tees. pillen. pulver. alles abzocke.",
+    "no energy drinks.": "keine energy drinks.", "only a white monster. sometimes.": "selten. nur white monster.",
     /* ask me */
     "anything. no name needed.": "alles. ohne namen.", "nothing goes online right away:": "nichts geht sofort online:",
     "i read every question and answer the best ones here.": "ich lese jede frage und beantworte die besten hier.", "send.": "senden.",
