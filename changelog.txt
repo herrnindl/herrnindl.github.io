@@ -84,3 +84,4 @@
 13.12.2026 | fixed | red.: the shine on Q1 to Q4 has no hard edges anymore, it fades out to the sides. | red.: der glanz auf Q1 bis Q4 hat keine harten kanten mehr, er läuft zu den seiten weich aus.
 14.12.2026 | fixed | the link preview: everything sits in the middle, so square previews like whatsapp show it whole. | die link-vorschau: alles steht in der mitte, damit auch quadratische vorschauen wie whatsapp sie ganz zeigen.
 14.12.2026 | changed | lebenslauf: weiszhaus 02/2023 hangs under sonnalm, three jobs at the same time | lebenslauf: weiszhaus 02/2023 hängt unter der sonnalm, drei jobs gleichzeitig
+14.12.2026 | fixed | iphone no longer turns dates into phone numbers to call | iphone macht aus daten keine telefonnummern mehr zum anrufen

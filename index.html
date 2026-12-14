@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="dark.js?v=20261128c"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <title>MN. — Markus Nindl</title>
 <!--LAUNCH-PREVIEW link preview: build.py switches these on from 01.12.2026
 <meta name="description" content="Markus Nindl. Model from Pinzgau, Austria. MN.: my life in colours.">
@@ -1162,7 +1163,7 @@ html.dark .jentry.mood.van2 { --jb2: #FFF8BB !important; }
 #lebenslauf .cvsub li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--fg); margin-top: 5px; position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--bg); }
 #lebenslauf .cvsub .d { grid-column: 2; display: block; font-size: 12px; letter-spacing: .04em; color: var(--soft); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
 #lebenslauf .cvsub li > div { grid-column: 2; }
-#lebenslauf .cvsub .d em { font-style: normal; color: var(--fg); }
+#lebenslauf .cvsub .d .dx { display: inline; margin: 0; font: inherit; font-style: normal; color: var(--fg); }
 .explain { margin: 0 0 18px; font-size: clamp(16px, 2.2vw, 19px); line-height: 1.45; max-width: 34ch; color: var(--fg); }
 .jmood i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.14); }
 /* red. — its own chapter page, like ember. or ber.: what it is made of, the motto, the four quarters */
@@ -1620,7 +1621,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
       <li><span class="d">06/2023 – 09/2023</span><div><a class="co" style="--c:#A4B244;--t:#1C1C14" href="https://www.rechtegg.com/" target="_blank" rel="noopener">Alpengasthof Rechtegg<i aria-hidden="true">↗</i></a><span>Küchengehilfe, geringfügig · Neukirchen am Großvenediger</span></div></li>
       <li><span class="d">01/2023 – 04/2023</span><div><a class="co" style="--c:#FEDA32;--t:#1C1C14" href="https://sonnalm.net/en/" target="_blank" rel="noopener">Alpinlodge Sonnalm<i aria-hidden="true">↗</i></a><span>Küchengehilfe, geringfügig · Jochberg</span>
         <ol class="cvsub" aria-label="daneben">
-          <li><span class="d">02/2023 <em>· drei Jobs gleichzeitig</em></span><div><b class="co" style="--c:#3399FF;--t:#1C1C14">Weiszhaus</b><span>Küchengehilfe, geringfügig · Mittersill</span></div></li>
+          <li><span class="d">02/2023 <span class="dx">· drei Jobs gleichzeitig</span></span><div><b class="co" style="--c:#3399FF;--t:#1C1C14">Weiszhaus</b><span>Küchengehilfe, geringfügig · Mittersill</span></div></li>
         </ol></div></li>
     </ol></div></div>
     <div class="row"><div class="when">06/2022</div><div class="what"><b class="co" style="--c:#808080;--t:#1C1C14">Café &amp; Bar Chic OG</b><span>Kellner · Mittersill</span></div></div>
