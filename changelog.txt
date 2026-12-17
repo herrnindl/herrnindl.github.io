@@ -87,4 +87,4 @@
 14.12.2026 | fixed | iphone no longer turns dates into phone numbers to call | iphone macht aus daten keine telefonnummern mehr zum anrufen
 14.12.2026 | added | glow up.: habits. – 18 small things i do every day, in four groups: debloat., body., food. and no. | glow-up.: gewohnheiten. – 18 kleine dinge, die ich jeden tag mache, in vier gruppen: debloat., körper., essen. und nein.
 14.12.2026 | fixed | glow up.: on big screens everything sits in one centred column under the photo. | glow-up.: auf großen bildschirmen steht alles in einer spalte mittig unter dem foto.
-17.12.2026 | changed | the opening weekend: the little line between ember. and wildkogel sundaze is back. | das eröffnungswochenende: der kleine strich zwischen ember. und wildkogel sundaze ist zurück.
+17.12.2026 | changed | the little line between ember. and wildkogel sundaze is back, for the opening weekend and the whole season. | der kleine strich zwischen ember. und wildkogel sundaze ist zurück, fürs eröffnungswochenende und die ganze saison.
