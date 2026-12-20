@@ -31,7 +31,7 @@ LAUNCH-PREVIEW-->
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261208b"></script>
 <script src="mail.js?v=20261128c" defer></script>
-<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261204a"></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261220a"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -1544,7 +1544,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
     <h2>about<span class="dot">.</span></h2>
     <figure class="aboutpic facesplit" id="faceSplit" style="--x: 50%"><div class="fs" role="slider" tabindex="0" aria-label="then and now: drag to compare, long hair 2025 and short hair 2026" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="then" src="about/then-600.webp" srcset="about/then-600.webp 600w, about/then-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with long hair, 2025" width="600" height="750" decoding="async"><img class="nw" src="about/now-600.webp" srcset="about/now-600.webp 600w, about/now-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with short hair in tracht, 2026" width="600" height="750" decoding="async"><i class="fsline" aria-hidden="true"><b></b></i><span class="fsl">then.</span><span class="fsr">now.</span></div><figcaption><span>then: daniel breuer · alpindis, 02/25</span><span>now: marla pilz, 07/26</span></figcaption></figure>
     <span class="sig sig-about" role="img" aria-label="Markus Nindl signature"></span>
-    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> <span class="nxsep">|</span> <b>next<i>.</i></b>&nbsp;<a class="szpill" href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">wildkogel sundaze</a><span class="nxd"> · 18.–20.12.</span></span></p>
+    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> <span class="nxsep">|</span> <b>next<i>.</i></b>&nbsp;<a class="szpill" href="https://sundaze.at" target="_blank" rel="noopener">wildkogel sundaze</a><span class="nxd"> · 18.–20.12.</span></span></p>
     <p class="text">model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.</p>
     <div class="facts"><span>based in pinzgau</span><span>german · english</span></div>
     <div class="plabel">MN. IN NUMBERS</div>
@@ -1618,7 +1618,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
     <h2>Berufserfahrung</h2>
     <div class="row"><div class="when">07/2022 – heute</div><div class="what"><a class="co" style="--c:#FFDC00;--t:#1C1C14" href="https://www.post.at/" target="_blank" rel="noopener">Österreichische Post AG<i aria-hidden="true">↗</i></a><span>seit 11/2025 Stv. Standortleitung, Hollersbach, von Königsleiten bis Uttendorf</span>
     <ol class="cvsub" aria-label="daneben">
-      <li><span class="d">ab 12/2026</span><div><a class="co" style="--c:#D04A25;--t:#FFFFFF" href="https://www.wildkogelresorts.at/de/sundaze" target="_blank" rel="noopener">Wildkogel Sundaze<i aria-hidden="true">↗</i></a><span>Gastronomie · Nebenjob am Wochenende</span></div></li>
+      <li><span class="d">ab 12/2026</span><div><a class="co" style="--c:#D04A25;--t:#FFFFFF" href="https://sundaze.at" target="_blank" rel="noopener">Wildkogel Sundaze<i aria-hidden="true">↗</i></a><span>Gastronomie · Nebenjob am Wochenende</span></div></li>
       <li><span class="d">06/2023 – 09/2023</span><div><a class="co" style="--c:#A4B244;--t:#1C1C14" href="https://www.rechtegg.com/" target="_blank" rel="noopener">Alpengasthof Rechtegg<i aria-hidden="true">↗</i></a><span>Küchengehilfe, geringfügig · Neukirchen am Großvenediger</span></div></li>
       <li><span class="d">01/2023 – 04/2023</span><div><a class="co" style="--c:#FEDA32;--t:#1C1C14" href="https://sonnalm.net/en/" target="_blank" rel="noopener">Alpinlodge Sonnalm<i aria-hidden="true">↗</i></a><span>Küchengehilfe, geringfügig · Jochberg</span>
         <ol class="cvsub" aria-label="daneben">
@@ -1902,7 +1902,7 @@ const SONGS = {
 const SUNDAZE_FROM = Date.parse("2026-12-18T00:00:00+01:00"), SUNDAZE_TO = Date.parse("2026-12-21T00:00:00+01:00");
 function sundazeBit() {   /* the same words on the start page and in about. */
   const t = Date.now(), sz = el("span", "szbit"), a = el("a", "szpill", "wildkogel sundaze");
-  a.href = "https://www.wildkogelresorts.at/de/sundaze"; a.target = "_blank"; a.rel = "noopener";
+  a.href = "https://sundaze.at"; a.target = "_blank"; a.rel = "noopener";
   if (t < SUNDAZE_FROM) { const bx = el("b", null, "next"); bx.append(el("i", null, "."));
     sz.append(" ", el("span", "nxsep", "|"), " ", bx, " ", a, " ", el("span", "nxd", "· 18.–20.12.")); }
   else if (t < SUNDAZE_TO) sz.append(" ", el("span", "nxsep", "|"), " ", a, " ", el("span", "nxd", "· opening weekend"));   /* one "now." for both: the chapter and sundaze side by side */

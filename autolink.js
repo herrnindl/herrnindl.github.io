@@ -20,7 +20,8 @@
     ["Platzhirsch", "https://www.platzhirsch.at/"],
     ["Bezirkszeitung|Bezirksblätter", "https://www.meinbezirk.at/pinzgau"],
     ["Ray-Ban Meta|Ray-Ban", "https://www.ray-ban.com/"],
-    ["Wildkogel Sundaze|wildkogel sundaze|Wildkogel Resorts|wildkogel resorts", "https://www.wildkogelresorts.at/de/sundaze"],
+    ["Wildkogel Sundaze|wildkogel sundaze", "https://sundaze.at"],
+    ["Wildkogel Resorts|wildkogel resorts", "https://www.wildkogelresorts.at/de/sundaze"],
     ["KiK|kik", "https://www.kik.at/"],
     ["Takko|takko", "https://www.takko.com/"]
   ];
