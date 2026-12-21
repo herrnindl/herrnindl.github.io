@@ -34,7 +34,8 @@ function paint(c) {
   painted = c || null;
   const dark = window.mnDark && mnDark();
   c = c || (dark ? { bg: "#1C1C14", fg: "#FFF8BB" } : { bg: "#FFF8BB", fg: "#1C1C14" });
-  if (dark && painted) c = night(c);   /* a page in its own colour: in dark mode the same colour, at night */
+  if (c.id === "origin") c = dark ? { bg: "#000000", fg: "#FFFFFF" } : { bg: "#FFFFFF", fg: "#000000" };   /* origin. swaps: white in light mode, black in dark mode */
+  else if (dark && painted) c = night(c);   /* a page in its own colour: in dark mode the same colour, at night */
   const h = c.fg, r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16), s = document.documentElement.style;
   s.setProperty("--bg", c.bg); s.setProperty("--fg", c.fg);
   s.setProperty("--soft", `rgba(${r},${g},${b},.62)`); s.setProperty("--line", `rgba(${r},${g},${b},.18)`);

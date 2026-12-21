@@ -46,7 +46,7 @@ LAUNCH-PREVIEW-->
 .log li { display: grid; grid-template-columns: 5.6em 5.2em 1fr; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
 .log time { font-size: 12px; letter-spacing: .08em; color: var(--soft); font-variant-numeric: tabular-nums; }
 .log .k { font-size: 11px; letter-spacing: .06em; text-align: center; border-radius: 999px; padding: 3px 0 4px; }
-.k.added { background: #234C3D; color: #B8C98B; }   /* emerald: the page itself is ber. green */ .k.changed { background: #91B2EB; color: #1D2547; }
+.k.added { background: #234C3D; color: #B8C98B; }   /* emerald: stands out on every page colour */ .k.changed { background: #91B2EB; color: #1D2547; }
 .k.removed { background: #E9A283; color: #3A1E14; } .k.fixed { background: #BAB6DE; color: #2A2342; }
 .empty { color: var(--soft); }
 .log li[hidden] { display: none; }
@@ -55,13 +55,13 @@ LAUNCH-PREVIEW-->
 .logmore:hover { background: var(--fg); color: var(--bg); }
 @media (max-width: 420px) { .log li { grid-template-columns: 4.9em 1fr; } .log li .k { grid-column: 2; justify-self: start; padding: 3px 9px 4px; } .log li span:last-child { grid-column: 1 / -1; } }
 </style>
-<link rel="stylesheet" href="menu.css?v=20261221a">
+<link rel="stylesheet" href="menu.css?v=20261221b">
 </head>
 <body>
 <div class="wrap">
   <header><a class="mark" href="./">MN.</a></header>
   <nav class="more" aria-label="more"></nav>
-  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261221a"></script>
+  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261221b"></script>
   <h1>stats.</h1>
   <p class="sub">the site in numbers.</p>
   <p class="subnote">every update is counted, every change is written down.</p>
@@ -82,8 +82,8 @@ LAUNCH-PREVIEW-->
   <p class="note">an update is every time something on the site changed. counted since the first version on 10.11.2026.</p>
   <footer class="foot"></footer>
 </div>
-<script src="extra.js?v=20261221a"></script>
-<script>/* this page in its own colour */ paint(byId["ber"]);</script>
+<script src="extra.js?v=20261221b"></script>
+<script>/* this page in its own colour */ paint({ bg: "#EDEDE9", fg: "#1A1A1A" });   /* white., the white-grey of faq 09: the last tab of more. */</script>
 <script>
 (function () {
   const de = (() => { try { return localStorage.getItem("mn-lang") === "de"; } catch (e) { return false; } })();
@@ -160,7 +160,7 @@ LAUNCH-PREVIEW-->
 </script>
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261130a"></script>
-<script src="autolink.js?v=20261220a"></script>
+<script src="autolink.js?v=20261221b"></script>
 <script src="lang.js?v=20261130a"></script>
 <script src="fittabs.js?v=20261204a"></script>
 <script src="tapfix.js?v=20261130a"></script>

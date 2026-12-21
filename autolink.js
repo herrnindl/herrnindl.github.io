@@ -58,6 +58,7 @@
         node.href = (onIndex ? "" : "/") + "#" + c[1];
         node.style.background = c[2]; node.style.color = c[3];
         if (c[1] === "white") node.style.boxShadow = "inset 0 0 0 1px rgba(0,0,0,.18)";
+        if (c[1] === "origin") node.style.boxShadow = "inset 0 0 0 1px rgba(255,255,255,.4)";   /* stays visible on black (origin. in glow up., dark mode) */
       } else if (SZ.test(t)) {   /* wildkogel sundaze: in its own colour, like a chapter box */
         node = document.createElement("a"); node.className = "szpill"; node.textContent = t;
         node.href = url[key]; node.target = "_blank"; node.rel = "noopener";

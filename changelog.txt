@@ -94,3 +94,7 @@
 21.12.2026 | changed | light mode: on this day., play., more. and seen in. are dark like MN. wrapped. | hell: an diesem tag., spiele., mehr. und gesehen in. sind dunkel wie MN. wrapped.
 21.12.2026 | changed | wardrobe.: the brands in the colour of their chapter. habits. in vanilla. II. | outfits.: die marken in der farbe ihres kapitels. gewohnheiten in vanilla. II.
 21.12.2026 | fixed | the first photo glows and tilts like the selected. photos. white. is white, not vanilla. | das erste foto leuchtet und kippt wie die ausgewählten fotos. white. ist weiß, nicht vanille.
+21.12.2026 | added | ember.: embraceber. – tap the title. and the return.: seven years away from hospitality, now back at wildkogel sundaze. | ember.: embraceber. – tipp auf den titel. und die rückkehr.: sieben jahre weg von der gastronomie, jetzt zurück im wildkogel sundaze.
+21.12.2026 | changed | more.: the tabs look like the chapter tiles, links. joins in origin. black. stats. is white. | mehr.: die tabs sehen aus wie die kapitel-kacheln, links. kommt in origin.-schwarz dazu. statistik. ist weiß.
+21.12.2026 | fixed | dark mode: navy blue., origin. and the open chapter keep a visible dot. | dunkel: navy blue., origin. und das offene kapitel behalten einen sichtbaren punkt.
+21.12.2026 | changed | origin. swaps: white in light mode, black in dark mode. habits. in dark vanilla. II. | origin. tauscht: weiß im hellen, schwarz im dunklen modus. gewohnheiten in dunklem vanilla. II.

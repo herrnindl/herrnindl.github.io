@@ -33,7 +33,7 @@ LAUNCH-PREVIEW-->
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261208b"></script>
 <script src="mail.js?v=20261128c" defer></script>
-<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261220a"></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261221b"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -123,6 +123,7 @@ html[data-view="page"] .duo, html[data-view="page"] #chRow, html[data-view="page
 .chip { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 13px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .sw { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+html.dark .sw { box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 55%, transparent); }   /* dark mode: every dot gets a thin ring in the text colour, so navy blue., origin. and the dot of the open chapter stay visible */
 .count { font-size: 12px; opacity: .6; }
 
 .wall { --wg: 10px; display: flex; align-items: flex-start; gap: var(--wg); margin-top: 18px; }
@@ -1114,7 +1115,8 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .duo > [hidden] { display: none; }
 @media (min-width: 760px) { .duo { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); } .duo .wrapcard, .duo .otd, .duo .playcard { max-width: none; } }
 /* the more. tabs in the colours, journal. to stats.: ember. to white. */
-:is(nav.mn-sub, .moresub) a { background: var(--pc); color: var(--pt); border-color: transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+:is(nav.mn-sub, .moresub) a { background: var(--pc); color: var(--pt); border-color: transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); font-weight: 800; letter-spacing: -.03em; }   /* like the chapter tiles on the start page: chapter colour, its own text colour, the round bold font */
+html.dark :is(nav.mn-sub, .moresub) a[href="links.html"] { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 :is(nav.mn-sub, .moresub) a[aria-current="page"], :is(nav.mn-sub, .moresub) a[aria-current="true"] { background: var(--pc); color: var(--pt); border-color: transparent; font-weight: 800; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
 /* light mode: on this day., play., the buttons in 04 more. and seen in look like MN. wrapped: ink boxes with vanilla text */
 html:not(.dark) :is(.otd, .playcard, .moregrid a, .seen span, .seen a) { background: #1C1C14; color: #FFF8BB; border-color: #1C1C14; --fg: #FFF8BB; --bg: #1C1C14; --soft: rgba(255,248,187,.62); --line: rgba(255,248,187,.18); }
@@ -2481,8 +2483,8 @@ const GROUPS = { about: ["about", "inspirations", "faq"], brands: ["sedcard", "l
 const GROUP_OF = {}; Object.entries(GROUPS).forEach(([g, vs]) => vs.forEach(v => GROUP_OF[v] = g));
 /* more.: the extras under the surface. journal. and recaps. live on this page, the rest are their own pages */
 const MORE_TABS = [["#journal", "journal.", "journal"], ["#recaps", "recaps."], ["#exclusives", "exclusives."], ["wardrobe.html", "wardrobe."],
-                   ["play.html", "play."], ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
-const MORE_PAL = {"journal.":["#E9A283","#3A1E14"],"recaps.":["#B8C98B","#234C3D"],"exclusives.":["#B8B05F","#24220F"],"wardrobe.":["#FFF8BB","#1C1C14"],"play.":["#A9A9A9","#262626"],"glow up.":["#343A4E","#E8EAF0"],"ask me.":["#BAB6DE","#2A2342"],"leave a dot.":["#91B2EB","#1D2547"],"stats.":["#FFFFFF","#1A1A1A"]};   /* journal. to stats.: ember. to white. */
+                   ["play.html", "play."], ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."], ["links.html", "links."]];
+const MORE_PAL = {"journal.":["#E9A283","#3A1E14"],"recaps.":["#B8C98B","#234C3D"],"exclusives.":["#B8B05F","#24220F"],"wardrobe.":["#FFF8BB","#1C1C14"],"play.":["#A9A9A9","#262626"],"glow up.":["#343A4E","#E8EAF0"],"ask me.":["#BAB6DE","#2A2342"],"leave a dot.":["#91B2EB","#1D2547"],"stats.":["#FFFFFF","#1A1A1A"],"links.":["#000000","#FFFFFF"]};   /* journal. to stats.: ember. to white. */
 const IN_MORE = ["recaps", "journal", "exclusives"];   /* exclusives. sits under more.: the main menu stays as it is */
 function renderSubnav() {
   const n = $("subnav"), g = GROUP_OF[view];
@@ -4569,6 +4571,7 @@ if (document.documentElement.classList.contains("welcome")) {
 <script src="egg.js?v=20261128d"></script>
 <script src="new.js?v=20261128c"></script>
 <script src="fittabs.js?v=20261204a"></script>
+<script src="ember.js?v=20261221b"></script>
 <script src="tapfix.js?v=20261130a"></script>
 </body>
 </html>
