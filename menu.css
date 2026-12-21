@@ -48,3 +48,6 @@ header.mn-head .hright { display: flex; align-items: center; gap: 10px; }
   nav.mn-views { justify-content: space-between; gap: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   nav.mn-views a { white-space: nowrap; }
 }
+/* the more. tabs in the colours, journal. to stats.: ember. to white. */
+:is(nav.mn-sub, .moresub) a { background: var(--pc); color: var(--pt); border-color: transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+:is(nav.mn-sub, .moresub) a[aria-current="page"], :is(nav.mn-sub, .moresub) a[aria-current="true"] { background: var(--pc); color: var(--pt); border-color: transparent; font-weight: 800; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }

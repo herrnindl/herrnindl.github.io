@@ -24,7 +24,9 @@ let painted = null;
 function night(c) {
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const lum = h => { const [r, g, b] = rgb(h); return .2126 * r + .7152 * g + .0722 * b; };
-  const base = [28, 28, 20], k = rgb(c.bg), m = base.map((v, i) => Math.round(v * .86 + k[i] * .14));
+  const base = [28, 28, 20], k = rgb(c.bg);
+  /* a colour that is already dark (origin., navy blue.) gets darker still, so dark mode is never brighter than the colour itself */
+  const m = lum(c.bg) < 90 ? k.map(v => Math.round(v * .45)) : base.map((v, i) => Math.round(v * .86 + k[i] * .14));
   return { bg: "#" + m.map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase(), fg: lum(c.bg) > lum(c.fg) ? c.bg : c.fg };
 }
 window.addEventListener("mn-dark", () => paint(painted));

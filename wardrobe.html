@@ -43,6 +43,8 @@ LAUNCH-PREVIEW-->
 @media (min-width: 860px) { .wrap > #looks { grid-template-columns: 1fr 1fr; gap: 20px; } }
 .look { --cc: #FFF8BB; --cf: #1C1C14; position: relative; padding: 18px 18px 16px; border-radius: 22px; background: color-mix(in srgb, var(--cc) 30%, var(--bg)); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
 .look[hidden] { display: none; }
+html:not(.dark) .look[data-ch="white"] { background: #EDEDE9; }   /* white.: a real white-grey, not vanilla */
+html:not(.dark) .look[data-ch="white"]::before { background: #D4D4CE; }
 .look::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 6px; background: var(--cc); box-shadow: inset 0 -1px 0 rgba(0,0,0,.08); }
 @media (hover: hover) { .look:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--line), 0 14px 34px -18px rgba(0,0,0,.35); } .look:hover .pics img { transform: scale(1.03); } }
 .lhead { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: start; margin: 4px 0 12px; }
@@ -74,13 +76,13 @@ details.story p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; max-widt
 .wbig img { max-width: 100%; max-height: 100%; border-radius: 10px; object-fit: contain; }
 .wbig button { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFF8BB; color: #1C1C14; font: 500 17px/1 Inter, sans-serif; cursor: pointer; }
 </style>
-<link rel="stylesheet" href="menu.css?v=20261128c">
+<link rel="stylesheet" href="menu.css?v=20261221a">
 </head>
 <body>
 <div class="wrap">
   <header><a class="mark" href="./">MN.</a></header>
   <nav class="more" aria-label="more"></nav>
-  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261213a"></script>
+  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261221a"></script>
   <h1>wardrobe.</h1>
   <p class="sub">what i wore, chapter by chapter.</p>
   <div class="small" style="margin-bottom:10px">BRANDS I'VE WORN</div>
@@ -89,7 +91,7 @@ details.story p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; max-widt
   <div id="looks"></div>
   <footer class="foot"></footer>
 </div>
-<script src="extra.js?v=20261213a"></script>
+<script src="extra.js?v=20261221a"></script>
 <script>
 /* ===== edit here =====
    One line per shoot: "chapter|photographer|date" (exactly as on the site) → brands you wore.
@@ -209,6 +211,10 @@ loadPhotos().then(list => {
     if ((cd.brands || []).length) { const tg = el("div", "tags"); cd.brands.slice().sort((a, b) => a.localeCompare(b, "de", { sensitivity: "base" })).forEach(b => { if (BRANDS[b]) { const a = el("a", null, b); a.href = BRANDS[b]; a.target = "_blank"; a.rel = "noopener"; tg.append(a); } else tg.append(el("span", null, b)); }); box.append(tg); }
     $("looks").append(box);
   });
+  /* brands i've worn: each pill in the colour of the chapter it was first worn in */
+  const firstCh = {};
+  cards.slice().reverse().forEach(cd => (cd.brands || []).forEach(b => { if (!firstCh[b]) firstCh[b] = cd.ps[0].chapter; }));
+  document.querySelectorAll("#brands a").forEach(a => { const c = byId[firstCh[a.textContent]]; if (!c) return; a.style.background = c.bg; a.style.color = c.fg; a.style.borderColor = "transparent"; a.style.boxShadow = "inset 0 0 0 1px rgba(0,0,0,.12)"; a.style.fontWeight = "500"; });
   /* the filter: all, then every chapter that has outfits, newest first */
   const f = $("wfilter"), looks = [...document.querySelectorAll(".look")];
   const chs = ORDER.filter(id => looks.some(l => l.dataset.ch === id));

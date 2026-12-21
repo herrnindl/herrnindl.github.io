@@ -46,7 +46,7 @@ LAUNCH-PREVIEW-->
 .log li { display: grid; grid-template-columns: 5.6em 5.2em 1fr; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
 .log time { font-size: 12px; letter-spacing: .08em; color: var(--soft); font-variant-numeric: tabular-nums; }
 .log .k { font-size: 11px; letter-spacing: .06em; text-align: center; border-radius: 999px; padding: 3px 0 4px; }
-.k.added { background: #B8C98B; color: #234C3D; } .k.changed { background: #91B2EB; color: #1D2547; }
+.k.added { background: #234C3D; color: #B8C98B; }   /* emerald: the page itself is ber. green */ .k.changed { background: #91B2EB; color: #1D2547; }
 .k.removed { background: #E9A283; color: #3A1E14; } .k.fixed { background: #BAB6DE; color: #2A2342; }
 .empty { color: var(--soft); }
 .log li[hidden] { display: none; }
@@ -55,13 +55,13 @@ LAUNCH-PREVIEW-->
 .logmore:hover { background: var(--fg); color: var(--bg); }
 @media (max-width: 420px) { .log li { grid-template-columns: 4.9em 1fr; } .log li .k { grid-column: 2; justify-self: start; padding: 3px 9px 4px; } .log li span:last-child { grid-column: 1 / -1; } }
 </style>
-<link rel="stylesheet" href="menu.css?v=20261128c">
+<link rel="stylesheet" href="menu.css?v=20261221a">
 </head>
 <body>
 <div class="wrap">
   <header><a class="mark" href="./">MN.</a></header>
   <nav class="more" aria-label="more"></nav>
-  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261213a"></script>
+  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261221a"></script>
   <h1>stats.</h1>
   <p class="sub">the site in numbers.</p>
   <p class="subnote">every update is counted, every change is written down.</p>
@@ -82,7 +82,7 @@ LAUNCH-PREVIEW-->
   <p class="note">an update is every time something on the site changed. counted since the first version on 10.11.2026.</p>
   <footer class="foot"></footer>
 </div>
-<script src="extra.js?v=20261213a"></script>
+<script src="extra.js?v=20261221a"></script>
 <script>/* this page in its own colour */ paint(byId["ber"]);</script>
 <script>
 (function () {
@@ -129,7 +129,6 @@ LAUNCH-PREVIEW-->
     const C = S.site || {}, nav = performance.getEntriesByType("navigation")[0], ms = nav && nav.loadEventEnd > 0 ? Math.round(nav.loadEventEnd) : null, rows = [
       [ms, T("milliseconds this page took to load, on your device", "millisekunden hat diese seite auf deinem gerät zum laden gebraucht")],
       [C.start_kb, T("kilobytes for the start page, without photos", "kilobyte für die startseite, ohne fotos")],
-      ["1", T("person who built it", "person, die sie gebaut hat")],   /* only what is worth a look: how fast, how light, who */
     ].filter(r => r[0] != null);
     rows.forEach(([n, l]) => { const li = el("li"), b = el("b", null, "0"); li.dataset.notr = ""; li.dataset.n = n; li.append(el("span", null, l), b); $("counts").append(li); });
     /* a little life: the numbers count up and the week bars grow when they come into view */

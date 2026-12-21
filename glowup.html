@@ -37,27 +37,25 @@ input[type=range] { -webkit-appearance: none; appearance: none; padding: 0; heig
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--fg); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--fg); }
 input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--fg); border: 3px solid var(--bg); }
 .ends { display: flex; justify-content: space-between; }
-.wrap > *:not(header):not(nav):not(footer) { margin-left: auto; margin-right: auto; }
-.wrap > h1:not(header):not(nav):not(footer) { max-width: 560px; }
 .habits { margin-top: 56px; }
 .habits .head { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 18px; }
 .habits .head b { font-weight: 800; font-size: 30px; letter-spacing: -.045em; }
 .hgroup { margin: 18px 0 8px; font-weight: 800; font-size: 18px; letter-spacing: -.03em; }
 .hgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.habit { background: var(--fg); color: var(--bg); border-radius: 14px; padding: 10px 10px 12px; display: flex; flex-direction: column; }
+.habit { background: #B8B05F; color: #24220F; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); border-radius: 14px; padding: 10px 10px 12px; display: flex; flex-direction: column; }
 .habit .art { display: block; height: 68px; width: 100%; margin: 0 0 8px; }
 .habit b { font-weight: 800; font-size: 15px; letter-spacing: -.03em; line-height: 1.1; }
 .habit p { margin: 3px 0 0; font-size: 11px; line-height: 1.3; opacity: .75; overflow-wrap: break-word; }
 .habit { min-width: 0; overflow: hidden; }
 @media (min-width: 600px) { .hgrid { gap: 8px; } .habit { padding: 12px 12px 14px; } .habit .art { height: 84px; } .habit b { font-size: 17px; } .habit p { font-size: 12.5px; } }
 </style>
-<link rel="stylesheet" href="menu.css?v=20261128c">
+<link rel="stylesheet" href="menu.css?v=20261221a">
 </head>
 <body>
 <div class="wrap">
   <header><a class="mark" href="./">MN.</a></header>
   <nav class="more" aria-label="more"></nav>
-  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261213a"></script>
+  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261221a"></script>
 
   <h1>glow up.</h1>
   <p class="sub">from origin. to now. drag.</p>
@@ -284,32 +282,38 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
   </section>
   <footer class="foot"></footer>
 </div>
-<script src="extra.js?v=20261213a"></script>
+<script src="extra.js?v=20261221a"></script>
 <script>
 /* oldest chapter first; per chapter only the best photos (picked ones first), the face is kept at the same size */
 const ORDER = ["origin", "white", "baby-blue", "lavendel", "navy-blue", "grey", "vanilla", "vanilla-2", "ber", "ember"];
-const PER = 1;   /* one photo per chapter */
-/* chosen by hand: the photo shown for that chapter */
-const PICK = { origin: "photos/origin/platzhirsch-1.jpg" };
+/* the main photo of every chapter, one each. grey., vanilla. and ember. have no photo folder: their photo comes from a post */
+const MAIN = {
+  origin: "photos/origin/platzhirsch-1.jpg",
+  white: "photos/white/250223-Studioportrait-alpindis.at-0292-Bearbeitet.jpg",
+  "baby-blue": "photos/baby-blue/wekreat-01b.jpg",
+  lavendel: "photos/lavendel/0V4A0304.jpg",
+  "navy-blue": "photos/navy-blue/0V4A9118x_1.jpg",
+  grey: { src: "posts/2026-01-10/01.jpg", date: "10.01.2026", w: 1440, h: 1800 },
+  vanilla: { src: "posts/2026-06-14/01.jpg", date: "14.06.2026", w: 1875, h: 2500 },
+  "vanilla-2": "photos/vanilla-2/2026-07-08_033.jpg",
+  ber: "photos/ber/2026-07-08_154.jpg",
+  ember: { src: "posts/2026-11-04/01.jpg", date: "04.11.2026", w: 1875, h: 2500 },
+};
+const START = "white";   /* the page opens on the best photo: the first one of selected. */
 let pics = [], imgs = [], i = 0, timer = null;
-const ymd = s => s ? s.split(".").reverse().join("") : "99999999";   /* no date yet = newest (the Marla Pilz shoot came after Ronald Mitterer) */
 loadPhotos().then(async list => {
-  list = list.filter(p => p.f && !p.nf && p.f[2] >= .06);
-  /* oldest chapter first; per chapter the best photo of each shoot (picked ones first, then the most in the chapter colour), so no two frames look alike */
   ORDER.forEach(id => {
-    const own = list.filter(p => p.chapter === id).sort((a, b) => (a.sel ? 0 : 1) - (b.sel ? 0 : 1) || (a.sel || 0) - (b.sel || 0) || (b.cm || 0) - (a.cm || 0) || b.f[2] - a.f[2]);
-    const fixed = own.find(p => p.src === PICK[id]); if (fixed) { pics.push(fixed); return; }
-    const shoots = new Set(), pick = [];
-    for (const p of own) { const k = (p.credit || "") + "|" + (p.date || ""); if (pick.length < PER && !shoots.has(k)) { shoots.add(k); pick.push(p); } }
-    pick.sort((a, b) => ymd(a.date) < ymd(b.date) ? -1 : 1);
-    pics.push(...pick);
+    const m = MAIN[id]; if (!m) return;
+    if (typeof m === "string") { const p = list.find(q => q.src === m); if (p) pics.push(p); return; }
+    const t = "thumbs/" + m.src.replace(/\.\w+$/, "");
+    pics.push({ chapter: id, src: m.src, date: m.date, w: m.w, h: m.h, thumb: t + "-600.webp", thumb2: t + "-1200.webp" });
   });
   /* every frame has to be loaded before it is shown: no empty squares with a date */
   const loaded = await Promise.all(pics.map(p => new Promise(ok => { const im = new Image(); im.alt = byId[p.chapter].label + " photo"; im.decoding = "async"; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = big(p); })));
   pics = pics.filter((p, k) => loaded[k]); imgs = loaded.filter(Boolean);
   const st = $("stage"); imgs.forEach(im => st.append(im));
   $("t").max = Math.max(0, pics.length - 1);
-  place(); show(0);
+  place(); show(Math.max(0, pics.findIndex(p => p.chapter === START)));
   addEventListener("resize", place);
 });
 /* the whole photo, never cropped: as big as fits, centred */

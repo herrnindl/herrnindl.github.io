@@ -6,7 +6,8 @@
   var MAIN = [["./", "colours."], ["./#posts", "posts.", "posts"], ["./#about", "about."], ["./#sedcard", "for brands."],
               ["./#booking", "book."], ["./#journal", "more.", "more"]];   /* more. opens on its first tab: journal. */
   var SUB = [["./#journal", "journal.", "journal"], ["./#recaps", "recaps."], ["./#exclusives", "exclusives."], ["wardrobe.html", "wardrobe."],
-             ["glowup.html", "glow up."], ["play.html", "play."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
+             ["play.html", "play."], ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
+  var PAL = {"journal.":["#E9A283","#3A1E14"],"recaps.":["#B8C98B","#234C3D"],"exclusives.":["#B8B05F","#24220F"],"wardrobe.":["#FFF8BB","#1C1C14"],"play.":["#A9A9A9","#262626"],"glow up.":["#343A4E","#E8EAF0"],"ask me.":["#BAB6DE","#2A2342"],"leave a dot.":["#91B2EB","#1D2547"],"stats.":["#FFFFFF","#1A1A1A"]};   /* journal. to stats.: ember. to white. */
   /* german, like the start page (same switch, remembered on this device) */
   var de = false; try { de = localStorage.getItem("mn-lang") === "de"; } catch (e) {}   /* english unless german was chosen */
   var DE = { "colours.": "fotos.", "posts.": "beiträge.", "about.": "über mich.", "for brands.": "für firmen.", "book.": "anfragen.", "journal.": "tagebuch.",
@@ -43,6 +44,7 @@
     var sub = document.createElement("nav"); sub.className = "mn-sub"; sub.setAttribute("aria-label", "more");
     SUB.forEach(function (s) {
       var a = document.createElement("a"); a.href = s[0]; a.textContent = L(s[1]);
+      var pc = PAL[s[1]]; if (pc) { a.style.setProperty("--pc", pc[0]); a.style.setProperty("--pt", pc[1]); }
       if (s[0] === here) a.setAttribute("aria-current", "page");
       if (s[2]) a.dataset.new = s[2];
       if (s[1] === "exclusives.") { a.hidden = true; a.dataset.ex = "1"; }   /* only once there is an exclusive photo */

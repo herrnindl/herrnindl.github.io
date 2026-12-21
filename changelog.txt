@@ -88,3 +88,9 @@
 14.12.2026 | added | glow up.: habits. – 18 small things i do every day, in four groups: debloat., body., food. and no. | glow-up.: gewohnheiten. – 18 kleine dinge, die ich jeden tag mache, in vier gruppen: debloat., körper., essen. und nein.
 14.12.2026 | fixed | glow up.: on big screens everything sits in one centred column under the photo. | glow-up.: auf großen bildschirmen steht alles in einer spalte mittig unter dem foto.
 17.12.2026 | changed | the little line between ember. and wildkogel sundaze is back, for the opening weekend and the whole season. | der kleine strich zwischen ember. und wildkogel sundaze ist zurück, fürs eröffnungswochenende und die ganze saison.
+21.12.2026 | changed | glow up.: the main photo of all ten chapters, it opens on the best one, left-aligned like the other pages. | glow-up.: das hauptfoto aller zehn kapitel, es startet mit dem besten, links wie die anderen seiten.
+21.12.2026 | changed | more.: the tabs in colour, journal. to stats. from ember. to white. play. and glow up. side by side. | mehr.: die tabs in farbe, tagebuch. bis statistik. von ember. bis white. spiele. und glow-up. nebeneinander.
+21.12.2026 | added | dark mode for the ten chapters. | dunkelmodus für die zehn kapitel.
+21.12.2026 | changed | light mode: on this day., play., more. and seen in. are dark like MN. wrapped. | hell: an diesem tag., spiele., mehr. und gesehen in. sind dunkel wie MN. wrapped.
+21.12.2026 | changed | wardrobe.: the brands in the colour of their chapter. habits. in vanilla. II. | outfits.: die marken in der farbe ihres kapitels. gewohnheiten in vanilla. II.
+21.12.2026 | fixed | the first photo glows and tilts like the selected. photos. white. is white, not vanilla. | das erste foto leuchtet und kippt wie die ausgewählten fotos. white. ist weiß, nicht vanille.

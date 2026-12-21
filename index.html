@@ -91,7 +91,7 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
 .cardhero button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 3px; overflow: hidden; height: max(320px, calc(100svh - var(--herotop, 150px) - 14px)); background: var(--line); cursor: zoom-in; }
 .cardhero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; opacity: 0; transition: opacity 1.2s ease, transform .6s ease; }
 .cardhero img.on { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .cardhero button:hover img { transform: scale(1.015); } }   /* phones: no hover zoom (a scroll that starts on the photo counted as hover) */
+/* the first photo: the same tilt and light as the selected. photos (no zoom) */
 .card:has(.cardhero:not([hidden])) { padding-top: 14px; }
 @media (min-width: 900px) {
   .card:has(.cardhero:not([hidden])) { position: relative; padding-top: clamp(44px, 8vw, 88px); min-height: calc(min(32vw, 420px) * 1.25 + 40px); }
@@ -331,6 +331,8 @@ a.view { text-decoration: none; display: inline-block; }
 .q:nth-child(5) { --qc: #A9A9A9; --qf: #262626; } .q:nth-child(6) { --qc: #343A4E; --qf: #E8EAF0; } .q:nth-child(7) { --qc: #BAB6DE; --qf: #2A2342; }
 .q:nth-child(8) { --qc: #91B2EB; --qf: #1D2547; } .q:nth-child(9) { --qc: #FFFFFF; --qf: #1A1A1A; } .q:nth-child(10) { --qc: #000000; --qf: #FFFFFF; }
 html.dark .q:nth-child(4) { --qc: #FFF8BB; --qf: #1C1C14; }   /* 04 (vanilla.) is always the opposite of the page */
+html:not(.dark) .q:nth-child(9) { background: #EDEDE9; box-shadow: inset 4px 0 0 #D4D4CE; }   /* 09 (white.): a real white-grey, not vanilla */
+html:not(.dark) .q:nth-child(9):hover, html:not(.dark) .q:nth-child(9)[open] { background: #E5E5E0; }
 .q:hover, .q[open] { background: color-mix(in srgb, var(--qc) 30%, transparent); }
 .q summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding-block: 14px; font-weight: 500; font-size: 17px; letter-spacing: -.015em; }
 .q summary::-webkit-details-marker { display: none; }
@@ -619,11 +621,11 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .shufbtn:active { transform: scale(.96); }
 /* photo feel on computers, the same on every photo of the site: a slight tilt and a light that follows the mouse */
 @media (hover: hover) and (pointer: fine) {
-  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *) { position: relative; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
-  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *).tilt { transition: transform .08s linear, box-shadow .3s ease; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); z-index: 2; }
-  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *)::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; border-radius: inherit; background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 45%); }
-  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *).tilt::after { opacity: 1; }
-  :is(.tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *):hover img { transform: none !important; }
+  :is(.tile, .set, .selgrid > button, .cardhero button, .chtl .pv > button, .hof .row > *) { position: relative; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+  :is(.tile, .set, .selgrid > button, .cardhero button, .chtl .pv > button, .hof .row > *).tilt { transition: transform .08s linear, box-shadow .3s ease; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); z-index: 2; }
+  :is(.tile, .set, .selgrid > button, .cardhero button, .chtl .pv > button, .hof .row > *)::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; border-radius: inherit; background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 45%); }
+  :is(.tile, .set, .selgrid > button, .cardhero button, .chtl .pv > button, .hof .row > *).tilt::after { opacity: 1; }
+  :is(.tile, .set, .selgrid > button, .cardhero button, .chtl .pv > button, .hof .row > *):hover img { transform: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .ticker .tr, .wpname { animation: none; } .wslide > *, .film .fin > * { animation: none; } }
 /* MN. in numbers */
@@ -743,6 +745,7 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .itrio .join path { fill: none; stroke: var(--fg); stroke-opacity: .28; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .itrio > .mine { margin: 0; display: grid; gap: 8px; }
 .mntile.wide { height: clamp(200px, 34vw, 320px); }
+@media (max-width: 599px) { .itrio .mntile.wide { height: auto; width: 100%; } .itrio > .mine { justify-items: center; } .itrio > .mine figcaption { text-align: center; } }   /* phones: MN. under the three in the middle, like the rest */
 .itrio .istories { display: grid; gap: 12px; }
 .itrio .istories .istory { max-width: none; padding: 18px 18px 20px; border-radius: 14px; background: var(--fg); color: var(--bg); align-content: start; }   /* the opposite of the page: dark boxes on vanilla, vanilla boxes in dark mode */
 .itrio .istories .istory small, .itrio .istories .istory p { color: color-mix(in srgb, var(--bg) 78%, transparent); }   /* each story in its own box, numbered like its tile */
@@ -1110,6 +1113,13 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 .duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px; }
 .duo > [hidden] { display: none; }
 @media (min-width: 760px) { .duo { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); } .duo .wrapcard, .duo .otd, .duo .playcard { max-width: none; } }
+/* the more. tabs in the colours, journal. to stats.: ember. to white. */
+:is(nav.mn-sub, .moresub) a { background: var(--pc); color: var(--pt); border-color: transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+:is(nav.mn-sub, .moresub) a[aria-current="page"], :is(nav.mn-sub, .moresub) a[aria-current="true"] { background: var(--pc); color: var(--pt); border-color: transparent; font-weight: 800; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+/* light mode: on this day., play., the buttons in 04 more. and seen in look like MN. wrapped: ink boxes with vanilla text */
+html:not(.dark) :is(.otd, .playcard, .moregrid a, .seen span, .seen a) { background: #1C1C14; color: #FFF8BB; border-color: #1C1C14; --fg: #FFF8BB; --bg: #1C1C14; --soft: rgba(255,248,187,.62); --line: rgba(255,248,187,.18); }
+html:not(.dark) :is(.playcard, .moregrid a):hover { border-color: #1C1C14; }
+html:not(.dark) .otd b { color: #FFF8BB; }
 .next { margin-top: 18px; }
 .next b i { font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .hof button { transition: none; } }
@@ -1526,8 +1536,8 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
   <h2 class="hofhead sec" id="gbHead" hidden><b>04</b>more.</h2>
   <nav class="moregrid" id="gb" aria-label="More pages" hidden>
     <a href="wardrobe.html"><small>WARDROBE.</small><b>what i wore<i>.</i></b><span>brands, chapter by chapter.</span></a>
-    <a href="glowup.html"><small>GLOW UP.</small><b>origin. to now<i>.</i></b><span>drag through every chapter.</span></a>
     <a href="play.html"><small>PLAY.</small><b>five games<i>.</i></b><span>a new photo every day.</span></a>
+    <a href="glowup.html"><small>GLOW UP.</small><b>origin. to now<i>.</i></b><span>drag through every chapter.</span></a>
     <a href="ask.html"><small>ASK ME.</small><b>anything<i>.</i></b><span>i answer the best ones.</span></a>
     <a href="dots.html" class="mg-dot"><small>LEAVE A DOT.</small><b>one colour<i>.</i></b><span id="gbCount">one a day. no name.</span><em class="mgdots" id="gbDots" aria-hidden="true"></em></a>
     <a href="stats.html"><small>STATS.</small><b>the numbers<i>.</i></b><span>every update, counted.</span></a>
@@ -1955,9 +1965,17 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 
 const ALL_DARK = { id: "all", bg: "#1C1C14", fg: "#FFF8BB", dot: "#FFF8BB" };
 let lastTheme = null;
+/* the dark version of a chapter: almost black with a hint of its colour, the light one of its pair as the text (same as the small pages) */
+function chapterNight(c) {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), lum = h => { const [r, g, b] = rgb(h); return .2126 * r + .7152 * g + .0722 * b; };
+  const k = rgb(c.bg), m = lum(c.bg) < 90 ? k.map(v => Math.round(v * .45)) : [28, 28, 20].map((v, i) => Math.round(v * .86 + k[i] * .14));
+  const fg = lum(c.bg) > lum(c.fg) ? c.bg : c.fg;
+  return Object.assign({}, c, { bg: "#" + m.map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase(), fg, dot: fg });
+}
 function setTheme(c) {
   lastTheme = c;
   if (c === ALL && window.mnDark && window.mnDark()) c = ALL_DARK;
+  else if (c !== ALL && c.id !== "red" && window.mnDark && window.mnDark()) c = chapterNight(c);   /* a chapter in dark mode: its colour at night */
   const r = document.documentElement.style;
   r.setProperty("--bg", c.bg); r.setProperty("--fg", c.fg); r.setProperty("--dot", c.dot);
   r.setProperty("--soft", soften(c.fg, .74)); r.setProperty("--line", soften(c.fg, .16));
@@ -2463,13 +2481,14 @@ const GROUPS = { about: ["about", "inspirations", "faq"], brands: ["sedcard", "l
 const GROUP_OF = {}; Object.entries(GROUPS).forEach(([g, vs]) => vs.forEach(v => GROUP_OF[v] = g));
 /* more.: the extras under the surface. journal. and recaps. live on this page, the rest are their own pages */
 const MORE_TABS = [["#journal", "journal.", "journal"], ["#recaps", "recaps."], ["#exclusives", "exclusives."], ["wardrobe.html", "wardrobe."],
-                   ["glowup.html", "glow up."], ["play.html", "play."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
+                   ["play.html", "play."], ["glowup.html", "glow up."], ["ask.html", "ask me."], ["dots.html", "leave a dot."], ["stats.html", "stats."]];
+const MORE_PAL = {"journal.":["#E9A283","#3A1E14"],"recaps.":["#B8C98B","#234C3D"],"exclusives.":["#B8B05F","#24220F"],"wardrobe.":["#FFF8BB","#1C1C14"],"play.":["#A9A9A9","#262626"],"glow up.":["#343A4E","#E8EAF0"],"ask me.":["#BAB6DE","#2A2342"],"leave a dot.":["#91B2EB","#1D2547"],"stats.":["#FFFFFF","#1A1A1A"]};   /* journal. to stats.: ember. to white. */
 const IN_MORE = ["recaps", "journal", "exclusives"];   /* exclusives. sits under more.: the main menu stays as it is */
 function renderSubnav() {
   const n = $("subnav"), g = GROUP_OF[view];
   /* recaps. lives under more.: its sub tabs sit right under the menu, like on play. wardrobe. glow up. ask me. */
   const ms = $("moreSub"); ms.hidden = !IN_MORE.includes(view);
-  if (!ms.hidden && !ms.childElementCount) MORE_TABS.forEach(([h, t, nw]) => { const a = el("a", null, t); a.href = h; if (nw) a.dataset.new = nw; ms.append(a); });
+  if (!ms.hidden && !ms.childElementCount) MORE_TABS.forEach(([h, t, nw]) => { const a = el("a", null, t); a.href = h; const pc = MORE_PAL[t]; if (pc) { a.style.setProperty("--pc", pc[0]); a.style.setProperty("--pt", pc[1]); } if (nw) a.dataset.new = nw; ms.append(a); });
   ms.querySelectorAll("a").forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + view)));
   { const x = ms.querySelector('a[href="#exclusives"]'); if (x) x.hidden = !photos.some(p => p.ex) && !EX_RECAPS.size; }   /* only once there is an exclusive photo or recap */
   n.hidden = !g; n.textContent = ""; if (!g) return;
@@ -2583,11 +2602,16 @@ $("shuf").onclick = () => {
 };
 
 /* ---------- tilt + light on photos (computers only) ---------- */
-const LIT = ".tile, .set, .selgrid > button, .chtl .pv > button, .hof .row > *";   /* every photo tile of the site */
+const LIT = ".tile, .set, .selgrid > button, .cardhero button, .chtl .pv > button, .hof .row > *";   /* every photo tile of the site */
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const wall = document;
   wall.addEventListener("pointermove", e => {
-    const t = e.target.closest && e.target.closest(LIT); if (!t || calm()) return;
+    let t = e.target.closest && e.target.closest(LIT);
+    /* the first photo: the big title can lie over its edge, so it goes by where the mouse is */
+    const hb = document.querySelector(".cardhero:not([hidden]) button");
+    if (!t && hb) { const q = hb.getBoundingClientRect(); if (e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom) t = hb; }
+    if (hb && t !== hb && hb.classList.contains("tilt")) { hb.classList.remove("tilt"); hb.style.transform = ""; }
+    if (!t || calm()) return;
     const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     t.classList.add("tilt");
     t.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg) scale(1.025)`;
