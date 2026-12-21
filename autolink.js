@@ -3,6 +3,8 @@
    Works on top of the translation: the original text node stays (hidden) so en/de keeps working,
    a linked copy is shown next to it. Called by index.html (trNode) and lang.js for every text node. */
 (function () {
+  /* vanilla. on a vanilla page: a darker vanilla in light mode, so the pill does not disappear */
+  var vst = document.createElement("style"); vst.textContent = "html:not(.dark) .chpill[data-ch=\"vanilla\"]{background:#EDE08A!important;box-shadow:inset 0 0 0 1px rgba(28,28,20,.14)}"; document.head.appendChild(vst);
   var BRANDS = [
     ["s.Oliver", "https://www.soliver.at/"],
     ["Calvin Klein|calvin klein", "https://www.calvinklein.com/"],
@@ -58,6 +60,7 @@
         node.href = (onIndex ? "" : "/") + "#" + c[1];
         node.style.background = c[2]; node.style.color = c[3];
         if (c[1] === "white") node.style.boxShadow = "inset 0 0 0 1px rgba(0,0,0,.18)";
+        node.dataset.ch = c[1];
         if (c[1] === "origin") node.style.boxShadow = "inset 0 0 0 1px rgba(255,255,255,.4)";   /* stays visible on black (origin. in glow up., dark mode) */
       } else if (SZ.test(t)) {   /* wildkogel sundaze: in its own colour, like a chapter box */
         node = document.createElement("a"); node.className = "szpill"; node.textContent = t;
