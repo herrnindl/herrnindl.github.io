@@ -25,6 +25,21 @@
     ".darkbtn.icon{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:50%;text-decoration:none;font-size:15px;line-height:1;padding:0;color:inherit}" +
     ".darkbtn{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}";
   document.head.appendChild(css);
+  /* vanilla on vanilla: in light mode, anything vanilla that sits right on a vanilla page takes vanilla's dark tone (ink with vanilla text),
+     like the boxes and tiles: wardrobe. tab, vanilla. pills and dots, the vanilla. tile and bar, recap covers, ticker, links dots … */
+  var V = ":is([style*='#FFF8BB' i],[style*='255, 248, 187'])", NOTDARK = ":not(:is(.wrapcard,.otd,.playcard,.moregrid,.seen,.itrio .istory,.mntile,.quote,.reddoor,.chred,.chip[aria-pressed='true'],.chip[aria-pressed='true'] *) *)";
+  var vcss = document.createElement("style");
+  vcss.textContent =
+    "html.onvan:not(.dark) :is(.chip:not([aria-pressed='true']) .sw,.hof button,.tl .bar button,.ticker .blk,.set,nav.mn-sub a,.moresub a,.chpill,.origins b i,.brands a,.wfilter button i,.dots i,.case .bar i,.exacts b,.rcpill b)" + V + NOTDARK +
+    "{--c:#1C1C14!important;--t:#FFF8BB!important;--d:#FFF8BB!important;--pc:#1C1C14!important;--pt:#FFF8BB!important;background-color:#1C1C14!important;color:#FFF8BB!important}" +
+    "html.onvan:not(.dark) .moods button" + V + "{--c:#1C1C14!important;--t:#FFF8BB!important}";
+  document.head.appendChild(vcss);
+  function vanPage() {
+    var b = (getComputedStyle(html).getPropertyValue("--bg") || "").trim().toUpperCase();
+    html.classList.toggle("onvan", b === "#FFF8BB" || b === "#FFF8BB" || b === "RGB(255, 248, 187)");
+  }
+  new MutationObserver(vanPage).observe(html, { attributes: true, attributeFilter: ["style", "class"] });
+  vanPage(); document.addEventListener("DOMContentLoaded", vanPage);
 
   function themeColor() {
     var m = document.querySelector('meta[name="theme-color"]');
