@@ -50,6 +50,7 @@ main { width: 100%; max-width: 440px; display: flex; flex-direction: column; ali
 .dots i { animation: lpop 2.4s ease-in-out infinite; }
 @keyframes lpop { 0%, 70%, 100% { transform: scale(1); } 35% { transform: scale(1.35); } }
 /* everything lands like on the other small pages: the logo, the dots, then the buttons one by one */
+html, body { overflow-anchor: none; }   /* the browser must not scroll along while the buttons slide in */
 .brand, main ul li, .sub { animation: lin .6s cubic-bezier(.2,.7,.2,1) backwards; }
 .dots { animation: ldots .5s ease-out .1s backwards; }   /* the row only fades in: nothing else moves while the wave runs */
 @keyframes ldots { from { opacity: 0; } }
@@ -153,6 +154,6 @@ footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; alig
 <script src="space.js?v=20261222a"></script>
 <script src="autolink.js?v=20261221d"></script>
 <script src="lang.js?v=20261130a"></script>
-<script src="tapfix.js?v=20261130a"></script>
+<script src="tapfix.js?v=20261222a"></script>
 </body>
 </html>

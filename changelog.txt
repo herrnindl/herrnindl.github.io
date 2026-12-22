@@ -111,3 +111,4 @@
 22.12.2026 | changed | 04 more. and links.: the buttons are in their chapter colours, by day and at night. | 04 mehr. und links.: die knöpfe sind in ihren kapitelfarben, hell und dunkel.
 22.12.2026 | changed | glow up.: every photo fills the box. | glow-up.: jedes foto füllt den rahmen.
 22.12.2026 | fixed | faster and smoother: lighter animations, the colour comes out of the chapter's dot, photos that fail to load try again. | schneller und flüssiger: leichtere animationen, die farbe kommt aus dem punkt des kapitels, fotos, die nicht laden, versuchen es noch einmal.
+22.12.2026 | fixed | the page stays exactly where it is when you reload it. | die seite bleibt beim neuladen genau dort, wo sie ist.

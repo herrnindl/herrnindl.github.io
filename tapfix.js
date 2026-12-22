@@ -1,10 +1,17 @@
 /* iPhone Safari, after a reload: while the page is still building, taps can land on the old positions of buttons
    until you scroll once. So the page does that scroll itself (1px down and back, invisible) once things have settled. */
 (function () {
+  /* only iPhone and iPad need it. Everywhere else it left a pixel behind on every reload, so the page crept down (22.12.2026) */
+  if (!(/iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1))) { window.mnNudge = function () {}; return; }
+  var busy = false, html = document.documentElement;
   var nudge = function () {
-    var y = window.scrollY;
-    window.scrollTo(window.scrollX, y + 1);
-    requestAnimationFrame(function () { window.scrollTo(window.scrollX, y); });
+    if (busy) return;   /* never two at once: the second would take the moved position for the real one */
+    busy = true; html.style.overflowAnchor = "none";
+    var y = window.scrollY; window.scrollTo(window.scrollX, y + 1);
+    requestAnimationFrame(function () {
+      if (Math.abs(window.scrollY - y) <= 1) window.scrollTo(window.scrollX, y);   /* back to the exact spot, unless someone is scrolling */
+      requestAnimationFrame(function () { html.style.overflowAnchor = ""; busy = false; });
+    });
   };
   var later = function () { [120, 700, 1600].forEach(function (t) { setTimeout(nudge, t); }); };
   if (document.readyState === "complete") later(); else window.addEventListener("load", later);
