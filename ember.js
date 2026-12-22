@@ -1,29 +1,17 @@
 /* ember.js: only on the ember. page.
-   1. "embraceber." – tap the title: "em" and "ber." move apart, "brace" rises in letter by letter like sparks,
-      glows, cools down, "ber." turns ber. green, then it goes back the same way it came and the word closes to "ember." again.
-      plays once by itself per visit, then every time someone taps the title.
+   1. "embraceber." – a calm loop: "ember." rests, "em" and "ber." move apart, "brace" lights up letter by letter,
+      "ber." turns ber. green, a moment to read it, then everything runs backwards, the exact mirror of the way in.
+      a tap on the title during the rest starts it right away. it waits while the title is off screen.
    2. "the return." – ember. is about coming back to hospitality: the years away, the way back, and the sundaze card.
       it opens the chapter, right after the chapter row (recaps stay last).
    Change the number of years in one place: YEARS. */
 (function () {
   var YEARS = 7;
   var css = [
-    "#title .em-b{display:inline-block;white-space:pre;overflow:visible;max-width:0;vertical-align:baseline;transition:max-width .9s cubic-bezier(.6,0,.2,1)}",
-    "#title.em-open .em-b{max-width:4.2em}",
-    "#title .em-b i{font-style:normal;display:inline-block;opacity:0;transform:translateY(.55em) scale(.6);filter:blur(4px);color:#9A5236}",
-    "html.dark #title .em-b i{color:#C98B6E}",
-    "#title.em-open .em-b i{animation:emRise .8s cubic-bezier(.2,.8,.2,1) both,emCool 2.6s ease-out both;animation-delay:calc(.35s + var(--k)*.11s),calc(.35s + var(--k)*.11s)}",
-    "#title.em-close .em-b{max-width:0;transition:max-width .9s cubic-bezier(.6,0,.2,1) .25s}",
-    "#title.em-close .em-b i{opacity:1;animation:emBack .7s cubic-bezier(.4,0,.6,1) both;animation-delay:calc((4 - var(--k))*.09s)}",
-    "@keyframes emRise{0%{opacity:0;transform:translateY(.55em) scale(.6);filter:blur(4px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}",
-    "@keyframes emCool{0%{color:#FFF8BB;text-shadow:0 0 .25em #FFF8BB,0 0 .6em #D04A25}35%{color:#FFF8BB;text-shadow:0 0 .18em #FFF8BB,0 0 .5em #D04A25}100%{text-shadow:none}}",
-    "@keyframes emBack{0%{opacity:1;transform:none;filter:blur(0)}40%{color:#FFF8BB;text-shadow:0 0 .18em #FFF8BB,0 0 .5em #D04A25}100%{opacity:0;transform:scale(.6);filter:blur(4px);color:#FFF8BB;text-shadow:0 0 .25em #FFF8BB,0 0 .6em #D04A25}}",
-    /* ber. turns green while brace is there, the dot with it */
-    "#title .em-ber,#title .em-ber .dot{transition:color .6s ease}",
-    "#title.em-open .em-ber,#title.em-open .em-ber .dot{color:#B8C98B;transition-delay:1s}",
-    "#title.em-close .em-ber,#title.em-close .em-ber .dot{color:inherit;transition-delay:.6s}",
-    ".em-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF8BB;box-shadow:0 0 8px 2px #D04A25;pointer-events:none;animation:emSpark 1.3s ease-out both}",
-    "@keyframes emSpark{0%{opacity:0;transform:translate(0,0) scale(1)}8%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70px) scale(.3)}}",
+    "#title.em-ready{white-space:nowrap}",
+    "@media (max-width:350px){#title.em-ready{font-size:14vw}}",   /* the whole word fits on the smallest phones */
+    "#title .em-b{display:inline-block;white-space:pre;overflow:visible;width:0;vertical-align:baseline}",
+    "#title .em-b i{font-style:normal;display:inline-block;opacity:0}",
     "#title.em-ready{cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}",
     /* the return. */
     "#emRet{margin:30px 0 36px;display:grid;gap:22px}",
@@ -48,35 +36,51 @@
     "a.em-sz .go{color:#FFF8BB;align-self:end}",
     "a.em-sz::before{background:radial-gradient(60% 50% at 50% 100%,rgba(255,248,187,.35),rgba(255,248,187,0) 72%)}",
     "@media (min-width:900px){#emRet{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}}",
-    "@media (prefers-reduced-motion:reduce){#title .em-b,#title .em-b i{transition:none!important;animation:none!important;opacity:1;transform:none;filter:none}.em-dots b{animation:none}}"
+    "@media (prefers-reduced-motion:reduce){.em-dots b{animation:none}}"
   ].join("\n");
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var de = function () { try { return localStorage.getItem("mn-lang") === "de"; } catch (e) { return false; } };
   var onEmber = function () { var c = document.querySelector("#chips .chip[aria-pressed='true']"); return !!c && /^\s*ember\.?\s*$/.test(c.textContent); };
-  var busy = false, played = false;
-
-  function sparks(t) {
-    var b = t.querySelector(".em-b"); if (!b) return;
-    var r = b.getBoundingClientRect(), p = t.getBoundingClientRect();
-    for (var n = 0; n < 9; n++) {
-      var s = document.createElement("span"); s.className = "em-spark";
-      s.style.left = (r.left - p.left + Math.random() * Math.max(r.width, 60)) + "px";
-      s.style.top = (r.bottom - p.top - 10) + "px";
-      s.style.setProperty("--dx", (Math.random() * 40 - 20).toFixed(0) + "px");
-      s.style.animationDelay = (0.35 + Math.random() * 0.7).toFixed(2) + "s";
-      t.appendChild(s); setTimeout(function (x) { return function () { x.remove(); }; }(s), 2300);
-    }
+  /* one timeline for everything, in seconds. OPEN: until the word is complete, HOLD: time to read it, REST: "ember." before the next round */
+  var OPEN = 1.7, HOLD = 1.6, REST = 2.4, FIRST = 1.6, SHUT = OPEN * 2 + HOLD, T = SHUT + REST;
+  var runs = [], io = null, seen = true;
+  /* steps on the way in [second, look, easing to the next step] → the same steps mirrored on the way out */
+  function loop(e, steps, delay) {
+    var turn = { "ease-out": "ease-in", "ease-in": "ease-out" }, k = [], n = steps.length;
+    var put = function (sec, look, ez) { k.push(Object.assign({ offset: Math.min(1, sec / T), easing: ez || "linear" }, look)); };
+    if (steps[0][0] > 0) put(0, steps[0][1]);
+    steps.forEach(function (x, i) { put(x[0], x[1], i < n - 1 ? x[2] : "linear"); });
+    for (var i = n - 1; i >= 0; i--) { var z = i ? steps[i - 1][2] : "linear"; put(SHUT - steps[i][0], steps[i][1], turn[z] || z); }
+    put(T, steps[0][1]);
+    runs.push(e.animate(k, { duration: T * 1000, delay: delay * 1000, iterations: Infinity, fill: "both" }));
   }
-  function play() {
-    var t = document.getElementById("title"); if (busy || !t || !t.querySelector(".em-b")) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      t.classList.add("em-open"); setTimeout(function () { t.classList.remove("em-open"); }, 2600); return;
-    }
-    busy = true; t.classList.remove("em-close"); void t.offsetWidth; t.classList.add("em-open"); sparks(t);
-    setTimeout(function () { t.classList.add("em-close"); }, 3600);
-    setTimeout(function () { t.classList.remove("em-open", "em-close"); busy = false; }, 5000);
+  function stop() { runs.forEach(function (r) { r.cancel(); }); runs = []; if (io) { io.disconnect(); io = null; } }
+  function start(delay) {
+    stop();
+    var t = document.getElementById("title"), b = t && t.querySelector(".em-b"); if (!b || !b.animate) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var soft = "cubic-bezier(.65,0,.35,1)", dark = document.documentElement.classList.contains("dark");
+    var fg = getComputedStyle(document.documentElement).getPropertyValue("--fg").trim() || "#3A1E14", warm = dark ? "#C98B6E" : "#9A5236", green = "#B8C98B";
+    b.style.width = "auto"; var w = b.getBoundingClientRect().width / parseFloat(getComputedStyle(b).fontSize); b.style.width = "";   /* the real width of "brace", so nothing waits or jumps */
+    loop(b, [[0, { width: "0em" }, soft], [1.1, { width: w.toFixed(4) + "em" }]], delay);
+    var none = "0 0 0em rgba(255,248,187,0), 0 0 0em rgba(208,74,37,0)", glow = "0 0 .16em rgba(255,248,187,.9), 0 0 .5em rgba(208,74,37,.9)";
+    b.querySelectorAll("i").forEach(function (i, k) {
+      var s = .28 + k * .12;
+      loop(i, [[s, { opacity: 0, transform: "translateY(.22em)", color: "#FFF8BB", textShadow: none }, "ease-out"],
+               [s + .4, { opacity: 1, transform: "translateY(0em)", color: "#FFF8BB", textShadow: glow }, "ease-in"],
+               [s + .9, { opacity: 1, transform: "translateY(0em)", color: warm, textShadow: none }]], delay);
+    });
+    t.querySelectorAll(".em-ber, .em-ber .dot").forEach(function (e) { loop(e, [[.7, { color: fg }, soft], [1.5, { color: green }]], delay); });
+    seen = true;
+    if (window.IntersectionObserver) { io = new IntersectionObserver(function (l) { seen = l[l.length - 1].isIntersecting; runs.forEach(function (r) { if (seen) r.play(); else r.pause(); }); }); io.observe(t); }
   }
+  function tap() {   /* only while "ember." rests: skip the rest of the pause */
+    var r = runs[0]; if (!r) return;
+    var c = Number(r.currentTime) / 1000 - Number(r.effect.getTiming().delay) / 1000;
+    if (c < 0 || c % T > SHUT) start(0);
+  }
+  window.addEventListener("mn-dark", function () { if (runs.length) setTimeout(function () { start(FIRST); }, 60); });
   function title() {
     var t = document.getElementById("title"); if (!t || t.querySelector(".em-b")) return;
     if (!/^ember\.?$/.test(t.textContent.trim())) return;
@@ -88,8 +92,9 @@
     if (dot) ber.append(dot); else ber.append(".");
     t.append(b, ber);
     t.classList.add("em-ready"); t.setAttribute("aria-label", "ember.");
-    if (!t.dataset.emBound) { t.dataset.emBound = "1"; t.addEventListener("click", function () { if (t.querySelector(".em-b")) play(); }); }
-    if (!played) { played = true; setTimeout(play, 1400); }
+    if (!t.dataset.emBound) { t.dataset.emBound = "1"; t.addEventListener("click", function () { if (t.querySelector(".em-b")) tap(); }); }
+    start(document.querySelector(".flood") ? FIRST + 1.4 : FIRST);   /* the little pause first; under the colour swoosh it waits until the page shows */
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(function () { if (b.isConnected) start(FIRST); });
   }
   function openPost(id) {
     try { var p = (sets.posts || []).find(function (q) { return q.id === id; }); if (p) openSet(p); } catch (e) {}
@@ -123,7 +128,7 @@
   }
   function check() {
     if (onEmber()) { title(); ret(); }
-    else { var b = document.getElementById("emRet"); if (b) b.hidden = true; }
+    else { if (runs.length) stop(); var tt = document.getElementById("title"); if (tt && !tt.querySelector(".em-b") && tt.classList.contains("em-ready")) { tt.classList.remove("em-ready"); tt.removeAttribute("aria-label"); } var b = document.getElementById("emRet"); if (b) b.hidden = true; }
   }
   window.mnEmber = check;
   var q = false;
