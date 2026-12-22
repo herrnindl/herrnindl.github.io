@@ -947,7 +947,7 @@ button.song { background: none; color: inherit; font: inherit; font-size: 13px; 
 .reveal.in { opacity: 1; transform: none; }
 .flood { position: fixed; z-index: 25; pointer-events: none; border-radius: 50%; transform: translate(-50%,-50%) scale(.01); will-change: transform; backface-visibility: hidden; }
 .wave { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
-.wave i { position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scale(0); will-change: transform; backface-visibility: hidden; }
+.wave canvas { position: absolute; transform: translate(-50%, -50%) scale(0); will-change: transform; backface-visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .card h1.anim, .card h1.anim .dot, .card .line.anim, .card .line.anim .dot { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -4103,13 +4103,16 @@ function unlockWave(done) {
   const row = document.querySelector(".gate .gdots").getBoundingClientRect();
   spots.push({ x: innerWidth / 2, y: row.top + row.height / 2, c: "#FFF8BB", s: 10 });   /* the last colour opens from the dots too */
   let last;
+  /* each circle is a small picture that the graphics chip only stretches: at full size they filled the memory of a retina macbook and it stuttered */
+  const S = 512, PX = 512;
   spots.forEach((p, i) => {
-    const c = el("i"); c.style.cssText = `left:${p.x}px;top:${p.y}px;width:${big}px;height:${big}px;background:${p.c}`;
+    const c = el("canvas"); c.width = c.height = PX; c.style.cssText = `left:${p.x}px;top:${p.y}px;width:${S}px;height:${S}px`;
+    const g = c.getContext("2d"); g.fillStyle = p.c; g.beginPath(); g.arc(PX / 2, PX / 2, PX / 2 - 1, 0, Math.PI * 2); g.fill();
     w.append(c);
-    last = c.animate([{ transform: `translate(-50%,-50%) scale(${p.s / big})` }, { transform: "translate(-50%,-50%) scale(1)" }], { duration: 650, delay: i * 70, easing: "cubic-bezier(.5,0,.2,1)", fill: "both" });
+    last = c.animate([{ transform: `translate(-50%,-50%) scale(${p.s / S})` }, { transform: `translate(-50%,-50%) scale(${big / S})` }], { duration: 650, delay: i * 70, easing: "cubic-bezier(.5,0,.2,1)", fill: "both" });
   });
   /* The site is built while the screen is fully vanilla, then the cover fades away. */
-  last.onfinish = () => { done(); setTimeout(() => requestAnimationFrame(() => { w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" }).onfinish = () => w.remove(); }), 260); };
+  last.onfinish = () => { w.style.background = "#FFF8BB"; w.textContent = ""; done(); setTimeout(() => requestAnimationFrame(() => { w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" }).onfinish = () => w.remove(); }), 260); };
 }
 
 /* Sound: one tap turns music on. Then every chapter plays its song by itself.
@@ -4570,15 +4573,17 @@ function wirePress(press) {
 
 /* Photos only load once the site is unlocked, so nothing is downloaded behind the coming-soon page. */
 let loaded = false;
+let greeted = Promise.resolve();   /* while the dots greet, the photo lists load but the page is only built afterwards, so nothing disturbs the animation */
 function loadData() {
   if (loaded) return; loaded = true;
-  fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).then(d => { photos = d.filter(p => byId[p.chapter]); digitals = d.filter(p => p.chapter === "digitals"); mixed = shuffle(photos); render(); setTimeout(() => window.mnNudge && mnNudge(), 80); }).catch(() => {});
-  fetch("sets.json", { cache: "no-cache" }).then(r => r.json()).then(d => { sets = { recaps: d.recaps || [], posts: d.posts || [], journal: d.journal || [], journal_lock: d.journal_lock || null, teasers: d.teasers || {}, trips: d.trips || [], highlights: d.highlights || {}, highlights_info: d.highlights_info || {}, press: d.press || {}, postphotos: d.postphotos || [], loaded: true }; if (!sets.journal_lock) JENTRIES = sets.journal.slice(); render(); jAuto(); wirePress(d.press || {}); }).catch(() => {});
+  fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).then(d => greeted.then(() => d)).then(d => { photos = d.filter(p => byId[p.chapter]); digitals = d.filter(p => p.chapter === "digitals"); mixed = shuffle(photos); render(); setTimeout(() => window.mnNudge && mnNudge(), 80); }).catch(() => {});
+  fetch("sets.json", { cache: "no-cache" }).then(r => r.json()).then(d => greeted.then(() => d)).then(d => { sets = { recaps: d.recaps || [], posts: d.posts || [], journal: d.journal || [], journal_lock: d.journal_lock || null, teasers: d.teasers || {}, trips: d.trips || [], highlights: d.highlights || {}, highlights_info: d.highlights_info || {}, press: d.press || {}, postphotos: d.postphotos || [], loaded: true }; if (!sets.journal_lock) JENTRIES = sets.journal.slice(); render(); jAuto(); wirePress(d.press || {}); }).catch(() => {});
 }
 if (document.documentElement.classList.contains("welcome")) {
   try { sessionStorage.setItem("mn-hello", "1"); } catch (e) {}
+  let hello; greeted = new Promise(r => { hello = r; });
   loadData();
-  setTimeout(() => unlockWave(() => { document.documentElement.classList.remove("locked", "welcome"); window.scrollTo(0, 0); render(); }), 650);
+  setTimeout(() => unlockWave(() => { document.documentElement.classList.remove("locked", "welcome"); window.scrollTo(0, 0); try { render(); } finally { hello(); } }), 650);
 } else if (!document.documentElement.classList.contains("locked")) { loadData(); }
 </script>
 <script src="egg.js?v=20261128d"></script>

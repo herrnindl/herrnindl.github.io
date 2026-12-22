@@ -104,3 +104,4 @@
 22.12.2026 | fixed | chapters open at the top on phones, and the small arrows are drawn, no emojis. | kapitel öffnen am handy ganz oben, und die kleinen pfeile sind gezeichnet, keine emojis.
 22.12.2026 | changed | ember.: the title opens to embraceber. and closes again in a calm loop. | ember.: der titel öffnet sich in einer ruhigen schleife zu embraceber. und schließt sich wieder.
 22.12.2026 | fixed | the return. stays on ember. and no longer shows up on other pages. | die rückkehr. bleibt auf ember. und taucht nicht mehr auf anderen seiten auf.
+22.12.2026 | fixed | the opening: the dots burst into colour smoothly on big screens like a macbook too. | die begrüßung: die punkte werden auch auf großen bildschirmen wie einem macbook flüssig zu farbe.
