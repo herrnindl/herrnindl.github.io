@@ -158,8 +158,8 @@ html.dark .sw { box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 55%, tra
 .cap b { display: block; font-weight: 500; }
 .cap small { color: rgba(242,240,230,.65); }
 .cap small { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; }
-.lbchip { font: inherit; font-size: 13px; letter-spacing: .02em; padding: 5px 12px 6px; border: 0; border-radius: 999px; cursor: pointer; box-shadow: 0 0 0 1px rgba(255,255,255,.25); transition: transform .2s ease; }
-.lbchip::after { content: "  →"; white-space: pre; opacity: .7; }
+.lbchip { font: inherit; font-weight: 800; font-size: 13px; letter-spacing: .02em; padding: 5px 12px 6px; border: 0; border-radius: 999px; cursor: pointer; box-shadow: 0 0 0 1px rgba(255,255,255,.25); transition: transform .2s ease; }
+.lbchip::after { content: "  →"; font-weight: 400; white-space: pre; opacity: .7; }
 .lbchip:hover { transform: translateY(-1px); }
 a.ig { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .cap a { color: #FFF8BB; text-decoration: none; border-bottom: 1px solid currentColor; }
@@ -243,6 +243,7 @@ a.view { text-decoration: none; display: inline-block; }
 .snav button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
 .snav button:hover { background: color-mix(in srgb, var(--sfg) 10%, transparent); }
 .snav span { min-width: 4.2em; text-align: center; font-size: 12px; letter-spacing: .12em; font-variant-numeric: tabular-nums; opacity: .75; }
+.sheet .phby { margin: 0 0 8px; font-size: 13px; opacity: .8; }
 .sheet .imgs button { padding: 0; border: 0; background: none; display: block; }
 .sheet .imgs img { width: 100%; display: block; border-radius: 3px; }
 
@@ -3882,7 +3883,7 @@ function openSet(s, nb) {
   sh.style.setProperty("--sbg", c.bg); sh.style.setProperty("--sfg", c.fg);
   $("sNum").textContent = s.number || s.date || "";
   const sc = $("sChap"); sc.hidden = !byId[s.chapter];
-  if (byId[s.chapter]) { sc.textContent = "→ " + c.label; sc.onclick = () => { closeSet(); select(c.id); window.scrollTo({ top: 0 }); }; }
+  if (byId[s.chapter]) { sc.textContent = "→ "; sc.append(el("span", "chw", c.label)); sc.onclick = () => { closeSet(); select(c.id); window.scrollTo({ top: 0 }); }; }
   if (s.journal) { sc.hidden = true; $("sNum").textContent = (s.date || "") + "  ·  " + moodWords(s); }   /* a journal entry shows its mood, not a chapter */
   sh.classList.toggle("jsheet", !!s.journal); sh.dataset.mood = s.journal ? moodWords(s) : "";
   { const m2 = s.journal && jMoods(s)[1] && byId[jMoods(s)[1]]; sh.classList.toggle("duo", !!m2); if (m2) sh.style.setProperty("--sbg2", m2.bg); else sh.style.removeProperty("--sbg2"); }   /* two moods: the page fades from one into the other */
@@ -3894,11 +3895,13 @@ function openSet(s, nb) {
   const box = $("sImgs"); box.textContent = ""; box.classList.remove("trip");
   $("sExtra").querySelectorAll("video").forEach(v => v.pause()); $("sExtra").textContent = ""; document.querySelectorAll('.sheet .place[data-trip]').forEach(x => x.remove());
   const isV = src => /\.(mp4|webm)$/i.test(src);
-  const items = s.images.filter(src => !isV(src)).map(src => ({ src, chapter: s.chapter, caption: s.title || "", credit: s.credit || "" }));
+  const items = s.images.filter(src => !isV(src)).map(src => ({ src, chapter: s.chapter, caption: s.title || "", credit: (s.by && s.by[src]) || s.credit || "", date: s.by ? (s.shot && s.shot[src]) || (s.date || "").replace(/\.(\d\d)$/, ".20$1") : "" }));
   s.images.forEach(src => {
     if (isV(src)) { const v = el("video"); v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "metadata"; v.poster = "thumbs/" + src.replace(/\.[^.]+$/, "") + "-poster.webp"; box.append(v); return; }   /* clips: silent and looping */
     const i = items.findIndex(x => x.src === src), b = el("button"); const img = el("img"); img.src = src; img.loading = "lazy"; img.alt = s.title || s.caption || "";
     b.append(img); b.onclick = () => open(items, i); box.append(b);
+    if (s.by && items[i].credit && (!items[i + 1] || items[i + 1].credit !== items[i].credit)) {   /* who took it: once under the photos of the same photographer */
+      const by = el("p", "phby", "photo: "); igText(by, items[i].credit); box.append(by); }
   });
   sh.scrollTop = 0; sh.hidden = false; document.body.style.overflow = "hidden";
 }

@@ -492,6 +492,31 @@ for s_ in sets["posts"]:
         if who and who != "same":   # "= same": the photo is already in a chapter, cropped so differently that make_thumbs.py missed it
             sets["postphotos"].append(dict({"src": src, "chapter": s_["chapter"], "credit": by_handle.get(who.lstrip("@").lower(), who), "date": s_.get("date", ""), "post": s_["id"]}, **thumb(src)))
 
+# Who took each photo of a post, shown under the photo and when you tap it ("photo: Name @handle"):
+# "credits:" / "credit:" in the post's info.txt, else the same photo in a chapter, else the one 📸/📷 @handle in the caption.
+NOCREDIT = {"arrnii", "20_verena_03"}   # left out on purpose, no credit line for these
+_byp = {p["src"]: p for p in out}
+def _who(w):
+    return by_handle.get(w.lstrip("@").lower(), w)
+for s_ in sets["posts"]:
+    info = read_info(os.path.join("posts", s_["id"]))
+    per = {}
+    for part in (info.get("credits") or "").split(";"):
+        if "=" in part:
+            files, who = part.split("=", 1)
+            for fn in files.split(): per[fn.strip()] = who.strip()
+    hs = sorted(set(h.lower().rstrip(".") for h in re.findall(r"[📸📷]\ufe0f?:?\s*@([\w.]+)", s_.get("caption") or "")))
+    default = info.get("credit") or (_who("@" + hs[0]) if len(hs) == 1 else "")
+    s_["by"], s_["shot"] = {}, {}
+    for src in s_["images"]:
+        if src.lower().endswith(VIDEO): continue
+        twin = _byp.get(SAME.get(src) if isinstance(SAME.get(src), str) else None) or {}
+        who = per.get(src.split("/")[-1], "")
+        who = _who(who) if who and who != "same" else (twin.get("credit") or default)
+        m = re.search(r"@([\w.]+)\s*$", who)
+        if who and not (m and m.group(1).lower() in NOCREDIT): s_["by"][src] = who
+        if twin.get("date"): s_["shot"][src] = twin["date"]
+
 _exr = re.search(r"const EX_RECAPS = new Set\(\[([^\]]*)\]\)", open("index.html", encoding="utf-8").read())   # exclusive recaps count too
 sets["exclusives"] = sum(1 for p in out if p.get("ex")) + (len(re.findall(r'"[^"]+"', _exr.group(1))) if _exr else 0)   # the small pages show "exclusives." under more. only once there is one
 

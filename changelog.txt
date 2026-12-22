@@ -105,3 +105,4 @@
 22.12.2026 | changed | ember.: the title opens to embraceber. and closes again in a calm loop. | ember.: der titel öffnet sich in einer ruhigen schleife zu embraceber. und schließt sich wieder.
 22.12.2026 | fixed | the return. stays on ember. and no longer shows up on other pages. | die rückkehr. bleibt auf ember. und taucht nicht mehr auf anderen seiten auf.
 22.12.2026 | fixed | the opening: the dots burst into colour smoothly on big screens like a macbook too. | die begrüßung: die punkte werden auch auf großen bildschirmen wie einem macbook flüssig zu farbe.
+22.12.2026 | fixed | photos in posts now say who took them, and chapter names use the chapter font. | fotos in beiträgen zeigen jetzt, wer sie gemacht hat, und kapitelnamen stehen in der kapitelschrift.
