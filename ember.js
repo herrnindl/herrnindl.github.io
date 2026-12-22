@@ -41,7 +41,8 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var de = function () { try { return localStorage.getItem("mn-lang") === "de"; } catch (e) { return false; } };
-  var onEmber = function () { var c = document.querySelector("#chips .chip[aria-pressed='true']"); return !!c && /^\s*ember\.?\s*$/.test(c.textContent); };
+  /* the page that is really open: the ember. button stays selected behind posts., about. … */
+  var onEmber = function () { try { return view === "colours" && filter === "ember"; } catch (e) { return false; } };
   /* one timeline for everything, in seconds. OPEN: until the word is complete, HOLD: time to read it, REST: "ember." before the next round */
   var OPEN = 1.7, HOLD = 1.6, REST = 2.4, FIRST = 1.6, SHUT = OPEN * 2 + HOLD, T = SHUT + REST;
   var runs = [], io = null, seen = true;

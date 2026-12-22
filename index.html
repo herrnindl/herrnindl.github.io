@@ -3831,6 +3831,7 @@ function render() {
   revealAll();
   if (window.fadeViews) { fadeViews(); fadeChips(); }
   if (typeof autoEmbeds === "function") autoEmbeds();
+  if (window.mnEmber) mnEmber();   /* "the return." comes and goes together with ember. */
 }
 
 function updateHash() {
@@ -4583,7 +4584,7 @@ if (document.documentElement.classList.contains("welcome")) {
 <script src="egg.js?v=20261128d"></script>
 <script src="new.js?v=20261128c"></script>
 <script src="fittabs.js?v=20261204a"></script>
-<script src="ember.js?v=20261222d"></script>
+<script src="ember.js?v=20261222e"></script>
 <script src="tapfix.js?v=20261130a"></script>
 </body>
 </html>

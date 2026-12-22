@@ -103,3 +103,4 @@
 22.12.2026 | changed | exclusives.: five photos per chapter, the rest behind a + button. | exklusiv.: fünf fotos pro kapitel, der rest hinter einem +-knopf.
 22.12.2026 | fixed | chapters open at the top on phones, and the small arrows are drawn, no emojis. | kapitel öffnen am handy ganz oben, und die kleinen pfeile sind gezeichnet, keine emojis.
 22.12.2026 | changed | ember.: the title opens to embraceber. and closes again in a calm loop. | ember.: der titel öffnet sich in einer ruhigen schleife zu embraceber. und schließt sich wieder.
+22.12.2026 | fixed | the return. stays on ember. and no longer shows up on other pages. | die rückkehr. bleibt auf ember. und taucht nicht mehr auf anderen seiten auf.
