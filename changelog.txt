@@ -99,6 +99,6 @@
 21.12.2026 | fixed | dark mode: navy blue., origin. and the open chapter keep a visible dot. | dunkel: navy blue., origin. und das offene kapitel behalten einen sichtbaren punkt.
 21.12.2026 | changed | origin. swaps: white in light mode, black in dark mode. habits. in dark vanilla. II. | origin. tauscht: weiß im hellen, schwarz im dunklen modus. gewohnheiten in dunklem vanilla. II.
 22.12.2026 | fixed | red. is red again in light mode, in the moving colour band and as a button in texts. | red. ist im hellen modus wieder rot, im laufenden farbband und als knopf in texten.
-22.12.2026 | changed | more.: in dark mode every page has the dark background of its chapter colour. | mehr.: im dunklen modus hat jede seite den dunklen hintergrund ihrer kapitelfarbe.
+22.12.2026 | changed | more.: every page has the background of its chapter colour, in light and dark mode. | mehr.: jede seite hat den hintergrund ihrer kapitelfarbe, im hellen und im dunklen modus.
 22.12.2026 | changed | exclusives.: five photos per chapter, the rest behind a + button. | exklusiv.: fünf fotos pro kapitel, der rest hinter einem +-knopf.
 22.12.2026 | fixed | chapters open at the top on phones, and the small arrows are drawn, no emojis. | kapitel öffnen am handy ganz oben, und die kleinen pfeile sind gezeichnet, keine emojis.

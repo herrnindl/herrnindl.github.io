@@ -1968,7 +1968,6 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 
 const ALL_DARK = { id: "all", bg: "#1C1C14", fg: "#FFF8BB", dot: "#FFF8BB" };
 let lastTheme = null;
-const nightOf = id => Object.assign({}, ALL, { night: id });   /* a page in more.: journal. = ember., recaps. = ber., exclusives. = vanilla. II */
 /* the dark version of a chapter: almost black with a hint of its colour, the light one of its pair as the text (same as the small pages) */
 function chapterNight(c) {
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), lum = h => { const [r, g, b] = rgb(h); return .2126 * r + .7152 * g + .0722 * b; };
@@ -1978,8 +1977,7 @@ function chapterNight(c) {
 }
 function setTheme(c) {
   lastTheme = c;
-  if (c.night && window.mnDark && window.mnDark()) c = chapterNight(byId[c.night]);   /* more.: vanilla in light mode, at night the chapter colour of its tab */
-  else if ((c === ALL || c.night) && window.mnDark && window.mnDark()) c = ALL_DARK;
+  if (c === ALL && window.mnDark && window.mnDark()) c = ALL_DARK;
   else if (c !== ALL && c.id !== "red" && window.mnDark && window.mnDark()) c = chapterNight(c);   /* a chapter in dark mode: its colour at night */
   const r = document.documentElement.style;
   r.setProperty("--bg", c.bg); r.setProperty("--fg", c.fg); r.setProperty("--dot", c.dot);
@@ -2051,10 +2049,10 @@ function renderCardInner() {
     if (on && H.length && h.dataset.n !== String(H.length)) { h.dataset.n = H.length; heroShow(H); }
     if (on) requestAnimationFrame(heroFit); }
   const dot = () => el("span", "dot", ".");
-  if (view === "recaps") { setTheme(nightOf("ber")); title.append("recaps", dot()); $("line").textContent = "month by month."; return; }
+  if (view === "recaps") { setTheme(byId["ber"]); title.append("recaps", dot()); $("line").textContent = "month by month."; return; }
   if (view === "posts") { setTheme(ALL); title.append("posts", dot()); $("line").textContent = "straight from the grid."; const u = postsUpdated(); if (u) meta.append(el("span", "upd", u)); return; }
-  if (view === "exclusives") { setTheme(nightOf("vanilla-2")); title.append("exclusives", dot()); $("line").textContent = "only here. never on instagram."; return; }
-  if (view === "journal") { setTheme(nightOf("ember")); title.append("journal", dot()); $("line").textContent = "notes on getting better."; return; }
+  if (view === "exclusives") { setTheme(byId["vanilla-2"]); title.append("exclusives", dot()); $("line").textContent = "only here. never on instagram."; return; }
+  if (view === "journal") { setTheme(byId["ember"]); title.append("journal", dot()); $("line").textContent = "notes on getting better."; return; }
   if (INFO[view]) { setTheme(ALL); title.append(view, dot()); $("line").textContent = INFO[view]; return; }
   if (filter === "all") { setTheme(ALL); title.append("my life"); $("line").textContent = "in colours"; $("line").append(el("span", "dot", "."));   /* its dot drops in like every other title */ meta.append(el("span", "place", "model from pinzgau, austria")); const g = fillSig(el("span", "sig")); g.setAttribute("role", "img"); g.setAttribute("aria-label", "Markus Nindl signature"); $("player").textContent = ""; $("player").append(el("p", "explain", "every colour is a chapter of my life. tap one to step in."), g);
     { const n = el("p", "now next"); n.dataset.nosp = "";   /* the same line as in about.: now. ember. next. wildkogel sundaze · 18.–20.12. */
@@ -2145,7 +2143,7 @@ function renderChips() {
     b.setAttribute("aria-pressed", String(filter === id));
     if (c) b.append(sw(c));
     b.append(el("span", null, label));
-    b.onclick = e => id === "all" ? flood(ALL.bg, e, () => select(id)) : enterChapter(byId[id], e, true);
+    b.onclick = e => id === "all" ? flood(ALL.bg, e, () => { select(id); toTop(); }) : enterChapter(byId[id], e);   /* always from the top, also when the row is stuck further down */
     chips.append(b);
   };
   make("all", LANG === "de" ? "alle" : "all", null);

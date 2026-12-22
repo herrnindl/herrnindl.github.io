@@ -20,7 +20,6 @@ const $ = id => document.getElementById(id);
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
 
 let painted = null;
-const nightOf = id => ({ bg: "#FFF8BB", fg: "#1C1C14", night: id });   /* vanilla in light mode, at night the chapter colour of its tab in more. */
 /* the dark version of a page colour: almost black with a hint of the colour, the light one of the pair as the text */
 function night(c) {
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
