@@ -963,7 +963,10 @@ button.song { background: none; color: inherit; font: inherit; font-size: 13px; 
 }
 
 /* sound switch + mini player */
-.hright { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hright { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 32px; }
+.hright:not(:has(.darkbtn)) { padding-right: 84px; }   /* the place of instagram and the light switch, until they are there */
+/* until the photo and post lists are here: what they would push away stays invisible, so nothing jumps on a reload */
+html.wait :is(footer.mnf, #empty, #nextch), html.wait[data-view="chapter"] :is(#strip, #strip ~ *) { visibility: hidden; }
 .sound { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; letter-spacing: .14em; color: var(--soft); }
 .site-lang { padding: 2px; }
 .site-lang button { font-size: 12px; line-height: 1; padding: 6px 10px; letter-spacing: .14em; }
@@ -2133,6 +2136,7 @@ function renderCardInner() {
       b.id = "hlRing"; tx.append(el("b", null, "highlight."), el("span", null, Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "starts on 01.01.27" : "first stories soon"));
       b.append(r, tx); $("line").after(b);
     } }
+  if (c.id === "red") { const f = el("button", "sharebtn walkbtn firebtn", LANG === "de" ? "das feuer nochmal." : "the fire again."); f.type = "button"; f.dataset.notr = ""; f.onclick = () => burnToRed(); acts.append(f); }
   if (roomPics(c).length) { const w = el("button", "sharebtn walkbtn", "walk through."); w.type = "button"; w.setAttribute("aria-label", "walk through " + c.label + " like an exhibition"); w.onclick = () => openRoom(c); acts.append(w); }
   if (!acts.children.length) acts.remove();
   if (soundOn) { const first = [].concat(SONGS[c.id] || []).find(x => x.id); if (first) playSong(first); else hushSong(); }   /* a chapter without its own song is quiet */
@@ -2146,6 +2150,15 @@ function titleGap() {
 window.addEventListener("resize", () => requestAnimationFrame(titleGap));
 if (document.fonts) document.fonts.ready.then(titleGap);
 function animateCard() {
+  /* the lists arriving redraw the same page: the title doesn't come in a second time, its dot carries on where it was */
+  const k = view + "|" + filter + "|" + LANG, now = performance.now(), A = animateCard;
+  if (A.k === k && now - A.t < 6000) {
+    const past = (now - A.t) / 1000;
+    if (past > .9) [$("title"), $("line")].forEach(e => e.classList.remove("anim"));
+    else [["title", .28], ["line", .36]].forEach(([i, d]) => $(i).querySelectorAll(".dot").forEach(x => { x.style.animationDelay = (d - past) + "s"; }));
+    return;
+  }
+  A.k = k; A.t = now;
   [$("title"), $("line")].forEach(e => { e.classList.remove("anim"); void e.offsetWidth; e.classList.add("anim"); });
 }
 
@@ -3824,7 +3837,7 @@ function render() {
   updTop();
   if (window.mnNew && sets.loaded) mnNew(sets, view === "recaps" ? "more" : ["journal", "posts"].includes(view) ? view : null);
   /* sections without anything in them stay out of the menu until the first post */
-  document.querySelector('.view[data-view="posts"]').hidden = !sets.posts.length;
+  document.querySelector('.view[data-view="posts"]').hidden = sets.loaded && !sets.posts.length;   /* there from the start: it used to pop in and push the menu aside */
   $("exList").hidden = view !== "exclusives";
   $("recapGrid").hidden = view !== "recaps";
   $("postGrid").hidden = view !== "posts"; if (view !== "posts") { $("postAlt").hidden = true; $("postTools").hidden = true; }
@@ -3868,7 +3881,7 @@ window.addEventListener("hashchange", () => { if (!$("sheet").hidden) closeSet()
     document.documentElement.classList.add("locked"); $("gatePw").value = ""; $("gateMsg").textContent = "";
     window.scrollTo(0, 0); return;
   }
-  if (h === "red" && filter !== "red") { burnToRed(); return; }   /* red. always through the fire */
+  if (h === "red" && filter !== "red" && !fireSeen()) { burnToRed(); return; }   /* the first time through the fire */
   if (VIEWS.includes(h)) view = h; else { view = "colours"; filter = byId[h] ? h : "all"; }
   render();
   if (VIEWS.includes(h)) window.scrollTo(0, 0);   /* #about, #faq … are also ids on the page: the browser would jump past the title */
@@ -4047,7 +4060,7 @@ function flood(color, e, done) {
 /* Entering a chapter: the colour floods in, its name and line show for a moment, then the photos. */
 const toTop = () => { const t = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" }); t(); requestAnimationFrame(() => { t(); requestAnimationFrame(t); }); };
 function enterChapter(c, e, stay) {
-  if (c.id === "red") { burnToRed(); return; }   /* red. always through the whole fire, even from red. itself */
+  if (c.id === "red" && !fireSeen()) { burnToRed(); return; }   /* the first time through the fire, after that like every chapter */
   const go = () => { select(c.id); if (window.mnEmber) mnEmber(); if (!stay) toTop(); };   /* the return. is there before the page goes to the top */
   /* every chapter gets the swoosh, also vanilla. on the vanilla start page: the colour circle covers the page it leaves */
   if (calm() || !document.body.animate || (view === "colours" && filter === c.id)) { go(); return; }
@@ -4403,8 +4416,16 @@ function trNode(n) {
 /* ---------- red. ----------
    red. is not one more chapter. The ten colours before it are the past ("the colours."); red. is the fire,
    with orange and vanilla. Every way in (the door, the timeline, a red. link, #red)
-   goes through burnToRed(): the colours as ten stripes, fire rises in vanilla, orange and red and burns them, then red. It plays whole every
-   time (about eight seconds), on every device. A tap or Esc skips it. */
+   goes through openRed(): the first time burnToRed(), the colours as ten stripes, fire rises in vanilla, orange and red and burns them, then red. It plays whole, once
+   (about eight seconds), on every device; after that red. opens like every other chapter and the fire waits behind the button "the fire again." on
+   the red. page (22.12.2026). A tap or Esc skips it. */
+let fireDone = false;
+const fireSeen = () => { if (fireDone) return true; try { return localStorage.getItem("mn-fire") === "1"; } catch (e) { return false; } };
+function openRed(e) {
+  if (!fireSeen()) { burnToRed(); return; }
+  if (!$("lb").hidden) $("lb").hidden = true; if (!$("sheet").hidden) closeSet();
+  enterChapter(byId.red, e);
+}
 const FIREWORD = () => LANG === "de" ? "das feuer." : "the fire.";   /* the word under red. when the colours have burned */
 function redDoor(top) {
   const b = el("a", "reddoor"); b.href = "#red";   /* a link: #red works anywhere, and it is not styled like the chapter buttons */
@@ -4412,7 +4433,7 @@ function redDoor(top) {
   const sm = el("small"); sm.append(chText(top || (LANG === "de" ? "nach den farben" : "after the colours"))); b.append(sm, el("b", null, "red."));
   const g = el("span", "go"); g.append(FIREWORD() + " ", el("i", null, "→"));   /* the door says what the animation ends on; sprezzatura. stays red.'s motto on its page */ b.append(g);
   b.setAttribute("aria-label", "red. " + (soon ? "starts 01.01.27" : byId.red.dates) + ", step in");
-  b.onclick = e => { e.preventDefault(); burnToRed(); };
+  b.onclick = e => { e.preventDefault(); openRed(e); };
   return b;
 }
 /* the sound of the burn: a roar that grows with the fire, crackling, a low boom when everything is red, then a warm chord for red.
@@ -4451,7 +4472,8 @@ function fireSound(T, seen) {
 }
 function burnToRed() {
   const go = () => { if (!$("lb").hidden) $("lb").hidden = true; if (!$("sheet").hidden) closeSet(); select("red"); window.scrollTo({ top: 0 }); };
-  const seen = false;   /* every tap on red. plays the whole fire, every time, on the phone and on the computer (no shorter second time) */
+  const seen = false;   /* always the whole fire, never a shorter version */
+  fireDone = true; try { localStorage.setItem("mn-fire", "1"); } catch (e) {}   /* seen once: from now on only with the button on red. */
   const o = el("div", "burn"); o.setAttribute("role", "presentation");
   const cv = document.createElement("canvas"), g = cv.getContext("2d"), tx = el("div", "bt");
   const title = LANG === "de" ? "die farben." : "the colours.", line = el("b");
@@ -4539,7 +4561,7 @@ function burnToRed() {
   };
   raf = requestAnimationFrame(frame);
 }
-window.mnGoChapter = id => { if (!byId[id]) return; if (id === "red") { burnToRed(); return; } if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); if (window.mnEmber) mnEmber(); toTop(); };
+window.mnGoChapter = id => { if (!byId[id]) return; if (id === "red" && !fireSeen()) { burnToRed(); return; } if (!$("lb").hidden) $("lb").hidden = true; closeSet(); select(id); if (window.mnEmber) mnEmber(); toTop(); };
 function trTree(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) trNode(n); }
 function trFaq() {
   document.querySelectorAll("#faq details.q").forEach((d, i) => {
@@ -4601,8 +4623,10 @@ let loaded = false;
 let greeted = Promise.resolve();   /* while the dots greet, the photo lists load but the page is only built afterwards, so nothing disturbs the animation */
 function loadData() {
   if (loaded) return; loaded = true;
-  fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).then(d => greeted.then(() => d)).then(d => { photos = d.filter(p => byId[p.chapter]); digitals = d.filter(p => p.chapter === "digitals"); mixed = shuffle(photos); render(); setTimeout(() => window.mnNudge && mnNudge(), 80); }).catch(() => {});
-  fetch("sets.json", { cache: "no-cache" }).then(r => r.json()).then(d => greeted.then(() => d)).then(d => { sets = { recaps: d.recaps || [], posts: d.posts || [], journal: d.journal || [], journal_lock: d.journal_lock || null, teasers: d.teasers || {}, trips: d.trips || [], highlights: d.highlights || {}, highlights_info: d.highlights_info || {}, press: d.press || {}, postphotos: d.postphotos || [], loaded: true }; if (!sets.journal_lock) JENTRIES = sets.journal.slice(); render(); jAuto(); wirePress(d.press || {}); }).catch(() => {});
+  const root = document.documentElement, ready = () => { if (!--left) root.classList.remove("wait"); }; let left = 2;
+  root.classList.add("wait"); setTimeout(() => root.classList.remove("wait"), 5000);
+  fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).then(d => greeted.then(() => d)).then(d => { photos = d.filter(p => byId[p.chapter]); digitals = d.filter(p => p.chapter === "digitals"); mixed = shuffle(photos); render(); setTimeout(() => window.mnNudge && mnNudge(), 80); }).catch(() => {}).finally(ready);
+  fetch("sets.json", { cache: "no-cache" }).then(r => r.json()).then(d => greeted.then(() => d)).then(d => { sets = { recaps: d.recaps || [], posts: d.posts || [], journal: d.journal || [], journal_lock: d.journal_lock || null, teasers: d.teasers || {}, trips: d.trips || [], highlights: d.highlights || {}, highlights_info: d.highlights_info || {}, press: d.press || {}, postphotos: d.postphotos || [], loaded: true }; if (!sets.journal_lock) JENTRIES = sets.journal.slice(); render(); jAuto(); wirePress(d.press || {}); }).catch(() => {}).finally(ready);
 }
 if (document.documentElement.classList.contains("welcome")) {
   try { sessionStorage.setItem("mn-hello", "1"); } catch (e) {}
