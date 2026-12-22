@@ -35,6 +35,8 @@
     "html.dark .gate .msg,html.dark .gate .glinks,html.dark .gate .glinks a{color:rgba(255,248,187,.6)!important}" +
     "html.dark .gate .gdots i{box-shadow:inset 0 0 0 1px rgba(255,248,187,.3)}" +
     ".igbtn,.darkbtn.icon{display:inline-grid;box-sizing:border-box;place-items:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:50%;text-decoration:none;font-size:15px;line-height:1;padding:0;color:inherit}" +
+    /* even sizes only: an odd icon in an even circle sits half a pixel off */
+    ".igbtn svg{display:block;width:18px;height:18px}.darkbtn.icon svg{display:block;width:16px;height:16px}" +
     ".darkbtn{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}";
   document.head.appendChild(css);
   /* vanilla on vanilla: in light mode, anything vanilla that sits right on a vanilla page takes vanilla's dark tone (ink with vanilla text),
