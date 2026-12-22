@@ -106,3 +106,8 @@
 22.12.2026 | fixed | the return. stays on ember. and no longer shows up on other pages. | die rückkehr. bleibt auf ember. und taucht nicht mehr auf anderen seiten auf.
 22.12.2026 | fixed | the opening: the dots burst into colour smoothly on big screens like a macbook too. | die begrüßung: die punkte werden auch auf großen bildschirmen wie einem macbook flüssig zu farbe.
 22.12.2026 | fixed | photos in posts now say who took them, and chapter names use the chapter font. | fotos in beiträgen zeigen jetzt, wer sie gemacht hat, und kapitelnamen stehen in der kapitelschrift.
+22.12.2026 | added | ember.: the website. and the navy blue. exclusives, shown where they first came out. | ember.: die website. und die navy blue. exclusives, dort wo sie zuerst gezeigt wurden.
+22.12.2026 | added | instagram: the logo at the top of every page, on photos and in posts. | instagram: das logo oben auf jeder seite, bei fotos und in beiträgen.
+22.12.2026 | changed | 04 more. and links.: the buttons are in their chapter colours, by day and at night. | 04 mehr. und links.: die knöpfe sind in ihren kapitelfarben, hell und dunkel.
+22.12.2026 | changed | glow up.: every photo fills the box. | glow-up.: jedes foto füllt den rahmen.
+22.12.2026 | fixed | faster and smoother: lighter animations, the colour comes out of the chapter's dot, photos that fail to load try again. | schneller und flüssiger: leichtere animationen, die farbe kommt aus dem punkt des kapitels, fotos, die nicht laden, versuchen es noch einmal.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="dark.js?v=20261222a"></script>
+<script src="dark.js?v=20261222f"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <title>MN. — Markus Nindl</title>
@@ -31,7 +31,7 @@ LAUNCH-PREVIEW-->
 <meta name="apple-mobile-web-app-title" content="MN.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261208b"></script>
+<script src="film.js?v=20261222f"></script>
 <script src="mail.js?v=20261128c" defer></script>
 <script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261222a"></script><script src="autolink.js?v=20261221d"></script>
 <script>
@@ -48,6 +48,7 @@ try { if (!window.MN_OPEN && localStorage.getItem("mn-key") !== window.MN_KEY) d
   else if (!sessionStorage.getItem("mn-hello") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("locked", "welcome"); }
 catch (e) { document.documentElement.classList.add("locked"); }
 </script>
+<link rel="preload" href="fonts/jost-700.woff?v=1" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/inter-400.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/bodoni-500.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff") format("woff"); }
 @font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/inter-500.woff") format("woff"); }
@@ -163,7 +164,13 @@ html.dark .sw { box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 55%, tra
 .lbchip:hover { transform: translateY(-1px); }
 a.ig { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .cap a { color: #FFF8BB; text-decoration: none; border-bottom: 1px solid currentColor; }
-.lbtn { position: absolute; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #F2F0E6; border-radius: 999px; width: 42px; height: 42px; font-size: 18px; }
+.lbtn { position: absolute; z-index: 2; margin: 0; padding: 0; display: grid; place-items: center; background: rgba(16,16,12,.62); border: 1px solid rgba(255,255,255,.28); color: #FFFFFF; border-radius: 999px; width: 42px; height: 42px; font-size: 18px; line-height: 1; }   /* dark behind white: also readable on a white photo */
+.lbtn[hidden] { display: none; }
+.lbtn.next { margin: 0; }
+.lbig { font: 500 13px/1 Inter, sans-serif; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(255,255,255,.28); color: #F2F0E6 !important; border: 0 !important; }
+.lbig svg { width: 14px; height: 14px; }
+.sheet .sig2 { display: grid; place-items: center; width: 32px; height: 32px; margin-right: 10px; border-radius: 50%; border: 1px solid currentColor; color: inherit; } .sheet .sig2[hidden] { display: none; }
+.sheet .sig2:not([hidden]) ~ .x { margin: 0; }
 .close { top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; }
 .prev, .next { top: 50%; transform: translateY(-50%); }
 .prev { left: 12px; } .next { right: 12px; }
@@ -395,7 +402,7 @@ html.roomopen { overflow: hidden; }
 .wallbox .wall { position: relative; z-index: 1; }
 .wallbox:not(:has(.tile, .print, .one)) .mnback, .wallbox:has(> .wall[hidden]) .mnback { display: none; }
 /* film grain, very soft, only behind the content */
-body::before { content: ""; position: fixed; inset: -50%; z-index: -1; pointer-events: none; opacity: .09;
+body::before { content: ""; position: fixed; inset: -5%; z-index: -1; pointer-events: none; opacity: .09;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(3) infinite; }
 @keyframes grain { 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } }
@@ -419,8 +426,9 @@ body::before { content: ""; position: fixed; inset: -50%; z-index: -1; pointer-e
 .print.drag { cursor: grabbing; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 30px 50px -18px rgba(0,0,0,.55); }
 /* booking: availability + rates */
 .avail { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 500; letter-spacing: -.01em; justify-self: start; }
-.avail i { width: 9px; height: 9px; border-radius: 50%; background: #7BD88F; box-shadow: 0 0 0 0 rgba(123,216,143,.7); animation: live 1.8s ease-out infinite; }
-@keyframes live { to { box-shadow: 0 0 0 10px rgba(123,216,143,0); } }
+.avail i { width: 9px; height: 9px; border-radius: 50%; background: #7BD88F; position: relative; }
+.avail i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #7BD88F; animation: live 1.8s ease-out infinite; }
+@keyframes live { from { transform: scale(1); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
 .rates { display: grid; gap: 0; margin: 4px 0 0; max-width: 620px; }
 /* booking: one language at a time (en / de) and one photo on the right */
 .bkhead { display: flex; justify-content: flex-start; }
@@ -440,7 +448,7 @@ body::before { content: ""; position: fixed; inset: -50%; z-index: -1; pointer-e
 .rates div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .rates dt { font-weight: 800; letter-spacing: -.03em; font-size: 18px; }
 .rates dd { margin: 0; color: var(--soft); text-align: right; font-size: 14px; }
-@media (prefers-reduced-motion: reduce) { .avail i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .avail i::after { animation: none; } }
 /* ===== show more: the next photos wait as a deck of cards ===== */
 .more { display: grid; justify-items: center; gap: 14px; margin: 34px 0 10px; }
 .deck { position: relative; width: 210px; height: 150px; border: 0; padding: 0; background: none; cursor: pointer; color: var(--fg); }
@@ -1084,6 +1092,9 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 /* start page: link to the games (play.html) */
 .moregrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; max-width: 720px; }
 .moregrid a { display: grid; gap: 2px; align-content: center; justify-items: center; text-align: center; min-height: 72px; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+/* 04 more.: every button in the chapter colour of its tab, the same by day and at night */
+.moregrid a { background: var(--pc); color: var(--pt); border-color: transparent; --soft: color-mix(in srgb, var(--pt) 78%, transparent); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+html.onvan:not(.dark) .moregrid a[href="wardrobe.html"] { --pc: #1C1C14 !important; --pt: #FFF8BB !important; }   /* vanilla on the vanilla page takes its dark tone, like everywhere */
 .moregrid a:hover { border-color: var(--fg); transform: translateY(-2px); }
 .moregrid small { font-size: 10px; letter-spacing: .12em; color: var(--soft); }
 .moregrid b { font-weight: 800; font-size: clamp(12px, 3.4vw, 17px); letter-spacing: -.04em; line-height: 1.05; }
@@ -1121,8 +1132,8 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 html.dark :is(nav.mn-sub, .moresub) a[href="links.html"] { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 :is(nav.mn-sub, .moresub) a[aria-current="page"], :is(nav.mn-sub, .moresub) a[aria-current="true"] { background: var(--pc); color: var(--pt); border-color: transparent; font-weight: 800; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
 /* light mode: on this day., play., the buttons in 04 more. and seen in look like MN. wrapped: ink boxes with vanilla text */
-html:not(.dark) :is(.otd, .playcard, .moregrid a, .seen span, .seen a) { background: #1C1C14; color: #FFF8BB; border-color: #1C1C14; --fg: #FFF8BB; --bg: #1C1C14; --soft: rgba(255,248,187,.62); --line: rgba(255,248,187,.18); }
-html:not(.dark) :is(.playcard, .moregrid a):hover { border-color: #1C1C14; }
+html:not(.dark) :is(.otd, .playcard, .seen span, .seen a) { background: #1C1C14; color: #FFF8BB; border-color: #1C1C14; --fg: #FFF8BB; --bg: #1C1C14; --soft: rgba(255,248,187,.62); --line: rgba(255,248,187,.18); }
+html:not(.dark) .playcard:hover { border-color: #1C1C14; }
 html:not(.dark) .otd b { color: #FFF8BB; }
 .next { margin-top: 18px; }
 .next b i { font-style: normal; }
@@ -1539,12 +1550,12 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
   <div class="chrecaps endrecaps" id="chRecaps" hidden></div>
   <h2 class="hofhead sec" id="gbHead" hidden><b>04</b>more.</h2>
   <nav class="moregrid" id="gb" aria-label="More pages" hidden>
-    <a href="wardrobe.html"><small>WARDROBE.</small><b>what i wore<i>.</i></b><span>brands, chapter by chapter.</span></a>
-    <a href="play.html"><small>PLAY.</small><b>five games<i>.</i></b><span>a new photo every day.</span></a>
-    <a href="glowup.html"><small>GLOW UP.</small><b>origin. to now<i>.</i></b><span>drag through every chapter.</span></a>
-    <a href="ask.html"><small>ASK ME.</small><b>anything<i>.</i></b><span>i answer the best ones.</span></a>
-    <a href="dots.html" class="mg-dot"><small>LEAVE A DOT.</small><b>one colour<i>.</i></b><span id="gbCount">one a day. no name.</span><em class="mgdots" id="gbDots" aria-hidden="true"></em></a>
-    <a href="stats.html"><small>STATS.</small><b>the numbers<i>.</i></b><span>every update, counted.</span></a>
+    <a href="wardrobe.html" style="--pc:#FFF8BB;--pt:#1C1C14"><small>WARDROBE.</small><b>what i wore<i>.</i></b><span>brands, chapter by chapter.</span></a>
+    <a href="play.html" style="--pc:#A9A9A9;--pt:#262626"><small>PLAY.</small><b>five games<i>.</i></b><span>a new photo every day.</span></a>
+    <a href="glowup.html" style="--pc:#343A4E;--pt:#E8EAF0"><small>GLOW UP.</small><b>origin. to now<i>.</i></b><span>drag through every chapter.</span></a>
+    <a href="ask.html" style="--pc:#BAB6DE;--pt:#2A2342"><small>ASK ME.</small><b>anything<i>.</i></b><span>i answer the best ones.</span></a>
+    <a href="dots.html" class="mg-dot" style="--pc:#91B2EB;--pt:#1D2547"><small>LEAVE A DOT.</small><b>one colour<i>.</i></b><span id="gbCount">one a day. no name.</span><em class="mgdots" id="gbDots" aria-hidden="true"></em></a>
+    <a href="stats.html" style="--pc:#FFFFFF;--pt:#1A1A1A"><small>STATS.</small><b>the numbers<i>.</i></b><span>every update, counted.</span></a>
   </nav>
   <div class="grid2 rgrid" id="recapGrid" hidden></div>
   <div class="ptools" id="postTools" hidden><span class="ptcount" id="postCount"></span><span class="wtools"><span class="sizes" id="postSizes" role="group" aria-label="post size"><button type="button" data-s="s" aria-label="small posts">S</button><button type="button" data-s="m" aria-label="medium posts, as on instagram">M</button><button type="button" data-s="l" aria-label="large posts">L</button><button type="button" data-s="1" aria-label="one post at a time">1</button><button type="button" data-s="t" class="tbl" aria-label="table: prints to drag around">table</button></span><button class="shufbtn" id="postShuf" type="button" aria-pressed="false">shuffle.</button></span></div>
@@ -1853,7 +1864,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
   <div class="inner">
-    <div class="top"><span class="num" id="sNum"></span><button class="chlink" id="sChap" hidden></button><button class="x" id="sClose" aria-label="Close">✕</button></div>
+    <div class="top"><span class="num" id="sNum"></span><button class="chlink" id="sChap" hidden></button><a class="sig2" id="sIg" href="https://instagram.com/herrnindl" target="_blank" rel="noopener" aria-label="instagram, @herrnindl" title="instagram" hidden></a><button class="x" id="sClose" aria-label="Close">✕</button></div>
     <div class="big" id="sBig"></div>
     <h2 id="sTitle"></h2>
     <p class="txt" id="sText"></p>
@@ -1917,12 +1928,13 @@ const SONGS = {
    from 21.12.2026     now. ember. | [wildkogel sundaze]   (no "next.", no date: it stays for the whole season, maybe the summer too) */
 const SUNDAZE_FROM = Date.parse("2026-12-18T00:00:00+01:00"), SUNDAZE_TO = Date.parse("2026-12-21T00:00:00+01:00");
 function sundazeBit() {   /* the same words on the start page and in about. */
-  const t = Date.now(), sz = el("span", "szbit"), a = el("a", "szpill", "wildkogel sundaze");
+  const t = Date.now(), sz = el("span", "szbit"), a = el("a", "szpill", "sundaze"), post = el("a", "chpill", "post");
+  post.href = "https://www.post.at"; post.target = "_blank"; post.rel = "noopener"; post.style.background = "#FFF8BB"; post.style.color = "#1C1C14";   /* the post, in vanilla: every day, the base */
   a.href = "https://sundaze.at"; a.target = "_blank"; a.rel = "noopener";
   if (t < SUNDAZE_FROM) { const bx = el("b", null, "next"); bx.append(el("i", null, "."));
     sz.append(" ", el("span", "nxsep", "|"), " ", bx, " ", a, " ", el("span", "nxd", "· 18.–20.12.")); }
   else if (t < SUNDAZE_TO) sz.append(" ", el("span", "nxsep", "|"), " ", a, " ", el("span", "nxd", "· opening weekend"));   /* one "now." for both: the chapter and sundaze side by side */
-  else sz.append(" ", el("span", "nxsep", "|"), " ", a);
+  else sz.append(" ", el("span", "nxsep", "|"), " ", post, " ", a);
   return sz;
 }
 { const ns = document.getElementById("nowSundaze"); if (ns) ns.replaceWith(sundazeBit()); }   /* about: "now. ember." + sundaze */
@@ -1960,6 +1972,7 @@ function loadImg(img) {
   if (img.dataset.srcset) img.srcset = img.dataset.srcset;
   if (img.dataset.src) img.src = img.dataset.src;
   delete img.dataset.src; delete img.dataset.srcset;
+  const at = img.src; setTimeout(() => { if (at && img.isConnected && !img.complete && !img.dataset.rt && img.src === at) { img.dataset.rt = 1; img.removeAttribute("srcset"); img.src = at.split("?")[0] + "?r=" + Date.now(); } }, 15000);   /* still nothing after 15 seconds: ask again */
 }
 const lazyIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { loadImg(x.target); lazyIO.unobserve(x.target); } }), { rootMargin: "3000px 0px" }) : null;
 const SIG = "<svg viewBox=\"0 0 1577 429\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path class=\"s1\" pathLength=\"1\" d=\"M12.0 363.0C20.1 357.5 45.8 340.8 60.6 330.1C75.4 319.5 81.4 314.7 100.8 299.2C120.2 283.7 148.4 259.0 176.9 237.3C205.5 215.6 228.2 198.6 272.1 169.1C316.0 139.7 406.0 82.6 440.2 60.8C474.4 39.1 468.5 43.0 477.2 38.5C485.8 34.0 484.2 37.9 492.0 33.8C499.8 29.7 524.1 14.0 524.0 14.1C523.8 14.2 498.4 29.1 491.1 34.5C483.8 39.9 496.4 33.8 480.4 46.7C464.3 59.6 420.4 91.4 394.7 111.8C369.0 132.2 344.9 153.0 326.0 169.1C307.1 185.3 297.8 193.6 281.6 208.6C265.4 223.7 243.9 243.9 228.7 259.4C213.6 274.9 200.3 289.9 190.9 301.7C181.5 313.5 176.2 323.7 172.4 330.2C168.6 336.7 169.0 337.8 168.2 340.8C167.4 343.8 167.5 346.3 167.6 348.2C167.7 350.1 168.2 351.2 169.0 352.4C169.7 353.7 170.7 354.9 171.8 355.8C173.0 356.7 174.1 357.4 175.9 357.9C177.6 358.4 176.9 358.9 182.2 358.8C187.5 358.6 198.2 358.5 207.6 357.1C216.9 355.8 228.7 353.2 238.2 350.6C247.8 348.0 251.6 346.5 264.7 341.7C277.7 336.8 290.6 331.9 316.5 321.6C342.4 311.2 398.4 288.1 420.1 279.7C441.8 271.2 439.5 272.9 446.5 270.8C453.5 268.7 459.0 267.6 462.2 267.2C465.4 266.7 464.8 267.4 465.7 268.2C466.7 268.9 467.6 269.7 468.0 271.8C468.4 273.9 468.3 278.1 468.0 280.8C467.7 283.5 468.3 283.0 466.2 287.8C464.1 292.6 463.0 296.5 455.3 309.8C447.5 323.1 425.9 357.0 419.5 367.8C413.2 378.6 417.1 372.9 417.0 374.8C416.9 376.7 417.1 378.4 418.8 379.4C420.5 380.4 423.2 380.9 427.3 380.8C431.3 380.7 433.3 381.1 443.3 378.6C453.3 376.1 473.3 369.4 487.3 365.9C501.3 362.3 515.6 359.4 527.3 357.3C538.9 355.3 548.8 354.5 557.3 353.8C565.8 353.0 574.8 353.0 578.3 352.8\"/><path class=\"dot d1\" fill=\"currentColor\" stroke=\"none\" d=\"M494.7 208.4C494.6 210.7 493.5 213.3 491.9 215.0C490.3 216.7 487.6 217.9 485.0 218.7C482.4 219.5 478.9 220.7 476.5 220.0C474.1 219.3 472.3 216.6 470.8 214.6C469.2 212.7 467.5 210.6 467.2 208.4C467.0 206.2 467.5 202.9 469.2 201.2C470.8 199.5 474.3 198.8 477.0 198.2C479.7 197.6 482.7 196.8 485.3 197.4C487.8 197.9 490.8 199.7 492.3 201.5C493.9 203.4 494.7 206.1 494.7 208.4Z\"/><path class=\"s3\" pathLength=\"1\" d=\"M679.3 417.0C681.4 414.9 682.9 412.2 692.3 404.4C701.6 396.5 713.1 386.5 735.3 369.9C757.4 353.3 790.8 330.6 825.3 304.9C859.8 279.3 899.9 247.7 942.3 216.0C984.6 184.3 1045.1 139.4 1079.3 114.8C1113.4 90.3 1126.4 82.3 1147.3 68.6C1168.1 55.0 1189.9 41.4 1204.3 33.0C1218.6 24.6 1226.4 20.8 1233.3 18.0C1240.1 15.2 1242.2 16.9 1245.3 16.1C1248.3 15.3 1251.4 13.2 1251.4 13.3C1251.5 13.4 1247.7 14.5 1245.5 16.6C1243.3 18.7 1254.8 13.2 1238.3 25.8C1221.7 38.4 1169.9 74.7 1146.3 92.1C1122.6 109.5 1115.6 114.4 1096.3 130.2C1076.9 146.0 1049.9 168.4 1030.3 187.0C1010.6 205.6 991.9 226.8 978.2 242.0C964.5 257.2 954.4 269.8 948.0 278.0C941.6 286.2 942.2 286.8 940.0 291.0C937.8 295.2 936.0 299.2 934.9 303.0C933.8 306.8 933.2 311.0 933.3 314.0C933.3 317.0 934.1 319.1 935.3 320.9C936.4 322.7 938.1 323.9 940.3 324.7C942.4 325.6 940.3 325.8 948.3 326.0C956.3 326.2 976.3 326.8 988.3 326.0C1000.3 325.2 1012.3 322.5 1020.3 320.9C1028.3 319.3 1027.4 319.4 1036.3 316.4C1045.1 313.3 1050.1 312.2 1073.3 302.8C1096.4 293.5 1155.6 268.2 1175.3 260.3C1194.9 252.3 1187.6 256.1 1191.3 255.1C1194.9 254.1 1195.7 254.3 1197.3 254.5C1198.8 254.6 1199.5 255.0 1200.4 255.9C1201.2 256.8 1201.9 258.0 1202.2 260.0C1202.4 262.0 1202.3 265.5 1202.0 268.0C1201.7 270.5 1202.3 270.2 1200.2 275.0C1198.1 279.8 1197.0 283.7 1189.3 297.0C1181.5 310.3 1159.9 344.0 1153.5 355.0C1147.2 366.0 1151.2 361.2 1151.0 363.0C1150.8 364.8 1151.6 365.3 1152.2 366.1C1152.7 366.8 1152.8 367.1 1154.4 367.5C1155.9 367.8 1157.4 368.3 1161.3 368.0C1165.1 367.7 1167.3 368.3 1177.3 365.8C1187.3 363.3 1207.3 356.6 1221.3 353.1C1235.3 349.5 1246.6 346.7 1261.3 344.5C1275.9 342.4 1300.6 340.5 1309.3 340.0C1317.9 339.5 1312.4 340.7 1313.4 341.4C1314.3 342.0 1315.1 341.5 1314.8 344.1C1314.6 346.7 1312.2 353.8 1311.8 357.0C1311.4 360.2 1311.6 361.2 1312.4 363.0C1313.1 364.8 1314.7 366.5 1316.4 367.7C1318.0 368.9 1315.6 369.1 1322.3 370.2C1328.9 371.2 1333.1 373.4 1356.3 374.0C1379.4 374.6 1440.8 373.8 1461.3 374.0C1481.8 374.2 1473.8 374.3 1479.3 375.0C1484.8 375.7 1490.8 376.9 1494.3 377.9C1497.7 378.9 1498.5 380.0 1500.0 381.2C1501.5 382.4 1502.7 384.4 1503.3 385.0\"/><path class=\"dot d2\" fill=\"currentColor\" stroke=\"none\" d=\"M1562.7 379.7C1562.6 382.0 1561.5 384.6 1559.9 386.3C1558.3 388.0 1555.6 389.2 1553.0 390.0C1550.4 390.8 1546.9 392.0 1544.5 391.3C1542.1 390.6 1540.3 387.9 1538.8 385.9C1537.2 384.0 1535.5 381.9 1535.2 379.7C1535.0 377.5 1535.5 374.2 1537.2 372.5C1538.8 370.8 1542.3 370.1 1545.0 369.5C1547.7 368.9 1550.7 368.1 1553.3 368.7C1555.8 369.2 1558.8 371.0 1560.3 372.8C1561.9 374.7 1562.7 377.4 1562.7 379.7Z\"/></svg>";
@@ -3156,6 +3169,26 @@ function rcPill(rc, target, c) {
   return b;
 }
 
+/* the photos of one chapter: the first five, then "+ more" (exclusives. and the ember. page) */
+function exGrid(L, c) {
+  const g = el("div", "exgrid"), still = L.filter(x => !x.video);
+  const tile = p => {
+    const b = el("button", "extile"); b.type = "button"; b.dataset.k = p.src;
+    if (p.video) { const v = el("video"); v.src = p.src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm(); v.preload = "metadata"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); b.append(v); b.onclick = () => { v.paused ? v.play() : v.pause(); }; }
+    else { const img = el("img"); setImg(img, p, "(max-width: 600px) 50vw, 33vw"); img.alt = p.caption || (c.label + " photo"); b.append(img); b.onclick = () => open(still, still.indexOf(p), img); }
+    exStar(b, p); return b;
+  };
+  /* the first five, then "+ more", like posts. on the chapter pages (one row on desktop, 2 2 1 on phones) */
+  const N = L.length > 5 ? 5 : L.length;
+  L.slice(0, N).forEach(p => g.append(tile(p)));
+  if (L.length > N) {
+    const m = el("button", "pmore"), sp = el("span"); m.type = "button";
+    sp.append("+" + (L.length - N), el("small", null, LANG === "de" ? "weitere fotos" : "more photos")); m.append(sp);
+    m.onclick = () => { m.remove(); L.slice(N).forEach(p => { const t = tile(p); t.classList.add("pin"); g.append(t); }); };
+    g.append(m);
+  }
+  return g;
+}
 function renderExclusives() {
   const box = $("exList"); box.textContent = "";
   const ex = photos.filter(p => p.ex);
@@ -3170,22 +3203,7 @@ function renderExclusives() {
     const hd = el("div", "exhd"), pill = el("button", "exchip", c.label); pill.type = "button";
     pill.onclick = () => { select(c.id); window.scrollTo({ top: 0 }); };
     hd.append(pill, el("span", "excount", L.length + (LANG === "de" ? (L.length === 1 ? " foto" : " fotos") : (L.length === 1 ? " photo" : " photos"))));
-    const g = el("div", "exgrid"), still = L.filter(x => !x.video);
-    const tile = p => {
-      const b = el("button", "extile"); b.type = "button"; b.dataset.k = p.src;
-      if (p.video) { const v = el("video"); v.src = p.src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm(); v.preload = "metadata"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); b.append(v); b.onclick = () => { v.paused ? v.play() : v.pause(); }; }
-      else { const img = el("img"); setImg(img, p, "(max-width: 600px) 50vw, 33vw"); img.alt = p.caption || (c.label + " photo"); b.append(img); b.onclick = () => open(still, still.indexOf(p), img); }
-      exStar(b, p); return b;
-    };
-    /* the first five, then "+ more", like posts. on the chapter pages (one row on desktop, 2 2 1 on phones) */
-    const N = L.length > 5 ? 5 : L.length;
-    L.slice(0, N).forEach(p => g.append(tile(p)));
-    if (L.length > N) {
-      const m = el("button", "pmore"), sp = el("span"); m.type = "button";
-      sp.append("+" + (L.length - N), el("small", null, LANG === "de" ? "weitere fotos" : "more photos")); m.append(sp);
-      m.onclick = () => { m.remove(); L.slice(N).forEach(p => { const t = tile(p); t.classList.add("pin"); g.append(t); }); };
-      g.append(m);
-    }
+    const g = exGrid(L, c);
     sec.append(hd, g); box.append(sec);
   });
   if (xr.length) {   /* the exclusive recaps: always the last section, under the photos */
@@ -3884,6 +3902,7 @@ function openSet(s, nb) {
   $("sNum").textContent = s.number || s.date || "";
   const sc = $("sChap"); sc.hidden = !byId[s.chapter];
   if (byId[s.chapter]) { sc.textContent = "→ "; sc.append(el("span", "chw", c.label)); sc.onclick = () => { closeSet(); select(c.id); window.scrollTo({ top: 0 }); }; }
+  { const ig = $("sIg"); ig.hidden = !s.by; if (!ig.firstChild) ig.innerHTML = MN_IGSVG; }   /* posts only */
   if (s.journal) { sc.hidden = true; $("sNum").textContent = (s.date || "") + "  ·  " + moodWords(s); }   /* a journal entry shows its mood, not a chapter */
   sh.classList.toggle("jsheet", !!s.journal); sh.dataset.mood = s.journal ? moodWords(s) : "";
   { const m2 = s.journal && jMoods(s)[1] && byId[jMoods(s)[1]]; sh.classList.toggle("duo", !!m2); if (m2) sh.style.setProperty("--sbg2", m2.bg); else sh.style.removeProperty("--sbg2"); }   /* two moods: the page fades from one into the other */
@@ -3939,6 +3958,7 @@ function open(arr, i, from) {
     pill.onclick = ev => { ev.stopPropagation(); closeLb(); closeSet(); select(ch.id); window.scrollTo({ top: 0 }); };
     subEl.append(pill);
   }
+  if (!p.ex && ch) { const ig = el("a", "lbchipx lbig"); ig.href = MN_IG; ig.target = "_blank"; ig.rel = "noopener"; ig.innerHTML = MN_IGSVG; ig.append("herrnindl"); ig.setAttribute("aria-label", "instagram, @herrnindl"); ig.onclick = ev => ev.stopPropagation(); subEl.append(ig); }   /* every photo leads to instagram; exclusives were never there */
   const bits = [];
   if (p.ex) bits.push("★ " + (LANG === "de" ? "nur hier" : "website exclusive"));
   if (p.date) bits.push(p.date);
@@ -3948,7 +3968,7 @@ function open(arr, i, from) {
     subEl.append("photo: ");
     igText(subEl, p.credit);
   }
-  { const rest = el("span", "lbrest"); [...subEl.childNodes].filter(n => !(n.classList && n.classList.contains("lbchip"))).forEach(n => rest.append(n)); if (rest.childNodes.length) subEl.append(rest); }
+  { const rest = el("span", "lbrest"); [...subEl.childNodes].filter(n => !(n.classList && (n.classList.contains("lbchip") || n.classList.contains("lbig")))).forEach(n => rest.append(n)); if (rest.childNodes.length) subEl.append(rest); }
   $("prev").hidden = $("next").hidden = list.length < 2;
   $("lb").hidden = false;
 }
@@ -4012,13 +4032,15 @@ function revealAll() {
 }
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* where the colour comes out: the coloured dot of a chapter button, otherwise the middle of what was tapped */
+const tapSpot = e => { const t = e.currentTarget, s = t.querySelector && t.querySelector(".sw"), r = (s || t).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, s ? r.width : 8]; };
 /* Switching chapter floods the page with its colour from where you tapped. */
 function flood(color, e, done) {
   if (calm() || !document.body.animate || (view === "colours" && filter === "all")) { done(); return; }
-  const r = e.currentTarget.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const [x, y, d0] = tapSpot(e);
   const big = Math.hypot(innerWidth, innerHeight) * 2.1;
-  const f = el("div", "flood"); f.style.cssText = `left:${x}px;top:${y}px;width:${big}px;height:${big}px;background:${color}`; document.body.append(f); sfx("whoosh");
-  const a = f.animate([{ transform: "translate(-50%,-50%) scale(.01)" }, { transform: "translate(-50%,-50%) scale(1)" }], { duration: 480, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
+  const f = mnDisc(color, x, y, "flood"); document.body.append(f); sfx("whoosh");
+  const a = f.animate([{ transform: `translate(-50%,-50%) scale(${d0 / 512})` }, { transform: `translate(-50%,-50%) scale(${big / 512})` }], { duration: 480, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
   a.onfinish = () => { done(); f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).onfinish = () => f.remove(); };
 }
 
@@ -4029,14 +4051,14 @@ function enterChapter(c, e, stay) {
   const go = () => { select(c.id); if (window.mnEmber) mnEmber(); if (!stay) toTop(); };   /* the return. is there before the page goes to the top */
   /* every chapter gets the swoosh, also vanilla. on the vanilla start page: the colour circle covers the page it leaves */
   if (calm() || !document.body.animate || (view === "colours" && filter === c.id)) { go(); return; }
-  const r = e.currentTarget.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const [x, y, d0] = tapSpot(e);
   const big = Math.hypot(innerWidth, innerHeight) * 2.1;
-  const f = el("div", "flood"); f.style.cssText = `left:${x}px;top:${y}px;width:${big}px;height:${big}px;background:${c.bg}`; document.body.append(f); sfx("whoosh");
+  const f = mnDisc(c.bg, x, y, "flood"); document.body.append(f); sfx("whoosh");
   const t = el("div", "intro"); t.style.color = c.fg;
   const nm = el("b", null, c.name); const dt = el("i", null, "."); dt.style.cssText = "font-style:normal;color:" + c.dot; nm.append(dt); if (c.suffix) nm.append(c.suffix);
   const ln = setLine(el("span"), c.line, 450); t.append(nm, ln); t.style.opacity = 0; document.body.append(t);
   { const d = window.mnDescent ? mnDescent(nm) : 0; if (d > .5) ln.style.marginTop = (parseFloat(getComputedStyle(ln).marginTop) || 0) + d + "px"; }   /* grey. and navy blue.: their g and y don't sit on the line below */
-  f.animate([{ transform: "translate(-50%,-50%) scale(.01)" }, { transform: "translate(-50%,-50%) scale(1)" }], { duration: 480, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).onfinish = () => {
+  f.animate([{ transform: `translate(-50%,-50%) scale(${d0 / 512})` }, { transform: `translate(-50%,-50%) scale(${big / 512})` }], { duration: 480, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).onfinish = () => {
     go();
     t.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
     setTimeout(() => {
@@ -4592,7 +4614,7 @@ if (document.documentElement.classList.contains("welcome")) {
 <script src="egg.js?v=20261128d"></script>
 <script src="new.js?v=20261128c"></script>
 <script src="fittabs.js?v=20261204a"></script>
-<script src="ember.js?v=20261222e"></script>
+<script src="ember.js?v=20261222g"></script>
 <script src="tapfix.js?v=20261130a"></script>
 </body>
 </html>

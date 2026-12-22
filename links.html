@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="gate.js?v=20261128c"></script>
-<script src="dark.js?v=20261222a"></script>
+<script src="dark.js?v=20261222f"></script>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MN. — links.</title>
@@ -44,14 +44,16 @@ main { width: 100%; max-width: 440px; display: flex; flex-direction: column; ali
 .brand { text-align: center; }
 .mark { display: inline-block; font-family: "Bodoni Moda", "Didot", Georgia, serif; font-weight: 500; font-size: 56px; letter-spacing: .06em; line-height: 1; text-decoration: none; color: inherit; }
 .name { font-size: 10px; letter-spacing: .5em; color: var(--soft); margin-top: 10px; text-align: center; }
-.dots { display: flex; gap: 6px; }
-.dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.dots { display: flex; gap: 7px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 24%, transparent); will-change: transform; }   /* the same dots as "2 years of MN." on red. */
 /* the dots breathe in a slow wave, like the 700-days dots on the start page (origin. first, ember. last) */
 .dots i { animation: lpop 2.4s ease-in-out infinite; }
 @keyframes lpop { 0%, 70%, 100% { transform: scale(1); } 35% { transform: scale(1.35); } }
 /* everything lands like on the other small pages: the logo, the dots, then the buttons one by one */
-.brand, .dots, main ul li, .sub { animation: lin .6s cubic-bezier(.2,.7,.2,1) backwards; }
-.dots { animation-delay: .12s; } main ul li { animation-delay: calc(.2s + var(--k, 0) * .06s); } .sub { animation-delay: .7s; }
+.brand, main ul li, .sub { animation: lin .6s cubic-bezier(.2,.7,.2,1) backwards; }
+.dots { animation: ldots .5s ease-out .1s backwards; }   /* the row only fades in: nothing else moves while the wave runs */
+@keyframes ldots { from { opacity: 0; } }
+main ul li { animation-delay: calc(.2s + var(--k, 0) * .06s); } .sub { animation-delay: .7s; }
 @keyframes lin { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) { .dots i, .brand, .dots, main ul li, .sub { animation: none; } }
 ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 10px; }
@@ -59,17 +61,17 @@ a.btn { display: flex; align-items: center; justify-content: space-between; gap:
 a.btn:active { transform: scale(.98); }
 a.btn small { font-weight: 400; font-size: 12px; letter-spacing: .16em; opacity: .75; }
 .sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
-.sub a { display: grid; place-items: center; text-align: center; white-space: nowrap; min-height: 48px; padding: 8px 18px; border: 1px solid rgba(28,28,20,.2); border-radius: 12px; text-decoration: none; color: inherit; font-weight: 800; font-size: 15px; letter-spacing: -.03em; line-height: 1.05; }
+.sub a { display: grid; place-items: center; text-align: center; white-space: nowrap; min-height: 48px; padding: 8px 18px; border-radius: 12px; text-decoration: none; background: var(--b); color: var(--t); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent); font-weight: 800; font-size: 15px; letter-spacing: -.03em; line-height: 1.05; }
 /* more links: a tab you open; inside it, the inactive ones are a second tab */
 .morelinks { width: 100%; }
-.morelinks summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-radius: 14px; border: 1.5px solid var(--fg); font-weight: 800; font-size: 17px; letter-spacing: -.03em; user-select: none; -webkit-user-select: none; }
+.morelinks summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-radius: 14px; background: var(--fg); color: var(--bg); font-weight: 800; font-size: 17px; letter-spacing: -.03em; user-select: none; -webkit-user-select: none; }
 .morelinks summary::-webkit-details-marker { display: none; }
 .morelinks summary small { font-weight: 400; font-size: 11px; letter-spacing: .16em; color: var(--soft); }
 .morelinks summary i { font-style: normal; font-weight: 400; font-size: 22px; line-height: 1; transition: transform .25s ease; }
 .morelinks details[open] > summary i { transform: rotate(45deg); }
 .morelinks details[open] > summary { margin-bottom: 10px; }
 .morelinks details details { margin-top: 10px; }
-.morelinks details details > summary { border-style: dashed; border-width: 1px; font-size: 15px; padding: 12px 18px; opacity: .8; }
+.morelinks details details > summary { font-size: 15px; padding: 12px 18px; }
 .morelinks ul { gap: 8px; }
 .morelinks a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 13px 18px; border-radius: 12px; text-decoration: none; background: var(--b); color: var(--t); font-weight: 800; font-size: 17px; letter-spacing: -.03em; transition: transform .2s; }
 .morelinks a:active { transform: scale(.98); }
@@ -90,7 +92,7 @@ footer.mnf .eggnote { display: block; font-size: 11px; letter-spacing: .1em; opa
 footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; align-items: center; gap: 6px; }
 </style>
 <script src="analytics.js?v=20261128c"></script>
-<script src="film.js?v=20261208b"></script>
+<script src="film.js?v=20261222f"></script>
 <script src="mail.js?v=20261128c" defer></script>
 </head>
 <body>
@@ -113,11 +115,11 @@ footer.mnf { text-align: center; } footer.mnf .fr { flex-direction: column; alig
   </ul>
 
   <nav class="sub" aria-label="Website sections">
-    <a href="wardrobe.html">wardrobe.</a>
-    <a href="play.html">play.</a>
-    <a href="glowup.html">glow up.</a>
-    <a href="ask.html">ask me.</a>
-    <a href="dots.html">leave a dot.</a>
+    <a href="wardrobe.html" style="--b:#FFF8BB;--t:#1C1C14">wardrobe.</a>
+    <a href="play.html" style="--b:#A9A9A9;--t:#262626">play.</a>
+    <a href="glowup.html" style="--b:#343A4E;--t:#E8EAF0">glow up.</a>
+    <a href="ask.html" style="--b:#BAB6DE;--t:#2A2342">ask me.</a>
+    <a href="dots.html" style="--b:#91B2EB;--t:#1D2547">leave a dot.</a>
   </nav>
 
   <section class="morelinks" aria-labelledby="mlH">

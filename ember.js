@@ -20,9 +20,23 @@
     "#emRet .em-sub{font-size:16px;margin:0 0 18px;opacity:.85}",
     ".em-dots{display:flex;align-items:center;gap:10px;margin:0 0 24px}",
     ".em-dots span{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;opacity:.35}",
-    ".em-dots b{width:20px;height:20px;border-radius:50%;background:#D04A25;animation:emPulse 2.2s ease-out infinite;margin-left:6px}",
+    ".em-dots b{width:20px;height:20px;border-radius:50%;background:#D04A25;position:relative;margin-left:6px}",
+    ".em-dots b::after{content:\"\";position:absolute;inset:0;border-radius:50%;background:#D04A25;animation:emPulse 2.2s ease-out infinite}",
     ".em-dots em{font-weight:800;font-size:14px;font-style:normal;margin-left:2px}",
-    "@keyframes emPulse{0%{box-shadow:0 0 0 0 rgba(208,74,37,.55)}100%{box-shadow:0 0 0 14px rgba(208,74,37,0)}}",
+    "@keyframes emPulse{from{transform:scale(1);opacity:.55}to{transform:scale(2.4);opacity:0}}",
+    /* the website. and the exclusives */
+    "#emWeb,#emEx{margin:0 0 36px}",
+    "#emWeb{display:grid;gap:22px}",
+    "#emWeb .em-big{font:800 clamp(56px,13vw,112px)/.9 Inter,sans-serif;letter-spacing:-.05em;margin:12px 0 8px}",
+    "#emWeb .em-big small{font:800 .26em/1 Inter,sans-serif;letter-spacing:-.03em;margin-left:.25em}",
+    "#emWeb .em-sub,#emEx .em-sub{font-size:16px;margin:0 0 18px;opacity:.85}",
+    "#emEx .em-sub{margin:8px 0 14px}",
+    ".em-ten{display:flex;gap:8px;margin:0 0 24px}.em-ten i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}",
+    "#emWeb .em-steps{border-color:currentColor}",
+    "a.em-web{background:#1C1C14;color:#FFF8BB;align-items:end;align-self:end;box-shadow:inset 0 0 0 1px rgba(255,248,187,.16)}a.em-web b{grid-column:1/-1}",
+    "a.em-web::before{background:radial-gradient(60% 50% at 50% 100%,rgba(233,162,131,.6),rgba(233,162,131,0) 72%)}",
+    "a.em-web .em-szl{font-size:14px;line-height:1.4;opacity:.8}a.em-web .go{align-self:end}",
+    "@media (min-width:900px){#emWeb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}}",
     ".em-steps{list-style:none;margin:0;padding:0 0 0 16px;border-left:1.5px solid #D04A25}",
     ".em-steps li{margin:0 0 14px}.em-steps li:last-child{margin:0}",
     ".em-steps small{display:block;font-size:12px;letter-spacing:.12em;opacity:.7;margin-bottom:2px}",
@@ -36,7 +50,7 @@
     "a.em-sz .go{color:#FFF8BB;align-self:end}",
     "a.em-sz::before{background:radial-gradient(60% 50% at 50% 100%,rgba(255,248,187,.35),rgba(255,248,187,0) 72%)}",
     "@media (min-width:900px){#emRet{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}}",
-    "@media (prefers-reduced-motion:reduce){.em-dots b{animation:none}}"
+    "@media (prefers-reduced-motion:reduce){.em-dots b::after{animation:none}}"
   ].join("\n");
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -127,9 +141,37 @@
     box.appendChild(a);
     box.querySelectorAll("a[data-post]").forEach(function (l) { l.href = "#ember"; l.onclick = function (e) { e.preventDefault(); openPost(l.dataset.post); }; });
   }
+  /* the website. – built in ember.: the numbers count themselves (stats.json) */
+  var upd = 0, asked = false;
+  function web() {
+    var anchor = document.getElementById("emRet"), D = de(), key = (D ? "de" : "en") + upd, box = document.getElementById("emWeb"); if (!anchor) return;
+    if (!asked) { asked = true; fetch("stats.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (s) { upd = s.updates || 0; if (onEmber()) web(); }).catch(function () {}); }
+    if (!box) { box = document.createElement("section"); box.id = "emWeb"; box.dataset.notr = ""; anchor.after(box); }
+    box.hidden = false; if (box.dataset.key === key) return; box.dataset.key = key;
+    var ten = CHAPTERS.filter(function (c) { return c.id !== "red"; }); if (ten[0].id !== "ember") ten.reverse();
+    var st = function (d, t) { return "<li><small>" + d + "</small><span>" + t + "</span></li>"; };
+    box.innerHTML = '<div><div class="hofhead">' + (D ? "die website." : "the website.") + '</div>' +
+      '<div class="em-big">' + (upd || "10") + '<small>' + (upd ? (D ? "updates." : "updates.") : (D ? "kapitel." : "chapters.")) + '</small></div>' +
+      '<p class="em-sub">' + (D ? "hier habe ich diese seite gebaut. ein zuhause für jede farbe." : "this is when i built this site. a home for every colour.") + '</p>' +
+      '<div class="em-ten" aria-hidden="true">' + ten.map(function (c) { return '<i style="background:' + c.bg + '"></i>'; }).join("") + '</div>' +
+      '<ol class="em-steps">' + st("10.11.26", D ? "die erste version." : "the first version.") +
+        st("01.12.26", D ? "tag 700 von MN. offen für alle." : "day 700 of MN. open for everyone.") +
+        st("21.12.26", D ? "die ersten website exclusives." : "the first website exclusives.") + '</ol></div>' +
+      '<a class="reddoor em-web" href="web.html"><small>' + (D ? "gebaut in" : "built in") + ' ' + chw("ember.") + '</small><b>herrnindl.com</b>' +
+      '<span class="em-szl">' + (D ? "meine idee, mein design." : "my idea, my design.") + '</span><span class="go">' + (D ? "wie sie entstand" : "how it was made") + ' <i>→</i></span></a>';
+  }
+  /* the navy blue. exclusives: taken in navy blue., first shown in ember. */
+  function ex() {
+    var anchor = document.getElementById("emWeb"), box = document.getElementById("emEx"), L = photos.filter(function (p) { return p.ex && p.chapter === "navy-blue"; }), key = (de() ? "de" : "en") + L.length; if (!anchor) return;
+    if (!box) { box = document.createElement("section"); box.id = "emEx"; box.dataset.notr = ""; anchor.after(box); }
+    box.hidden = !L.length; if (!L.length || box.dataset.key === key) return; box.dataset.key = key; box.textContent = "";
+    var h = document.createElement("div"), p = document.createElement("p"); h.className = "hofhead"; h.textContent = de() ? "website exclusives. " + L.length + " fotos" : "website exclusives. " + L.length + " photos";
+    p.className = "em-sub"; p.innerHTML = de() ? "fotografiert in " + chw("navy blue.") + " und jetzt endlich gezeigt." : "taken in " + chw("navy blue.") + " and finally shown to the world.";
+    box.append(h, p, exGrid(L, byId["navy-blue"]));
+  }
   function check() {
-    if (onEmber()) { title(); ret(); }
-    else { if (runs.length) stop(); var tt = document.getElementById("title"); if (tt && !tt.querySelector(".em-b") && tt.classList.contains("em-ready")) { tt.classList.remove("em-ready"); tt.removeAttribute("aria-label"); } var b = document.getElementById("emRet"); if (b) b.hidden = true; }
+    if (onEmber()) { title(); ret(); web(); ex(); }
+    else { if (runs.length) stop(); var tt = document.getElementById("title"); if (tt && !tt.querySelector(".em-b") && tt.classList.contains("em-ready")) { tt.classList.remove("em-ready"); tt.removeAttribute("aria-label"); } ["emRet", "emWeb", "emEx"].forEach(function (i) { var b = document.getElementById(i); if (b) b.hidden = true; }); }
   }
   window.mnEmber = check;
   var q = false;

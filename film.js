@@ -1,3 +1,9 @@
+/* a coloured circle that grows over the whole screen: a small picture that is only stretched, so it stays smooth on big retina screens */
+window.mnDisc = function (color, x, y, cls) {
+  var c = document.createElement("canvas"), g; c.width = c.height = 512; c.className = cls || "";
+  c.style.cssText = "border-radius:0;left:" + x + "px;top:" + y + "px;width:512px;height:512px";
+  g = c.getContext("2d"); g.fillStyle = color; g.beginPath(); g.arc(256, 256, 255, 0, Math.PI * 2); g.fill(); return c;
+};
 /* The film: when nobody touches the site for 40 seconds, the chapters play one after the other.
    Shared by the start page and the small pages. Tap anywhere to go back to where you were.
    Not loaded on impressum, datenschutz and lebenslauf on purpose.
@@ -241,10 +247,10 @@ function playFilm() {
     if (kind === "dot") {
       /* the dot turns into the next colour, takes a breath, and grows over everything */
       const { x: ox, y: oy, d } = dotInk(old);   /* measured, so it sits exactly on the dot wherever the name stands */
-      const big = 2 * Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 40, s0 = (d * 1.1 + 1) / big;   /* a hair bigger than the dot, so it covers it completely */
-      const w = layer("fbomb", c.bg, 3); w.style.cssText += `;left:${ox}px;top:${oy}px;width:${big}px;height:${big}px`;
+      const big = 2 * Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 40, S = big / 512, s0 = (d * 1.1 + 1) / 512;   /* a hair bigger than the dot, so it covers it completely */
+      const w = mnDisc(c.bg, ox, oy, "fbomb"); w.style.zIndex = 3; f.insertBefore(w, hint);
       const T = "translate(-50%,-50%) scale(";
-      await fin(w.animate([{ transform: T + s0 + ")", opacity: 0 }, { transform: T + s0 + ")", opacity: 1, offset: .14 }, { transform: T + s0 * 2.4 + ")", opacity: 1, offset: .36, easing: "cubic-bezier(.7,0,.25,1)" }, { transform: T + "1)", opacity: 1 }], { duration: 1500, fill: "forwards" }));
+      await fin(w.animate([{ transform: T + s0 + ")", opacity: 0 }, { transform: T + s0 + ")", opacity: 1, offset: .14 }, { transform: T + s0 * 2.4 + ")", opacity: 1, offset: .36, easing: "cubic-bezier(.7,0,.25,1)" }, { transform: T + S + ")", opacity: 1 }], { duration: 1500, fill: "forwards" }));
       if (dead) return k; swap(w); put(k); enter(k, 60);
     } else if (kind === "blind") {
       const w = layer("fwash", c.bg, 3);
@@ -315,12 +321,11 @@ function playFilm() {
       [k.b, ub].forEach(x => x.animate(path, { duration: 2200, fill: "backwards" }));
       k.meta.forEach((x, n) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, {}], { duration: 800, delay: 1500 + n * 110, easing: IN, fill: "backwards" }));
       const ox = (tr.left + tr.right) / 2, oy = (tr.top + tr.bottom) / 2, rad = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 20;
-      const w = layer("fbomb", RED, 2);       /* the red, inside the circle, under the new card: a plain circle that only scales */
-      w.style.cssText += `;left:${ox}px;top:${oy}px;width:${2 * rad}px;height:${2 * rad}px`;
+      const w = mnDisc(RED, ox, oy, "fbomb"); w.style.zIndex = 2; f.insertBefore(w, hint);       /* the red, inside the circle, under the new card: a plain circle that only scales */
       const bb = k.box.getBoundingClientRect(), cut = r => `circle(${r}px at ${ox - bb.left}px ${oy - bb.top}px)`;
       const open = { duration: 1500, delay: 900, easing: "cubic-bezier(.55,0,.35,1)", fill: "both" };
       const boxCut = k.box.animate([{ clipPath: cut(0) }, { clipPath: cut(rad) }], open);
-      await fin(w.animate([{ transform: "translate(-50%,-50%) scale(0)" }, { transform: "translate(-50%,-50%) scale(1)" }], open));
+      await fin(w.animate([{ transform: "translate(-50%,-50%) scale(0)" }, { transform: `translate(-50%,-50%) scale(${rad / 256})` }], open));
       if (dead) return k;
       swap(w); under.remove(); boxCut.cancel(); k.box.style.zIndex = ""; await wait(500);
     } else if (kind === "morph") {

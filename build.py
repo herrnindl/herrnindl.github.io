@@ -155,7 +155,7 @@ if os.path.exists(os.path.join("thumbs", "notpair.json")):
         if p["src"] in _solo: p["solo"] = True
 
 with open("photos.json", "w", encoding="utf-8") as f:
-    json.dump(out, f, ensure_ascii=False, indent=1)
+    json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 print(f"{len(out)} photos")
 
 
@@ -521,7 +521,7 @@ _exr = re.search(r"const EX_RECAPS = new Set\(\[([^\]]*)\]\)", open("index.html"
 sets["exclusives"] = sum(1 for p in out if p.get("ex")) + (len(re.findall(r'"[^"]+"', _exr.group(1))) if _exr else 0)   # the small pages show "exclusives." under more. only once there is one
 
 with open("sets.json", "w", encoding="utf-8") as f:
-    json.dump(sets, f, ensure_ascii=False, indent=1)
+    json.dump(sets, f, ensure_ascii=False, separators=(",", ":"))
 print(f"{len(sets['recaps'])} recaps, {len(sets['posts'])} posts, {len(sets['journal'])} journal, {len(sets['postphotos'])} photos from posts")
 
 

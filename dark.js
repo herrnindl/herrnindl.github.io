@@ -3,6 +3,18 @@
    Only the vanilla base changes: chapter colours stay as they are. */
 (function () {
   var html = document.documentElement, KEY = "mn-dark";
+  /* the instagram link and logo, the same everywhere */
+  window.MN_IG = "https://instagram.com/herrnindl";
+  window.MN_IGSVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg>';
+  /* a photo that fails to load tries again: first a fresh copy, then the other size */
+  window.addEventListener("error", function (e) {
+    var im = e.target; if (!im || im.tagName !== "IMG") return;
+    var n = +(im.dataset.rt || 0), was = im.src, u = (im.currentSrc || im.src || "").split("?")[0];
+    if (n >= 2 || !u || u.indexOf(location.origin) !== 0) return;
+    im.dataset.rt = n + 1;
+    if (n === 1) u = /-600\.webp$/.test(u) ? u.replace("-600.webp", "-1200.webp") : u.replace("-1200.webp", "-600.webp");
+    setTimeout(function () { if (im.src !== was) return; im.removeAttribute("srcset"); im.src = u + "?r=" + Date.now(); }, 500 + n * 1500);
+  }, true);
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   var on = saved === "1" || (saved !== "0" && !!(mq && mq.matches));
@@ -22,7 +34,7 @@
     "html.dark .gate input::placeholder{color:rgba(255,248,187,.4)}" +
     "html.dark .gate .msg,html.dark .gate .glinks,html.dark .gate .glinks a{color:rgba(255,248,187,.6)!important}" +
     "html.dark .gate .gdots i{box-shadow:inset 0 0 0 1px rgba(255,248,187,.3)}" +
-    ".darkbtn.icon{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:50%;text-decoration:none;font-size:15px;line-height:1;padding:0;color:inherit}" +
+    ".igbtn,.darkbtn.icon{display:inline-grid;box-sizing:border-box;place-items:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:50%;text-decoration:none;font-size:15px;line-height:1;padding:0;color:inherit}" +
     ".darkbtn{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}";
   document.head.appendChild(css);
   /* vanilla on vanilla: in light mode, anything vanilla that sits right on a vanilla page takes vanilla's dark tone (ink with vanilla text),
@@ -70,7 +82,10 @@
       try { localStorage.setItem(KEY, saved); } catch (e) {}
       apply();
     };
-    if (hr) { hr.appendChild(b); apply(); return; }
+    if (hr) {
+      var ig = document.createElement("a"); ig.className = "igbtn"; ig.href = window.MN_IG; ig.target = "_blank"; ig.rel = "noopener"; ig.title = "instagram"; ig.setAttribute("aria-label", "instagram, @herrnindl"); ig.innerHTML = window.MN_IGSVG;
+      hr.appendChild(ig); hr.appendChild(b); apply(); return;
+    }
     var l = f.querySelector('a[href$="datenschutz.html"], a[href$="impressum.html"]');
     var row = l && l.parentElement !== f ? l.parentElement : f;
     if (row !== f) { row.appendChild(document.createTextNode(" · ")); row.appendChild(b); }
