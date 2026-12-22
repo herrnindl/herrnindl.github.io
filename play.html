@@ -267,7 +267,7 @@ let painted = null;
 window.addEventListener("mn-dark", () => paint(painted));
 function paint(c) {
   painted = c || null;
-  c = c || (window.mnDark && mnDark() ? { bg: "#1C1C14", fg: "#FFF8BB" } : HOME);
+  c = c || (window.mnDark && mnDark() ? { bg: "#303029", fg: "#A9A9A9" } : HOME);   /* at night: grey., the colour of its tab in more. */
   const [r, g, b] = rgb(c.fg), s = document.documentElement.style;
   s.setProperty("--bg", c.bg); s.setProperty("--fg", c.fg);
   s.setProperty("--soft", `rgba(${r},${g},${b},.62)`); s.setProperty("--line", `rgba(${r},${g},${b},.18)`);

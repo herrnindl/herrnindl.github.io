@@ -117,7 +117,7 @@
     var a = document.createElement("a"); a.className = "reddoor em-sz"; a.href = "https://sundaze.at"; a.target = "_blank"; a.rel = "noopener";
     a.innerHTML = '<small>' + (D ? "jetzt." : "now.") + '</small><b>wildkogel sundaze.</b>' +
       '<span class="em-szl">' + (D ? "erste saison seit 18.12.26. die getränke lernen." : "first season since 18.12.26. learning the drinks.") + '</span>' +
-      '<span class="go">sundaze.at <i>↗</i></span>';
+      '<span class="go">sundaze.at <i><svg class="arr" viewBox="0 0 10 10" width=".72em" height=".72em" aria-hidden="true"><path d="M1.5 8.5 8.3 1.7M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i></span>';
     box.appendChild(a);
     box.querySelectorAll("a[data-post]").forEach(function (l) { l.href = "#ember"; l.onclick = function (e) { e.preventDefault(); openPost(l.dataset.post); }; });
   }
@@ -125,6 +125,7 @@
     if (onEmber()) { title(); ret(); }
     else { var b = document.getElementById("emRet"); if (b) b.hidden = true; }
   }
+  window.mnEmber = check;
   var q = false;
   new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; check(); }); }).observe(document.body, { childList: true, subtree: true });
   check();

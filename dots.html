@@ -61,7 +61,7 @@ LAUNCH-PREVIEW-->
   <p class="note">only your colour and the time are saved. details in the <a href="datenschutz.html">datenschutz</a>.</p>
   <footer class="foot"></footer>
 </div>
-<script src="extra.js?v=20261221b"></script>
+<script src="extra.js?v=20261222b"></script>
 <script>
 let list = [], pick = byId.ember, mine = null;
 try { mine = +localStorage.getItem("mn-dot-t") || null; } catch (e) {}
@@ -83,6 +83,7 @@ function choose(c) {
 }
 CHAPTERS.filter(c => c.id !== "red").forEach(c => { const b = el("button"); b.type = "button"; b.dataset.id = c.id; b.style.setProperty("--c", c.bg); b.setAttribute("aria-label", c.label); b.onclick = () => choose(c); $("cols").append(b); });
 choose(pick);
+paint(Object.assign({}, pick, { night: "baby-blue" }));   /* at night the page opens in baby blue., like its tab; after a tap it takes the colour you picked */
 /* dots that don't show on the wall: test dots, and colours that aren't on the site (yet) */
 const HIDE = new Set([Date.parse("2026-11-15T18:43:01.675Z")]);
 const keep = l => l.filter(d => !HIDE.has(d.t) && CHAPTERS.some(c => c.bg.toLowerCase() === String(d.c).toLowerCase()));
