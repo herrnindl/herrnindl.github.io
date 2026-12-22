@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="dark.js?v=20261221d"></script>
+<script src="dark.js?v=20261222a"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <title>MN. — Markus Nindl</title>
@@ -33,7 +33,7 @@ LAUNCH-PREVIEW-->
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261208b"></script>
 <script src="mail.js?v=20261128c" defer></script>
-<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261130a"></script><script src="autolink.js?v=20261221d"></script>
+<script>window.MN_SP_MANUAL = true;</script><script src="space.js?v=20261222a"></script><script src="autolink.js?v=20261221d"></script>
 <script>
 /* Coming-soon gate. Not real security: it keeps casual visitors out until launch. */
 window.MN_KEY = "1e39f3691a7dcd34ef2e5d19e3fd1f640ed375443b8c539ddf54581276657502";   /* spaces and capitals in the password don't matter */
@@ -1567,7 +1567,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
     <div class="phgrid" id="phgrid"></div>
     <div class="worked">
       <div><span>runway</span><p><a href="https://www.soliver.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">s.Oliver</a> × <a href="https://www.intersportrent.at/skirent-neukirchen/intersport-harms_12765" target="_blank" rel="noopener" onclick="event.stopPropagation()">INTERSPORT Harms</a></p></div>
-      <div><span>shot wearing</span><p class="brandlist"><a href="https://www.instagram.com/brtlwear/" target="_blank" rel="noopener" onclick="event.stopPropagation()">BRTLwear</a><a href="https://www.calvinklein.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Calvin Klein</a><a href="https://cocoburry.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Cocoburry</a><a href="https://www.distortedpeople.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Distorted People</a><a href="https://www.instagram.com/getdressedmittersill/" target="_blank" rel="noopener" onclick="event.stopPropagation()">getdressedmittersill</a><a href="https://www.instagram.com/hiddenhillswatch/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Hidden Hills Watch</a><a href="https://www.ritsch.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">leder.ritsch</a><a href="https://www.nautica.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Nautica</a><a href="https://www.onlyandsons.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Only &amp; Sons</a><a href="https://pesoclo.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Peso</a><a href="https://www.soliver.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">s.Oliver</a><a href="https://www.instagram.com/schmuddelwedda_shop/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Schmuddelwedda</a></p></div>
+      <div><span>shot wearing</span><p class="brandlist"><a href="https://www.instagram.com/brtlwear/" target="_blank" rel="noopener" onclick="event.stopPropagation()">BRTLwear</a><a href="https://www.calvinklein.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Calvin Klein</a><a href="https://cocoburry.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Cocoburry</a><a href="https://www.distortedpeople.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Distorted People</a><a href="https://www.instagram.com/getdressedmittersill/" target="_blank" rel="noopener" onclick="event.stopPropagation()">getdressedmittersill</a><a href="https://www.instagram.com/hiddenhillswatch/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Hidden Hills Watch</a><a href="https://www.ritsch.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">leder.ritsch</a><a href="https://www.nautica.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Nautica</a><a href="https://www.onlyandsons.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Only &amp; Sons</a><a href="https://pesoclo.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Peso</a><a href="https://www.instagram.com/schmuddelwedda_shop/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Schmuddelwedda</a><a href="https://www.soliver.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">s.Oliver</a></p></div>
       <div><span>print</span><p><a href="https://www.platzhirsch.at/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Platzhirsch</a> · <a href="https://www.meinbezirk.at/pinzgau" target="_blank" rel="noopener" onclick="event.stopPropagation()">Bezirkszeitung</a></p></div>
       <div><span>off duty</span><p>Fließwasserretter at the <a href="https://sbg.owr.at/mittersill/" target="_blank" rel="noopener">Wasserrettung Mittersill</a></p></div>
     </div>
@@ -2184,7 +2184,7 @@ function renderTimeline() {
   t.append(bar);
   const at = v => pos(v) + "%";
   [["2024", a], ["2025", d("2025-01-01")], ["2026", d("2026-01-01")]].forEach(([y, v]) => { const l = el("span", "yr", y); l.style.left = at(v); t.append(l); });
-  if (now < z) { const m = el("div", "now");   /* from 01.01.27 the past is over: no "now" on it */ m.style.left = at(now); m.append(el("span", null, LANG === "de" ? "jetzt" : "now")); t.append(m); }
+  if (now < z) { const m = el("div", "now");   /* from 01.01.27 the past is over: no "now" on it */ m.style.left = at(now); m.append(el("span", null, LANG === "de" ? "jetzt" : "now")); if (parseFloat(at(now)) > 94) Object.assign(m.firstChild.style, { left: "auto", right: "0", transform: "none", letterSpacing: ".12em" });   /* at the end of the line the word stays inside */ t.append(m); }
 }
 
 /* ---------- about: MN. in numbers ---------- */

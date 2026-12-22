@@ -27,7 +27,7 @@
   document.head.appendChild(css);
   /* vanilla on vanilla: in light mode, anything vanilla that sits right on a vanilla page takes vanilla's dark tone (ink with vanilla text),
      like the boxes and tiles: wardrobe. tab, vanilla. pills and dots, the vanilla. tile and bar, recap covers, ticker, links dots … */
-  var V = ":is([style*='#FFF8BB' i],[style*='255, 248, 187'])", NOTDARK = ":not(:is(.wrapcard,.otd,.playcard,.moregrid,.seen,.itrio .istory,.mntile,.quote,.reddoor,.chred,.chip[aria-pressed='true'],.chip[aria-pressed='true'] *) *)";
+  var V = ":is([style*='#FFF8BB' i],[style*='255, 248, 187']):not([style*='#B3202A' i],[style*='179, 32, 42'])", NOTDARK = ":not(:is(.wrapcard,.otd,.playcard,.moregrid,.seen,.itrio .istory,.mntile,.quote,.reddoor,.chred,.chip[aria-pressed='true'],.chip[aria-pressed='true'] *) *)";
   var vcss = document.createElement("style");
   vcss.textContent =
     "html.onvan:not(.dark) :is(.chip:not([aria-pressed='true']) .sw,.hof button,.tl .bar button,.ticker .blk,.set,nav.mn-sub a,.moresub a,.chpill,.origins b i,.brands a,.wfilter button i,.dots i,.case .bar i,.exacts b,.rcpill b)" + V + NOTDARK +

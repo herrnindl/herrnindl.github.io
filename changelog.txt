@@ -98,3 +98,4 @@
 21.12.2026 | changed | more.: the tabs look like the chapter tiles, links. joins in origin. black. stats. is white. | mehr.: die tabs sehen aus wie die kapitel-kacheln, links. kommt in origin.-schwarz dazu. statistik. ist weiß.
 21.12.2026 | fixed | dark mode: navy blue., origin. and the open chapter keep a visible dot. | dunkel: navy blue., origin. und das offene kapitel behalten einen sichtbaren punkt.
 21.12.2026 | changed | origin. swaps: white in light mode, black in dark mode. habits. in dark vanilla. II. | origin. tauscht: weiß im hellen, schwarz im dunklen modus. gewohnheiten in dunklem vanilla. II.
+22.12.2026 | fixed | red. is red again in light mode, in the moving colour band and as a button in texts. | red. ist im hellen modus wieder rot, im laufenden farbband und als knopf in texten.

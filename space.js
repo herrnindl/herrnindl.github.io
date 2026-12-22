@@ -16,6 +16,7 @@
     if (p === "." && /(^|[\s(])(Art|Abs|lit|Jr|Nr|Ziff)\.$/.test(before)) return false;   /* (Art. 6 Abs. 1 lit. f DSGVO), Kelly Jr. */
     if (p === "." && /(^|[\s(])\p{Lu}\.$/u.test(before)) return false;   /* one capital letter: z. B., Colin P. Kelly */
     if (p === "." && NAMES.test(before)) return false;
+    if (p === "." && window.MN_SP_NAMES && window.MN_SP_NAMES.test(before)) return false;   /* stats.: page names inside a change (habits. links. …) */
     return true;
   }
   /* keep the end of a sentence together: "…eine an und schau hinein." never ends with "hinein." alone */
