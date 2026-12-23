@@ -120,3 +120,4 @@
 23.12.2026 | added | exclusives.: six photos in grey., never shown before, by ronald mitterer. | exklusiv.: sechs fotos in grey., noch nie gezeigt, von ronald mitterer.
 23.12.2026 | changed | grey.: the exclusives in one row, like on exclusives. | grey.: die exklusiven fotos in einer reihe, wie auf exklusiv.
 23.12.2026 | changed | red.: the fire again is now a flame in a circle, next to the song. | red.: das feuer nochmal ist jetzt eine flamme im kreis, neben dem lied.
+23.12.2026 | added | exclusives.: every set has a title: long hair., the priest. and the longest night. | exklusiv.: jede serie hat einen titel: long hair., the priest. und the longest night.
