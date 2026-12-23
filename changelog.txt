@@ -121,3 +121,5 @@
 23.12.2026 | changed | grey.: the exclusives in one row, like on exclusives. | grey.: die exklusiven fotos in einer reihe, wie auf exklusiv.
 23.12.2026 | changed | red.: the fire again is now a flame in a circle, next to the song. | red.: das feuer nochmal ist jetzt eine flamme im kreis, neben dem lied.
 23.12.2026 | added | exclusives.: every set has a title: long gone., the priest. and the longest night. | exklusiv.: jede serie hat einen titel: long gone., the priest. und the longest night.
+23.12.2026 | changed | ember.: posts. and the timeline. come first, and all website exclusives are there with their titles. | ember.: beiträge und zeitstrahl kommen zuerst, und alle website exclusives sind mit ihren titeln dabei.
+23.12.2026 | fixed | the star of the exclusives sits exactly in the middle of its circle, on every screen. | der stern der exklusiven fotos sitzt genau in der mitte seines kreises, auf jedem bildschirm.

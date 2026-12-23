@@ -30,7 +30,7 @@
     "#emWeb .em-big{font:800 clamp(56px,13vw,112px)/.9 Inter,sans-serif;letter-spacing:-.05em;margin:12px 0 8px}",
     "#emWeb .em-big small{font:800 .26em/1 Inter,sans-serif;letter-spacing:-.03em;margin-left:.25em}",
     "#emWeb .em-sub,#emEx .em-sub{font-size:16px;margin:0 0 18px;opacity:.85}",
-    "#emEx .em-sub{margin:8px 0 14px}",
+    "#emEx .em-sub{margin:8px 0 18px}#emEx .hofhead small{opacity:.6;letter-spacing:.04em;text-transform:none}",
     ".em-ten{display:flex;gap:8px;margin:0 0 24px}.em-ten i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}",
     "#emWeb .em-steps{border-color:currentColor}",
     "a.em-web{background:#1C1C14;color:#FFF8BB;align-items:end;align-self:end;box-shadow:inset 0 0 0 1px rgba(255,248,187,.16)}a.em-web b{grid-column:1/-1}",
@@ -118,7 +118,7 @@
   function ret() {
     var box = document.getElementById("emRet"), lang = de() ? "de" : "en";
     if (box && box.dataset.lang === lang) { box.hidden = false; return; }
-    var anchor = document.getElementById("chPosts"); if (!anchor) return;
+    var anchor = document.getElementById("chRecaps"); if (!anchor) return;   /* posts. and the timeline. come first, then these sections, recaps. last */
     if (!box) { box = document.createElement("section"); box.id = "emRet"; box.dataset.notr = ""; anchor.parentNode.insertBefore(box, anchor); }
     box.dataset.lang = lang; box.hidden = false;
     var D = lang === "de";
@@ -160,14 +160,18 @@
       '<a class="reddoor em-web" href="web.html"><small>' + (D ? "gebaut in" : "built in") + ' ' + chw("ember.") + '</small><b>herrnindl.com</b>' +
       '<span class="em-szl">' + (D ? "meine idee, mein design." : "my idea, my design.") + '</span><span class="go">' + (D ? "wie sie entstand" : "how it was made") + ' <i>→</i></span></a>';
   }
-  /* the navy blue. exclusives: taken in navy blue., first shown in ember. */
+  /* the website exclusives: from older chapters, first shown in ember. the same titled rows as on exclusives. */
   function ex() {
-    var anchor = document.getElementById("emWeb"), box = document.getElementById("emEx"), L = photos.filter(function (p) { return p.ex && p.chapter === "navy-blue"; }), key = (de() ? "de" : "en") + L.length; if (!anchor) return;
+    var anchor = document.getElementById("emWeb"), box = document.getElementById("emEx"), L = photos.filter(function (p) { return p.ex && p.chapter !== "ember"; }), key = (de() ? "de" : "en") + L.length; if (!anchor) return;
     if (!box) { box = document.createElement("section"); box.id = "emEx"; box.dataset.notr = ""; anchor.after(box); }
     box.hidden = !L.length; if (!L.length || box.dataset.key === key) return; box.dataset.key = key; box.textContent = "";
-    var h = document.createElement("div"), p = document.createElement("p"); h.className = "hofhead"; h.textContent = de() ? "website exclusives. " + L.length + " fotos" : "website exclusives. " + L.length + " photos";
-    p.className = "em-sub"; p.innerHTML = de() ? "fotografiert in " + chw("navy blue.") + " und jetzt endlich gezeigt." : "taken in " + chw("navy blue.") + " and finally shown to the world.";
-    box.append(h, p, exGrid(L, byId["navy-blue"]));
+    var ch = CHAPTERS.slice().reverse().filter(function (c) { return L.some(function (p) { return p.chapter === c.id; }); });   /* newest chapter first, like on exclusives. */
+    var names = ch.map(function (c) { return chw(c.label); }), last = names.pop(), list = (names.length ? names.join(", ") + (de() ? " und " : " and ") : "") + last;
+    var h = document.createElement("div"), sm = document.createElement("small"), p = document.createElement("p"), sets = document.createElement("div"); h.className = "hofhead";
+    sm.textContent = "  " + L.length + (de() ? " fotos" : " photos"); h.append("website exclusives.", sm);
+    p.className = "em-sub"; p.innerHTML = de() ? "aus " + list + " und jetzt endlich gezeigt." : "from " + list + " and finally shown to the world.";
+    sets.className = "exsets"; ch.forEach(function (c) { sets.append.apply(sets, Array.from(exSets(L.filter(function (q) { return q.chapter === c.id; }), c).children)); });
+    box.append(h, p, sets);
   }
   function check() {
     if (onEmber()) { title(); ret(); web(); ex(); }

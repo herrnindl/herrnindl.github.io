@@ -139,7 +139,7 @@ html.dark .sw { box-shadow: none; }   /* dark mode: plain dots, no ring */
 .tile:hover img { transform: scale(1.02); }
 .tag { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.86); color: #1C1C14; font-size: 12px; font-weight: 500; padding: 3px 9px 3px 6px; border-radius: 999px; }
 /* website exclusives: a little star in the corner */
-.exs svg { display: block; width: 58%; height: 58%; }
+.exs svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }   /* the drawing is exactly as big as the circle, so no phone can round it off centre */
 .exs { position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(28,28,20,.62); color: #FFF8BB; font-size: 14px; line-height: 1; box-shadow: 0 2px 10px rgba(0,0,0,.18); pointer-events: none; }   /* no blur filter: it turns blocky while a tile tilts */
 .wall.s .exs, .chrecaps .exs { width: 20px; height: 20px; font-size: 11px; top: 5px; right: 5px; }
 .exch .exrecaps { margin: 0; width: 100%; }   /* the exclusive recaps: left, like the photos above them */
@@ -3195,7 +3195,7 @@ $("topDot").onclick = () => window.scrollTo({ top: 0, behavior: calm() ? "auto" 
 function postMark(b, p) { p = p || b._s; if (p.pinned && b.parentElement !== $("chPosts")) b.append(el("span", "pinmark")); if (p.kind === "reel") b.append(el("span", "reelmark")); else if (p.images.length > 1) b.append(el("span", "multi")); }
 /* ---------- website exclusives: photos that were never on instagram, only here ----------
    folder photos/<chapter>/exclusive/ → a little star in the corner wherever they show, and all of them in "exclusives." */
-function exStar(b, p) { if (!p.ex) return; const s = el("span", "exs"); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.000 2.500 14.133 9.064 21.035 9.064 15.451 13.121 17.584 19.686 12.000 15.629 6.416 19.686 8.549 13.121 2.965 9.064 9.867 9.064Z"/></svg>';   /* drawn, not a font glyph: a regular star around the middle of the circle, every tip the same distance from the rim */ s.title = LANG === "de" ? "nur hier, nie auf instagram" : "website exclusive: never on instagram"; s.setAttribute("aria-label", s.title); b.append(s); }
+function exStar(b, p) { if (!p.ex) return; const s = el("span", "exs"); s.innerHTML = '<svg viewBox="-8.69 -8.69 41.38 41.38" aria-hidden="true"><path fill="currentColor" d="M12.000 2.500 14.133 9.064 21.035 9.064 15.451 13.121 17.584 19.686 12.000 15.629 6.416 19.686 8.549 13.121 2.965 9.064 9.867 9.064Z"/></svg>';   /* drawn, not a font glyph: a regular star around the middle of the circle, every tip the same distance from the rim */ s.title = LANG === "de" ? "nur hier, nie auf instagram" : "website exclusive: never on instagram"; s.setAttribute("aria-label", s.title); b.append(s); }
 /* the small "12 11 2 recaps ↓" pill: the month covers side by side, a tap scrolls to the recaps */
 function rcPill(rc, target, c) {
   const b = el("button", "rcpill"), i = el("i"); b.type = "button";
@@ -4674,7 +4674,7 @@ if (document.documentElement.classList.contains("welcome")) {
 <script src="egg.js?v=20261128d"></script>
 <script src="new.js?v=20261128c"></script>
 <script src="fittabs.js?v=20261204a"></script>
-<script src="ember.js?v=20261222g"></script>
+<script src="ember.js?v=20261223a"></script>
 <script src="tapfix.js?v=20261222a"></script>
 <script src="flag.js?v=20261223c"></script>
 </body>
