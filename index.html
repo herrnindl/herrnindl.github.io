@@ -3215,7 +3215,7 @@ function exGrid(L, c) {
     exStar(b, p); return b;
   };
   /* the first five, then "+ more", like posts. on the chapter pages (one row on desktop, 2 2 1 on phones) */
-  const N = L.length > 5 ? 5 : L.length;
+  const N = L.length > 6 ? 5 : L.length;   /* six fit as they are: a "+1" box would take the place of the photo it hides */
   L.slice(0, N).forEach(p => g.append(tile(p)));
   if (L.length > N) {
     const m = el("button", "pmore"), sp = el("span"); m.type = "button";
