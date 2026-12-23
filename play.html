@@ -167,7 +167,6 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
     <button class="card" data-go="chapter"><b>who's that chapter?</b><span>guess the colour behind the photo.</span></button>
     <button class="card" data-go="mix"><b>mix the colour.</b><span>match a chapter, down to the code.</span></button>
     <button class="card" data-go="dot"><b>catch the dot.</b><span>20 seconds. how many?</span></button>
-    <div id="stamps"><h2>the stamps.</h2><p class="sub">open a chapter and its stamp gets postmarked.</p><div class="stalbum" data-notr></div><p class="stcount" data-notr></p></div>
   </section>
 
   <!-- the daily dot -->
@@ -634,7 +633,7 @@ $("qz-again").onclick = startQuiz;
 
 
 const GAMES = ["daily", "quiz", "chapter", "mix", "dot"];
-const fromHash = () => { const h = location.hash.slice(1); go(GAMES.includes(h) ? h : "home"); if (h === "stamps") { const to = () => $("stamps").scrollIntoView(); requestAnimationFrame(to); addEventListener("load", () => setTimeout(to, 60), { once: true }); } };   /* play.html#stamps: straight to the album */
+const fromHash = () => { const h = location.hash.slice(1); go(GAMES.includes(h) ? h : "home"); };
 addEventListener("hashchange", fromHash);
 fromHash();
 
@@ -668,11 +667,10 @@ fromHash();
   });
 })();
 </script>
-<script src="stamps.js?v=20261223a"></script>
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261222a"></script>
 <script src="autolink.js?v=20261221d"></script>
-<script src="lang.js?v=20261223a"></script>
+<script src="lang.js?v=20261223b"></script>
 <script src="fittabs.js?v=20261204a"></script>
 <script src="tapfix.js?v=20261222a"></script>
 </body>

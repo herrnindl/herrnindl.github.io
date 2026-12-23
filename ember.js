@@ -160,9 +160,15 @@
       '<a class="reddoor em-web" href="web.html"><small>' + (D ? "gebaut in" : "built in") + ' ' + chw("ember.") + '</small><b>herrnindl.com</b>' +
       '<span class="em-szl">' + (D ? "meine idee, mein design." : "my idea, my design.") + '</span><span class="go">' + (D ? "wie sie entstand" : "how it was made") + ' <i>→</i></span></a>';
   }
+  /* the stamps: the album of the chapters somebody has opened (stamps.js) */
+  function stamps() {
+    var anchor = document.getElementById("emWeb"), box = document.getElementById("emStamps"); if (!anchor || !window.mnStamps) return;
+    if (!box) { box = document.createElement("section"); box.id = "emStamps"; anchor.after(box); }
+    box.hidden = false; mnStamps.album(box);
+  }
   /* the website exclusives: from older chapters, first shown in ember. the same titled rows as on exclusives. */
   function ex() {
-    var anchor = document.getElementById("emWeb"), box = document.getElementById("emEx"), L = photos.filter(function (p) { return p.ex && p.chapter !== "ember"; }), key = (de() ? "de" : "en") + L.length; if (!anchor) return;
+    var anchor = document.getElementById("emStamps") || document.getElementById("emWeb"), box = document.getElementById("emEx"), L = photos.filter(function (p) { return p.ex && p.chapter !== "ember"; }), key = (de() ? "de" : "en") + L.length; if (!anchor) return;
     if (!box) { box = document.createElement("section"); box.id = "emEx"; box.dataset.notr = ""; anchor.after(box); }
     box.hidden = !L.length; if (!L.length || box.dataset.key === key) return; box.dataset.key = key; box.textContent = "";
     var ch = CHAPTERS.slice().reverse().filter(function (c) { return L.some(function (p) { return p.chapter === c.id; }); });   /* newest chapter first, like on exclusives. */
@@ -174,8 +180,8 @@
     box.append(h, p, sets);
   }
   function check() {
-    if (onEmber()) { title(); ret(); web(); ex(); }
-    else { if (runs.length) stop(); var tt = document.getElementById("title"); if (tt && !tt.querySelector(".em-b") && tt.classList.contains("em-ready")) { tt.classList.remove("em-ready"); tt.removeAttribute("aria-label"); } ["emRet", "emWeb", "emEx"].forEach(function (i) { var b = document.getElementById(i); if (b) b.hidden = true; }); }
+    if (onEmber()) { title(); ret(); web(); stamps(); ex(); }
+    else { if (runs.length) stop(); var tt = document.getElementById("title"); if (tt && !tt.querySelector(".em-b") && tt.classList.contains("em-ready")) { tt.classList.remove("em-ready"); tt.removeAttribute("aria-label"); } ["emRet", "emWeb", "emStamps", "emEx"].forEach(function (i) { var b = document.getElementById(i); if (b) b.hidden = true; }); }
   }
   window.mnEmber = check;
   var q = false;

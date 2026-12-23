@@ -1,6 +1,6 @@
 /* the stamps: every chapter has its own postage stamp. Opening a chapter for the first time postmarks it with that day.
    Kept only in the visitor's browser (localStorage "mn-stamps"), never sent anywhere.
-   index.html: mnStamps.open(id) when a chapter opens · play.html: the album in <section id="stamps">.
+   index.html: mnStamps.open(id) when a chapter opens · the album: ember.js puts it on the ember. page.
    The same little drawings are the chapter buttons (chapterfx.js). A new chapter needs a line in ICON and in C. */
 (function () {
   var ICON = {
@@ -51,10 +51,10 @@ snow:'<path d="M12 2.800v18.400M4 7.400l16 9.200M20 7.400L4 16.600M9.6 4.300L12 
     ".sttoast.bye{opacity:0;transform:rotate(-4deg) translateY(24px)}@keyframes stin{from{opacity:0;transform:rotate(-14deg) translateY(60px)}}" +
     ".sttoast svg,.stalbum svg{display:block;width:100%;height:auto;overflow:visible}.sttoast svg{filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}" +
     "body.mini .sttoast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}" +
-    "#stamps{max-width:none;margin-top:clamp(44px,7vw,76px);scroll-margin-top:24px}#stamps h2{margin:0 0 6px}" +
+    "#emStamps{margin:0 0 36px;scroll-margin-top:84px}#emStamps .em-sub{font-size:16px;margin:8px 0 18px;opacity:.85}#emStamps .hofhead small{opacity:.6;letter-spacing:.04em;text-transform:none}" +
     ".stalbum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;max-width:920px}@media(max-width:699px){.stalbum{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}}" +
     ".stalbum a{display:block;color:inherit;transition:transform .2s ease}.stalbum a:hover{transform:translateY(-3px) rotate(-1deg)}.stalbum a:focus-visible{outline:2px solid var(--fg);outline-offset:4px}" +
-    ".stalbum a:not(.has) .stf{opacity:.22}.stcount{margin:18px 0 0;font-weight:800;font-size:17px;letter-spacing:-.02em}" +
+    ".stalbum a:not(.has) .stf{opacity:.22}" +
     "@media(prefers-reduced-motion:reduce){.sttoast,.sthit .stp{animation:none}}@media print{.sttoast{display:none}}";
   document.head.appendChild(css);
   var box = null, t1 = 0, t2 = 0;
@@ -66,17 +66,23 @@ snow:'<path d="M12 2.800v18.400M4 7.400l16 9.200M20 7.400L4 16.600M9.6 4.300L12 
     o[id] = p(n.getDate()) + "." + p(n.getMonth() + 1) + "." + String(n.getFullYear()).slice(2); mem = o;
     try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
     away(); var k = count(o);
-    box = document.createElement("a"); box.className = "sttoast sthit"; box.href = "play.html#stamps"; box.dataset.notr = "";
+    box = document.createElement("a"); box.className = "sttoast sthit"; box.href = "#ember"; box.dataset.notr = "";
+    box.onclick = function (e) { e.preventDefault(); away(); toAlbum(); };
     box.setAttribute("aria-label", de() ? "briefmarke " + c[1] + " " + k + " von 10. zum album" : "stamp " + c[1] + " " + k + " of 10. see the album");
     box.innerHTML = draw(c, o[id]); document.body.appendChild(box);
     var b = box; t1 = setTimeout(function () { b.classList.add("bye"); }, 5000); t2 = setTimeout(away, 5500);
   }
-  function album() {
-    var s = document.getElementById("stamps"); if (!s) return;
-    var o = got(), g = s.querySelector(".stalbum"), n = count(o); g.dataset.notr = "";
-    g.innerHTML = C.map(function (c) { var d = day(o[c[0]]); return '<a href="./#' + c[0] + '" class="' + (d ? "has" : "") + '" aria-label="' + c[1] + " " + (d || "") + '">' + draw(c, d) + "</a>"; }).join("");
-    s.querySelector(".stcount").textContent = n === 10 ? (de() ? "alle zehn." : "all ten.") : n + " / 10";
+  /* the album as a section of the ember. page; it only redraws when a stamp or the language changed */
+  function album(s) {
+    var o = got(), D = de(), n = count(o), key = (D ? "de" : "en") + JSON.stringify(o); if (s.dataset.key === key) return; s.dataset.key = key; s.dataset.notr = "";
+    s.innerHTML = '<div class="hofhead">' + (D ? "die briefmarken." : "the stamps.") + "<small>\u00a0\u00a0" + (n === 10 ? (D ? "alle zehn" : "all ten") : n + " / 10") + "</small></div>" +
+      '<p class="em-sub">' + (D ? "öffne ein kapitel, dann wird seine briefmarke gestempelt." : "open a chapter and its stamp gets postmarked.") + '</p><div class="stalbum">' +
+      C.map(function (c) { var d = day(o[c[0]]); return '<a href="#' + c[0] + '" data-c="' + c[0] + '" class="' + (d ? "has" : "") + '" aria-label="' + c[1] + " " + d + '">' + draw(c, d) + "</a>"; }).join("") + "</div>";
+    s.querySelectorAll(".stalbum a").forEach(function (a) { a.onclick = function (e) { e.preventDefault(); select(a.dataset.c); window.scrollTo({ top: 0 }); }; });
   }
-  window.mnStamps = { open: open, icon: ICON, chapters: C };
-  if (document.getElementById("stamps")) { album(); addEventListener("pageshow", album); }
+  function toAlbum() {   /* from the little stamp: open ember. and go to the album */
+    if (location.hash !== "#ember") select("ember");
+    var k = 0, id = setInterval(function () { var s = document.getElementById("emStamps"); if (s && s.offsetHeight) { clearInterval(id); setTimeout(function () { s.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, 120); } else if (++k > 40) clearInterval(id); }, 50);
+  }
+  window.mnStamps = { open: open, album: album, icon: ICON, chapters: C };
 })();

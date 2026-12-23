@@ -1,4 +1,4 @@
-/* the flag above the footer: MN. in one chapter colour at a time, origin. to ember., then from the start.
+/* the flag above the footer: MN. in one chapter colour at a time, origin. to ember. (from 01.01.27 to red.), then from the start.
    One colour fades into the next. On a chapter page it stays in that chapter's colour.
    A flag in the same colour as the page turns to the opposite, so it never disappears.
    Only on the start page and the chapter pages (index.html), not on posts., about. and the other sections.
@@ -7,7 +7,8 @@
   var CH = [["origin", "origin.", "#000000", "#FFFFFF"], ["white", "white.", "#FFFFFF", "#1A1A1A"], ["baby-blue", "baby blue.", "#91B2EB", "#1D2547"],
     ["lavendel", "lavendel.", "#BAB6DE", "#2A2342"], ["navy-blue", "navy blue.", "#343A4E", "#E8EAF0"], ["grey", "grey.", "#A9A9A9", "#262626"],
     ["vanilla", "vanilla.", "#FFF8BB", "#1C1C14"], ["vanilla-2", "vanilla. II", "#B8B05F", "#24220F"], ["ber", "ber.", "#B8C98B", "#234C3D"], ["ember", "ember.", "#E9A283", "#3A1E14"]];
-  var RED = ["red", "red.", "#B3202A", "#FFF8BB"];   /* only on its own page, never in the round */
+  var RED = ["red", "red.", "#B3202A", "#FFF8BB"];   /* its own page, and from 01.01.27 also the round */
+  if (new Date() >= new Date(2027, 0, 1)) CH.push(RED);   /* red. joins on 01.01.27 at midnight (the visitor's clock), by itself, and the flag then starts with it */
   var HOLD = 5, MOVE = 1.7, STEP = HOLD + MOVE;
   var foot = document.querySelector("footer"); if (!foot || document.querySelector(".mnflag")) return;
   var me = document.currentScript, base = me ? me.src.replace(/[^\/]*$/, "") : "";
@@ -19,7 +20,7 @@
   var c = cv.getContext("2d"), tex = document.createElement("canvas"), x = tex.getContext("2d");
   var still = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var W = 0, H = 0, D = 1, gx = 0, gy = 32, z = 1, gw = 0, gh = 0, faces = [], key = "", cand = "", bg = "", ink = "", only = "";
-  var t = STEP * 9 + .6, last = 0, raf = 0, seen = false, polled = 0;   /* starts with ember. */
+  var t = STEP * (CH.length - 1) + .6, last = 0, raf = 0, seen = false, polled = 0;   /* starts with the newest chapter */
 
   function size() {
     W = cv.clientWidth; if (!W) return;
