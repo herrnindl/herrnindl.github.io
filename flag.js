@@ -1,5 +1,5 @@
-/* the flag above the footer: one chapter at a time, origin. to ember., then from the start.
-   The next colour travels through the cloth from the pole outwards. On a chapter page it stays in that chapter.
+/* the flag above the footer: MN. in one chapter colour at a time, origin. to ember., then from the start.
+   One colour fades into the next. On a chapter page it stays in that chapter's colour.
    A flag in the same colour as the page turns to the opposite, so it never disappears.
    Put <script src="flag.js"></script> anywhere after the footer. */
 (function () {
@@ -41,10 +41,10 @@
     if (near(a, bg)) { a = q[3]; b = q[2]; }
     f.width = tex.width; f.height = tex.height;
     k.fillStyle = a; k.fillRect(0, 0, f.width, f.height);
-    var s = f.height * .25;
-    k.fillStyle = b; k.textAlign = "center"; k.textBaseline = "middle"; k.font = "700 " + s + 'px "MN flag", Jost, Futura, sans-serif';
-    if ("letterSpacing" in k) k.letterSpacing = (s * .02).toFixed(1) + "px";   /* no touching letters (navy blue.) */
-    k.fillText(q[1], f.width / 2, f.height * .52);
+    var s = f.height * .5;
+    k.fillStyle = b; k.textAlign = "center"; k.textBaseline = "middle"; k.font = "500 " + s + 'px "MN flag", "Bodoni Moda", Didot, Georgia, serif';
+    if ("letterSpacing" in k) k.letterSpacing = (s * .04).toFixed(1) + "px";   /* like the logo in the footer */
+    k.fillText("MN.", f.width / 2, f.height * .52);
     return f;
   }
   /* page colour, dark mode, chapter: look for changes, and wait until a fading colour has settled */
@@ -59,16 +59,13 @@
     faces = (one && one.length ? one : CH).map(face);
   }
   function compose() {
-    var n = faces.length, w = tex.width, h = tex.height;
+    var n = faces.length;
     if (n === 1) { x.drawImage(faces[0], 0, 0); return; }
     var k = Math.floor(t / STEP), f = t - k * STEP;
     x.drawImage(faces[k % n], 0, 0);
     if (f <= HOLD) return;
-    var p = (f - HOLD) / MOVE, s = h * .3; p = p * p * (3 - 2 * p);
-    var e = -s + (w + 2 * s) * p;
-    x.save(); x.beginPath(); x.moveTo(-1, 0);
-    for (var j = 0; j <= 24; j++) { var v = j / 24; x.lineTo(e + s * (.5 - v) + Math.sin(v * 5 + t * 3) * h * .05, v * h); }
-    x.lineTo(-1, h); x.closePath(); x.clip(); x.drawImage(faces[(k + 1) % n], 0, 0); x.restore();
+    var p = (f - HOLD) / MOVE; p = p * p * (3 - 2 * p);
+    x.globalAlpha = p; x.drawImage(faces[(k + 1) % n], 0, 0); x.globalAlpha = 1;
   }
   function lift(u) { return Math.min(1, u / gw * 1.5) * 13 * (Math.sin(u * .026 - t * 2.6) + .55 * Math.sin(u * .011 - t * 1.5)); }
   function draw() {
@@ -108,5 +105,5 @@
   else { seen = true; go(); }
   /* less motion: a still flag, but it follows dark mode and the open chapter */
   setInterval(function () { if (seen && still.matches) { check(); draw(); } }, 400);
-  if (window.FontFace && document.fonts) new FontFace("MN flag", 'url("' + base + 'fonts/jost-700.woff?v=1")', { weight: "700" }).load().then(function (f) { document.fonts.add(f); key = ""; fresh(); }, function () {});
+  if (window.FontFace && document.fonts) new FontFace("MN flag", 'url("' + base + 'fonts/bodoni-500.woff")', { weight: "500" }).load().then(function (f) { document.fonts.add(f); key = ""; fresh(); }, function () {});
 })();
