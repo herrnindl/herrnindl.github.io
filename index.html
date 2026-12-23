@@ -129,6 +129,9 @@ html.dark .sw { box-shadow: none; }   /* dark mode: plain dots, no ring */
 .count { font-size: 12px; opacity: .6; }
 
 .wall { --wg: 10px; display: flex; align-items: flex-start; gap: var(--wg); margin-top: 18px; }
+.wall.exonly { display: block; margin-top: 26px; }
+.wall.exonly .hofhead { margin: 0 0 10px; }
+.wall.exonly .hofhead small { opacity: .6; letter-spacing: .04em; text-transform: none; }
 .wall .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--wg); }
 .tile { margin: 0; display: block; width: 100%; padding: 0; border: 0; background: color-mix(in srgb, var(--fg) 9%, var(--bg)); border-radius: 3px; overflow: hidden; position: relative; }
 .tile img { display: block; width: 100%; height: auto; background: color-mix(in srgb, var(--fg) 9%, var(--bg)); transition: transform .5s ease; }
@@ -926,6 +929,7 @@ a.szpill:hover { transform: translateY(-1px); }
 button.song { background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
 .song small { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .65; margin-left: 2px; }
 .song.soon { opacity: .6; cursor: default; }
+.firebtn { background: none; cursor: pointer; vertical-align: middle; }
 .spotnote { font-size: 12px; letter-spacing: .06em; color: var(--soft); }
 .player:empty { display: none; }
 .player { margin-top: 14px; max-width: 520px; }
@@ -2111,6 +2115,11 @@ function renderCardInner() {
     }
   });
   if (c.id in SONGS && !SONGS[c.id]) { const s = el("span", "song soon", "song"); s.append(el("small", null, "soon")); meta.append(s); }   /* chosen later: shows "song · soon" */
+  if (c.id === "red") {   /* the fire again: a flame in a circle, like the instagram logo, next to the song */
+    const f = el("button", "igbtn firebtn"); f.type = "button"; f.title = LANG === "de" ? "das feuer nochmal." : "the fire again."; f.setAttribute("aria-label", f.title); f.onclick = () => burnToRed();
+    f.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21.2c-4 0-6.900-2.800-6.900-6.600 0-2.700 1.400-4.400 2.600-6 .5 1.300 1.100 2.100 2.100 2.600-.3-3.600.9-6.700 4-8.700-.1 2.500 1 3.900 2.500 5.500 1.500 1.600 2.600 3.500 2.600 6.200 0 4.100-2.900 7-6.900 7z"/><path d="M12 21.200c-1.700 0-2.800-1.200-2.800-2.800 0-1.700 1.300-2.600 2.300-4.300 1.900 1.200 3.300 2.600 3.300 4.300 0 1.600-1.100 2.800-2.800 2.800z"/></svg>';
+    meta.append(f);
+  }
   if ([].concat(SONGS[c.id] || []).some(x => x.id) && !soundOn) meta.append(el("span", "spotnote", "tap to play via spotify · spotify sets cookies"));
   const acts = el("div", "mact"); meta.append(acts);   /* recaps and walk through. always on their own line, under the song */
   { const rc = recapMonths().filter(r => r.chapter === c.id);   /* every month of the chapter, like the recaps at the end of the page: the ones out with their cover, the ones to come as their small number cover (ber.: 10 · 09, ember.: 12 · 11) */
@@ -2138,7 +2147,6 @@ function renderCardInner() {
       b.id = "hlRing"; tx.append(el("b", null, "highlight."), el("span", null, Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "starts on 01.01.27" : "first stories soon"));
       b.append(r, tx); $("line").after(b);
     } }
-  if (c.id === "red") { const f = el("button", "sharebtn walkbtn firebtn", LANG === "de" ? "das feuer nochmal." : "the fire again."); f.type = "button"; f.dataset.notr = ""; f.onclick = () => burnToRed(); acts.append(f); }
   if (roomPics(c).length) { const w = el("button", "sharebtn walkbtn", "walk through."); w.type = "button"; w.setAttribute("aria-label", "walk through " + c.label + " like an exhibition"); w.onclick = () => openRoom(c); acts.append(w); }
   if (!acts.children.length) acts.remove();
   if (soundOn) { const first = [].concat(SONGS[c.id] || []).find(x => x.id); if (first) playSong(first); else hushSong(); }   /* a chapter without its own song is quiet */
@@ -2857,6 +2865,16 @@ function renderColours() {
     a.onclick = e => enterChapter(n, e);
     nx.append(a);
     }
+  }
+  /* a chapter with nothing but exclusives (grey.): the same row as on exclusives., five photos and "+ more" */
+  const exOnly = !!cur && list.length > 0 && list.every(p => p.ex);
+  wall.classList.toggle("exonly", exOnly);
+  if (exOnly) {
+    const L = photos.filter(p => p.chapter === cur.id), h = el("div", "hofhead");
+    h.append(LANG === "de" ? "exklusiv." : "exclusives.", el("small", null, "  " + L.length + (LANG === "de" ? (L.length === 1 ? " foto" : " fotos") : (L.length === 1 ? " photo" : " photos"))));
+    wall.classList.remove("m1", "mt"); wall.style.setProperty("--c", cur.bg); wall.append(h, exGrid(L, cur));
+    W.items = L.map(p => ({ p })); W.cur = cur; W.cols = []; W.h = []; W.n = colCount(); W.key = filter; W.shown = W.items.length;
+    renderMore(); return;
   }
   /* on the start page, two versions of one shot share a tile: hover shows the other (phones: half and half) */
   const alts = new Map(), skip = new Set();
@@ -4419,7 +4437,7 @@ function trNode(n) {
    red. is not one more chapter. The ten colours before it are the past ("the colours."); red. is the fire,
    with orange and vanilla. Every way in (the door, the timeline, a red. link, #red)
    goes through openRed(): the first time burnToRed(), the colours as ten stripes, fire rises in vanilla, orange and red and burns them, then red. It plays whole, once
-   (about eight seconds), on every device; after that red. opens like every other chapter and the fire waits behind the button "the fire again." on
+   (about eight seconds), on every device; after that red. opens like every other chapter and the fire waits behind the flame button ("the fire again.") on
    the red. page (22.12.2026). A tap or Esc skips it. */
 let fireDone = false;
 const fireSeen = () => { if (fireDone) return true; try { return localStorage.getItem("mn-fire") === "1"; } catch (e) { return false; } };

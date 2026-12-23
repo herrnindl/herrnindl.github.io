@@ -118,3 +118,5 @@
 23.12.2026 | changed | origin.: the page is white in light mode and black in dark mode. | origin.: die seite ist im hellen modus weiß und im dunklen modus schwarz.
 23.12.2026 | removed | dark mode: the rings around the colour dots of the chapters. | dunkler modus: die ringe um die farbpunkte der kapitel.
 23.12.2026 | added | exclusives.: six photos in grey., never shown before, by ronald mitterer. | exklusiv.: sechs fotos in grey., noch nie gezeigt, von ronald mitterer.
+23.12.2026 | changed | grey.: the exclusives in one row, like on exclusives. | grey.: die exklusiven fotos in einer reihe, wie auf exklusiv.
+23.12.2026 | changed | red.: the fire again is now a flame in a circle, next to the song. | red.: das feuer nochmal ist jetzt eine flamme im kreis, neben dem lied.
