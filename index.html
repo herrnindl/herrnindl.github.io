@@ -124,7 +124,8 @@ html[data-view="page"] .duo, html[data-view="page"] #chRow, html[data-view="page
 .chip { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 13px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .sw { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
-html.dark .sw { box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 55%, transparent); }   /* dark mode: every dot gets a thin ring in the text colour, so navy blue., origin. and the dot of the open chapter stay visible */
+html.dark .sw { box-shadow: none; }   /* dark mode: plain dots, no ring */
+.chip[aria-pressed="true"] .sw { background: var(--bg); box-shadow: none; }   /* the open chapter: its dot takes the page colour, so it never disappears in its own button */
 .count { font-size: 12px; opacity: .6; }
 
 .wall { --wg: 10px; display: flex; align-items: flex-start; gap: var(--wg); margin-top: 18px; }
@@ -1995,6 +1996,7 @@ function chapterNight(c) {
 function setTheme(c) {
   lastTheme = c;
   if (c === ALL && window.mnDark && window.mnDark()) c = ALL_DARK;
+  else if (c.id === "origin" && !(window.mnDark && window.mnDark())) c = Object.assign({}, c, { bg: "#FFFFFF", fg: "#000000", dot: "#000000" });   /* origin. swaps: white in light mode, black in dark mode (like extra.js) */
   else if (c !== ALL && c.id !== "red" && window.mnDark && window.mnDark()) c = chapterNight(c);   /* a chapter in dark mode: its colour at night */
   const r = document.documentElement.style;
   r.setProperty("--bg", c.bg); r.setProperty("--fg", c.fg); r.setProperty("--dot", c.dot);
@@ -2117,7 +2119,7 @@ function renderCardInner() {
     const old = $("hlRing"); if (old) old.remove();
     if (H.length) {
       const b = el("button", "hlring"), r = el("span", "hlr"), im = el("img"), tx = el("span", "hlt");
-      b.style.setProperty("--hl", c.fg);   /* the ring in the chapter's own colour, fixed: currentColor caught the fading page colour on reload */
+      b.style.setProperty("--hl", "var(--fg)");   /* the ring in the page's text colour (light and dark mode); not currentColor, that caught the fading page colour on reload */
       b.type = "button"; b.id = "hlRing"; b.setAttribute("aria-label", "watch the " + c.label + " highlight, " + H.length + " stories");
       const still = H.filter(x => !x.video && !x.plain), pool = still.length ? still : H.filter(x => x.thumb || x.poster || !x.video);
       const srcOf = x => x.thumb || x.poster || x.src, rnd = () => pool[Math.floor(Math.random() * pool.length)] || H[0];
