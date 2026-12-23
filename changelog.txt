@@ -114,4 +114,4 @@
 22.12.2026 | fixed | the page stays exactly where it is when you reload it. | die seite bleibt beim neuladen genau dort, wo sie ist.
 22.12.2026 | changed | red.: the fire plays once. after that it waits behind a button on the red. page. | red.: das feuer spielt einmal. danach wartet es hinter einem knopf auf der red.-seite.
 22.12.2026 | fixed | the menu and the posts no longer jump while the page loads. | das menü und die beiträge springen beim laden nicht mehr.
-23.12.2026 | added | the MN. flag at the bottom of every page: one chapter colour fades into the next, origin. to ember. | die MN.-flagge ganz unten auf jeder seite: eine kapitelfarbe geht in die nächste über, origin. bis ember.
+23.12.2026 | added | the MN. flag at the bottom of the start page and the chapters: one chapter colour fades into the next, origin. to ember. | die MN.-flagge ganz unten auf der startseite und in den kapiteln: eine kapitelfarbe geht in die nächste über, origin. bis ember.

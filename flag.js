@@ -1,29 +1,30 @@
 /* the flag above the footer: MN. in one chapter colour at a time, origin. to ember., then from the start.
    One colour fades into the next. On a chapter page it stays in that chapter's colour.
    A flag in the same colour as the page turns to the opposite, so it never disappears.
+   Only on the start page and the chapter pages (index.html), not on posts., about. and the other sections.
    Put <script src="flag.js"></script> anywhere after the footer. */
 (function () {
   var CH = [["origin", "origin.", "#000000", "#FFFFFF"], ["white", "white.", "#FFFFFF", "#1A1A1A"], ["baby-blue", "baby blue.", "#91B2EB", "#1D2547"],
     ["lavendel", "lavendel.", "#BAB6DE", "#2A2342"], ["navy-blue", "navy blue.", "#343A4E", "#E8EAF0"], ["grey", "grey.", "#A9A9A9", "#262626"],
     ["vanilla", "vanilla.", "#FFF8BB", "#1C1C14"], ["vanilla-2", "vanilla. II", "#B8B05F", "#24220F"], ["ber", "ber.", "#B8C98B", "#234C3D"], ["ember", "ember.", "#E9A283", "#3A1E14"]];
   var RED = ["red", "red.", "#B3202A", "#FFF8BB"];   /* only on its own page, never in the round */
-  var HOLD = 2.6, MOVE = 1.7, STEP = HOLD + MOVE;
+  var HOLD = 5, MOVE = 1.7, STEP = HOLD + MOVE;
   var foot = document.querySelector("footer"); if (!foot || document.querySelector(".mnflag")) return;
   var me = document.currentScript, base = me ? me.src.replace(/[^\/]*$/, "") : "";
   var css = document.createElement("style");
-  css.textContent = ".mnflag{display:block;width:100%;max-width:none!important;margin:56px 0 0!important;pointer-events:none}.mnflag+footer{margin-top:0!important}html.wait .mnflag{visibility:hidden}@media print{.mnflag{display:none}}";
+  css.textContent = ".mnflag{display:block;width:100%;max-width:none!important;margin:56px 0 0!important;pointer-events:none}html:not([data-view=page]) .mnflag+footer{margin-top:0!important}html[data-view=page] .mnflag{display:none}html.wait .mnflag{visibility:hidden}@media print{.mnflag{display:none}}";
   document.head.appendChild(css);
   var cv = document.createElement("canvas"); cv.className = "mnflag"; cv.setAttribute("aria-hidden", "true");
   foot.parentNode.insertBefore(cv, foot);
   var c = cv.getContext("2d"), tex = document.createElement("canvas"), x = tex.getContext("2d");
   var still = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-  var W = 0, H = 0, D = 1, gx = 0, gy = 44, gw = 0, gh = 0, faces = [], key = "", cand = "", bg = "", ink = "", only = "";
+  var W = 0, H = 0, D = 1, gx = 0, gy = 32, z = 1, gw = 0, gh = 0, faces = [], key = "", cand = "", bg = "", ink = "", only = "";
   var t = STEP * 9 + .6, last = 0, raf = 0, seen = false, polled = 0;   /* starts with ember. */
 
   function size() {
     W = cv.clientWidth; if (!W) return;
     D = Math.min(2, window.devicePixelRatio || 1);
-    gw = Math.round(Math.min(380, W - 40)); gh = Math.round(gw / 2); gx = Math.round((W - gw) / 2); H = gh + 110;
+    gw = Math.round(Math.min(250, W * .6)); z = gw / 380; gh = Math.round(gw / 2); gx = Math.round((W - gw) / 2); H = gh + 78;
     cv.style.height = H + "px"; cv.width = Math.round(W * D); cv.height = Math.round(H * D);
     var gap = foot.getBoundingClientRect().top - cv.getBoundingClientRect().bottom;   /* the pole always stands on the footer's line */
     if (gap > .5) cv.style.setProperty("margin-bottom", -gap + "px", "important");
@@ -67,7 +68,7 @@
     var p = (f - HOLD) / MOVE; p = p * p * (3 - 2 * p);
     x.globalAlpha = p; x.drawImage(faces[(k + 1) % n], 0, 0); x.globalAlpha = 1;
   }
-  function lift(u) { return Math.min(1, u / gw * 1.5) * 13 * (Math.sin(u * .026 - t * 2.6) + .55 * Math.sin(u * .011 - t * 1.5)); }
+  function lift(u) { return Math.min(1, u / gw * 1.5) * 13 * z * (Math.sin(u / z * .026 - t * 2.6) + .55 * Math.sin(u / z * .011 - t * 1.5)); }
   function draw() {
     if (!W || !faces.length) return;
     compose();
@@ -75,7 +76,7 @@
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
     for (i = 0; i < n; i += st) {
       u = i / D; X = Math.round(gx * D) + i; Y = (gy + lift(u)) * D;
-      sl = (Math.cos(u * .026 - t * 2.6) + .3 * Math.cos(u * .011 - t * 1.5)) * Math.min(1, u / gw * 2.2);
+      sl = (Math.cos(u / z * .026 - t * 2.6) + .3 * Math.cos(u / z * .011 - t * 1.5)) * Math.min(1, u / gw * 2.2);
       var w = Math.min(st, n - i);
       c.drawImage(tex, i, 0, w, h, X, Y, w, h);
       c.fillStyle = sl > 0 ? "rgba(0,0,0," + (sl * .16).toFixed(3) + ")" : "rgba(255,255,255," + (-sl * .15).toFixed(3) + ")";
@@ -88,8 +89,8 @@
     c.lineTo(gx + gw, gy + lift(gw)); c.lineTo(gx + gw, gy + lift(gw) + gh);
     for (u = gw; u >= 0; u -= 4) c.lineTo(gx + u, gy + lift(u) + gh);
     c.globalAlpha = .22; c.strokeStyle = ink; c.lineWidth = 1; c.stroke(); c.globalAlpha = 1;
-    c.fillStyle = ink; c.fillRect(gx - 4, 28, 4, H - 28);
-    c.beginPath(); c.arc(gx - 2, 24, 5.5, 0, 7); c.fill();
+    c.fillStyle = ink; c.fillRect(gx - 3, 20, 3, H - 20);
+    c.beginPath(); c.arc(gx - 1.5, 17, 4, 0, 7); c.fill();
   }
   function loop(now) {
     raf = 0; if (!seen || still.matches) return;
