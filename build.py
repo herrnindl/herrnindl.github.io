@@ -59,7 +59,9 @@ for ch, folder, exclusive in FOLDERS:
             from PIL import Image
             with Image.open(os.path.join(folder, name)) as im:
                 ex = im.getexif()
-                d = ex.get_ifd(0x8769).get(36867) or ex.get(306) or ""
+                d = ex.get_ifd(0x8769).get(36867) or ""
+                if not d and not re.match(r"20\d\d-\d\d-\d\d", name):
+                    d = ex.get(306) or ""   # 306 can be the day of editing: a date in the file name counts first
                 if d[:4].isdigit():
                     taken = f"{d[8:10]}.{d[5:7]}.{d[0:4]}"
           except Exception:
