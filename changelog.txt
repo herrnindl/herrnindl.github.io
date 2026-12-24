@@ -129,3 +129,4 @@
 23.12.2026 | changed | the MN. flag: from 01.01.27 on, red. joins the round by itself. | die MN.-flagge: ab 01.01.27 kommt red. von selbst dazu.
 24.12.2026 | added | book.: copy the text, for everyone without a mail app. | anfragen.: text kopieren, für alle ohne mail-app.
 24.12.2026 | changed | the site loads faster on phones, pictures only load when they are needed. | die seite lädt am handy schneller, bilder laden erst, wenn sie gebraucht werden.
+24.12.2026 | added | exclusives.: every set shows the day it was added. | exklusiv.: jede serie zeigt den tag, an dem sie dazukam.

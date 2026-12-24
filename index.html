@@ -155,6 +155,8 @@ html.dark .sw { box-shadow: none; }   /* dark mode: plain dots, no ring */
 @media (max-width: 699px) { .exgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .exsets { display: grid; gap: 22px; min-width: 0; }
 .exset { display: grid; gap: 8px; min-width: 0; }
+.exnm { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.exdate { color: var(--soft); font-size: 13px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .exname { margin: 0; font: 700 18px/1.2 var(--sans); letter-spacing: -.02em; }
 .extile { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; margin: 0; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--c); cursor: zoom-in; }
 .extile img, .extile video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -3231,17 +3233,17 @@ function exGrid(L, c) {
   }
   return g;
 }
-/* the exclusives of a chapter as titled sets: [title, which file names]. photos that match none stay untitled at the end */
+/* the exclusives of a chapter as titled sets: [title, which file names, the day they were added to the website]. photos that match none stay untitled at the end */
 const EX_SETS = {
-  "grey": [["long gone.", /2025-06-17_/]],
-  "navy-blue": [["the priest.", /0V4A8/], ["the longest night.", /0V4A9/]],
+  "grey": [["long gone.", /2025-06-17_/, "23.12.26"]],
+  "navy-blue": [["the priest.", /0V4A8/, "21.12.26"], ["the longest night.", /0V4A9/, "21.12.26"]],
 };
 function exSets(L, c) {
   const out = [], rest = new Set(L);
-  (EX_SETS[c.id] || []).forEach(([t, re]) => { const S = L.filter(p => rest.has(p) && re.test(p.src.split("/").pop())); if (!S.length) return; S.forEach(p => rest.delete(p)); out.push([t, S]); });
+  (EX_SETS[c.id] || []).forEach(([t, re, day]) => { const S = L.filter(p => rest.has(p) && re.test(p.src.split("/").pop())); if (!S.length) return; S.forEach(p => rest.delete(p)); out.push([t, S, day]); });
   if (rest.size) out.push(["", L.filter(p => rest.has(p))]);
   const box = el("div", "exsets");
-  out.forEach(([t, S]) => { const d = el("div", "exset"); if (t) d.append(el("h3", "exname", t)); d.append(exGrid(S, c)); box.append(d); });
+  out.forEach(([t, S, day]) => { const d = el("div", "exset"); if (t) { const h = el("div", "exnm"); h.append(el("h3", "exname", t)); if (day) h.append(el("span", "exdate", (LANG === "de" ? "hinzugefügt " : "added ") + day)); d.append(h); } d.append(exGrid(S, c)); box.append(d); });
   return box;
 }
 function renderExclusives() {
