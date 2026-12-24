@@ -34,7 +34,6 @@
     var a = document.createElement("a"); a.href = m[0]; a.textContent = L(m[1]);
     if (m[0] === mainHere) a.setAttribute("aria-current", "page");
     if (m[2]) a.dataset.new = m[2];
-    if (m[1] === "posts.") { a.hidden = true; a.dataset.posts = "1"; }   /* like the start page: only once there is a post */
     nav.appendChild(a);
   });
   if (old) old.replaceWith(nav); else if (head) head.after(nav);
@@ -47,7 +46,6 @@
       var pc = PAL[s[1]]; if (pc) { a.style.setProperty("--pc", pc[0]); a.style.setProperty("--pt", pc[1]); }
       if (s[0] === here) a.setAttribute("aria-current", "page");
       if (s[2]) a.dataset.new = s[2];
-      if (s[1] === "exclusives.") { a.hidden = true; a.dataset.ex = "1"; }   /* only once there is an exclusive photo */
       sub.appendChild(a);
     });
     nav.after(sub);
@@ -59,8 +57,6 @@
   nav.addEventListener("scroll", fade, { passive: true }); window.addEventListener("resize", fade); fade();
 
   fetch("sets.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (s) {
-    if (s.posts && s.posts.length) { nav.querySelector("[data-posts]").hidden = false; fade(); }
-    if (s.exclusives) { var ex = document.querySelector(".mn-sub [data-ex]"); if (ex) ex.hidden = false; }
     if (window.mnNew) window.mnNew(s, inSub ? "more" : null);
   }).catch(function () {});
 

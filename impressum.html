@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="legal.css?v=20261128c">
 <script src="analytics.js?v=20261128c"></script>
 <script src="mail.js?v=20261128c" defer></script>
-<link rel="stylesheet" href="hover.css?v=20261224a">
+<link rel="stylesheet" href="hover.css?v=20261224b">
 </head>
 <body>
 <main class="wrap">
@@ -52,8 +52,10 @@
     <p>Inter, Jost und Bodoni Moda (SIL Open Font License), direkt auf dieser Website gespeichert.</p>
   </section>
 
-  <footer class="mnf"><div class="fr"><span class="fmn"><b>MN.</b><span>EST. 01.01.2025</span></span><span class="fby">© 2026 MN. · <a href="web.html">designed &amp; built by <span class="nm">M A R K U S&nbsp;&nbsp;N I N D L</span></a></span></div><div class="fr"><span class="flegal"><a href="impressum.html">impressum</a> · <a href="datenschutz.html">datenschutz</a></span><span>Stand: November 2026</span></div></footer>
+  <footer class="mnf"><div class="fr"><span class="fmn"><b>MN.</b><span>EST. 01.01.2025</span></span><span class="fby">© 2026 MN. · <a href="web.html">designed &amp; built by <span class="nm">M A R K U S&nbsp;&nbsp;N I N D L</span></a></span></div><div class="fr"><span class="flegal"><a href="impressum.html">impressum</a> · <a href="datenschutz.html">datenschutz</a></span><span id="stand">Stand: Dezember 2026</span></div></footer>
 </main>
+<script>/* always the current month, in austrian german (Jänner) */
+document.getElementById("stand").textContent = "Stand: " + new Date().toLocaleDateString("de-AT", { month: "long", year: "numeric", timeZone: "Europe/Vienna" });</script>
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261222a"></script>
 <script src="tapfix.js?v=20261222a"></script>

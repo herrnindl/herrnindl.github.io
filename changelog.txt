@@ -134,3 +134,5 @@
 24.12.2026 | added | every button moves when you point at it: up a little, with colour. the chapter buttons fill with their own colour. | jeder knopf bewegt sich, wenn du auf ihn zeigst: ein stück nach oben, mit farbe. die kapitel-knöpfe füllen sich mit ihrer eigenen farbe.
 24.12.2026 | added | the MN. flag opens the chapter whose colour is flying. | die MN.-flagge öffnet das kapitel, dessen farbe gerade weht.
 24.12.2026 | added | catch the dot.: a restart button next to the time. | fang den punkt.: ein knopf zum neustarten neben der zeit.
+24.12.2026 | changed | the colour line of the chapters goes up when you point at it, and on red. the chapter buttons fill with their colour. | der farbstreifen der kapitel geht nach oben, wenn du auf ihn zeigst, und auf red. füllen sich die kapitel-knöpfe mit ihrer farbe.
+24.12.2026 | fixed | play.: the games stand still under the mouse. about.: the dots on the map no longer jump. more.: exclusives. stays in its place while a page loads. | spiele.: die spiele bleiben unter der maus stehen. über mich.: die punkte auf der karte springen nicht mehr. mehr.: exklusiv. bleibt an seinem platz, während eine seite lädt.

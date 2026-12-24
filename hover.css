@@ -4,10 +4,10 @@
    A new button: add its class to the list that fits. */
 @media (hover: hover) {
   /* moving and fading */
-  :is(.chip, .lang, .lang button, .sound, .igbtn, .darkbtn.icon, .sizes, .sizes button, .shufbtn, .rcpill, .sharebtn, .song, .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .brandlist a, .seen a, .ideas button, .view, .mn-views a, .mark, .back, .more .go, .more .all, .exchip, .extile, .pmore, .reveal-btn, .donate, .mn-sub a, .moresub a, .contact, .bsend button, .selgrid .all, .cols button, .acts a, .sub a, .morelinks summary, .otd, .chtl .th, .howk) { transition: translate .25s cubic-bezier(.2,.7,.2,1), transform .3s cubic-bezier(.2,.7,.2,1), background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .25s ease, filter .2s ease; }
+  :is(.chip, .lang, .lang button, .sound, .igbtn, .darkbtn.icon, .sizes, .sizes button, .shufbtn, .rcpill, .sharebtn, .song, .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .brandlist a, .seen a, .ideas button, .views .view, .mn-views a, .mark, .back, .more .go, .more .all, .exchip, .extile, .pmore, .reveal-btn, .donate, .mn-sub a, .moresub a, .contact, .bsend button, .selgrid .all, .cols button, .acts a, .sub a, .morelinks summary, .otd, .chtl .th, .howk) { transition: translate .25s cubic-bezier(.2,.7,.2,1), transform .3s cubic-bezier(.2,.7,.2,1), background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .25s ease, filter .2s ease; }
 
   /* up */
-  :is(.chip, .lang, .sound, .igbtn, .darkbtn.icon, .sizes, .shufbtn, .rcpill, .sharebtn, .song:not(.soon), .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .brandlist a, .seen a, .ideas button, .view, .mn-views a, .mark, .back, .more .go, .more .all, .exchip, .extile, .pmore, .reveal-btn, .donate, .mn-sub a, .moresub a, .contact, .bsend button, .selgrid .all, .cols button, .acts a, .sub a, .morelinks summary, .otd):hover { translate: 0 -2px; }
+  :is(.chip, .lang, .sound, .igbtn, .darkbtn.icon, .sizes, .shufbtn, .rcpill, .sharebtn, .song:not(.soon), .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .brandlist a, .seen a, .ideas button, .views .view, .mn-views a, .mark, .back, .more .go, .more .all, .exchip, .extile, .pmore, .reveal-btn, .donate, .mn-sub a, .moresub a, .contact, .bsend button, .selgrid .all, .cols button, .acts a, .sub a, .morelinks summary, .otd):hover { translate: 0 -2px; }
 
   /* outlined: fills with the text colour of the page */
   :is(.sound, .igbtn, .darkbtn.icon, .shufbtn, .rcpill, .sharebtn:not(.walkbtn), .song:not(.soon), .bcopy, .subnav:not(.moresub) button, .btn.ghost, .tags a):hover { background-color: var(--fg) !important; color: var(--bg) !important; border-color: var(--fg) !important; }
@@ -38,7 +38,7 @@
   .pmore:hover { background: color-mix(in srgb, currentColor 9%, transparent) !important; border-style: solid !important; }
 
   /* menu, logo and plain links */
-  :is(.view, .mn-views a):not([aria-current="true"], [aria-current="page"]):hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+  :is(.views .view, .mn-views a):not([aria-current="true"], [aria-current="page"]):hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
   .more .go:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
   .more .all:hover { color: var(--fg); text-decoration-thickness: 2px; }
   .back:hover { color: var(--fg); }
@@ -53,10 +53,22 @@
   .duo :is(.wrapcard, .otd, .playcard):hover { outline-color: #FFF8BB; }
   html.dark .playcard:hover { border-color: var(--line); }
 
+  /* the tile with the number is not a photo: it only goes up */
+  .selgrid > .all:hover { translate: 0 -4px; }
+
+  /* 02 the chapters: every part of the colour line goes up on its own */
+  .tl .bar { overflow: visible; }
+  .tl .bar button { transition: translate .25s cubic-bezier(.2,.7,.2,1), filter .2s ease; }
+  .tl .bar button:first-child { border-radius: 7px 0 0 7px; }
+  .tl .bar button:last-child { border-radius: 0 7px 7px 0; }
+  .tl .bar button:hover { translate: 0 -5px; }
+
   /* red. keeps its glass: the buttons get lighter instead */
   body:has(#chRed:not([hidden])) :is(.lang, .sound, .igbtn, .darkbtn, .song, .chip):hover { filter: brightness(1.14); }
-  body:has(#chRed:not([hidden])) :is(.sound, .igbtn, .darkbtn.icon, .song, .chip):hover { color: #FFF8BB !important; }
-  body:has(#chRed:not([hidden])) .chip:hover .sw { background: var(--hc, #FFF8BB) !important; }
+  body:has(#chRed:not([hidden])) :is(.sound, .igbtn, .darkbtn.icon, .song):hover { color: #FFF8BB !important; }
+  body:has(#chRed:not([hidden])) .chip:hover { background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 52%, rgba(0,0,0,.1)), var(--hc, #FFF8BB) !important; color: var(--ht, #B3202A) !important; filter: none; }   /* filled with the chapter colour, still glass */
+  body:has(#chRed:not([hidden])) .chip:hover::after { opacity: .35; }
+  body:has(#chRed:not([hidden])) .chip:hover .sw { background: var(--ht, #B3202A) !important; }
   body:has(#chRed:not([hidden])) .lang button[aria-pressed="false"]:hover { background: rgba(255,248,187,.22) !important; color: #FFF8BB !important; }
   body:has(#chRed:not([hidden])) .lang:has(button[aria-pressed="false"]:hover) button[aria-pressed="true"] { color: #B3202A; }
 }
