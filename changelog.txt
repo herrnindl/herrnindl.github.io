@@ -133,3 +133,4 @@
 24.12.2026 | added | exclusives.: a short line under every title says why it came out that day. | exklusiv.: eine kurze zeile unter jedem titel sagt, warum die serie an diesem tag dazukam.
 24.12.2026 | added | every button moves when you point at it: up a little, with colour. the chapter buttons fill with their own colour. | jeder knopf bewegt sich, wenn du auf ihn zeigst: ein stück nach oben, mit farbe. die kapitel-knöpfe füllen sich mit ihrer eigenen farbe.
 24.12.2026 | added | the MN. flag opens the chapter whose colour is flying. | die MN.-flagge öffnet das kapitel, dessen farbe gerade weht.
+24.12.2026 | added | catch the dot.: a restart button next to the time. | fang den punkt.: ein knopf zum neustarten neben der zeit.

@@ -114,6 +114,14 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 .mixphoto img { width: 100%; height: 100%; object-fit: cover; transition: filter .25s; }
 
 /* catch the dot */
+#v-dot .meta { align-items: center; }
+.dleft { display: inline-flex; align-items: center; gap: 12px; }
+#d-time { min-width: 3.2em; }   /* the button next to it stays still while the time runs */
+.dre { background: none; cursor: pointer; margin-block: -6px; position: relative; }
+.dre::before { content: ""; position: absolute; inset: -6px; }   /* a bigger target for thumbs */
+.dre.off { visibility: hidden; }
+.dre svg { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .dre svg { transition: none; } }
 .arena { position: relative; width: 100%; height: 60vh; min-height: 340px; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .arena .ghost { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-family: "Bodoni Moda", Georgia, serif; font-size: 96px; letter-spacing: .06em; opacity: .08; pointer-events: none; }
 .dot { position: absolute; border-radius: 50%; background: var(--fg); transform: translate(-50%,-50%); transition: left .12s, top .12s, width .2s, height .2s; }
@@ -224,7 +232,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 
   <!-- catch the dot -->
   <section class="view" id="v-dot">
-    <div class="meta"><span id="d-time">20.0</span><span id="d-best">BEST 0</span></div>
+    <div class="meta"><span class="dleft"><span id="d-time">20.0</span><button type="button" class="igbtn dre off" id="d-re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65L20 8.7"/><path d="M20 3.6v5.1h-5.1"/></svg></button></span><span id="d-best">BEST 0</span></div>
     <div class="arena" id="arena">
       <span class="ghost">MN</span>
       <div class="dot" id="dot" hidden></div>
@@ -440,6 +448,7 @@ $("m-new").onclick = newMix;
 let dScore = 0, dEnd = 0, dTimer = null, dSize = 34;
 const best = () => +(store.get("mn-dot-best") || 0);
 function resetDot() {
+  $("d-re").classList.add("off");
   $("d-best").textContent = "BEST " + best();
   $("d-time").textContent = DOT_SECONDS.toFixed(1);
   $("dot").hidden = true; $("d-msg").hidden = false;
@@ -455,7 +464,7 @@ function moveDot() {
 }
 function startDot() {
   dScore = 0; dSize = 34; dEnd = performance.now() + DOT_SECONDS * 1000;
-  $("d-msg").hidden = true; $("dot").hidden = false; moveDot();
+  $("d-msg").hidden = true; $("dot").hidden = false; $("d-re").classList.remove("off"); moveDot();
   clearInterval(dTimer);
   dTimer = setInterval(() => {
     const left = Math.max(0, (dEnd - performance.now()) / 1000);
@@ -464,7 +473,7 @@ function startDot() {
   }, 50);
 }
 function endDot() {
-  stopDot();
+  stopDot(); $("d-re").classList.add("off");   /* "again" takes over */
   $("dot").hidden = true; $("d-msg").hidden = false;
   const b = best(), record = dScore > b;
   if (record) store.set("mn-dot-best", dScore);
@@ -480,6 +489,10 @@ $("dot").addEventListener("pointerdown", e => {
   dScore++; dSize = Math.max(14, 34 - dScore * .8); moveDot();
 });
 $("d-start").onclick = startDot;
+/* restart in the middle of a round: 20 seconds and 0 dots again, the arrow turns once */
+let dTurn = 0;
+$("d-re").onclick = () => { $("d-re").firstElementChild.style.transform = "rotate(" + (dTurn += 360) + "deg)"; startDot(); };
+{ let de = false; try { de = localStorage.getItem("mn-lang") === "de"; } catch (e) {} $("d-re").title = de ? "neu starten" : "restart"; $("d-re").setAttribute("aria-label", $("d-re").title); }
 
 /* ---------- 4. the daily dot ---------- */
 /* Everyone gets the same photo on the same day. Each wrong guess zooms out a bit. */
