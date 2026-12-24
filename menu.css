@@ -52,3 +52,5 @@ header.mn-head .hright { display: flex; align-items: center; gap: 10px; }
 :is(nav.mn-sub, .moresub) a { background: var(--pc); color: var(--pt); border-color: transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); font-weight: 800; letter-spacing: -.03em; }   /* like the chapter tiles on the start page: chapter colour, its own text colour, the round bold font */
 html.dark :is(nav.mn-sub, .moresub) a[href="links.html"] { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 :is(nav.mn-sub, .moresub) a[aria-current="page"], :is(nav.mn-sub, .moresub) a[aria-current="true"] { background: var(--pc); color: var(--pt); border-color: transparent; font-weight: 800; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+/* the place of the scrollbar is there from the first moment: the menu used to jump 7px to the left when it arrived */
+html { scrollbar-gutter: stable; }

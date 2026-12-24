@@ -36,6 +36,8 @@
     if (m[2]) a.dataset.new = m[2];
     nav.appendChild(a);
   });
+  /* phone: the text size the last page found (fittabs.js), from the first moment, so the tabs don't shrink while you look */
+  try { var fs = (sessionStorage.getItem("mn-tabfs") || "").split("|"); if (+fs[0] === window.innerWidth && fs[1] === nav.firstChild.textContent && +fs[2]) [].forEach.call(nav.children, function (a) { a.style.fontSize = +fs[2] + "px"; }); } catch (e) {}
   if (old) old.replaceWith(nav); else if (head) head.after(nav);
 
   /* sub tabs */

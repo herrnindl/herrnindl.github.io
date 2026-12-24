@@ -10,7 +10,8 @@
       var base = parseFloat(getComputedStyle(tabs[0]).fontSize), sum = 0;
       tabs.forEach(function (a) { sum += a.getBoundingClientRect().width; });
       var room = avail - 12 * (tabs.length - 1);
-      if (sum > room) { var fs = Math.max(11, Math.floor(base * room / sum * 10) / 10); tabs.forEach(function (a) { a.style.fontSize = fs + "px"; }); }
+      if (sum > room) { var fs = Math.max(11, Math.floor(base * room / sum * 10) / 10); tabs.forEach(function (a) { a.style.fontSize = fs + "px"; });
+        try { sessionStorage.setItem("mn-tabfs", window.innerWidth + "|" + tabs[0].textContent.trim() + "|" + fs); } catch (e) {} }   /* menu.js starts the next page with this size */
     });
   }
   window.mnFitTabs = fit;
