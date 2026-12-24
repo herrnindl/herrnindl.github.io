@@ -139,3 +139,4 @@
 24.12.2026 | fixed | the menu stands still when a page under more. opens. | das menü bleibt stehen, wenn eine seite unter mehr. aufgeht.
 24.12.2026 | changed | about.: every dot and every name on the map opens its chapter, also the small ones. | über mich.: jeder punkt und jeder name auf der karte öffnet sein kapitel, auch die kleinen.
 24.12.2026 | fixed | exclusives.: the photos have the same small round corners as everywhere else. | exclusives.: die fotos haben dieselben kleinen runden ecken wie überall sonst.
+24.12.2026 | changed | the site is about 13% smaller: lighter photos and videos, no difference to the eye. | die seite ist rund 13 % kleiner: leichtere fotos und videos, mit dem auge kein unterschied.

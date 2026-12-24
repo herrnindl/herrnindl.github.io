@@ -28,6 +28,20 @@ jobs:
           fetch-depth: 0   # the whole history: stats.html counts every update
       - name: Build photo list
         run: python3 build.py
+      # smaller photos and heavy videos, only in the published copy (GitHub allows 1 GB). If this ever fails, the site is published as it is.
+      - uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: ~/shrink-cache
+          key: shrink-${{ github.run_id }}
+          restore-keys: shrink-
+      - name: Make the published copy smaller
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q --break-system-packages "pyvips[binary]==3.*"
+          python3 shrink.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
