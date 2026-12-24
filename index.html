@@ -688,6 +688,8 @@ body:has(#sheet:not([hidden])) .bookfab, body:has(#sheet:not([hidden])) .topdot 
 .places .pd { cursor: pointer; }
 .places .pd circle { stroke: rgba(0,0,0,.3); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }   /* the middle belongs to the dot all the time, not only on hover: otherwise it jumps away on the way back */
 .places .pd:hover circle { transform: scale(1.35); }
+.places .pd.lensdot circle { stroke: var(--fg); stroke-opacity: .7; stroke-width: 1.4; }
+.places .pd.nodot:hover text { text-decoration: underline; text-underline-offset: 3px; }   /* rome, vatican city, howth: a name without its own dot */
 .places .home { font-size: 15px; letter-spacing: .2em; fill: var(--fg); }
 .places .route { fill: none; stroke: var(--fg); stroke-width: 1.4; stroke-linejoin: round; opacity: .55; }
 .embed.plist { height: 352px; max-width: 640px; }
@@ -2382,28 +2384,42 @@ function renderPlaces() {
     svg.append(mk("line", { class: "lead", x1: (PC[0] + ux * (PR + 1)).toFixed(1), y1: (PC[1] + uy * (PR + 1)).toFixed(1), x2: (F[0] - ux * 10).toFixed(1), y2: (F[1] - uy * 10).toFixed(1) })); }
   svg.append(mk("circle", { class: "zoom", cx: PC[0], cy: PC[1], r: PR }));
   const pl = mk("text", { class: "rl", x: PC[0], y: PC[1] + PR + 16, "text-anchor": "middle" }); pl.textContent = "AROUND PARIS"; svg.append(pl);
+  /* every dot and every name on the map opens its chapter */
+  const live = (g, c, tip) => {
+    g.classList.add("pd"); if (!g.querySelector("circle")) g.classList.add("nodot");
+    const t = tip + " · " + c.label; g.setAttribute("tabindex", 0); g.setAttribute("role", "button"); g.setAttribute("aria-label", t);
+    if (!g.querySelector("title")) { const ttl = mk("title", {}); ttl.textContent = t; g.append(ttl); }
+    g._go = e => enterChapter(c, e);
+    g.addEventListener("click", e => { e.stopPropagation(); g._go(e); });
+    g.addEventListener("keydown", e => { if (e.key === "Enter") g._go(e); });
+    return g;
+  };
+  /* a finger is bigger than a dot: a tap next to one counts for the nearest */
+  svg.addEventListener("click", e => {
+    let best = null, bd = 22;
+    svg.querySelectorAll(".pd circle").forEach(k => { const q = k.getBoundingClientRect(), d = Math.hypot(q.x + q.width / 2 - e.clientX, q.y + q.height / 2 - e.clientY); if (d < bd) { bd = d; best = k.closest(".pd"); } });
+    if (best) best._go(e);
+  });
   PARIS.forEach(([n, la, lo]) => {
     const X = PC[0] + (lo - mid[1]) * Math.cos(mid[0] * Math.PI / 180) * 111.32 * pk, Y = PC[1] - (la - mid[0]) * 110.57 * pk;
-    const g = mk("g", { class: "pv lensdot" }); g.append(mk("circle", { cx: X.toFixed(1), cy: Y.toFixed(1), r: 5.5, fill: byId.vanilla.bg }), label(n, X, Y, true)); svg.append(g);
+    const g = mk("g", { class: "pv lensdot" }); g.append(mk("circle", { cx: X.toFixed(1), cy: Y.toFixed(1), r: 5.5, fill: byId.vanilla.bg }), label(n, X, Y, true)); svg.append(live(g, byId.vanilla, n));
   });
   const at = p => LOCAL.has(p.id) ? local(p) : euXY(p.lat, p.lon);
   const home = (X, Y, big) => { const g = mk("g", { class: "hm" }); [["#000000", big ? 6 : 4.5], ["#FFFFFF", big ? 3.8 : 2.8]].forEach(([c, r]) => g.append(mk("circle", { cx: X, cy: Y, r, fill: c, stroke: "rgba(0,0,0,.25)" }))); return g; };
-  svg.append(home(H[0], H[1], true), home(CH[0], CH[1], false));
+  svg.append(live(home(H[0], H[1], true), byId.white, "neukirchen"), live(home(CH[0], CH[1], false), byId.white, "neukirchen"));   /* home is white.: the first photoshoot */
   PLACES.forEach(p => (p.via || []).forEach(([n, la, lo, k]) => {
     if (svg.querySelector(`[data-v="${n}"]`)) return;
     const [X, Y] = k === "main" ? euXY(p.lat, p.lon) : nudge(n, euXY(la, lo));
     const g = mk("g", { class: "pv", "data-v": n }); if (k !== "main") g.append(mk("circle", { cx: X, cy: Y, r: 3.5, fill: byId[p.id].bg }));
-    g.append(label(n, X, Y, true)); svg.append(g);
+    g.append(label(n, X, Y, true)); svg.append(live(g, byId[p.id], n));
   }));
   PLACES.forEach(p => {
     const c = byId[p.id], [X, Y] = nudge(p.name, at(p)), d = km(p), sm = LOCAL.has(p.id);
-    const g = mk("g", { class: "pd", tabindex: 0, role: "button", "aria-label": p.name + " · " + c.label });
+    const g = mk("g", {});
     const lb = label(p.name, X, Y, sm); if (sm) lb.classList.add("lc");   /* around home: four names close together, a size smaller */
     g.append(mk("circle", { cx: X, cy: Y, r: sm ? 5 : 6.5, fill: c.bg }), lb);
     const ttl = mk("title", {}); ttl.textContent = p.name + " · " + c.label + " · " + Math.round(d).toLocaleString("de-AT") + " km"; g.append(ttl);
-    g.addEventListener("click", e => enterChapter(c, e));
-    g.addEventListener("keydown", e => { if (e.key === "Enter") enterChapter(c, e); });
-    svg.append(g);
+    svg.append(live(g, c, p.name));
   });
   box.append(svg);
 }
