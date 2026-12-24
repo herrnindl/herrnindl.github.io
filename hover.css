@@ -54,7 +54,8 @@
   html.dark .playcard:hover { border-color: var(--line); }
 
   /* the tile with the number is not a photo: it only goes up */
-  .selgrid > .all:hover { translate: 0 -4px; }
+  .selgrid.selgrid > button.all { transition: translate .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }   /* the same glide as MN. wrapped */
+  .selgrid > .all:hover { translate: 0 -3px; }
 
   /* 02 the chapters: every part of the colour line goes up on its own */
   .tl .bar { overflow: visible; }
