@@ -131,3 +131,5 @@
 24.12.2026 | changed | the site loads faster on phones, pictures only load when they are needed. | die seite lädt am handy schneller, bilder laden erst, wenn sie gebraucht werden.
 24.12.2026 | added | exclusives.: every set shows the day it was added. | exklusiv.: jede serie zeigt den tag, an dem sie dazukam.
 24.12.2026 | added | exclusives.: a short line under every title says why it came out that day. | exklusiv.: eine kurze zeile unter jedem titel sagt, warum die serie an diesem tag dazukam.
+24.12.2026 | added | every button moves when you point at it: up a little, with colour. the chapter buttons fill with their own colour. | jeder knopf bewegt sich, wenn du auf ihn zeigst: ein stück nach oben, mit farbe. die kapitel-knöpfe füllen sich mit ihrer eigenen farbe.
+24.12.2026 | added | the MN. flag opens the chapter whose colour is flying. | die MN.-flagge öffnet das kapitel, dessen farbe gerade weht.

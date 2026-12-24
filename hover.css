@@ -1,0 +1,63 @@
+/* hover for every button on the site (computers only: a tap on a phone is not a hover).
+   One idea everywhere: the button goes up a little. Outlined buttons also fill with colour, solid ones get a shadow, plain links get their line.
+   "translate" instead of "transform", so nothing here gets in the way of a button's own animation.
+   A new button: add its class to the list that fits. */
+@media (hover: hover) {
+  /* moving and fading */
+  :is(.chip, .lang, .lang button, .sound, .igbtn, .darkbtn.icon, .sizes, .sizes button, .shufbtn, .rcpill, .sharebtn, .song, .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .brandlist a, .seen a, .ideas button, .view, .mn-views a, .mark, .back, .more .go, .more .all, .exchip, .extile, .pmore, .reveal-btn, .donate, .mn-sub a, .moresub a, .contact, .bsend button, .selgrid .all, .cols button, .acts a, .sub a, .morelinks summary, .otd, .chtl .th, .howk) { transition: translate .25s cubic-bezier(.2,.7,.2,1), transform .3s cubic-bezier(.2,.7,.2,1), background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .25s ease, filter .2s ease; }
+
+  /* up */
+  :is(.chip, .lang, .sound, .igbtn, .darkbtn.icon, .sizes, .shufbtn, .rcpill, .sharebtn, .song:not(.soon), .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .brandlist a, .seen a, .ideas button, .view, .mn-views a, .mark, .back, .more .go, .more .all, .exchip, .extile, .pmore, .reveal-btn, .donate, .mn-sub a, .moresub a, .contact, .bsend button, .selgrid .all, .cols button, .acts a, .sub a, .morelinks summary, .otd):hover { translate: 0 -2px; }
+
+  /* outlined: fills with the text colour of the page */
+  :is(.sound, .igbtn, .darkbtn.icon, .shufbtn, .rcpill, .sharebtn:not(.walkbtn), .song:not(.soon), .bcopy, .subnav:not(.moresub) button, .btn.ghost, .tags a):hover { background-color: var(--fg) !important; color: var(--bg) !important; border-color: var(--fg) !important; }
+  .sound:hover b { color: inherit; }
+  .brandlist a:hover { border-color: currentColor; text-decoration-color: currentColor; }
+  .seen a:hover { border-color: #FFF8BB; }
+
+  /* the chapter row: every button fills with its own chapter colour */
+  .chip:hover { background: var(--hc, var(--fg)); color: var(--ht, var(--bg)); border-color: var(--hc, var(--fg)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ht, var(--bg)) 22%, transparent); }
+  .chip:hover .sw { background: var(--ht, var(--bg)) !important; box-shadow: none; }
+  .chip[aria-pressed="true"]:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); box-shadow: none; }
+  .chip[aria-pressed="true"]:hover .sw { background: var(--bg) !important; }
+  html.onvan:not(.dark) .chip[data-c="vanilla"]:not([aria-pressed="true"]):hover { background: #1C1C14; color: #FFF8BB; border-color: #1C1C14; }   /* vanilla on vanilla: dark, like its dot */
+  html.onvan:not(.dark) #chips#chips .chip[data-c="vanilla"]:not([aria-pressed="true"]):hover .sw { background: #FFF8BB !important; }
+  .wfilter button:not([aria-pressed="true"]):hover { background: var(--hc, var(--fg)); color: var(--ht, var(--bg)); border-color: var(--hc, var(--fg)); }
+  .wfilter button:not([aria-pressed="true"]):hover i { background: currentColor !important; }
+  html.onvan:not(.dark) .wfilter button[data-ch="vanilla"]:not([aria-pressed="true"]):hover { background: #1C1C14; color: #FFF8BB; border-color: #1C1C14; }
+  .wfilter { padding-block: 4px; }
+  .chips { padding-block: 4px; margin-block: -4px; }   /* room to go up without being cut off */
+
+  /* switches with two or more sides (en | de, S M L 1 table): the side you point at takes the colour, the chosen one steps back */
+  :is(.lang, .sizes) button[aria-pressed="false"]:hover { background: var(--fg); color: var(--bg); }
+  :is(.lang, .sizes):has(button[aria-pressed="false"]:hover) button[aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 14%, transparent); color: var(--fg); }
+
+  /* solid: a soft shadow */
+  :is(.exchip, .extile, .reveal-btn, .donate, .mn-sub a:not([aria-current="page"]), .moresub a:not([aria-current="true"]), .contact, .bsend button:not(.bcopy), .btn:not(.ghost), .walkbtn, .selgrid .all, .acts a, .sub a, .morelinks summary):hover { box-shadow: 0 10px 20px -12px rgba(0,0,0,.6); }
+  .cols button:not([aria-pressed="true"]):hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--fg); }
+  .pmore:hover { background: color-mix(in srgb, currentColor 9%, transparent) !important; border-style: solid !important; }
+
+  /* menu, logo and plain links */
+  :is(.view, .mn-views a):not([aria-current="true"], [aria-current="page"]):hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+  .more .go:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
+  .more .all:hover { color: var(--fg); text-decoration-thickness: 2px; }
+  .back:hover { color: var(--fg); }
+  footer :is(a, .darkbtn):hover { color: var(--fg) !important; text-decoration-color: currentColor !important; }
+  :is(main, section, .card, .wrap) a:is(.co, .url, .ph, .ig):hover, .addr a:hover, .info a:hover, .note a:hover { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 4px; }
+  .wrap a:not([class]):is([href*="instagram.com"], [href^="datenschutz"]):hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  summary:hover { cursor: pointer; }
+  .story > summary:hover, .howk:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* MN. wrapped, on this day, the daily dot: the same three moves, up and the vanilla ring */
+  :is(.wrapcard, .otd, .playcard) { outline: 1.5px solid transparent; outline-offset: -6px; }
+  .duo :is(.wrapcard, .otd, .playcard):hover { outline-color: #FFF8BB; }
+  html.dark .playcard:hover { border-color: var(--line); }
+
+  /* red. keeps its glass: the buttons get lighter instead */
+  body:has(#chRed:not([hidden])) :is(.lang, .sound, .igbtn, .darkbtn, .song, .chip):hover { filter: brightness(1.14); }
+  body:has(#chRed:not([hidden])) :is(.sound, .igbtn, .darkbtn.icon, .song, .chip):hover { color: #FFF8BB !important; }
+  body:has(#chRed:not([hidden])) .chip:hover .sw { background: var(--hc, #FFF8BB) !important; }
+  body:has(#chRed:not([hidden])) .lang button[aria-pressed="false"]:hover { background: rgba(255,248,187,.22) !important; color: #FFF8BB !important; }
+  body:has(#chRed:not([hidden])) .lang:has(button[aria-pressed="false"]:hover) button[aria-pressed="true"] { color: #B3202A; }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) { :is(a, button, summary, .lang, .sizes, .otd):hover { translate: none !important; } }

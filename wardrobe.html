@@ -78,6 +78,7 @@ details.story p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; max-widt
 .wbig button { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFF8BB; color: #1C1C14; font: 500 17px/1 Inter, sans-serif; cursor: pointer; }
 </style>
 <link rel="stylesheet" href="menu.css?v=20261221b">
+<link rel="stylesheet" href="hover.css?v=20261224a">
 </head>
 <body>
 <div class="wrap">
@@ -220,7 +221,7 @@ loadPhotos().then(list => {
   /* the filter: all, then every chapter that has outfits, newest first */
   const f = $("wfilter"), looks = [...document.querySelectorAll(".look")];
   const chs = ORDER.filter(id => looks.some(l => l.dataset.ch === id));
-  const btn = (id, label) => { const b = el("button"); b.type = "button"; b.dataset.ch = id; if (id !== "all") { const i = el("i"); i.style.background = byId[id].bg; b.append(i); } b.append(label);   /* no counter: just the chapter */ b.setAttribute("aria-pressed", String(id === "all")); return b; };
+  const btn = (id, label) => { const b = el("button"); b.type = "button"; b.dataset.ch = id; if (id !== "all") { const i = el("i"); i.style.background = byId[id].bg; b.append(i); if (byId[id].fg) { b.style.setProperty("--hc", byId[id].bg); b.style.setProperty("--ht", byId[id].fg); } } b.append(label);   /* no counter: just the chapter */ b.setAttribute("aria-pressed", String(id === "all")); return b; };
   f.append(btn("all", "all")); chs.forEach(id => f.append(btn(id, byId[id].label)));
   f.hidden = chs.length < 2;
   f.onclick = e => { const b = e.target.closest("button"); if (!b) return; const id = b.dataset.ch;

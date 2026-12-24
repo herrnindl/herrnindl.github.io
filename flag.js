@@ -1,6 +1,8 @@
 /* the flag above the footer: MN. in one chapter colour at a time, origin. to ember. (from 01.01.27 to red.), then from the start.
    One colour fades into the next. On a chapter page it stays in that chapter's colour.
    A flag in the same colour as the page turns to the opposite, so it never disappears.
+   A tap on the cloth opens the chapter whose colour is flying; on a chapter page it goes back to all colours.
+   Pointing at it: more wind, the colour waits, and the name of the place it leads to shows underneath.
    Only on the start page and the chapter pages (index.html), not on posts., about. and the other sections.
    Put <script src="flag.js"></script> anywhere after the footer. */
 (function () {
@@ -13,13 +15,14 @@
   var foot = document.querySelector("footer"); if (!foot || document.querySelector(".mnflag")) return;
   var me = document.currentScript, base = me ? me.src.replace(/[^\/]*$/, "") : "";
   var css = document.createElement("style");
-  css.textContent = ".mnflag{display:block;width:100%;max-width:none!important;margin:56px 0 0!important;pointer-events:none}html:not([data-view=page]) .mnflag+footer{margin-top:0!important}html[data-view=page] .mnflag{display:none}html.wait .mnflag{visibility:hidden}@media print{.mnflag{display:none}}";
+  css.textContent = ".mnflag{display:block;width:100%;max-width:none!important;margin:56px 0 0!important}.mnflag.on{cursor:pointer}.mnflag:focus{outline:none}.mnflag:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:6px}html:not([data-view=page]) .mnflag+footer{margin-top:0!important}html[data-view=page] .mnflag{display:none}html.wait .mnflag{visibility:hidden}@media print{.mnflag{display:none}}";
   document.head.appendChild(css);
-  var cv = document.createElement("canvas"); cv.className = "mnflag"; cv.setAttribute("aria-hidden", "true");
+  var cv = document.createElement("canvas"); cv.className = "mnflag"; cv.tabIndex = 0; cv.setAttribute("role", "link");
   foot.parentNode.insertBefore(cv, foot);
   var c = cv.getContext("2d"), tex = document.createElement("canvas"), x = tex.getContext("2d");
   var still = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var W = 0, H = 0, D = 1, gx = 0, gy = 32, z = 1, gw = 0, gh = 0, faces = [], key = "", cand = "", bg = "", ink = "", only = "";
+  var w = 0, hov = 0, over = false;   /* the wind's own clock, how much it is pointed at (0 to 1) */
   var t = STEP * (CH.length - 1) + .6, last = 0, raf = 0, seen = false, polled = 0;   /* starts with the newest chapter */
 
   function size() {
@@ -58,8 +61,26 @@
   }
   function build() {
     var one = only && CH.concat([RED]).filter(function (q) { return q[0] === only; });
-    faces = (one && one.length ? one : CH).map(face);
+    round = one && one.length ? one : CH; faces = round.map(face); name();
   }
+  var round = CH;
+  function flying() { var n = round.length; if (n === 1) return round[0]; var k = Math.floor(t / STEP), f = t - k * STEP; return round[(k + (f > HOLD + MOVE / 2 ? 1 : 0)) % n]; }
+  function de() { try { return LANG === "de"; } catch (e) { return false; } }
+  function label() { return only ? (de() ? "alle farben." : "all colours.") : flying()[1]; }
+  var said = "";
+  function name() { var l = label(); if (l !== said) { said = l; cv.setAttribute("aria-label", l); } }
+  function open() {
+    if (only) { var h = document.getElementById("home"); if (h) h.click(); return; }
+    var id = flying()[0]; if (window.mnGoChapter) window.mnGoChapter(id); else location.hash = id;
+  }
+  function hit(e) { var b = cv.getBoundingClientRect(), X = e.clientX - b.left, Y = e.clientY - b.top; return X > gx - 12 && X < gx + gw + 12 && Y > 8 && Y < gy + gh + 44; }
+  function point(on) { if (on === over) return; over = on; cv.classList.toggle("on", on); if (still.matches) { hov = on ? 1 : 0; draw(); } }
+  cv.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") point(hit(e)); });
+  cv.addEventListener("pointerleave", function () { point(false); });
+  cv.addEventListener("focus", function () { if (cv.matches(":focus-visible")) point(true); });
+  cv.addEventListener("blur", function () { point(false); });
+  cv.addEventListener("click", function (e) { if (hit(e)) { point(false); open(); } });
+  cv.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); open(); } });
   function compose() {
     var n = faces.length;
     if (n === 1) { x.drawImage(faces[0], 0, 0); return; }
@@ -69,7 +90,7 @@
     var p = (f - HOLD) / MOVE; p = p * p * (3 - 2 * p);
     x.globalAlpha = p; x.drawImage(faces[(k + 1) % n], 0, 0); x.globalAlpha = 1;
   }
-  function lift(u) { return Math.min(1, u / gw * 1.5) * 13 * z * (Math.sin(u / z * .026 - t * 2.6) + .55 * Math.sin(u / z * .011 - t * 1.5)); }
+  function lift(u) { return Math.min(1, u / gw * 1.5) * 13 * z * (1 + hov * .35) * (Math.sin(u / z * .026 - w * 2.6) + .55 * Math.sin(u / z * .011 - w * 1.5)) - hov * 5; }
   function draw() {
     if (!W || !faces.length) return;
     compose();
@@ -77,7 +98,7 @@
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
     for (i = 0; i < n; i += st) {
       u = i / D; X = Math.round(gx * D) + i; Y = (gy + lift(u)) * D;
-      sl = (Math.cos(u / z * .026 - t * 2.6) + .3 * Math.cos(u / z * .011 - t * 1.5)) * Math.min(1, u / gw * 2.2);
+      sl = (Math.cos(u / z * .026 - w * 2.6) + .3 * Math.cos(u / z * .011 - w * 1.5)) * Math.min(1, u / gw * 2.2);
       var w = Math.min(st, n - i);
       c.drawImage(tex, i, 0, w, h, X, Y, w, h);
       c.fillStyle = sl > 0 ? "rgba(0,0,0," + (sl * .16).toFixed(3) + ")" : "rgba(255,255,255," + (-sl * .15).toFixed(3) + ")";
@@ -92,11 +113,18 @@
     c.globalAlpha = .22; c.strokeStyle = ink; c.lineWidth = 1; c.stroke(); c.globalAlpha = 1;
     c.fillStyle = ink; c.fillRect(gx - 3, 20, 3, H - 20);
     c.beginPath(); c.arc(gx - 1.5, 17, 4, 0, 7); c.fill();
+    if (hov > .01) {   /* where it leads, under the cloth */
+      c.globalAlpha = hov; c.font = '800 15px Inter, "Helvetica Neue", Arial, sans-serif'; c.textAlign = "center"; c.textBaseline = "alphabetic";
+      if ("letterSpacing" in c) c.letterSpacing = "-0.3px";
+      c.fillText(label() + "  \u2192", gx + gw / 2, gy + gh + 36 - hov * 2); c.globalAlpha = 1;
+    }
   }
   function loop(now) {
     raf = 0; if (!seen || still.matches) return;
-    t += Math.max(0, Math.min(50, now - last)) / 1000; last = now;
-    if (now - polled > 200) { polled = now; check(); }
+    var d = Math.max(0, Math.min(50, now - last)) / 1000; last = now;
+    hov += ((over ? 1 : 0) - hov) * Math.min(1, d * 7); w += d * (1 + hov * .7);
+    if (!over || t % STEP > HOLD) t += d;   /* pointed at: a change that has begun finishes, then the colour waits */
+    if (now - polled > 200) { polled = now; check(); name(); }
     draw(); raf = requestAnimationFrame(loop);
   }
   function go() { if (!raf && seen && !still.matches) { last = performance.now(); raf = requestAnimationFrame(loop); } }
