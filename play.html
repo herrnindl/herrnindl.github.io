@@ -20,10 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 LAUNCH-PREVIEW-->
 <meta name="theme-color" content="#FFF8BB">
-<link rel="icon" href="icon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="icon" href="icon-512.png?v=2" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
+<link rel="icon" href="favicon.ico?v=3" sizes="16x16 24x24 32x32 48x48 64x64">
+<link rel="icon" href="icon-48.png?v=3" sizes="48x48" type="image/png">
+<link rel="icon" href="icon-96.png?v=3" sizes="96x96" type="image/png">
+<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3">
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261222f"></script>
 <style>
@@ -56,9 +57,9 @@ h1 + .sub { margin: 18px 0 clamp(28px, 5vw, 44px); font-size: clamp(20px, 3.4vw,
 #v-home .card span { color: inherit; opacity: .75; }
 #v-home .card[data-go="daily"] { background: #1C1C14; color: #FFF8BB; }   /* the daily dot. is always the opposite of the page: dark on vanilla, */
 html.dark #v-home .card[data-go="daily"] { background: #FFF8BB; color: #1C1C14; }   /* vanilla in dark mode */
-#v-home .card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 16px 30px -18px rgba(0,0,0,.5); }
+@media (hover: hover) { #v-home .card:hover { box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 16px 30px -18px rgba(0,0,0,.5); } }
 #v-home .card::after { content: "→"; position: absolute; right: 126px; bottom: 14px; font-size: 18px; opacity: .55; transition: transform .25s ease, opacity .25s; }
-#v-home .card:hover::after { transform: translateX(4px); opacity: 1; }
+@media (hover: hover) { #v-home .card:hover::after { transform: translateX(4px); opacity: 1; } }
 #v-home .pv { width: 92px; height: 92px; border-radius: 12px; overflow: hidden; position: relative; background: rgba(0,0,0,.12); }
 #v-home .pv img { width: 100%; height: 100%; object-fit: cover; display: block; }
 #v-home .pv.blur img { filter: blur(7px) saturate(1.2); transform: scale(1.15); }
@@ -78,7 +79,6 @@ html.dark #v-home .card[data-go="daily"] { background: #FFF8BB; color: #1C1C14; 
 @keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { #v-home .card, #v-home .pv i { animation: none !important; } }
 .card:hover { border-color: var(--fg); }
-.card:active { transform: scale(.985); }
 .card b { display: block; font-weight: 800; font-size: 24px; letter-spacing: -.04em; line-height: 1.05; margin-bottom: 4px; }
 .card span { color: var(--soft); font-size: 13px; }
 .btn { background: var(--fg); color: var(--bg); border: 0; border-radius: 999px; padding: 11px 22px; font-weight: 800; letter-spacing: -.02em; }
@@ -141,8 +141,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 .q { font-weight: 800; font-size: 34px; letter-spacing: -.045em; line-height: 1.02; margin: 18px 0 22px; }
 .answers { display: grid; gap: 8px; }
 .answer { text-align: left; padding: 15px 18px; border-radius: 14px; border: 1px solid var(--line); background: none; font-size: 16px; font-weight: 500; transition: border-color .2s, transform .15s; }
-.answer:hover { border-color: var(--fg); }
-.answer:active { transform: scale(.985); }
+@media (hover: hover) { .answer:hover { border-color: var(--fg); } }
 .youare { font-weight: 800; font-size: clamp(64px, 19vw, 104px); letter-spacing: -.06em; line-height: .85; margin: 6px 0 8px; }
 .resphoto { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px; margin-top: 20px; display: block; background: rgba(0,0,0,.1); }
 
@@ -463,6 +462,8 @@ function moveDot() {
   d.style.top = (pad + Math.random() * (a.height - pad * 2)) + "px";
 }
 function startDot() {
+  /* phones: the clock and the whole field on the screen, otherwise some dots come up below the edge */
+  { const v = $("v-dot").getBoundingClientRect(); if (v.top < 0 || $("arena").getBoundingClientRect().bottom > innerHeight - 8) window.scrollTo({ top: scrollY + v.top - Math.max(8, (innerHeight - v.height) / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   dScore = 0; dSize = 34; dEnd = performance.now() + DOT_SECONDS * 1000;
   $("d-msg").hidden = true; $("dot").hidden = false; $("d-re").classList.remove("off"); moveDot();
   clearInterval(dTimer);

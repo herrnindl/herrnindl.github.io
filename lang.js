@@ -17,7 +17,7 @@
     "fast on every phone": "schnell auf jedem handy", ", and it updates itself when new photos come in.": ", und sie aktualisiert sich selbst, wenn neue fotos dazukommen.",
     "designed in pinzgau, coded with ai, 2026.": "gestaltet im pinzgau, programmiert mit ki, 2026.",
     /* links */
-    "home.": "start.", "message me.": "schreib mir.", "INSTAGRAM DM": "INSTAGRAM-NACHRICHT", "support.": "unterstützen.", "booking.": "anfragen.",
+    "home.": "start.", "message me.": "schreib mir.", "INSTAGRAM DM": "INSTAGRAM-NACHRICHT", "support.": "helfen.", "booking.": "anfragen.",
     "wardrobe.": "outfits.", "glow up.": "glow-up.", "ask me.": "frag mich.", "leave a dot.": "gästebuch.", "MORE LINKS": "MEHR LINKS", "more links.": "mehr links.", "inactive.": "inaktiv.",
     "WHAT I WATCH": "WAS ICH SCHAUE", "WHAT I LISTEN TO": "WAS ICH HÖRE", "CLOTHES I SELL": "KLEIDUNG, DIE ICH VERKAUFE", "INACTIVE": "INAKTIV",
     /* play */
@@ -33,7 +33,7 @@
     "what i wore, chapter by chapter.": "was ich getragen habe, kapitel für kapitel.", "BRANDS I'VE WORN": "MARKEN, DIE ICH GETRAGEN HABE",
     "· photos:": "· fotos:", "the story": "die geschichte", "photos:": "fotos:", "all": "alle",
     /* glow up */
-    "from origin. to now. drag.": "von origin. bis heute. zieh.", "NOW.": "HEUTE.",
+    "from origin. to now. drag.": "von origin. bis heute. zieh.", "NOW.": "HEUTE.", "now.": "heute.",
     "habits.": "gewohnheiten.", "18 small things. every day.": "18 kleine dinge. jeden tag.", "body.": "körper.", "food.": "essen.", "no.": "nein.",
     "coconut water.": "kokoswasser.", "the holy debloat.": "heiliger debloat.", "banana.": "banane.", "potassium. the easy one.": "kalium. das einfachste.",
     "water.": "wasser.", "more than you think.": "mehr, als du denkst.", "less salt.": "weniger salz.", "the real debloat.": "der echte debloat.",
@@ -49,16 +49,17 @@
     "anything. no name needed.": "alles. ohne namen.", "nothing goes online right away:": "nichts geht sofort online:",
     "i read every question and answer the best ones here.": "ich lese jede frage und beantworte die besten hier.", "send.": "senden.",
     "only your question is saved, no name, no e-mail. details in the": "gespeichert wird nur deine frage, kein name, keine e-mail. mehr dazu im",
-    "ASK ME THINGS LIKE": "FRAG MICH ZUM BEISPIEL", "why colours?": "warum farben?", "what is red.?": "was ist red.?", "how did you start modeling?": "wie hast du mit dem modeln angefangen?",
+    "your question …": "deine frage …", "opens soon.": "öffnet bald.", "ASK ME THINGS LIKE": "FRAG MICH ZUM BEISPIEL", "why colours?": "warum farben?", "what is red.?": "was ist red.?", "how did you start modeling?": "wie hast du mit dem modeln angefangen?",
     "ANSWERED": "BEANTWORTET", "no answers yet. be the first.": "noch keine antworten. sei die erste person.",
     /* leave a dot */
     "pick the chapter that feels like you.": "such dir das kapitel aus, das sich nach dir anfühlt.", "one dot a day. no name, no text.": "ein punkt am tag. kein name, kein text.",
     "the wall is resting. try again later.": "die wand ruht gerade. versuch es später nochmal.", "YOUR COLOUR": "DEINE FARBE", "leave it.": "hinterlassen.",
     "only your colour and the time are saved. details in the": "gespeichert werden nur deine farbe und die uhrzeit. mehr dazu im",
-    "the spark": "der funke", "the fire": "das feuer",
+    "the spark": "der funke", "the fire": "das feuer", "septem·ber to decem·ber": "septem·ber bis decem·ber", "a new colour": "eine neue farbe", "searching for vanilla": "auf der suche nach vanilla", "the end?": "das ende?",
+    "love": "liebe", "the beginning": "der anfang", "my first photoshoot": "mein erstes fotoshooting", "my 22nd birthday": "mein 22. geburtstag",
     /* stats. */
     "the site in numbers.": "die seite in zahlen.", "every update is counted, every change is written down.": "jedes update wird gezählt, jede änderung aufgeschrieben.",
-    "THE SITE": "DIE SEITE", "UPDATES, WEEK BY WEEK": "UPDATES, WOCHE FÜR WOCHE", "WHAT'S ON IT": "WAS DRAUF IST", "WHAT CHANGED.": "WAS SICH GEÄNDERT HAT.",
+    "THE SITE": "DIE SEITE", "HOW IT'S BUILT": "WIE SIE GEBAUT IST", "UPDATES, WEEK BY WEEK": "UPDATES, WOCHE FÜR WOCHE", "WHAT'S ON IT": "WAS DRAUF IST", "WHAT CHANGED.": "WAS SICH GEÄNDERT HAT.",
     "an update is every time something on the site changed. counted since the first version on 10.11.2026.": "ein update ist jedes mal, wenn sich etwas auf der seite geändert hat. gezählt seit der ersten version am 10.11.2026.",
     "stats.": "statistik."
   };
@@ -76,10 +77,9 @@
     var p = n.parentElement; if (!p || p.closest(SKIP)) return;
     var raw = n.nodeValue, flat = window.mnUnsp ? window.mnUnsp(raw) : raw, k = flat.trim(); if (!k) return;
     if (n._out === raw) return;
-    var t = D[k];
+    /* a page title whose dot was already split off for its drop-in ("play" + "."): the title's own word ("spiele."), not the one of a button ("play": "spielen") */
+    var t = p.tagName === "H1" && D[k + "."] != null ? D[k + "."].replace(/\.$/, "") : D[k];
     if (t == null) for (var i = 0; i < R.length; i++) if (R[i][0].test(k)) { t = k.replace(R[i][0], R[i][1]); break; }
-    /* a page title whose dot was already split off for its drop-in ("wardrobe" + "."): translate it with the dot's key */
-    if (t == null && p.tagName === "H1" && D[k + "."] != null) t = D[k + "."].replace(/\.$/, "");
     if (t == null) return;
     var out = flat.replace(k, t); if (window.mnSp) out = window.mnSp(out);
     n._out = out; if (raw !== out) n.nodeValue = out;
@@ -98,7 +98,14 @@
   }
   var go = function () {
     addSwitch();
-    if (de) document.documentElement.lang = "de";
+    if (de) {
+      document.documentElement.lang = "de";
+      /* the title first, in one piece: film.js may already have taken letter pairs apart ("st" in stats.) */
+      var h = document.querySelector("h1"), t = h && D[h.textContent.trim()], dot = h && h.lastElementChild;
+      if (t && dot && dot.textContent === "." && dot.localName !== "mn-k") { while (h.firstChild !== dot) h.removeChild(h.firstChild); h.insertBefore(document.createTextNode(t.replace(/\.$/, "")), dot); }   /* its dot stays: it is just dropping in */
+      else if (t && !h.querySelector(":not(mn-k)")) h.textContent = t;
+      document.querySelectorAll("[placeholder]").forEach(function (x) { if (D[x.placeholder]) x.placeholder = D[x.placeholder]; });
+    }
     tree(document.body);   /* also in english: brands and chapters get their links (autolink.js) */
     new MutationObserver(function (ms) { ms.forEach(function (m) {
       if (m.type === "characterData") fix(m.target);

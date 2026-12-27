@@ -1,21 +1,33 @@
-/* hover for every button on the site (computers only: a tap on a phone is not a hover).
-   One idea everywhere: the button goes up a little. Outlined buttons also fill with colour, solid ones get a shadow, plain links get their line.
-   "translate" instead of "transform", so nothing here gets in the way of a button's own animation.
-   A new button: add its class to the list that fits. */
+/* what a button does when you point at it, and when you press it. Every page uses this file.
+   One idea everywhere: a button never runs away. What you want to click stays exactly under the mouse (27.12.2026; before, everything went up).
+   - outlined buttons fill with colour, they don't move at all
+   - solid buttons swell: their colour grows a little around the word, the word stands still
+   - menu tabs and plain links draw their line
+   - big cards come a touch closer, like the photos
+   - pressed, every button gives in a little, on phones too
+   "scale" instead of "transform", so nothing here gets in the way of a button's own animation.
+   A new button: add its class to the list that fits (and to "moving and fading"). */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* moving and fading */
+:is(.chip, .lang button, .sound, .igbtn, .darkbtn.icon, .sizes button, .shufbtn, .rcpill, .sharebtn, .song, .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .seen a, .ideas button, .moods button, .logmore, .mark, .mn-sub a, .moresub a, .contact, .sedcard, .bsend button, .exchip, .donate, .cols button, .acts a, .sub a, .morelinks summary, .morelinks a, .story > summary, .howk, .bookfab, .lbtn, .lbchip, .choice, .chpill, .szpill, .nav, .rclose, .mclose, .sheet .x, .chlink, .sig2) {
+  transition: scale .18s cubic-bezier(.2,.7,.2,1), transform .3s cubic-bezier(.2,.7,.2,1), opacity .3s ease, background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .22s cubic-bezier(.2,.7,.2,1), filter .2s ease; }
+:is(.wrapcard, .otd, .playcard, .hof button, .moregrid a, .jentry.mood, .stalbum a, .pmore, .hltile, .nametile, .tzmine, .sedprev, .answer, #v-home .card, .selgrid > button.all) {
+  transition: scale .3s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1), opacity .45s ease, border-color .2s ease, box-shadow .3s ease, outline-color .2s ease, background-color .2s ease, filter .2s ease; }
+
+.topdot { transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1), scale .18s cubic-bezier(.2,.7,.2,1); }
+
 @media (hover: hover) {
-  /* moving and fading */
-  :is(.chip, .lang, .lang button, .sound, .igbtn, .darkbtn.icon, .sizes, .sizes button, .shufbtn, .rcpill, .sharebtn, .song, .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .brandlist a, .seen a, .ideas button, .views .view, .mn-views a, .mark, .back, .more .go, .more .all, .exchip, .extile, .pmore, .reveal-btn, .donate, .mn-sub a, .moresub a, .contact, .bsend button, .selgrid .all, .cols button, .acts a, .sub a, .morelinks summary, .otd, .chtl .th, .howk) { transition: translate .25s cubic-bezier(.2,.7,.2,1), transform .3s cubic-bezier(.2,.7,.2,1), background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .25s ease, filter .2s ease; }
-
-  /* up */
-  :is(.chip, .lang, .sound, .igbtn, .darkbtn.icon, .sizes, .shufbtn, .rcpill, .sharebtn, .song:not(.soon), .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .brandlist a, .seen a, .ideas button, .views .view, .mn-views a, .mark, .back, .more .go, .more .all, .exchip, .extile, .pmore, .reveal-btn, .donate, .mn-sub a, .moresub a, .contact, .bsend button, .selgrid .all, .cols button, .acts a, .sub a, .morelinks summary, .otd):hover { translate: 0 -2px; }
-
   /* outlined: fills with the text colour of the page */
-  :is(.sound, .igbtn, .darkbtn.icon, .shufbtn, .rcpill, .sharebtn:not(.walkbtn), .song:not(.soon), .bcopy, .subnav:not(.moresub) button, .btn.ghost, .tags a):hover { background-color: var(--fg) !important; color: var(--bg) !important; border-color: var(--fg) !important; }
+  :is(.sound, .igbtn, .darkbtn.icon, .shufbtn, .rcpill, .sharebtn:not(.walkbtn), .song:not(.soon), .bcopy, .subnav:not(.moresub) button, .btn.ghost, .sedcard.ghost, .contact:not(.primary), .brands a, .tags a, .mclose):hover { background-color: var(--fg) !important; color: var(--bg) !important; border-color: var(--fg) !important; }
   .sound:hover b { color: inherit; }
-  .brandlist a:hover { border-color: currentColor; text-decoration-color: currentColor; }
-  .seen a:hover { border-color: #FFF8BB; }
+  .sheet :is(.x, .chlink, .sig2):hover { background: var(--sfg); color: var(--sbg); border-color: var(--sfg); opacity: 1; }
+  .rclose:hover { background: var(--rf); color: var(--rb); }
+  .choice:not(.right, .wrong, :disabled):hover { border-color: var(--fg); }
+  .lbtn:hover { background: #FFF8BB; color: #1C1C14; border-color: #FFF8BB; }
+  .one .nav:hover { background: #1C1C14; color: #FFF8BB; }
 
-  /* the chapter row: every button fills with its own chapter colour */
+  /* the chapter row, the filter of the outfits, the moods: every button fills with its own colour */
   .chip:hover { background: var(--hc, var(--fg)); color: var(--ht, var(--bg)); border-color: var(--hc, var(--fg)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ht, var(--bg)) 22%, transparent); }
   .chip:hover .sw { background: var(--ht, var(--bg)) !important; box-shadow: none; }
   .chip[aria-pressed="true"]:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); box-shadow: none; }
@@ -25,52 +37,89 @@
   .wfilter button:not([aria-pressed="true"]):hover { background: var(--hc, var(--fg)); color: var(--ht, var(--bg)); border-color: var(--hc, var(--fg)); }
   .wfilter button:not([aria-pressed="true"]):hover i { background: currentColor !important; }
   html.onvan:not(.dark) .wfilter button[data-ch="vanilla"]:not([aria-pressed="true"]):hover { background: #1C1C14; color: #FFF8BB; border-color: #1C1C14; }
-  .wfilter { padding-block: 4px; }
-  .chips { padding-block: 4px; margin-block: -4px; }   /* room to go up without being cut off */
+  .moods button:not([aria-pressed="true"]):hover { background: var(--c); color: var(--t); border-color: color-mix(in srgb, var(--t) 22%, transparent); }
+  .moods button:not([aria-pressed="true"]):hover i { background: currentColor; box-shadow: none; }
 
   /* switches with two or more sides (en | de, S M L 1 table): the side you point at takes the colour, the chosen one steps back */
   :is(.lang, .sizes) button[aria-pressed="false"]:hover { background: var(--fg); color: var(--bg); }
   :is(.lang, .sizes):has(button[aria-pressed="false"]:hover) button[aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 14%, transparent); color: var(--fg); }
 
-  /* solid: a soft shadow */
-  :is(.exchip, .extile, .reveal-btn, .donate, .mn-sub a:not([aria-current="page"]), .moresub a:not([aria-current="true"]), .contact, .bsend button:not(.bcopy), .btn:not(.ghost), .walkbtn, .selgrid .all, .acts a, .sub a, .morelinks summary):hover { box-shadow: 0 10px 20px -12px rgba(0,0,0,.6); }
+  /* solid: the colour swells around the word. --own is the button's own colour; the fine line outside keeps black on black and white on white visible */
+  :is(.btn, .walkbtn, .contact.primary, .sedcard, .bsend button, .acts .home, .morelinks summary, .story > summary, .bookfab) { --own: var(--fg); }
+  :is(a.btn[style], .sub a, .morelinks a) { --own: var(--b); }
+  :is(.mn-sub a, .moresub a) { --own: var(--pc); }
+  .exchip { --own: var(--c); }
+  .donate { --own: #0E478F; }
+  :is(.btn:not(.ghost), .walkbtn, .contact.primary, .sedcard:not(.ghost), .bsend button:not(.bcopy), .acts .home, .morelinks summary, .morelinks a, .story > summary, .donate):hover { border-color: var(--own); box-shadow: 0 0 0 3px var(--own), 0 0 0 4px color-mix(in srgb, var(--fg) 24%, transparent); }
+  :is(.mn-sub a:not([aria-current="page"]), .moresub a:not([aria-current="true"]), .sub a, .exchip):hover { box-shadow: inset 0 0 0 1px transparent, 0 0 0 3px var(--own), 0 0 0 4px color-mix(in srgb, var(--fg) 24%, transparent); }
+  html.dark :is(.mn-sub, .moresub) a[href="links.html"]:not([aria-current="page"]):hover { box-shadow: 0 0 0 3px var(--own), 0 0 0 4px rgba(255,255,255,.45); }
+  .bookfab:hover { box-shadow: 0 0 0 4px var(--own), 0 14px 34px -10px rgba(0,0,0,.5); }
+  .btn:disabled:hover { box-shadow: none; }
+  /* safari on a mac leaves a hair-thin gap between a round button and the colour around it: a line of the same colour closes it */
+  @supports (hanging-punctuation: first) {
+    :is(.btn:not(.ghost, :disabled), .walkbtn, .contact.primary, .sedcard:not(.ghost), .bsend button:not(.bcopy), .acts .home, .morelinks summary, .morelinks a, .story > summary, .donate, .bookfab, .mn-sub a:not([aria-current="page"]), .moresub a:not([aria-current="true"]), .sub a, .exchip):hover:not(:focus-visible) { outline: 2px solid var(--own); outline-offset: -1px; }
+  }
+  html:not(.dark) .seen a:hover { box-shadow: 0 0 0 3px #1C1C14; }
+  html.dark .seen a:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .reveal-btn em { transition: box-shadow .22s cubic-bezier(.2,.7,.2,1); }
+  .reveal-btn:hover em { box-shadow: 0 0 0 4px #FFF8BB; }
+  html.dark .reveal-btn:hover em { box-shadow: 0 0 0 4px #1C1C14; }
   .cols button:not([aria-pressed="true"]):hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--fg); }
-  .pmore:hover { background: color-mix(in srgb, currentColor 9%, transparent) !important; border-style: solid !important; }
+  .lbchip:hover { box-shadow: 0 0 0 2px rgba(255,255,255,.75); }
+  .topdot:hover { scale: 1.08; }
+  :is(a.chpill, a.szpill):hover { scale: 1.07; }   /* the little boxes inside a sentence */
+  .mark:hover { scale: 1.06; }
 
-  /* menu, logo and plain links */
-  :is(.views .view, .mn-views a):not([aria-current="true"], [aria-current="page"]):hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+  /* menu tabs: the line under the word draws itself from the left */
+  :is(.views .view, .mn-views a) { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat border-box; transition: background-size .28s cubic-bezier(.2,.7,.2,1), color .2s ease; }
+  :is(.views .view, .mn-views a):not([aria-current="true"], [aria-current="page"]):hover { color: var(--fg); background-size: 100% 2px; }
   .more .go:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
   .more .all:hover { color: var(--fg); text-decoration-thickness: 2px; }
   .back:hover { color: var(--fg); }
+  .acts .game:hover { color: var(--fg); text-decoration-color: currentColor; }
+  .brandlist a:hover { border-color: currentColor; text-decoration-color: currentColor; }
   footer :is(a, .darkbtn):hover { color: var(--fg) !important; text-decoration-color: currentColor !important; }
   :is(main, section, .card, .wrap) a:is(.co, .url, .ph, .ig):hover, .addr a:hover, .info a:hover, .note a:hover { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 4px; }
-  .wrap a:not([class]):is([href*="instagram.com"], [href^="datenschutz"]):hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .wrap a:not([class], .brands a, .tags a):is([href*="instagram.com"], [href^="datenschutz"]):hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   summary:hover { cursor: pointer; }
-  .story > summary:hover, .howk:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .press li.has:hover .read { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+  .howk:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-  /* MN. wrapped, on this day, the daily dot: the same three moves, up and the vanilla ring */
+  /* big cards: a touch closer. they grow around their middle, so the edge never slips away from the mouse */
+  :is(.wrapcard, .otd, .playcard, .selgrid > button.all, #v-home .card):hover { scale: 1.015; }
+  :is(.hof button, .moregrid a, .stalbum a, .pmore, .hltile, .nametile, .tzmine):hover { scale: 1.025; }
+  .jentry.mood:hover { scale: 1.008; }
+  .sedprev:hover { scale: 1.01; box-shadow: 0 18px 40px -24px rgba(0,0,0,.45); }
+  .pmore:hover { background: color-mix(in srgb, currentColor 9%, transparent) !important; border-style: solid !important; }
+  .moregrid a:hover { border-color: var(--fg); }
+  /* MN. wrapped, on this day, the daily dot: the vanilla ring */
   :is(.wrapcard, .otd, .playcard) { outline: 1.5px solid transparent; outline-offset: -6px; }
   .duo :is(.wrapcard, .otd, .playcard):hover { outline-color: #FFF8BB; }
   html.dark .playcard:hover { border-color: var(--line); }
 
-  /* the tile with the number is not a photo: it only goes up */
-  .selgrid.selgrid > button.all { transition: translate .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }   /* the same glide as MN. wrapped */
-  .selgrid > .all:hover { translate: 0 -3px; }
-
-  /* 02 the chapters: every part of the colour line goes up on its own */
+  /* 02 the chapters: the part of the colour line you point at gets taller, up and down */
   .tl .bar { overflow: visible; }
-  .tl .bar button { transition: translate .25s cubic-bezier(.2,.7,.2,1), filter .2s ease; }
+  .tl .bar button { transition: scale .25s cubic-bezier(.2,.7,.2,1), filter .2s ease; }
   .tl .bar button:first-child { border-radius: 7px 0 0 7px; }
   .tl .bar button:last-child { border-radius: 0 7px 7px 0; }
-  .tl .bar button:hover { translate: 0 -5px; }
+  .tl .bar button:hover { scale: 1 1.4; }
 
   /* red. keeps its glass: the buttons get lighter instead */
   body:has(#chRed:not([hidden])) :is(.lang, .sound, .igbtn, .darkbtn, .song, .chip):hover { filter: brightness(1.14); }
   body:has(#chRed:not([hidden])) :is(.sound, .igbtn, .darkbtn.icon, .song):hover { color: #FFF8BB !important; }
   body:has(#chRed:not([hidden])) .chip:hover { background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 52%, rgba(0,0,0,.1)), var(--hc, #FFF8BB) !important; color: var(--ht, #B3202A) !important; filter: none; }   /* filled with the chapter colour, still glass */
   body:has(#chRed:not([hidden])) .chip:hover::after { opacity: .35; }
+  body:has(#chRed:not([hidden])) .bookfab:hover { scale: 1.06; filter: brightness(1.04); }   /* its glass has its own shadow, so the whole button swells */
   body:has(#chRed:not([hidden])) .chip:hover .sw { background: var(--ht, #B3202A) !important; }
   body:has(#chRed:not([hidden])) .lang button[aria-pressed="false"]:hover { background: rgba(255,248,187,.22) !important; color: #FFF8BB !important; }
   body:has(#chRed:not([hidden])) .lang:has(button[aria-pressed="false"]:hover) button[aria-pressed="true"] { color: #B3202A; }
 }
-@media (hover: hover) and (prefers-reduced-motion: reduce) { :is(a, button, summary, .lang, .sizes, .otd):hover { translate: none !important; } }
+
+/* pressed: the button gives in, so a click feels like a click (iphones: tapfix.js switches this on) */
+:is(.chip, .lang button, .sound, .igbtn, .darkbtn.icon, .sizes button, .shufbtn, .rcpill, .sharebtn, .song:not(.soon), .bcopy, .wfilter button, .btn, .subnav button, .brands a, .tags a, .seen a, .ideas button, .moods button, .logmore, .mark, .mn-sub a, .moresub a, .contact, .sedcard, .bsend button, .exchip, .donate, .cols button, .acts a, .sub a, .morelinks summary, .morelinks a, .story > summary, .howk, .bookfab, .topdot, .lbtn, .lbchip, .choice, .chpill, .szpill, .nav, .rclose, .mclose, .sheet .x, .chlink, .sig2):active { scale: .955; }
+:is(.wrapcard, .otd, .playcard, .hof button, .moregrid a, .stalbum a, .pmore, .hltile, .nametile, .tzmine, .answer, #v-home .card, .selgrid > button.all):active { scale: .98; }
+.btn:disabled:active { scale: none; }
+
+.wfilter { padding-block: 4px; }
+.chips { padding-block: 4px; margin-block: -4px; }   /* room for the ring around a button, so nothing is cut off */
+@media (prefers-reduced-motion: reduce) { :is(a, button, summary):is(:hover, :active) { scale: none !important; } }

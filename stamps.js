@@ -50,10 +50,10 @@ snow:'<path d="M12 2.800v18.400M4 7.400l16 9.200M20 7.400L4 16.600M9.6 4.300L12 
     ".sttoast{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:17;width:92px;color:var(--fg);text-decoration:none;transform:rotate(-4deg);animation:stin .45s cubic-bezier(.2,.9,.3,1.2) both;transition:opacity .4s,transform .4s}" +
     ".sttoast.bye{opacity:0;transform:rotate(-4deg) translateY(24px)}@keyframes stin{from{opacity:0;transform:rotate(-14deg) translateY(60px)}}" +
     ".sttoast svg,.stalbum svg{display:block;width:100%;height:auto;overflow:visible}.sttoast svg{filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}" +
-    "body.mini .sttoast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}" +
+    "body.mini .sttoast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body:has(#sheet:not([hidden])) .sttoast{display:none}" +   /* never on the arrows of an open post */
     "#emStamps{margin:0 0 36px;scroll-margin-top:84px}#emStamps .em-sub{font-size:16px;margin:8px 0 18px;opacity:.85}#emStamps .hofhead small{opacity:.6;letter-spacing:.04em;text-transform:none}" +
     ".stalbum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;max-width:920px}@media(max-width:699px){.stalbum{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}}" +
-    ".stalbum a{display:block;color:inherit;transition:transform .2s ease}.stalbum a:hover{transform:translateY(-3px) rotate(-1deg)}.stalbum a:focus-visible{outline:2px solid var(--fg);outline-offset:4px}" +
+    ".stalbum a{display:block;color:inherit;transition:transform .2s ease}@media (hover:hover){.stalbum a:hover{transform:rotate(-1deg)}}.stalbum a:focus-visible{outline:2px solid var(--fg);outline-offset:4px}" +
     ".stalbum a:not(.has) .stf{opacity:.22}" +
     "@media(prefers-reduced-motion:reduce){.sttoast,.sthit .stp{animation:none}}@media print{.sttoast{display:none}}";
   document.head.appendChild(css);

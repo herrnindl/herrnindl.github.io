@@ -20,6 +20,9 @@
   window.mnNudge = nudge;
 })();
 
+/* iPhones only show a button as pressed (hover.css: it gives in a little) when the page listens for touches at all */
+document.addEventListener("touchstart", function () {}, { passive: true });
+
 /* the year in every footer (© 2026 MN.) moves on by itself on 1 January */
 (function () {
   var y = String(new Date().getFullYear());

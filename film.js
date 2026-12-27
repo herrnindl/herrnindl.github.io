@@ -28,11 +28,25 @@ window.mnDescent = el => {
     return Math.max(0, cv.measureText(txt).actualBoundingBoxDescent);
   } catch (e) { return 0; }
 };
+/* the small pages (play., glow up., made by MN. …): there too the line under the title makes room for the tail of a g, y or p */
+(function () {
+  const go = () => document.querySelectorAll(".wrap h1 + .sub").forEach(l => {
+    if (!l.offsetHeight) return;
+    l.style.marginTop = ""; const d = mnDescent(l.previousElementSibling); if (d > .5) l.style.marginTop = (parseFloat(getComputedStyle(l).marginTop) || 0) + d + "px";
+  });
+  const start = () => {
+    const l = document.querySelector(".wrap h1 + .sub"); if (!l) return;
+    go(); new MutationObserver(go).observe(l.previousElementSibling, { childList: true, subtree: true, characterData: true });   /* german changes the word */
+    window.addEventListener("resize", () => requestAnimationFrame(go));
+    if (document.fonts) document.fonts.ready.then(go);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
 (function () {
   const GAP = { vy: -0.065, st: -0.015 }, WANT = { vy: 0.035, st: 0.02 };
   /* the extra room (in em) a pair needs at letter spacing ls (in em), or 0 */
   window.mnKernPair = (pair, ls) => GAP[pair] == null ? 0 : Math.max(0, +(WANT[pair] - (GAP[pair] + ls + .06)).toFixed(3));
-  const SEL = ".card h1, .intro b, .wslide h2, .wslide h3, .sheet h2, .sheet .big, .rintro h2, .rcover b, .wtxt b, .wpname, .rlabel b, .selgrid .all b, .about h2, .faq h2, .booking h2, .gate h1, .exchip, .burn .bt b, .hof b, .film b";
+  const SEL = ".card h1, .wrap > h1, .wrap > section > h1, .intro b, .wslide h2, .wslide h3, .sheet h2, .sheet .big, .rintro h2, .rcover b, .wtxt b, .wpname, .rlabel b, .selgrid .all b, .about h2, .faq h2, .booking h2, .gate h1, .exchip, .burn .bt b, .hof b, .film b";
   const kern = root => {
     if (root.closest && root.closest(".film b")) return;   /* the film sets its own letters (film.js card) */
     const fs = parseFloat(getComputedStyle(root).fontSize) || 1, ls = (parseFloat(getComputedStyle(root).letterSpacing) || 0) / fs;

@@ -36,7 +36,10 @@
   }
   function rgb(s) { var m = s.charAt(0) === "#" ? [1, 3, 5].map(function (i) { return parseInt(s.substr(i, 2), 16); }) : (s.match(/[\d.]+/g) || []).map(Number); return m.length < 3 || m[3] === 0 ? null : m; }
   function near(a, b) { a = rgb(a); b = rgb(b); return !!(a && b) && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 24; }
-  function pageBg() { var b = getComputedStyle(document.body).backgroundColor; return rgb(b) ? b : getComputedStyle(document.documentElement).backgroundColor; }
+  function pageBg() {   /* red. is painted with gradients and has no plain colour of its own, so there its own red counts */
+    var b = getComputedStyle(document.body).backgroundColor, h = getComputedStyle(document.documentElement).backgroundColor;
+    return rgb(b) ? b : rgb(h) ? h : chapter() === "red" ? RED[2] : h;
+  }
   function chapter() {   /* the start page's own state: which chapter is open */
     if (document.documentElement.dataset.view !== "chapter") return "";
     try { return filter; } catch (e) { return location.hash.slice(1); }
@@ -99,10 +102,10 @@
     for (i = 0; i < n; i += st) {
       u = i / D; X = Math.round(gx * D) + i; Y = (gy + lift(u)) * D;
       sl = (Math.cos(u / z * .026 - w * 2.6) + .3 * Math.cos(u / z * .011 - w * 1.5)) * Math.min(1, u / gw * 2.2);
-      var w = Math.min(st, n - i);
-      c.drawImage(tex, i, 0, w, h, X, Y, w, h);
+      var cw = Math.min(st, n - i);   /* not "w": that is the wind's clock, and with it the light on the cloth stood still */
+      c.drawImage(tex, i, 0, cw, h, X, Y, cw, h);
       c.fillStyle = sl > 0 ? "rgba(0,0,0," + (sl * .16).toFixed(3) + ")" : "rgba(255,255,255," + (-sl * .15).toFixed(3) + ")";
-      c.fillRect(X, Y, w, h);
+      c.fillRect(X, Y, cw, h);
     }
     c.setTransform(D, 0, 0, D, 0, 0);
     /* a hairline around the cloth, so white. and origin. keep their edge */

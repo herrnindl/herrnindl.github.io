@@ -20,10 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 LAUNCH-PREVIEW-->
 <meta name="theme-color" content="#FFF8BB">
-<link rel="icon" href="icon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="icon" href="icon-512.png?v=2" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
+<link rel="icon" href="favicon.ico?v=3" sizes="16x16 24x24 32x32 48x48 64x64">
+<link rel="icon" href="icon-48.png?v=3" sizes="48x48" type="image/png">
+<link rel="icon" href="icon-96.png?v=3" sizes="96x96" type="image/png">
+<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3">
 <link rel="stylesheet" href="extra.css?v=20261128c">
 <script src="analytics.js?v=20261128c"></script>
 <script src="film.js?v=20261222f"></script>
@@ -41,13 +42,17 @@ html.dark .wfilter button i { box-shadow: 0 0 0 1.5px color-mix(in srgb, current
 .wfilter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 /* every outfit: a card tinted in its chapter's colour, a number, one big photo and two small ones */
 .wrap > #looks { max-width: none; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-@media (min-width: 860px) { .wrap > #looks { grid-template-columns: 1fr 1fr; gap: 20px; } }
-.look { --cc: #FFF8BB; --cf: #1C1C14; position: relative; padding: 18px 18px 16px; border-radius: 22px; background: color-mix(in srgb, var(--cc) 30%, var(--bg)); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+@media (min-width: 860px) { .wrap > #looks { grid-template-columns: 1fr 1fr; gap: 20px; }
+  /* an odd number of outfits: the last one takes the whole row, its story next to the photos */
+  .look.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 56px; }
+  .look.wide .pics { grid-column: 2; grid-row: 1 / -1; margin: 0; align-self: start; }
+  .look.wide > :not(.pics) { grid-column: 1; } }
+.look { --cc: #FFF8BB; --cf: #1C1C14; position: relative; padding: 18px 18px 16px; border-radius: 22px; background: color-mix(in srgb, var(--cc) 30%, var(--bg)); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .35s ease; }
 .look[hidden] { display: none; }
 html:not(.dark) .look[data-ch="white"] { background: #EDEDE9; }   /* white.: a real white-grey, not vanilla */
 html:not(.dark) .look[data-ch="white"]::before { background: #D4D4CE; }
 .look::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 6px; background: var(--cc); box-shadow: inset 0 -1px 0 rgba(0,0,0,.08); }
-@media (hover: hover) { .look:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--line), 0 14px 34px -18px rgba(0,0,0,.35); } .look:hover .pics img { transform: scale(1.03); } }
+@media (hover: hover) { .look:hover { box-shadow: inset 0 0 0 1px var(--line), 0 14px 34px -18px rgba(0,0,0,.35); } .look:hover .pics img { transform: scale(1.03); } }
 .lhead { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: start; margin: 4px 0 12px; }
 .lnum { grid-row: span 2; font: 500 44px/0.9 "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; letter-spacing: -.02em; color: var(--fg); opacity: .9; min-width: 1.3em; }
 .look h2 { font-weight: 800; font-size: clamp(26px, 6.4vw, 32px); letter-spacing: -.05em; line-height: 1; margin: 2px 0 6px; text-wrap: balance; }
@@ -220,13 +225,19 @@ loadPhotos().then(list => {
   document.querySelectorAll("#brands a").forEach(a => { const c = byId[firstCh[a.textContent]]; if (!c) return; a.style.background = c.bg; a.style.color = c.fg; a.style.borderColor = "transparent"; a.style.boxShadow = "inset 0 0 0 1px rgba(0,0,0,.12)"; a.style.fontWeight = "500"; });
   /* the filter: all, then every chapter that has outfits, newest first */
   const f = $("wfilter"), looks = [...document.querySelectorAll(".look")];
+  /* on a big screen, with an odd number of outfits: the last one is as wide as the page, its story open next to the photos (only under "all", never in a filtered chapter) */
+  const two = matchMedia("(min-width: 860px)");
+  const fill = () => { const on = looks.filter(l => !l.hidden), last = two.matches && on.length === looks.length && on.length % 2 ? on[on.length - 1] : null;
+    looks.forEach(l => { const w = l === last, d = l.querySelector("details.story"); if (w === l.classList.contains("wide")) return; l.classList.toggle("wide", w); if (d) d.open = w; }); };
+  fill(); two.addEventListener("change", fill);
   const chs = ORDER.filter(id => looks.some(l => l.dataset.ch === id));
   const btn = (id, label) => { const b = el("button"); b.type = "button"; b.dataset.ch = id; if (id !== "all") { const i = el("i"); i.style.background = byId[id].bg; b.append(i); if (byId[id].fg) { b.style.setProperty("--hc", byId[id].bg); b.style.setProperty("--ht", byId[id].fg); } } b.append(label);   /* no counter: just the chapter */ b.setAttribute("aria-pressed", String(id === "all")); return b; };
   f.append(btn("all", "all")); chs.forEach(id => f.append(btn(id, byId[id].label)));
   f.hidden = chs.length < 2;
   f.onclick = e => { const b = e.target.closest("button"); if (!b) return; const id = b.dataset.ch;
     f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    looks.forEach(l => { const on = id === "all" || l.dataset.ch === id; l.hidden = !on; if (on && l.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) l.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)" }); }); };
+    looks.forEach(l => { l.hidden = !(id === "all" || l.dataset.ch === id); }); fill();
+    looks.forEach(l => { const on = !l.hidden; if (on && l.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) l.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)" }); }); };
 });
 </script>
 <script src="egg.js?v=20261128c"></script>

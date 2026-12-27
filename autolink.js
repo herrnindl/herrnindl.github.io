@@ -38,7 +38,7 @@
   BRANDS.forEach(function (b) { b[0].split("|").forEach(function (n) { var k = n.replace(/\\/g, ""); url[k] = b[1]; parts.push(esc(k).replace(/ /g, "[ \\u00a0]")); }); });
   CH.forEach(function (c) { chap[c[0]] = c; parts.push(esc(c[0]).replace(/ /g, "[ \\u00a0]")); });
   parts.sort(function (a, b) { return b.length - a.length; });
-  var RE = new RegExp("(?<![\\p{L}\\p{N}·@/.\\-])(" + parts.join("|") + ")(?![\\p{L}\\p{N}])", "gu");
+  var RE; try { RE = new RegExp("(?<![\\p{L}\\p{N}·@/.\\-])(" + parts.join("|") + ")(?![\\p{L}\\p{N}])", "gu"); } catch (e) { return; }   /* before iOS 16.4: no links in the text, everything else works */
 
   /* where it applies: running text only, never in menus, buttons, headings or things that are already links */
   var ALLOW = "p, li, dd, .a, #sText, .story, .ln, blockquote, figcaption, .what span";
@@ -97,10 +97,8 @@
   var css = document.createElement("style");
   css.textContent =
     ".al-src{display:none!important}" +
-    "a.chpill{display:inline-block;font-weight:800;padding:.02em .5em .1em;margin:0 .04em;border-radius:999px;font-size:.92em;line-height:1.25;text-decoration:none;white-space:nowrap;vertical-align:baseline;transition:transform .2s ease}" +
-    "a.chpill:hover{transform:translateY(-1px)}" +
+    "a.chpill{display:inline-block;text-transform:none;letter-spacing:-.01em;font-weight:800;padding:.02em .5em .1em;margin:0 .04em;border-radius:999px;font-size:.92em;line-height:1.25;text-decoration:none;white-space:nowrap;vertical-align:baseline;transition:transform .2s ease}" +
     "a.szpill{display:inline-block;font-weight:800;padding:.02em .5em .1em;margin:0 .04em;border-radius:999px;font-size:.92em;line-height:1.25;text-decoration:none;white-space:nowrap;vertical-align:baseline;background:#D04A25;color:#FFFFFF;transition:transform .2s ease}" +
-    "a.szpill:hover{transform:translateY(-1px)}" +
     "a.brandln{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}" +
     "a.brandln:hover{text-decoration-color:currentColor}";
   document.head.append(css);

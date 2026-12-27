@@ -72,4 +72,6 @@ What to add, from a fresh Instagram export (Settings → Your activity → Downl
 5. Run `python3 make_thumbs.py` (previews, reel posters, which post photos are already in a chapter), then `python3 build.py`, then push.
 6. One line in `changelog.txt` for anything visitors should notice.
 
+The little MN. in the browser tab and on the home screen: `python3 make_icons.py` draws every size on its own (favicon.ico, icon-*.png, app-*.png). After a change raise the `?v=` of the icons in the `<link rel="icon">` lines of every page and in `manifest.webmanifest`, otherwise browsers keep the old one.
+
 For red. on 01.01.2027 also: its song in `SONGS` (index.html), its photos in `photos/red/`, and remove `2026-10` – `2026-12` from `RECAP_SECRET` once those recaps are posted (posted recaps replace the "?" tiles by themselves).
