@@ -30,10 +30,27 @@ LAUNCH-PREVIEW-->
 <script src="film.js?v=20261222f"></script>
 <style>
 .big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 30px; }
-.big div { border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 14px; }
+/* the four numbers: always the opposite of the page (dark by day, light at night), each with a little drawing of its own number, in the colour of the chapter (28.12.2026) */
+.big > div { border-radius: 16px; padding: 16px 16px 15px; background: var(--fg); color: var(--bg); min-width: 0; }
 .big b { display: block; font-weight: 800; font-size: clamp(34px, 9vw, 52px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .big b.long { font-size: clamp(24px, 6.4vw, 40px); }
-.big span { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .14em; color: var(--soft); text-transform: lowercase; }
+.big span { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .14em; opacity: .72; text-transform: lowercase; }
+.big .st { display: flex; align-items: flex-end; gap: 2px; height: 30px; margin-top: 16px; }
+.big .st i { flex: 1 1 0; min-width: 0; min-height: 2px; border-radius: 1.5px; background: var(--c, currentColor); transform-origin: 50% 100%; animation: stUp .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--k) * 14ms); }
+.big .st i.no { background: currentColor; opacity: .22; }
+.big .st.line { align-items: center; }
+.big .st.line i { height: 12px; }
+.big .st.dots { display: grid; grid-template-columns: repeat(14, minmax(0, 12px)); gap: 4px; align-items: center; }
+.big .st.dots i { width: 100%; min-height: 0; aspect-ratio: 1; border-radius: 50%; transform-origin: 50% 50%; animation-name: stPop; animation-delay: calc(var(--k) * 40ms); }
+.big .st.dots i.no { background: none; opacity: 1; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 34%, transparent); }
+.big .st.code { display: grid; gap: 4px; align-content: center; }
+.big .st.code u { display: flex; gap: 4px; text-decoration: none; }
+.big .st.code i { flex: 0 1 auto; height: 4px; border-radius: 2px; transform-origin: 0 50%; animation-name: stSide; animation-delay: calc(var(--k) * 45ms); }
+@media (max-width: 480px) { .big .st.dots { grid-template-columns: repeat(14, 6px); gap: 3px; } }   /* whole pixels, so the dots stay round */
+@keyframes stUp { from { transform: scaleY(0); } }
+@keyframes stSide { from { transform: scaleX(0); } }
+@keyframes stPop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .big .st i { animation: none; } }
 .weeks { list-style: none; margin: 10px 0 8px; padding: 0; }
 .weeks li { display: grid; grid-template-columns: 6.4em 1fr 2.4em; gap: 10px; align-items: center; padding: 6px 0; }
 .weeks time { font-size: 12px; letter-spacing: .06em; color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -107,7 +124,17 @@ LAUNCH-PREVIEW-->
       [lastTxt, T("last update", "letztes update")],
       [num((S.site || {}).lines_of_code || 0), T("lines of code", "zeilen code")],
     ];
-    big.forEach(([n, l]) => { const d = el("div"), b = el("b", null, n); if (String(n).length > 7) b.className = "long"; d.append(b, el("span", null, l)); d.dataset.notr = ""; $("big").append(d); });
+    /* the little drawings under the numbers. Real ones: the updates of the last 30 days, one piece for every day online, the days with an update in the last two weeks (only the lines of code are just lines) */
+    const col = id => (byId[id] || byId.ember).bg, chAt = d => { let id = "ember"; [["red", "2027-01-01"]].forEach(([c, from]) => { if (d >= from) id = c; }); return id; };
+    const back = k => { const d = new Date(now); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - k); return iso(d); }, perDay = Object.fromEntries(S.days.map(x => [x.day, x.n]));
+    const st = cls => { const s = el("em", "st" + (cls ? " " + cls : "")); s.setAttribute("aria-hidden", "true"); return s; }, bit = (s, k, c, no) => { const i = el("i", no ? "no" : null); i.style.setProperty("--k", k); if (c) i.style.setProperty("--c", c); s.append(i); return i; };
+    const D30 = Array.from({ length: 30 }, (_, k) => back(29 - k)), most = Math.max(1, ...D30.map(d => perDay[d] || 0));
+    const drawUpdates = st(); D30.forEach((d, k) => { const n = perDay[d] || 0; bit(drawUpdates, k, col(chAt(d)), !n).style.height = n ? Math.max(10, Math.sqrt(n / most) * 100) + "%" : "2px"; });
+    const drawDays = st("line"); { const step = live > 62 ? (live > 434 ? 30 : 7) : 1; for (let k = Math.ceil(Math.max(1, live) / step) - 1, j = 0; k >= 0; k--, j++) bit(drawDays, j, col(chAt(back(k * step)))); }   /* one piece a day, from the third month on one a week */
+    const drawLast = st("dots"); for (let k = 13; k >= 0; k--) { const d = back(k); bit(drawLast, 13 - k, col(chAt(d)), !perDay[d]); }
+    const drawCode = st("code"); [[0, [34, 18, 26]], [8, [22, 40]], [8, [12, 28, 16, 10]], [0, [20]]].forEach(([ind, parts], r) => { const u = el("u"); u.style.paddingLeft = ind + "%"; parts.forEach((w, k) => { const i = bit(u, r * 3 + k, ["#E9A283", "#91B2EB", "#BAB6DE", "#B8C98B"][(r + k) % 4]); i.style.width = w + "%"; }); drawCode.append(u); });
+    const draw = [drawUpdates, drawDays, drawLast, drawCode];
+    big.forEach(([n, l], k) => { const d = el("div"), b = el("b", null, n); if (String(n).length > 7) b.className = "long"; d.append(b, el("span", null, l), draw[k]); d.dataset.notr = ""; $("big").append(d); });
 
     /* updates per week (monday to sunday): one bar each, the longest bar is the busiest week */
     const first = S.days.length ? new Date(S.days[0].day + "T12:00:00") : now;
@@ -119,7 +146,7 @@ LAUNCH-PREVIEW-->
     W.reverse().forEach(([k, n]) => {
       const a = new Date(k + "T12:00:00"), e = new Date(a); e.setDate(e.getDate() + 6);
       const li = el("li"); li.dataset.notr = "";
-      const bar = el("span", "bar"); bar.style.width = (100 * n / top) + "%"; if (!n) bar.style.opacity = ".25";
+      const bar = el("span", "bar"); bar.style.width = (100 * n / top) + "%"; if (n) bar.style.background = col(chAt(k)); else bar.style.opacity = ".25";   /* every week in the colour of its chapter */
       li.append(el("time", null, String(a.getDate()).padStart(2, "0") + "." + String(a.getMonth() + 1).padStart(2, "0") + ". – " + String(e.getDate()).padStart(2, "0") + "." + String(e.getMonth() + 1).padStart(2, "0") + "."), el("div", null), el("b", null, num(n)));
       li.children[1].append(bar); $("weeks").append(li);
     });
@@ -165,6 +192,7 @@ LAUNCH-PREVIEW-->
 <script src="autolink.js?v=20261221d"></script>
 <script src="lang.js?v=20261130a"></script>
 <script src="fittabs.js?v=20261224a"></script>
+<script src="top.js?v=20261228a"></script>
 <script src="tapfix.js?v=20261222a"></script>
 </body>
 </html>

@@ -126,7 +126,7 @@ html[data-view="page"] .duo, html[data-view="page"] #chRow, html[data-view="page
 .chip { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 13px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .sw { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
-html.dark .sw { box-shadow: none; }   /* dark mode: plain dots, no ring */
+html.dark .sw, .chip:not([data-c="white"]) .sw { box-shadow: none; }   /* plain dots, no ring and no shadow; only white. keeps a fine edge on a light page */
 .chip[aria-pressed="true"] .sw { background: var(--bg); box-shadow: none; }   /* the open chapter: its dot takes the page colour, so it never disappears in its own button */
 .count { font-size: 12px; opacity: .6; }
 
@@ -477,15 +477,6 @@ body::before { content: ""; position: fixed; inset: -5%; z-index: -1; pointer-ev
 .more .go { font: inherit; font-weight: 800; font-size: clamp(30px, 7vw, 44px); letter-spacing: -.05em; line-height: 1; border: 0; background: none; color: var(--fg); cursor: pointer; padding: 0; }
 .more .go i { font-style: normal; color: inherit; }
 .more .all { font: inherit; font-size: 13px; padding: 8px 4px; letter-spacing: .14em; border: 0; background: none; color: var(--soft); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-/* back to top: a dot that fills with the chapter colours as you scroll */
-.topdot { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 17; width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center;
-  background: conic-gradient(from -90deg, transparent calc(var(--p, 0) * 1turn), rgba(28,28,20,.14) 0), conic-gradient(from -90deg, #000 0 10%, #FFF 10% 20%, #91B2EB 20% 30%, #BAB6DE 30% 40%, #343A4E 40% 50%, #A9A9A9 50% 60%, #FFF8BB 60% 70%, #B8B05F 70% 80%, #B8C98B 80% 90%, #E9A283 90% 100%);   /* the ten colours, every chapter the same size (no red.) */
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
-.topdot::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--fg); }
-.topdot span { position: relative; width: 15px; height: 15px; font-size: 0; background: var(--bg); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M12 21V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M12 21V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat; }   /* the arrow is drawn, so it sits in the middle on every phone */
-.topdot[hidden] { display: grid; opacity: 0; transform: scale(.4); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
-body.mini .topdot { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
-.wrap > footer { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 /* page transitions */
 ::view-transition-old(root) { animation: vtOut .5s cubic-bezier(.6,0,.3,1) both; }
 ::view-transition-new(root) { animation: vtIn .6s cubic-bezier(.6,0,.3,1) both; }
@@ -931,13 +922,15 @@ html.locked body { background: #FFF8BB; color: #1C1C14; }
 .now b { color: var(--fg); font-weight: 800; letter-spacing: -.02em; margin-right: 2px; }
 /* wildkogel sundaze in its own colour, like a chapter box (the orange of the flame on the red. page) */
 a.szpill { display: inline-block; font-weight: 800; padding: .02em .5em .1em; margin: 0 .04em; border-radius: 999px; font-size: .92em; line-height: 1.25; text-decoration: none; white-space: nowrap; vertical-align: baseline; background: #D04A25; color: #FFFFFF; transition: transform .2s ease; }
-.nxd { white-space: nowrap; }   /* "· opening weekend" stays on one line */
+.nowend { white-space: nowrap; }
+.nowend b { margin: 0 0 0 .1em; }
 /* soundtrack */
 .song { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; text-decoration: none; padding: 3px 12px 3px 10px; border-radius: 999px; border: 1px solid var(--line); }
 .song::before { content: "\266A"; font-size: 12px; }
 button.song { background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
 .song small { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .65; margin-left: 2px; }
 .song.soon { opacity: .6; cursor: default; }
+.song.year { opacity: 1; }
 .firebtn { background: none; cursor: pointer; vertical-align: middle; }
 .spotnote { font-size: 12px; letter-spacing: .06em; color: var(--soft); }
 .player:empty { display: none; }
@@ -988,7 +981,7 @@ html.wait :is(footer.mnf, #empty, #nextch), html.wait[data-view="chapter"] :is(#
 .sound b { font-weight: 800; color: var(--fg); letter-spacing: .06em; }
 .sound[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .sound[aria-pressed="true"] b { color: var(--bg); }
-@media (max-width: 420px) { .hright .name { display: none; } }
+@media (max-width: 679px) { .hright .name { display: none; } }   /* the name only where it fits: on the biggest iphones (430, 440 px) it pushed sound, instagram and the light switch off the screen */
 .minibar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 18; display: flex; align-items: center; gap: 8px;
   padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
   background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
@@ -1147,6 +1140,7 @@ html.onvan:not(.dark) .moregrid a[href="wardrobe.html"] { --pc: #1C1C14 !importa
 html.dark :is(nav.mn-sub, .moresub) a[href="links.html"] { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 :is(nav.mn-sub, .moresub) a[aria-current="page"], :is(nav.mn-sub, .moresub) a[aria-current="true"] { background: var(--pc); color: var(--pt); border-color: transparent; font-weight: 800; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
 /* light mode: on this day., play., the buttons in 04 more. and seen in look like MN. wrapped: ink boxes with vanilla text */
+html.dark :is(.seen span, .seen a) { background: #FFF8BB; color: #1C1C14; border-color: #FFF8BB; }   /* seen in: the opposite of the page at night too (28.12.2026) */
 html:not(.dark) :is(.otd, .playcard, .seen span, .seen a) { background: #1C1C14; color: #FFF8BB; border-color: #1C1C14; --fg: #FFF8BB; --bg: #1C1C14; --soft: rgba(255,248,187,.62); --line: rgba(255,248,187,.18); }
 html:not(.dark) .playcard:hover { border-color: #1C1C14; }
 html:not(.dark) .otd b { color: #FFF8BB; }
@@ -1170,6 +1164,11 @@ html:not(.dark) .otd b { color: #FFF8BB; }
 .jentry.mood.van2 { --jb2: #1C1C14 !important; }
 html.dark .jentry.mood.van { --jb: #FFF8BB !important; --jf: #1C1C14 !important; --js: rgba(28,28,20,.8) !important; }
 html.dark .jentry.mood.van2 { --jb2: #FFF8BB !important; }
+/* spark. (ember.) too: the journal is an ember. page, so its cards are the opposite of it: dark with ember. text by day, ember. with dark text at night (28.12.2026) */
+html:not(.dark) :is(.jentry.mood, .sheet.jsheet).em { --jb: #3A1E14 !important; --jf: #E9A283 !important; --js: rgba(233,162,131,.84) !important; --sbg: #3A1E14 !important; --sfg: #E9A283 !important; }
+html:not(.dark) .jentry.mood.em { background: radial-gradient(130% 130% at 100% 0%, #7A4029 0%, #4A271A 34%, #3A1E14 62%, #2C150D 100%); }
+html.dark .jentry.mood.em { background: radial-gradient(130% 130% at 100% 0%, #F6C9B2 0%, #E9A283 46%, #DE9070 100%); }
+html:not(.dark) .moods button[data-m="ember"] { --c: #3A1E14 !important; --t: #E9A283 !important; }
 .moods { margin: 6px 0 22px; max-width: 720px; }
 .mintro { margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: var(--soft); }
 .mintro b { color: var(--fg); font-weight: 800; }
@@ -1207,68 +1206,129 @@ html.dark .jentry.mood.van2 { --jb2: #FFF8BB !important; }
 #lebenslauf .cvsub .d .dx { display: inline; margin: 0; font: inherit; font-style: normal; color: var(--fg); }
 .explain { margin: 0 0 18px; font-size: clamp(16px, 2.2vw, 19px); line-height: 1.45; max-width: 34ch; color: var(--fg); }
 .jmood i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.14); }
-/* red. — its own chapter page, like ember. or ber.: what it is made of, the motto, the four quarters */
-.chred { margin-top: 26px; display: grid; gap: clamp(40px, 7vw, 80px); }
-.chred .k { margin: 0 0 10px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); }
-.chred h3 { margin: 0 0 18px; font: 800 clamp(32px, 7vw, 56px)/.95 var(--sans); letter-spacing: -.05em; }
-.chred .flame { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
-.chred .fig { position: relative; aspect-ratio: 3 / 4; max-height: 460px; width: 100%; max-width: 220px; margin-inline: auto; }
-.chred .fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.chred .fl { transform-origin: 50% 100%; transform-box: fill-box; animation: rfl 3.2s ease-in-out infinite; }
-.chred .fl.o { animation-duration: 2.6s; animation-delay: -.8s; }
-.chred .fl.v { animation-duration: 2.1s; animation-delay: -1.3s; }
+/* red. — its own chapter page. Every part is a solid box in one colour of the fire (night, vanilla, red to orange, orange), with shine on top
+   and ember light from below, like modeling., sundaze., the post. and Q1 to Q4. No empty glass windows any more (28.12.2026) */
+.chred { margin-top: 26px; display: grid; gap: 14px; }
+.chred[hidden] { display: none; }
+.chred p { margin: 0; }
+.chred .k { margin: 0 0 12px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; opacity: .78; }
+.chred h3 { margin: 0; font: 800 clamp(36px, 9.4vw, 58px)/.95 var(--sans); letter-spacing: -.05em; text-wrap: balance; }
+.rb { --c: #B3202A; --t: #FFF8BB; --g: 233,140,96; --ga: .6; --sh: .4; position: relative; isolation: isolate; overflow: hidden; min-width: 0; border-radius: 26px; padding: clamp(22px, 2.8vw, 38px); color: var(--t); border: 1px solid rgba(255,248,187,.42);
+  background: radial-gradient(100% 62% at 50% 114%, rgba(var(--g),var(--ga)), rgba(var(--g),0) 74%), radial-gradient(130% 80% at 50% -14%, color-mix(in srgb, var(--c) 76%, #fff) 0%, var(--c) 58%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.78), inset 0 -26px 44px rgba(0,0,0,.26), 0 18px 38px -8px rgba(40,0,5,.45); }
+.rb::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: min(50%, 180px); background: linear-gradient(180deg, rgba(255,255,255,var(--sh)), rgba(255,255,255,calc(var(--sh) * .28)) 55%, rgba(255,255,255,0)); -webkit-mask: radial-gradient(130% 100% at 50% 0%, #000 55%, transparent 100%); mask: radial-gradient(130% 100% at 50% 0%, #000 55%, transparent 100%); pointer-events: none; }   /* the shine fades out to the sides and down, like on Q1 to Q4 */
+.rb.night { --c: #160203; --g: 240,104,58; --ga: .52; --sh: .24; }
+.rb.van { --c: #FFF8BB; --t: #3A0A0E; --g: 242,190,80; --ga: .8; --sh: .95; border-color: rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, inset 0 -22px 36px rgba(170,100,0,.16), 0 18px 38px -8px rgba(40,0,5,.45); }
+.rb.van :is(h3, .rbig) { color: #B3202A; }
+.rb.or { --c: #D04A25; --g: 255,190,112; --ga: .62; --sh: .34; }
+.rb.or .k:not(.howk) { opacity: 1; text-shadow: 0 1px 2px rgba(110,28,0,.5); }
+.rb.fire { --sh: .3; background: radial-gradient(100% 54% at 50% 112%, rgba(255,196,112,.9), rgba(255,150,80,0) 78%), linear-gradient(180deg, #5E0C14 0%, #A51B26 32%, #CB4425 80%, #DE6A36 100%); }
+.rem { position: absolute; z-index: -1; width: 4px; height: 4px; border-radius: 50%; background: #ffb38a; box-shadow: 0 0 7px #ff8a5a; opacity: 0; animation: rember 6s linear infinite; }   /* embers rising in the dark */
+@keyframes rember { 0% { opacity: 0; transform: translate(0, 0); } 14% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx, 12px), -300px); } }
+.rsky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.rsky i { position: absolute; bottom: -8px; width: 3px; height: 3px; border-radius: 50%; background: #ffd9a8; opacity: 0; animation: rsky 16s linear infinite; }
+.rsky i.b { width: 4px; height: 4px; background: #ffb27a; }
+@keyframes rsky { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .85; } 80% { opacity: .5; } 100% { opacity: 0; transform: translate(var(--dx), -104vh); } }
+/* 1 · what red. is made of: the flame burns in the dark, next to its three colours. Point at a colour and its part of the flame lights up */
+.rmade { display: grid; gap: 22px; }
+.rflame { display: grid; place-items: center; min-height: 330px; --ga: .62; }
+.rflame svg { display: block; width: auto; height: min(300px, 74vw); overflow: visible; }
+.rflame > div, .rs .fig { position: relative; }
+.rflame > div::before, .phoenix .fig::before, .garnet .fig::before { content: ""; position: absolute; z-index: -1; inset: var(--gi, -14% -34%); background: radial-gradient(closest-side, var(--gl, rgba(240,96,50,.62)), transparent); pointer-events: none; }   /* the glow is a still picture behind them, not a filter: phones stay fast */
+.rflame .fl { transform-origin: 50% 100%; transform-box: fill-box; animation: rfl 3.2s ease-in-out infinite; transition: opacity .35s ease, scale .35s cubic-bezier(.2,.7,.2,1); }
+.rflame .fl.o { animation-duration: 2.6s; animation-delay: -.8s; }
+.rflame .fl.v { animation-duration: 2.1s; animation-delay: -1.3s; }
 @keyframes rfl { 0%, 100% { transform: scale(1, 1) skewX(0); } 35% { transform: scale(.97, 1.04) skewX(-2deg); } 70% { transform: scale(1.02, .98) skewX(1.5deg); } }
-.chred .three { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.chred .three li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; border-radius: 14px; background: var(--lc); color: var(--lt); box-shadow: inset 0 0 0 2px var(--lb, transparent); }   /* each card in its own colour: red., orange, vanilla */
+.rmade[data-on] .fl { opacity: .2; }
+.rmade[data-on="r"] .fl.r, .rmade[data-on="o"] .fl.o, .rmade[data-on="v"] .fl.v { opacity: 1; scale: 1.04; }
+.rmade .rtx { align-self: center; min-width: 0; }
+.chred .three { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+.chred .three li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; border-radius: 14px; background: var(--lc); color: var(--lt); transition: scale .3s cubic-bezier(.2,.7,.2,1); }   /* each card in its own colour: red., orange, vanilla */
 .chred .three .sw { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--lt); }
 .chred .three b { display: block; font-size: 22px; letter-spacing: -.04em; font-weight: 800; }
 .chred .three .tx > span { display: block; opacity: .85; }
 .chred .three small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .08em; opacity: .65; font-variant-numeric: tabular-nums; }
-.chred .word { text-align: center; padding-block: clamp(8px, 4vw, 40px); }
-.chred .word b { display: block; font: 500 clamp(44px, 12vw, 120px)/1 var(--serif); letter-spacing: .01em; }
-.chred .word > span { display: block; margin-top: 12px; font-size: 17px; opacity: .85; }
-.chred .drink { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }   /* the drink: aperol, lemon, ice */
-.chred .drink .fig { max-width: 180px; aspect-ratio: 200 / 280; }
-.chred .drink .rec span { white-space: nowrap; }
-.chred .drink .sub { margin: -4px 0 14px; font-weight: 700; letter-spacing: -.01em; }
-.chred .drink .rec { margin: -6px 0 18px; font-size: 15px; letter-spacing: .04em; opacity: .85; font-variant-numeric: tabular-nums; }
-.chred .bits { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.chred .bits li { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 14px; align-items: baseline; }
-.chred .bits .sw { width: 14px; height: 14px; border-radius: 50%; align-self: center; grid-row: span 2; box-shadow: 0 0 0 2px var(--fg); }
-.chred .bits b { font-size: 20px; letter-spacing: -.03em; font-weight: 800; }
-.chred .bits li > span:last-child { opacity: .85; }
-.chred .drink .howk { margin-top: 30px; }
-.chred .steps summary { list-style: none; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; margin-bottom: 0; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--fg); color: var(--fg); -webkit-tap-highlight-color: transparent; }
-.chred .steps summary::-webkit-details-marker { display: none; }
-.chred .steps summary i { font-style: normal; letter-spacing: 0; transition: transform .25s ease; }
-.chred .steps[open] summary i { transform: rotate(180deg); }
-.chred .steps[open] summary { margin-bottom: 18px; }
-.chred .how { margin: 0; padding: 0; list-style: none; counter-reset: how; display: grid; gap: 12px; }
-.chred .how li { counter-increment: how; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px; }
-.chred .how li::before { content: counter(how, decimal-leading-zero); font-weight: 800; font-size: 13px; letter-spacing: .02em; opacity: .7; padding-top: 3px; }
-.chred .drink .tip { margin-top: 18px; font-size: 14px; opacity: .7; }
-.chred .flower { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }   /* the spider lily */
-.chred .flower .fig { max-width: 200px; aspect-ratio: 240 / 320; }
-.chred .flower .sub { margin: -4px 0 18px; font-weight: 700; letter-spacing: -.01em; }
-.chred .phoenix, .chred .garnet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }   /* the phoenix and the garnet */
-.chred .phoenix .fig { max-width: 220px; aspect-ratio: 270 / 280; }
-.chred .garnet .fig { max-width: 180px; aspect-ratio: 1; }
-.chred .phoenix .sub, .chred .garnet .sub { margin: -4px 0 18px; font-weight: 700; letter-spacing: -.01em; }
-.chred .two { text-align: center; }   /* two years of MN.: red. is MN.'s second birthday, like the 700 days on the start page */
-.chred .two .tn { display: block; font: 500 clamp(96px, 26vw, 220px)/.85 var(--serif); letter-spacing: -.01em; }
-.chred .two .tyl { display: block; margin-top: 6px; font-weight: 800; font-size: clamp(22px, 5vw, 34px); letter-spacing: -.04em; }
-.chred .two .tyl .mnlogo { font-size: 1.12em; letter-spacing: .04em; vertical-align: -.04em; }
-.chred .two .td { display: flex; justify-content: center; gap: 7px; margin: 18px 0 16px; }
-.chred .two .td i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,248,187,.35); animation: pop 2.4s ease-in-out infinite; }
-.chred .two p:not(.k) { margin: 0 0 6px; font-size: 17px; }
-.chred .two p .mnlogo { font-size: 1.12em; letter-spacing: .04em; vertical-align: -.04em; }
-.chred .two .tdates { margin-top: 10px; font-size: 12px; letter-spacing: .2em; opacity: .7; font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) { .chred .two .td i { animation: none; } }
-.chred .smile { text-align: center; }   /* why there was no smile. as wide as every other box, words in the middle */
-.chred .smile h3 { margin: 6px 0 14px; }
-.chred .smile p:not(.k) { margin: 0 0 6px; font-size: 17px; }
-.chred .smile p:last-child { font-weight: 700; }
-.chred .months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (hover: hover) { .chred .three li:hover { scale: 1.012; } }
+/* 2 · two years of MN.: the line runs from 01.01.25 to 01.01.27 in the ten chapter colours, every chapter as wide as it lasted, with a spark on today */
+.rtwo { container-type: inline-size; }
+.rtwo .rbig { position: relative; height: 49.8cqi; font: 800 16.8cqi/1 var(--sans); letter-spacing: -.055em; white-space: nowrap; }   /* phone: a big 2, next to it "years of" over "MN.", everything on the same two lines */
+.rtwo .rbig > * { position: absolute; line-height: 1; }
+.rtwo .tn { left: -2cqi; bottom: 0; font: 500 64cqi/1 var(--serif); letter-spacing: 0; transform: translateY(13.75%); }
+.rtwo .rbig > span { left: 41cqi; top: 0; }
+.rtwo .rbig.de > .ty { top: -.5cqi; font-size: 21cqi; }
+.rtwo .rbig .mnlogo { top: auto; bottom: 0; font-size: 31cqi; letter-spacing: .02em; transform: translateY(13.75%); }
+.fuse { position: relative; height: 22px; margin: 34px 0 14px; border-radius: 11px; background: rgba(58,10,14,.18); }
+.fuse .fl2 { position: absolute; inset: 0; display: flex; border-radius: inherit; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(58,10,14,.18); clip-path: inset(0 var(--rest) 0 0); }
+.fuse .fl2 i { flex: var(--w) 0 0; background: var(--c); }
+.fuse::after { content: ""; position: absolute; inset: 1px 1px auto; height: 45%; border-radius: 10px 10px 50% 50% / 10px 10px 30% 30%; background: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.05)); pointer-events: none; }
+.fuse .spark { position: absolute; z-index: 1; left: calc(100% - var(--rest)); top: 50%; width: 0; height: 0; }
+.fuse .spark::before { content: ""; position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(closest-side, #fffdf0 0 16%, #ffd98a 30%, rgba(255,130,50,.75) 48%, rgba(224,50,40,.28) 72%, rgba(224,50,40,0)); animation: rspark 1.1s ease-in-out infinite alternate; }
+.fuse .spark i { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: #E2502A; animation: rfly 1.4s ease-out infinite; animation-delay: calc(var(--k) * -.23s); }
+@keyframes rspark { from { transform: scale(.82) rotate(0); opacity: .85; } to { transform: scale(1.12) rotate(20deg); opacity: 1; } }
+@keyframes rfly { from { transform: translate(0, 0) scale(1.2); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(.3); opacity: 0; } }
+.rends { display: flex; justify-content: space-between; gap: 22px; font-size: 16px; line-height: 1.45; }
+.rends p { flex: 0 1 19em; text-wrap: balance; }
+.rends p:last-child { text-align: right; }
+.rends small { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: #B3202A; }
+.rtwo .rends .mnlogo { font-size: 1.12em; letter-spacing: .04em; vertical-align: -.04em; }
+/* 3 · the motto: one word, as wide as the page, and a light that passes over it without trying */
+.rword { container-type: inline-size; text-align: center; padding-block: clamp(26px, 3.4vw, 46px) clamp(26px, 3.4vw, 46px); }
+.rword b { display: block; font: 500 17.2cqi/1.05 var(--serif); letter-spacing: 0; padding-bottom: .1em; background: linear-gradient(100deg, #FFF8BB 0 42%, #ffffff 47%, #ffd1a8 50%, #ffffff 53%, #FFF8BB 58% 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rsheen 9s ease-in-out infinite; }
+.rword > span { display: block; margin-top: 2px; font-size: clamp(16px, 1.7vw, 20px); opacity: .9; }
+@keyframes rsheen { 0%, 30% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
+/* 4 · the four signs: the bird, the flower, the stone, the drink */
+.rsym { display: grid; gap: 14px; }
+.rs { display: grid; grid-template: "hd" auto "fig" auto "bits" 1fr / minmax(0, 1fr); }
+.rs .fig { grid-area: fig; height: 250px; margin-top: 16px; }
+.rs .fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rs .hd { grid-area: hd; }
+.rs .hd .sub { margin-top: 10px; font-weight: 700; letter-spacing: -.01em; }
+.rs .bd { grid-area: bits; margin-top: 18px; }
+.chred .bits { list-style: none; margin: 0; padding: 0; }
+.chred .bits li { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 14px; align-items: baseline; padding: 11px 0 12px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.chred .bits .sw { width: 14px; height: 14px; border-radius: 50%; align-self: start; margin-top: 6px; grid-row: span 2; box-shadow: 0 0 0 2px var(--t); }
+.chred .bits b { font-size: 20px; line-height: 1.3; letter-spacing: -.03em; font-weight: 800; }
+.chred .bits li > span:last-child { grid-column: 2; }
+.phoenix .wl, .phoenix .wr { transform-origin: 175px 202px; animation: rwing 3.6s ease-in-out infinite; }
+.phoenix .wr { animation-name: rwingr; }
+.phoenix .bird { animation: rfloat 3.6s ease-in-out infinite; }
+.phoenix .fig { --gi: -6% 0 0; --gl: rgba(255,150,70,.5); }
+.phoenix path[fill="#7E1119"] { fill: #E23B32; } .phoenix path[fill="#D04A25"] { fill: #F5893F; } .phoenix :is(ellipse, circle)[fill="#7E1119"] { fill: #C4262C; }   /* brighter than on red: it glows out of the dark */
+@keyframes rwing { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-7deg); } }
+@keyframes rwingr { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+@keyframes rfloat { 0%, 100% { transform: translateY(4px); } 50% { transform: translateY(-5px); } }
+.lily .fig svg { overflow: hidden; }   /* the flower fills the box, its stem grows out of the line below */
+.lily .bd { margin-top: 0 !important; }
+.lily ellipse[fill="#F4D03F"] { fill: #E08A1E; }
+.lily .sway { transform-origin: 120px 330px; animation: rsway 7s ease-in-out infinite alternate; }
+@keyframes rsway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+.garnet .stone { animation: rfloat 5s ease-in-out infinite; }
+.garnet .fig { --gi: -10% 0; --gl: rgba(214,44,58,.5); }
+.garnet .glint { opacity: 0; animation: rglint 5s ease-in-out infinite; }
+.garnet .glint:nth-of-type(2n) { animation-delay: -1.7s; } .garnet .glint:nth-of-type(3n) { animation-delay: -3.2s; }
+@keyframes rglint { 0%, 62%, 100% { opacity: 0; } 78% { opacity: .5; } }
+.garnet .tw { transform-box: fill-box; transform-origin: center; animation: rtw 2.8s ease-in-out infinite; }
+.garnet .tw + .tw { animation-delay: -1.3s; }
+@keyframes rtw { 0%, 100% { transform: scale(.5); opacity: .4; } 50% { transform: scale(1.15); opacity: 1; } }
+.drink .ice rect { animation: rice 4.2s ease-in-out infinite; } .drink .ice rect:nth-child(2) { animation-delay: -1.4s; } .drink .ice rect:nth-child(3) { animation-delay: -2.6s; }
+@keyframes rice { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.drink .rec { margin-bottom: 14px; font-size: 15px; letter-spacing: .02em; opacity: .95; font-variant-numeric: tabular-nums; }
+.drink .rec span { white-space: nowrap; } @media (max-width: 359px) { .drink .rec span { white-space: normal; } }
+.chred .howk { display: inline-flex; gap: 10px; align-items: center; margin: 10px 0 0; padding: 11px 17px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #fffef0 0%, #FFF8BB 48%, #f3e08c 54%, #fff4ae 100%); color: #7E141C; font-family: inherit; font-weight: 500; line-height: 1.35; opacity: 1; cursor: pointer; box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(60,10,0,.28); }
+.chred .howk i { font-style: normal; letter-spacing: 0; transition: transform .25s ease; }
+.chred .howk[aria-expanded="true"] i { transform: rotate(180deg); }
+.rcard[hidden] { display: none; }
+.chred .how { margin: 0; padding: 0; list-style: none; counter-reset: how; display: grid; gap: 11px; }
+.chred .how li { counter-increment: how; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; }
+.chred .how li::before { content: counter(how, decimal-leading-zero); font-weight: 800; font-size: 14px; letter-spacing: .02em; padding-top: 2px; }
+.rcard .tip { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,248,187,.3); font-size: 14px; }
+/* 5 · the smile: a straight line that slowly turns into one */
+.rsmile { text-align: center; padding-bottom: clamp(26px, 3.4vw, 44px); }
+.rsmile h3 { max-width: 15em; margin-inline: auto; font-size: clamp(34px, 8.8vw, 76px); }
+.rsmile svg { display: block; width: min(420px, 72%); margin: 22px auto 0; overflow: visible; }
+/* 6 · the four quarters */
+.rtl { margin-top: 30px; }
+.chred .months { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .chred .months div { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .chred .months .qcv { --c: #B3202A; --n: #FFF8BB; container-type: inline-size; position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; display: grid; place-items: center; isolation: isolate;
   background: radial-gradient(90% 55% at 50% 112%, rgba(233,162,131,.55), rgba(233,162,131,0) 70%), radial-gradient(120% 80% at 50% -10%, color-mix(in srgb, var(--c) 70%, #fff) 0%, var(--c) 55%), linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 55%, #000));
@@ -1281,23 +1341,35 @@ html.dark .jentry.mood.van2 { --jb2: #FFF8BB !important; }
 .chred .months .qcv i { position: absolute; z-index: 0; width: 4px; height: 4px; border-radius: 50%; background: #ffb38a; box-shadow: 0 0 6px #ff8a5a; opacity: 0; animation: qember 5s linear infinite; }   /* embers rising, one more each quarter */
 @keyframes qember { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translateY(-60cqw); } }
 @media (prefers-reduced-motion: reduce) { .chred .months .qcv i { animation: none; opacity: .7; } }
-.chred .note { font-size: 13px; opacity: .7; margin: 14px 0 0; }
+.chred .note { font-size: 14px; opacity: .78; margin: 14px 0 0; }
+@media (min-width: 600px) { .chred .months { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 860px) {
+  .chred { gap: 18px; }
+  .rb { border-radius: 30px; }
+  .rmade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; }
+  .rflame { min-height: 460px; } .rflame svg { height: 380px; }
+  .rtwo .rbig { display: flex; align-items: baseline; justify-content: space-between; height: auto; font-size: 11.6cqi; }
+  .rtwo .rbig > * { position: static; transform: none; line-height: .9; }
+  .rtwo .rbig.de > .ty { font-size: 15cqi; }
+  .rtwo .tn { margin-left: -.03em; font-size: 30cqi; line-height: .74; padding-top: .03em; }
+  .rtwo .rbig .mnlogo { font-size: 14cqi; letter-spacing: .03em; transform: none; }
+  .fuse { margin-top: 44px; }
+  .rsym { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .rs { grid-template: "hd fig" minmax(270px, 1fr) "bits bits" auto / minmax(0, 1fr) 48%; column-gap: 10px; }   /* the label in the corner, the name above the line, the picture as big as the row allows */
+  .rs .fig { height: auto; margin: 0; }
+  .rs .hd { display: grid; grid-template-rows: auto 1fr auto; }
+  .rs .hd h3 { align-self: end; }
+  .rs .bd { margin-top: 22px; }
+  .lily .hd { padding-bottom: 22px; }
+  .chred .months { gap: 18px; }
+  .rcard { grid-column: 1 / -1; }
+  .chred .how { grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px 44px; }
+}
+/* a box that is not on the screen stands still (battery), and with "reduce motion" everything does */
+.chred :is(.rb, .rtl):not(.live) *, .chred :is(.rb, .rtl):not(.live) *::before { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .chred *, .chred *::before { animation: none !important; } .rem { opacity: .7; } .rsky { display: none; } .rword b { background-position: 100% 0; } }
 .hlring.soonring { cursor: default; }
 .hlring.soonring .hlr { display: grid; place-items: center; background: var(--fg); color: var(--bg); font: 800 30px/1 var(--sans); letter-spacing: -.04em; }
-@media (min-width: 860px) {
-  .chred .flame { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
-  .chred .fig { max-width: none; }
-  .chred .drink { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 56px; }   /* phoenix right, lily left, garnet right, drink left */
-  .chred .drink .fig { max-width: 240px; }
-  .chred .flower { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 56px; }
-  .chred .flower .fig { max-width: 260px; }
-  .chred .phoenix { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 56px; }
-  .chred .phoenix .fig { order: 2; max-width: 280px; }
-  .chred .garnet { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 56px; }
-  .chred .garnet .fig { order: 2; max-width: 220px; }
-  .chred .months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (prefers-reduced-motion: reduce) { .chred .fl { animation: none; } }
 .nextbtn { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 28px 24px; border: 0; border-radius: 4px; background: var(--c); text-align: left; }
 .nextbtn small { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; opacity: .7; }
 .nextbtn b { font-weight: 800; font-size: clamp(32px, 7vw, 64px); letter-spacing: -.05em; line-height: 1; }
@@ -1461,28 +1533,26 @@ html.dark .jentry.mood.van2 { --jb2: #FFF8BB !important; }
 body:has(#chRed:not([hidden])){background:radial-gradient(140% 560px at 50% -120px,rgba(255,150,160,.55),rgba(255,150,160,0) 72%),linear-gradient(#B3202A 0,#B3202A 900px,#8e1820 100%) !important;}
 body:has(#chRed:not([hidden])) #title{text-shadow:0 2px 0 rgba(255,255,255,.35),0 8px 22px rgba(60,0,6,.55)}
 body:has(#chRed:not([hidden])) #strip{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border-color:rgba(255,248,187,.35) !important;backdrop-filter:blur(8px)}
-body:has(#chRed:not([hidden])) #chRed > section{margin:18px 0;padding:22px 18px;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) !important;border:1px solid rgba(255,248,187,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(50,0,6,.4)}
 body:has(#chRed:not([hidden])) .three > li{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 16px rgba(0,0,0,.15),0 8px 18px rgba(50,0,6,.35)}
-/* frutevil: the glass glows on near-black red, ember light from below, slow smoke behind (07.12.2026) */
-/* the smoke is pinned to the screen (fixed): it drifts and grows behind everything, but never makes the page longer (08.12.2026) */
-html.dark body:has(#chRed:not([hidden])){position:relative;background:radial-gradient(130% 620px at 50% -160px,rgba(179,32,42,.95),rgba(179,32,42,.35) 45%,rgba(179,32,42,0) 75%),radial-gradient(100% 700px at 50% 100%,rgba(208,74,37,.28),rgba(208,74,37,0) 70%),linear-gradient(#2a0407 0,#170203 900px,#0b0102 100%) !important;background-color:#0b0102 !important;color:#FFF8BB}
-html.dark body:has(#chRed:not([hidden]))::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(40% 900px at 15% 85%,rgba(233,162,131,.14),transparent 70%),radial-gradient(35% 800px at 85% 55%,rgba(233,162,131,.11),transparent 70%),radial-gradient(30% 700px at 50% 25%,rgba(255,248,187,.05),transparent 70%);animation:rsmoke 16s ease-in-out infinite alternate}
+/* frutevil: everything glows on near-black red, ember light from below and from the sides (07.12.2026) */
+html.dark body:has(#chRed:not([hidden])){position:relative;background:radial-gradient(130% 620px at 50% -160px,rgba(179,32,42,.95),rgba(179,32,42,.35) 45%,rgba(179,32,42,0) 75%),radial-gradient(100% 700px at 50% 100%,rgba(208,74,37,.28),rgba(208,74,37,0) 70%),radial-gradient(46% 1100px at 0 38%,rgba(214,44,40,.2),rgba(214,44,40,0) 75%),radial-gradient(46% 1200px at 100% 66%,rgba(224,80,40,.17),rgba(224,80,40,0) 75%),linear-gradient(#2a0407 0,#170203 900px,#0b0102 100%) !important;background-color:#0b0102 !important;color:#FFF8BB}
+body:has(#chRed:not([hidden])){isolation:isolate}   /* so the sparks (.rsky) lie on the page colour, behind everything else */
 html.dark:has(#chRed:not([hidden])){background:#0b0102 !important}
 html.dark body:has(#chRed:not([hidden])) #dates{color:#E9A283 !important;opacity:1}
-@keyframes rsmoke{to{transform:translateY(-80px) scale(1.08)}}
-@media (prefers-reduced-motion: reduce){body:has(#chRed:not([hidden]))::before{animation:none}}
 body:has(#chRed:not([hidden])) :is(.lang,.sound,.igbtn,.darkbtn,.pill,.song,.chip,.bookfab){overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 55%,rgba(0,0,0,.08)) !important;border:1px solid rgba(255,248,187,.55) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px rgba(120,0,10,.25),0 6px 16px rgba(60,0,6,.35) !important;}
 body:has(#chRed:not([hidden])) :is(.pill,.bookfab){background:linear-gradient(180deg,#fffef0 0%,#FFF8BB 48%,#ecd77a 52%,#fff3a6 100%) !important;}
 body:has(#chRed:not([hidden])) :is(.lang,.sound,.igbtn,.darkbtn,.pill,.song,.chip,.bookfab)::after{content:"";position:absolute;left:6%;right:6%;top:1px;height:46%;border-radius:999px 999px 45% 45%;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.05));pointer-events:none}
+/* the chapter row: every button already in its own colour, as glass (28.12.2026; what it does when you point at it: hover.css) */
+body:has(#chRed:not([hidden])) .chip{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 52%,rgba(0,0,0,.12)),var(--hc,#FFF8BB) !important;color:var(--ht,#B3202A) !important;border-color:rgba(255,248,187,.62) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -5px 10px rgba(0,0,0,.14),0 5px 14px rgba(40,0,5,.35) !important}
+body:has(#chRed:not([hidden])) .chip .sw{background:var(--ht,#B3202A) !important;box-shadow:none}
+body:has(#chRed:not([hidden])) .chip::after{opacity:.45}
 body:has(#chRed:not([hidden])) .lang button[aria-pressed="true"]{background:linear-gradient(180deg,#fffef0,#FFF8BB 50%,#ecd77a 52%,#fff3a6) !important}
 body:has(#chRed:not([hidden])) #hlRing .hlr{border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff 0%,#FFF8BB 30%,#f0d66e 75%,#c9a640 100%) !important;box-shadow:inset 0 -10px 20px rgba(150,90,0,.35),inset 0 6px 10px rgba(255,255,255,.9),0 10px 28px rgba(60,0,6,.45) !important}
 html.dark body:has(#chRed:not([hidden])) #title{text-shadow:0 0 28px rgba(179,32,42,.9),0 0 60px rgba(233,162,131,.35),0 2px 0 rgba(255,255,255,.25)}
 html.dark body:has(#chRed:not([hidden])) #strip{background:linear-gradient(180deg,rgba(179,32,42,.28),rgba(20,1,3,.45)) !important;border-color:rgba(233,162,131,.32) !important;backdrop-filter:blur(8px)}
-html.dark body:has(#chRed:not([hidden])) #chRed > section{margin:18px 0;padding:22px 18px;border-radius:26px;background:linear-gradient(180deg,rgba(179,32,42,.40),rgba(60,4,8,.55) 55%,rgba(20,1,3,.72)) !important;border:1px solid rgba(233,162,131,.38);box-shadow:inset 0 1px 0 rgba(255,220,200,.45),inset 0 -44px 60px -24px rgba(233,120,80,.24),0 0 40px rgba(179,32,42,.22),0 18px 40px rgba(0,0,0,.6)}
 html.dark body:has(#chRed:not([hidden])) .three > li{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -12px 22px rgba(0,0,0,.3),0 0 22px rgba(179,32,42,.3),0 10px 22px rgba(0,0,0,.55)}
 html.dark body:has(#chRed:not([hidden])) .three > li:first-child{background:linear-gradient(180deg,#d8323d 0%,#B3202A 50%,#8a1219 100%) !important;box-shadow:inset 0 0 0 1px rgba(255,200,190,.55),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -14px 24px rgba(60,0,6,.45),0 0 30px rgba(220,40,50,.45),0 10px 22px rgba(0,0,0,.6)}
 html.dark body:has(#chRed:not([hidden])) .three > li:first-child::after{background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0))}
-html.dark body:has(#chRed:not([hidden])) .chred .k{color:#E9A283;opacity:1}
 html.dark body:has(#chRed:not([hidden])) .chred .three small{opacity:.8}
 body:has(#chRed:not([hidden])) .three > li::after{content:"";position:absolute;left:3%;right:3%;top:2px;height:45%;border-radius:14px 14px 50% 50%/14px 14px 22px 22px;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
 body:has(#chRed:not([hidden])) :is(.lang,.sound,.igbtn,.darkbtn,.pill,.song,.chip){position:relative}
@@ -1586,7 +1656,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
     <h2>about<span class="dot">.</span></h2>
     <figure class="aboutpic facesplit" id="faceSplit" style="--x: 50%"><div class="fs" role="slider" tabindex="0" aria-label="then and now: drag to compare, long hair 2025 and short hair 2026" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="then" src="about/then-600.webp" srcset="about/then-600.webp 600w, about/then-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with long hair, 2025" width="600" height="750" decoding="async" loading="lazy"><img class="nw" src="about/now-600.webp" srcset="about/now-600.webp 600w, about/now-800.webp 800w" sizes="(max-width: 900px) 100vw, 420px" alt="Markus Nindl with short hair in tracht, 2026" width="600" height="750" decoding="async" loading="lazy"><i class="fsline" aria-hidden="true"><b></b></i><span class="fsl">then.</span><span class="fsr">now.</span></div><figcaption><span>then: daniel breuer · alpindis, 02/25</span><span>now: marla pilz, 07/26</span></figcaption></figure>
     <span class="sig sig-about" role="img" aria-label="Markus Nindl signature"></span>
-    <p class="now"><b>now.</b>&nbsp;<span id="nowCh">ember.</span><span id="nowSundaze"> <span class="nxsep">|</span> <b>next<i>.</i></b>&nbsp;<a class="szpill" href="https://sundaze.at" target="_blank" rel="noopener">wildkogel sundaze</a><span class="nxd"> · 18.–20.12.</span></span></p>
+    <p class="now" id="nowAbout"></p>
     <p class="text">model from pinzgau, austria. MN. started on 01.01.2025, and since then it's been shoots, a first runway with s.Oliver, a few pages in print, and a life told in colours.</p>
     <div class="facts"><span>based in pinzgau</span><span>german · english</span></div>
     <div class="plabel">MN. IN NUMBERS</div>
@@ -1835,10 +1905,10 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
       <details class="q"><summary>what does “i mog di” mean?</summary><div class="a"><p>it&#x27;s pinzgau dialect for “i like you”, with a second meaning.</p><p>“mog” comes from the looksmaxxing scene, where “mogging” means looking better than someone. looksmaxxing is about getting the most out of yourself: skin, fitness, style, sleep, how you carry yourself. that inspired me. i don&#x27;t compare myself to others. the only person i try to mog is who i was yesterday.</p><p>so “i mog di” means both: like yourself, and keep working on yourself. and if i can help someone deal with their insecurities along the way, even better.</p></div></details>
       <details class="q"><summary>is modeling your full-time job?</summary><div class="a"><p>no. i work full-time at the österreichische post ag, where i&#x27;m the deputy site manager (stellvertretender standortleiter). MN. happens before, after and in between, and that&#x27;s part of the story.</p></div></details>
       <details class="q"><summary>why are you based in pinzgau?</summary><div class="a"><p>my best friend told me i belong in the city. maybe. but i like doing something new in a place where nobody else does it.</p><p>this is home. you don&#x27;t need a big city to start something.</p></div></details>
-      <details class="q"><summary>why is your instagram account private?</summary><div class="a"><p>because MN. is still a geheimtipp, an insider tip. it stays private until 1,000 followers. if you found this page, you&#x27;re early.</p></div></details>
+      <details class="q" id="faqIg"><summary>why is your instagram account private?</summary><div class="a"><p>because MN. is still a geheimtipp, an insider tip. on new year&#x27;s eve it goes public again, right before red. starts. if you found this page, you&#x27;re early.</p></div></details>
       <details class="q"><summary>what are your goals as a model?</summary><div class="a"><p>i was single des monats in the platzhirsch at the end of 2024. next up: model des monats.</p></div></details>
       <details class="q"><summary>how can i book you?</summary><div class="a"><p>shootings, campaigns, fashion shows and collaborations. write to <a href="#" data-mail>booking<span>@</span>herrnindl.com</a> with a short idea, date and place.</p><p>unpaid or tfp shoots? yes, if the photographer is cool or good. send me your work and your idea.</p></div></details>
-      <details class="q"><summary>what&#x27;s next for MN.?</summary><div class="a"><p>red. runs from 01.01.27 to 31.12.27, two years of MN. and something after it is already in the works.</p></div></details>
+      <details class="q"><summary>what&#x27;s next for MN.?</summary><div class="a"><p>red. runs from 01.01.27 to 31.12.27, two years of MN.</p></div></details>
     </div>
   </section>
 
@@ -1874,7 +1944,6 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
 </div>
 
 <button class="bookfab" id="bookFab" type="button" hidden>book<i>.</i></button>
-<button class="topdot" id="topDot" type="button" hidden aria-label="back to top"><span>↑</span></button>
 <div class="minibar" id="minibar" hidden><div id="spotbox"></div><button class="mclose" id="mclose" aria-label="Turn sound off">✕</button></div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
@@ -1934,25 +2003,20 @@ const SONGS = {
   "vanilla-2": { t: "cigarette smoke — Olivia Rodrigo", id: "0e4u0sFRGxHL4U2iFBrUvZ" },   /* his most played song of vanilla. II (last.fm) */
   ber: { t: "Coming Up Roses — Harry Styles", id: "0QPdjsMOUhwouq1NS3HwfQ" },
   ember: null,   /* not chosen yet: the ember. page shows "song · soon", like red. */
-  red: null   /* not chosen yet: the red. page shows "song · soon" */
+  red: null   /* the song of the year: the red. page shows "song of the year" until it is chosen */
 };
-/* "next." on the start page. Change the text when the next thing changes. */
-/* wildkogel sundaze, always in its own colour (#D04A25, the orange of the flame on the red. page):
-   before 18.12.2026   now. ember.  next. [wildkogel sundaze] · 18.–20.12.
-   18.–20.12.2026      now. ember. | [wildkogel sundaze] · opening weekend   (one "now." for both)
-   from 21.12.2026     now. ember. | [sundaze] | [post]   (no "next.", no date: it stays for the whole season, maybe the summer too) */
-const SUNDAZE_FROM = Date.parse("2026-12-18T00:00:00+01:00"), SUNDAZE_TO = Date.parse("2026-12-21T00:00:00+01:00");
-function sundazeBit() {   /* the same words on the start page and in about. */
-  const t = Date.now(), sz = el("span", "szbit"), a = el("a", "szpill", "sundaze"), post = el("a", "chpill", "post");
-  post.href = "https://www.post.at"; post.target = "_blank"; post.rel = "noopener"; post.style.background = "#FFF8BB"; post.style.color = "#1C1C14";   /* the post, in vanilla: every day, the base */
-  a.href = "https://sundaze.at"; a.target = "_blank"; a.rel = "noopener";
-  if (t < SUNDAZE_FROM) { const bx = el("b", null, "next"); bx.append(el("i", null, "."));
-    sz.append(" ", el("span", "nxsep", "|"), " ", bx, " ", a, " ", el("span", "nxd", "· 18.–20.12.")); }
-  else if (t < SUNDAZE_TO) sz.append(" ", el("span", "nxsep", "|"), " ", a, " ", el("span", "nxd", "· opening weekend"));   /* one "now." for both: the chapter and sundaze side by side */
-  else sz.append(" ", el("span", "nxsep", "|"), " ", a, " ", el("span", "nxsep", "|"), " ", post);
-  return sz;
+/* the now line, the same on the start page and in about.:  now [ember] | [sundaze] | [post].
+   One sentence with one dot at the end (28.12.2026). The chapter changes by itself, sundaze and the post keep their own colours. */
+function nowLine(n) {
+  const c = byId[nowId()], sep = () => el("span", "nxsep", "|");
+  const box = (cls, t, href, bg, fg) => { const a = el("a", cls, t); a.href = href; if (bg) { a.style.background = bg; a.style.color = fg; } if (/^http/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+  const ch = box("chpill", c.label.replace(/\.$/, ""), "#" + c.id, c.bg, c.fg);
+  ch.onclick = e => { e.preventDefault(); if (window.mnGoChapter) mnGoChapter(c.id); else location.hash = c.id; };
+  n.dataset.nosp = ""; n.textContent = "";
+  n.append(el("b", null, LANG === "de" ? "jetzt" : "now"), "\u00a0", ch, " ", sep(), " ", box("szpill", "sundaze", "https://sundaze.at"), " ", sep(), " ");
+  const end = el("span", "nowend"); end.append(box("chpill", "post", "https://www.post.at", "#FFF8BB", "#1C1C14"), el("b", null, ".")); n.append(end);   /* the dot stays next to the last box */
+  return n;
 }
-{ const ns = document.getElementById("nowSundaze"); if (ns) ns.replaceWith(sundazeBit()); }   /* about: "now. ember." + sundaze */
 const nowId = () => { const n = new Date(), t = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");   /* local day, so red. starts at midnight in austria */
    let id = "origin"; TL.forEach(([i, d]) => { if (d <= t) id = i; }); return id; };   /* the chapter we are in today */
 const INFO = { about: "who i am.", inspirations: "where MN. comes from.", digitals: "as i am today.", sedcard: "the numbers.", lebenslauf: "the whole story.", faq: "you asked.", booking: "let's work." };
@@ -2086,12 +2150,7 @@ function renderCardInner() {
   if (view === "journal") { setTheme(byId["ember"]); title.append("journal", dot()); $("line").textContent = "notes on getting better."; return; }
   if (INFO[view]) { setTheme(ALL); title.append(view, dot()); $("line").textContent = INFO[view]; return; }
   if (filter === "all") { setTheme(ALL); title.append("my life"); $("line").textContent = "in colours"; $("line").append(el("span", "dot", "."));   /* its dot drops in like every other title */ meta.append(el("span", "place", "model from pinzgau, austria")); const g = fillSig(el("span", "sig")); g.setAttribute("role", "img"); g.setAttribute("aria-label", "Markus Nindl signature"); $("player").textContent = ""; $("player").append(el("p", "explain", "every colour is a chapter of my life. tap one to step in."), g);
-    { const n = el("p", "now next"); n.dataset.nosp = "";   /* the same line as in about.: now. ember. next. wildkogel sundaze · 18.–20.12. */
-      const cn = byId[nowId()], pill = el("a", "chpill", cn.label); pill.href = "#" + cn.id; pill.style.background = cn.bg; pill.style.color = cn.fg;
-      pill.onclick = e => { e.preventDefault(); if (window.mnGoChapter) mnGoChapter(cn.id); else location.hash = cn.id; };
-      n.append(el("b", null, LANG === "de" ? "jetzt." : "now."), "\u00a0", pill);
-      n.append(sundazeBit());
-      $("player").append(n); }
+    $("player").append(nowLine(el("p", "now next")));
     return; }
   const c = byId[filter];
   setTheme(c);
@@ -2122,7 +2181,7 @@ function renderCardInner() {
       a.target = "_blank"; a.rel = "noopener"; meta.append(a);
     }
   });
-  if (c.id in SONGS && !SONGS[c.id]) { const s = el("span", "song soon", "song"); s.append(el("small", null, "soon")); meta.append(s); }   /* chosen later: shows "song · soon" */
+  if (c.id in SONGS && !SONGS[c.id]) { const y = c.id === "red", s = el("span", "song soon" + (y ? " year" : ""), y ? "song of the year" : "song"); if (!y) s.append(el("small", null, "soon")); meta.append(s); }   /* chosen later: "song · soon". red.: its song is the song of the year */
   if (c.id !== "red" && window.mnFx) meta.append(mnFx.button(c.id, LANG === "de"));   /* the chapter's own little effect, in the same circle as the flame */
   if (window.mnStamps) mnStamps.open(c.id);   /* the first visit: its stamp */
   if (c.id === "red") {   /* the fire again: a flame in a circle, like the instagram logo, next to the song */
@@ -2188,7 +2247,7 @@ function renderChips() {
   const make = (id, label, c, n) => {
     const b = el("button", "chip");
     b.setAttribute("aria-pressed", String(filter === id));
-    if (c) { b.dataset.c = c.id; b.style.setProperty("--hc", c.bg); b.style.setProperty("--ht", c.fg); }   /* hover.css fills it */
+    if (c) { b.dataset.c = c.id; b.style.setProperty("--hc", c.bg); b.style.setProperty("--ht", c.fg); b.style.setProperty("--hd", ["navy-blue", "origin"].includes(c.id) ? c.fg : c.bg); }   /* hover.css fills it; --hd: its colour on something dark */
     if (c) b.append(sw(c));
     b.append(el("span", null, label));
     b.onclick = e => id === "all" ? flood(ALL.bg, e, () => { select(id); toTop(); }) : enterChapter(byId[id], e);   /* always from the top, also when the row is stuck further down */
@@ -2215,7 +2274,6 @@ function seven00() {
 
 /* the timeline: every chapter as wide as it lasted, from 26.08.2024 on */
 const TL = [["origin","2024-08-26"],["white","2025-03-03"],["baby-blue","2025-05-23"],["lavendel","2025-07-07"],["navy-blue","2025-10-21"],["grey","2026-01-01"],["vanilla","2026-04-01"],["vanilla-2","2026-06-23"],["ber","2026-09-01"],["ember","2026-11-01"],["red","2027-01-01"]];
-{ const nc = document.getElementById("nowCh"); if (nc && byId[nowId()]) nc.textContent = byId[nowId()].label; }   /* about: "now." always shows today's chapter */
 const TL_END = "2028-01-01", PAST_END = "2027-01-01";   /* the bar shows the colours up to 31.12.26; red. is not on it */
 function renderTimeline() {
   const t = $("tl"); t.textContent = "";
@@ -2422,7 +2480,7 @@ function renderPlaces() {
   });
   box.append(svg);
 }
-function renderAboutExtras() { if (view !== "about") return; renderNums(); renderPhotographers(); renderPlaces(); }
+function renderAboutExtras() { if (view !== "about") return; nowLine($("nowAbout")); renderNums(); renderPhotographers(); renderPlaces(); }
 
 /* ---------- stories: updated on the 1st of every month ---------- */
 function nextUpdate() { const d = new Date(); return "01." + String((d.getMonth() + 1) % 12 + 1).padStart(2, "0") + "."; }
@@ -3208,15 +3266,6 @@ function dealMore(n, deck) {
 let rzT = 0;
 addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (view === "colours" && colCount() !== W.n) { renderColours(); revealAll(); } }, 180); });
 
-/* back to top */
-function updTop() {
-  const t = $("topDot"), max = document.documentElement.scrollHeight - innerHeight;
-  t.hidden = scrollY < innerHeight * 1.5 || document.documentElement.classList.contains("locked") || !$("lb").hidden;
-  t.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max).toFixed(3) : 0);
-}
-addEventListener("scroll", updTop, { passive: true });
-$("topDot").onclick = () => window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" });
-
 /* small sign on a post tile: ▶ for a reel, the stack for a carousel */
 function postMark(b, p) { p = p || b._s; if (p.pinned && b.parentElement !== $("chPosts")) b.append(el("span", "pinmark")); if (p.kind === "reel") b.append(el("span", "reelmark")); else if (p.images.length > 1) b.append(el("span", "multi")); }
 /* ---------- website exclusives: photos that were never on instagram, only here ----------
@@ -3416,74 +3465,76 @@ const RED_DRINK = '<svg viewBox="0 0 200 280" aria-hidden="true">'
   + '<ellipse cx="100" cy="270" rx="58" ry="6" fill="#2A0A0D" opacity=".25"/>'
   + '<path d="M52 92 L148 92 L141 262 L59 262 Z" fill="#E8742A"/>'
   + '<path d="M52 92 L148 92 L147.2 112 L52.8 112 Z" fill="#F29A4A"/>'
-  + '<g fill="#FFFFFF" fill-opacity=".32" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.5"><rect x="66" y="100" width="40" height="38" rx="6" transform="rotate(-8 86 119)"/><rect x="96" y="132" width="38" height="36" rx="6" transform="rotate(10 115 150)"/><rect x="68" y="168" width="36" height="34" rx="6" transform="rotate(4 86 185)"/></g>'
+  + '<g class="ice" fill="#FFFFFF" fill-opacity=".32" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.5"><rect x="66" y="100" width="40" height="38" rx="6" transform="rotate(-8 86 119)"/><rect x="96" y="132" width="38" height="36" rx="6" transform="rotate(10 115 150)"/><rect x="68" y="168" width="36" height="34" rx="6" transform="rotate(4 86 185)"/></g>'
   + '<g><circle cx="118" cy="214" r="20" fill="#F4D03F" opacity=".9"/><circle cx="118" cy="214" r="16" fill="#FBE989" opacity=".9"/><g stroke="#F4D03F" stroke-width="1.6"><line x1="118" y1="198" x2="118" y2="230"/><line x1="102" y1="214" x2="134" y2="214"/><line x1="107" y1="203" x2="129" y2="225"/><line x1="129" y1="203" x2="107" y2="225"/></g></g>'
   + '<circle cx="78" cy="236" r="2.5" fill="#FFFFFF" opacity=".55"/><circle cx="130" cy="246" r="2" fill="#FFFFFF" opacity=".55"/><circle cx="70" cy="150" r="1.8" fill="#FFFFFF" opacity=".55"/>'
   + '<path d="M44 40 L156 40 L146 266 L54 266 Z" fill="none" stroke="#FFF8BB" stroke-width="3" stroke-linejoin="round"/>'
   + '<path d="M58 56 L64 246" stroke="#FFF8BB" stroke-width="4" stroke-linecap="round" opacity=".3"/>'
   + '<g><circle cx="152" cy="46" r="28" fill="#F4D03F"/><circle cx="152" cy="46" r="23" fill="#FBE989"/><g stroke="#F4D03F" stroke-width="2"><line x1="152" y1="24" x2="152" y2="68"/><line x1="130" y1="46" x2="174" y2="46"/><line x1="136" y1="30" x2="168" y2="62"/><line x1="168" y1="30" x2="136" y2="62"/></g><circle cx="152" cy="46" r="3" fill="#FFF8BB"/></g></svg>';
-const RED_LILY = '<svg viewBox="0 0 240 320" aria-hidden="true"><ellipse cx="120" cy="312" rx="46" ry="5" fill="#2A0A0D" opacity=".25"/><path d="M120 312 C 118 260 124 210 120 150" stroke="#4F6A2A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M120 312 C 118 260 124 210 120 150" stroke="#7E9B4E" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(104 128) scale(0.85)"><path d="M16 18 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-205)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-171)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-137)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-103)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-69)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-35)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q -24.8 -39 -45.1 -42.4" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-45.1" cy="-42.4" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-160 -45.1 -42.4)"/><path d="M0 0 Q -24 -47.5 -43.7 -57.7" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-43.7" cy="-57.7" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-144 -43.7 -57.7)"/><path d="M0 0 Q -20.3 -56 -36.9 -73.3" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-36.9" cy="-73.3" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-128 -36.9 -73.3)"/><path d="M0 0 Q -9.9 -54.5 -18 -70.5" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-18" cy="-70.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-112 -18 -70.5)"/><path d="M0 0 Q -3.1 -59.5 -5.6 -79.7" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-5.6" cy="-79.7" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-96 -5.6 -79.7)"/><path d="M0 0 Q 5.7 -62.5 10.4 -85.1" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="10.4" cy="-85.1" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-80 10.4 -85.1)"/><circle r="3" fill="#6A0E16"/></g><g transform="translate(138 126) scale(0.85)"><path d="M-18 20 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-145)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-111)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-77)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-43)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-9)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(25)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q -4.6 -56 -8.3 -73.3" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-8.3" cy="-73.3" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-100 -8.3 -73.3)"/><path d="M0 0 Q 3.1 -59.5 5.6 -79.7" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="5.6" cy="-79.7" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-84 5.6 -79.7)"/><path d="M0 0 Q 12.4 -60.6 22.5 -81.6" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="22.5" cy="-81.6" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-68 22.5 -81.6)"/><path d="M0 0 Q 16.3 -50.8 29.6 -63.8" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="29.6" cy="-63.8" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-52 29.6 -63.8)"/><path d="M0 0 Q 24 -47.5 43.7 -57.7" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="43.7" cy="-57.7" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-36 43.7 -57.7)"/><path d="M0 0 Q 31 -41.3 56.4 -46.5" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="56.4" cy="-46.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-20 56.4 -46.5)"/><circle r="3" fill="#6A0E16"/></g><g transform="translate(92 150) scale(1)"><path d="M28 -4 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-245)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-211)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-177)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-143)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-109)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-75)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q -24.8 -21 -45.1 -9.6" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-45.1" cy="-9.6" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-200 -45.1 -9.6)"/><path d="M0 0 Q -29.6 -27.9 -53.9 -22.2" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-53.9" cy="-22.2" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-184 -53.9 -22.2)"/><path d="M0 0 Q -32.3 -36.9 -58.7 -38.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-58.7" cy="-38.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-168 -58.7 -38.5)"/><path d="M0 0 Q -23.3 -42.4 -42.4 -48.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-42.4" cy="-48.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-152 -42.4 -48.5)"/><path d="M0 0 Q -21.4 -50.6 -38.8 -63.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-38.8" cy="-63.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-136 -38.8 -63.5)"/><path d="M0 0 Q -16.5 -58.6 -30 -78" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-30" cy="-78" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-120 -30 -78)"/><circle r="3" fill="#9E1621"/></g><g transform="translate(150 150) scale(1)"><path d="M-30 -4 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-105)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-71)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-37)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-3)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(31)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(65)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q 13.2 -52.9 24 -67.6" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="-67.6" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-60 24 -67.6)"/><path d="M0 0 Q 21.4 -50.6 38.8 -63.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="38.8" cy="-63.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-44 38.8 -63.5)"/><path d="M0 0 Q 29.1 -45.5 53 -54.2" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="53" cy="-54.2" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-28 53 -54.2)"/><path d="M0 0 Q 25.8 -35.5 47 -36" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="47" cy="-36" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-12 47 -36)"/><path d="M0 0 Q 29.6 -27.9 53.9 -22.2" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="53.9" cy="-22.2" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(4 53.9 -22.2)"/><path d="M0 0 Q 31 -18.7 56.4 -5.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="56.4" cy="-5.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(20 56.4 -5.5)"/><circle r="3" fill="#9E1621"/></g><g transform="translate(120 160) scale(1.08)"><path d="M0 -14 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-175)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-141)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-107)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-73)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-39)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-5)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q -17 -50.2 -30.9 -62.8" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-30.9" cy="-62.8" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-130 -30.9 -62.8)"/><path d="M0 0 Q -12.1 -57.1 -22 -75.3" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-22" cy="-75.3" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-114 -22 -75.3)"/><path d="M0 0 Q -4.6 -62.7 -8.4 -85.4" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-8.4" cy="-85.4" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-98 -8.4 -85.4)"/><path d="M0 0 Q 3.7 -56.1 6.7 -73.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="6.7" cy="-73.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-82 6.7 -73.5)"/><path d="M0 0 Q 12.1 -57.1 22 -75.3" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="-75.3" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-66 22 -75.3)"/><path d="M0 0 Q 21.2 -55.3 38.6 -72" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="38.6" cy="-72" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-50 38.6 -72)"/><circle r="3" fill="#9E1621"/></g></svg>';   /* the spider lily: a cluster of curled red flowers on a bare stem */
-const RED_PHOENIX = '<svg viewBox="40 90 270 280" aria-hidden="true"><ellipse cx="175" cy="362" rx="60" ry="5" fill="#2A0A0D" opacity=".25"/><path fill="#7E1119" d="M168 195 C 140 185 95 160 62 92 C 88 112 100 112 108 104 C 104 124 112 134 122 136 C 118 150 128 160 140 162 C 150 175 160 182 168 195 Z"/><path fill="#7E1119" d="M182 195 C 210 185 255 160 288 92 C 262 112 250 112 242 104 C 246 124 238 134 228 136 C 232 150 222 160 210 162 C 200 175 190 182 182 195 Z"/><path fill="#D04A25" d="M170 198 C 148 190 115 168 92 120 C 110 134 120 134 126 128 C 126 144 134 152 144 154 C 152 168 162 182 170 198 Z"/><path fill="#D04A25" d="M180 198 C 202 190 235 168 258 120 C 240 134 230 134 224 128 C 224 144 216 152 206 154 C 198 168 188 182 180 198 Z"/><path fill="#FFF8BB" d="M172 200 C 156 192 136 178 122 150 C 134 158 142 158 146 154 C 150 170 162 184 172 200 Z"/><path fill="#FFF8BB" d="M178 200 C 194 192 214 178 228 150 C 216 158 208 158 204 154 C 200 170 188 184 178 200 Z"/><path fill="#7E1119" d="M165 232 C 150 260 140 290 128 330 C 148 305 160 290 168 270 C 168 295 172 315 175 340 C 178 315 182 295 182 270 C 190 290 202 305 222 330 C 210 290 200 260 185 232 Z"/><path fill="#D04A25" d="M170 236 C 162 262 158 285 152 310 C 165 290 172 278 175 262 C 178 278 185 290 198 310 C 192 285 188 262 180 236 Z"/><path fill="#FFF8BB" d="M173 240 C 170 260 170 275 175 300 C 180 275 180 260 177 240 Z"/><ellipse cx="175" cy="205" rx="16" ry="32" fill="#7E1119" stroke="#FFF8BB" stroke-opacity=".35" stroke-width="2"/><ellipse cx="175" cy="212" rx="7" ry="18" fill="#FFF8BB" opacity=".85"/><path fill="#D04A25" d="M170 149 C 165 136 170 128 167 116 C 177 127 179 138 177 149 Z"/><path fill="#FFF8BB" d="M177 149 C 179 137 187 132 187 121 C 192 134 188 143 181 150 Z"/><circle cx="175" cy="160" r="12" fill="#7E1119" stroke="#FFF8BB" stroke-opacity=".35" stroke-width="2"/><path d="M164 157 L150 161 L164 165 Z" fill="#F4D03F"/><circle cx="170" cy="157" r="2" fill="#FFF8BB"/><g fill="#2A0A0D" opacity=".45"><circle cx="150" cy="352" r="2.5"/><circle cx="163" cy="357" r="2"/><circle cx="188" cy="355" r="2.5"/><circle cx="200" cy="350" r="2"/><circle cx="175" cy="359" r="2.2"/></g></svg>';
-const RED_GARNET = '<svg viewBox="405 110 200 200" aria-hidden="true"><ellipse cx="505" cy="302" rx="60" ry="5" fill="#2A0A0D" opacity=".3"/><polygon points="425,180 455,150 465,180" fill="#5C0A14"/><polygon points="455,150 505,150 465,180" fill="#9E1B2A"/><polygon points="465,180 505,150 545,180" fill="#C8364A"/><polygon points="505,150 555,150 545,180" fill="#8A1424"/><polygon points="555,150 585,180 545,180" fill="#6B0E1A"/><polygon points="425,180 465,180 505,290" fill="#4A0810"/><polygon points="465,180 505,180 505,290" fill="#7A0F1A"/><polygon points="505,180 545,180 505,290" fill="#A3192A"/><polygon points="545,180 585,180 505,290" fill="#5C0A14"/><path d="M455 150 L555 150 L585 180 L505 290 L425 180 Z" fill="none" stroke="#FFF8BB" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"/><polygon points="480,157 496,157 484,170" fill="#FFF8BB" opacity=".8"/><g stroke="#FFF8BB" stroke-width="2" stroke-linecap="round"><line x1="590" y1="122" x2="590" y2="138"/><line x1="582" y1="130" x2="598" y2="130"/><line x1="420" y1="232" x2="420" y2="244"/><line x1="414" y1="238" x2="426" y2="238"/></g></svg>';
+const RED_LILY = '<svg viewBox="20 32 200 232" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="sway"><path d="M120 340 C 118 260 124 210 120 150" stroke="#4F6A2A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M120 340 C 118 260 124 210 120 150" stroke="#7E9B4E" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(104 128) scale(0.85)"><path d="M16 18 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-205)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-171)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-137)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-103)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-69)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-35)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q -24.8 -39 -45.1 -42.4" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-45.1" cy="-42.4" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-160 -45.1 -42.4)"/><path d="M0 0 Q -24 -47.5 -43.7 -57.7" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-43.7" cy="-57.7" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-144 -43.7 -57.7)"/><path d="M0 0 Q -20.3 -56 -36.9 -73.3" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-36.9" cy="-73.3" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-128 -36.9 -73.3)"/><path d="M0 0 Q -9.9 -54.5 -18 -70.5" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-18" cy="-70.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-112 -18 -70.5)"/><path d="M0 0 Q -3.1 -59.5 -5.6 -79.7" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-5.6" cy="-79.7" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-96 -5.6 -79.7)"/><path d="M0 0 Q 5.7 -62.5 10.4 -85.1" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="10.4" cy="-85.1" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-80 10.4 -85.1)"/><circle r="3" fill="#6A0E16"/></g><g transform="translate(138 126) scale(0.85)"><path d="M-18 20 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-145)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-111)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-77)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-43)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-9)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(25)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#8E1520" stroke="#6A0E16" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#6A0E16" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q -4.6 -56 -8.3 -73.3" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-8.3" cy="-73.3" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-100 -8.3 -73.3)"/><path d="M0 0 Q 3.1 -59.5 5.6 -79.7" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="5.6" cy="-79.7" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-84 5.6 -79.7)"/><path d="M0 0 Q 12.4 -60.6 22.5 -81.6" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="22.5" cy="-81.6" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-68 22.5 -81.6)"/><path d="M0 0 Q 16.3 -50.8 29.6 -63.8" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="29.6" cy="-63.8" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-52 29.6 -63.8)"/><path d="M0 0 Q 24 -47.5 43.7 -57.7" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="43.7" cy="-57.7" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-36 43.7 -57.7)"/><path d="M0 0 Q 31 -41.3 56.4 -46.5" stroke="#9E1621" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="56.4" cy="-46.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-20 56.4 -46.5)"/><circle r="3" fill="#6A0E16"/></g><g transform="translate(92 150) scale(1)"><path d="M28 -4 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-245)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-211)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-177)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-143)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-109)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-75)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q -24.8 -21 -45.1 -9.6" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-45.1" cy="-9.6" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-200 -45.1 -9.6)"/><path d="M0 0 Q -29.6 -27.9 -53.9 -22.2" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-53.9" cy="-22.2" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-184 -53.9 -22.2)"/><path d="M0 0 Q -32.3 -36.9 -58.7 -38.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-58.7" cy="-38.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-168 -58.7 -38.5)"/><path d="M0 0 Q -23.3 -42.4 -42.4 -48.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-42.4" cy="-48.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-152 -42.4 -48.5)"/><path d="M0 0 Q -21.4 -50.6 -38.8 -63.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-38.8" cy="-63.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-136 -38.8 -63.5)"/><path d="M0 0 Q -16.5 -58.6 -30 -78" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-30" cy="-78" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-120 -30 -78)"/><circle r="3" fill="#9E1621"/></g><g transform="translate(150 150) scale(1)"><path d="M-30 -4 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-105)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-71)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-37)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-3)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(31)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(65)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q 13.2 -52.9 24 -67.6" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="-67.6" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-60 24 -67.6)"/><path d="M0 0 Q 21.4 -50.6 38.8 -63.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="38.8" cy="-63.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-44 38.8 -63.5)"/><path d="M0 0 Q 29.1 -45.5 53 -54.2" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="53" cy="-54.2" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-28 53 -54.2)"/><path d="M0 0 Q 25.8 -35.5 47 -36" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="47" cy="-36" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-12 47 -36)"/><path d="M0 0 Q 29.6 -27.9 53.9 -22.2" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="53.9" cy="-22.2" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(4 53.9 -22.2)"/><path d="M0 0 Q 31 -18.7 56.4 -5.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="56.4" cy="-5.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(20 56.4 -5.5)"/><circle r="3" fill="#9E1621"/></g><g transform="translate(120 160) scale(1.08)"><path d="M0 -14 L0 0" stroke="#5E7A33" stroke-width="2.2" fill="none"/><g transform="rotate(-175)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-141)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-107)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-73)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-39)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><g transform="rotate(-5)"><path d="M0 0 C 8 -5 18 -6 26 -4 C 33 -2 36 3 33 7 C 30 10 26 8 27 5 C 28 2 24 1 18 2 C 11 3 5 3 0 0 Z" fill="#E0303A" stroke="#9E1621" stroke-width=".8"/><path d="M2 0 C 10 -2 18 -3 26 -2" stroke="#9E1621" stroke-width=".7" fill="none" opacity=".8"/></g><path d="M0 0 Q -17 -50.2 -30.9 -62.8" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-30.9" cy="-62.8" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-130 -30.9 -62.8)"/><path d="M0 0 Q -12.1 -57.1 -22 -75.3" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-22" cy="-75.3" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-114 -22 -75.3)"/><path d="M0 0 Q -4.6 -62.7 -8.4 -85.4" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="-8.4" cy="-85.4" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-98 -8.4 -85.4)"/><path d="M0 0 Q 3.7 -56.1 6.7 -73.5" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="6.7" cy="-73.5" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-82 6.7 -73.5)"/><path d="M0 0 Q 12.1 -57.1 22 -75.3" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="-75.3" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-66 22 -75.3)"/><path d="M0 0 Q 21.2 -55.3 38.6 -72" stroke="#E8414A" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="38.6" cy="-72" rx="2.4" ry="1.4" fill="#F4D03F" transform="rotate(-50 38.6 -72)"/><circle r="3" fill="#9E1621"/></g></g></svg>';   /* the spider lily: a cluster of curled red flowers on a bare stem */
+const RED_PHOENIX = '<svg viewBox="40 90 270 280" aria-hidden="true"><ellipse cx="175" cy="362" rx="60" ry="5" fill="#2A0A0D" opacity=".25"/><g class="bird"><g class="wl"><path fill="#7E1119" d="M168 195 C 140 185 95 160 62 92 C 88 112 100 112 108 104 C 104 124 112 134 122 136 C 118 150 128 160 140 162 C 150 175 160 182 168 195 Z"/><path fill="#D04A25" d="M170 198 C 148 190 115 168 92 120 C 110 134 120 134 126 128 C 126 144 134 152 144 154 C 152 168 162 182 170 198 Z"/><path fill="#FFF8BB" d="M172 200 C 156 192 136 178 122 150 C 134 158 142 158 146 154 C 150 170 162 184 172 200 Z"/></g><g class="wr"><path fill="#7E1119" d="M182 195 C 210 185 255 160 288 92 C 262 112 250 112 242 104 C 246 124 238 134 228 136 C 232 150 222 160 210 162 C 200 175 190 182 182 195 Z"/><path fill="#D04A25" d="M180 198 C 202 190 235 168 258 120 C 240 134 230 134 224 128 C 224 144 216 152 206 154 C 198 168 188 182 180 198 Z"/><path fill="#FFF8BB" d="M178 200 C 194 192 214 178 228 150 C 216 158 208 158 204 154 C 200 170 188 184 178 200 Z"/></g><path fill="#7E1119" d="M165 232 C 150 260 140 290 128 330 C 148 305 160 290 168 270 C 168 295 172 315 175 340 C 178 315 182 295 182 270 C 190 290 202 305 222 330 C 210 290 200 260 185 232 Z"/><path fill="#D04A25" d="M170 236 C 162 262 158 285 152 310 C 165 290 172 278 175 262 C 178 278 185 290 198 310 C 192 285 188 262 180 236 Z"/><path fill="#FFF8BB" d="M173 240 C 170 260 170 275 175 300 C 180 275 180 260 177 240 Z"/><ellipse cx="175" cy="205" rx="16" ry="32" fill="#7E1119" stroke="#FFF8BB" stroke-opacity=".35" stroke-width="2"/><ellipse cx="175" cy="212" rx="7" ry="18" fill="#FFF8BB" opacity=".85"/><path fill="#D04A25" d="M170 149 C 165 136 170 128 167 116 C 177 127 179 138 177 149 Z"/><path fill="#FFF8BB" d="M177 149 C 179 137 187 132 187 121 C 192 134 188 143 181 150 Z"/><circle cx="175" cy="160" r="12" fill="#7E1119" stroke="#FFF8BB" stroke-opacity=".35" stroke-width="2"/><path d="M164 157 L150 161 L164 165 Z" fill="#F4D03F"/><circle cx="170" cy="157" r="2" fill="#FFF8BB"/></g><g fill="#2A0A0D" opacity=".45"><circle cx="150" cy="352" r="2.5"/><circle cx="163" cy="357" r="2"/><circle cx="188" cy="355" r="2.5"/><circle cx="200" cy="350" r="2"/><circle cx="175" cy="359" r="2.2"/></g></svg>';
+const RED_GARNET = '<svg viewBox="405 110 200 200" aria-hidden="true"><ellipse cx="505" cy="302" rx="60" ry="5" fill="#2A0A0D" opacity=".3"/><g class="stone"><polygon points="425,180 455,150 465,180" fill="#5C0A14"/><polygon points="455,150 505,150 465,180" fill="#9E1B2A"/><polygon points="465,180 505,150 545,180" fill="#C8364A"/><polygon points="505,150 555,150 545,180" fill="#8A1424"/><polygon points="555,150 585,180 545,180" fill="#6B0E1A"/><polygon points="425,180 465,180 505,290" fill="#4A0810"/><polygon points="465,180 505,180 505,290" fill="#7A0F1A"/><polygon points="505,180 545,180 505,290" fill="#A3192A"/><polygon points="545,180 585,180 505,290" fill="#5C0A14"/><path d="M455 150 L555 150 L585 180 L505 290 L425 180 Z" fill="none" stroke="#FFF8BB" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"/><polygon points="480,157 496,157 484,170" fill="#FFF8BB" opacity=".8"/><polygon class="glint" points="465,180 505,150 545,180" fill="#fff"/><polygon class="glint" points="505,180 545,180 505,290" fill="#ffb0a0"/><polygon class="glint" points="425,180 465,180 505,290" fill="#ff8a7a"/><polygon class="glint" points="555,150 585,180 545,180" fill="#fff"/></g><g stroke="#FFF8BB" stroke-width="2" stroke-linecap="round"><g class="tw"><line x1="590" y1="122" x2="590" y2="138"/><line x1="582" y1="130" x2="598" y2="130"/></g><g class="tw"><line x1="420" y1="232" x2="420" y2="244"/><line x1="414" y1="238" x2="426" y2="238"/></g></g></svg>';
 function renderChRed() {
   const box = $("chRed"); box.textContent = "";
   const on = view === "colours" && filter === "red";
   box.hidden = !on; if (!on) return 0;
-  /* what red. is made of */
-  const fl = el("section", "flame"), fig = el("div", "fig"); fig.setAttribute("role", "img"); fig.setAttribute("aria-label", "a flame: vanilla at the base, orange in the middle, red at the tips"); fig.innerHTML = RED_FLAME;
-  const txt = el("div"), h = el("h3", null, "what red. is made of."), ol = el("ol", "three");
-  [["#B3202A", "red.", "modeling.", "the part you see first."], ["#D04A25", "orange.", "sundaze.", "the weekends, back in hospitality."], ["#FFF8BB", "vanilla.", "the post.", "every day, the base everything stands on."]].forEach(([c, n, w, t]) => {
+  const de = LANG === "de";
+  /* a solid box: night, van(illa), fire, or(ange) */
+  const rb = (cls, n) => { const s = el("section", "rb " + cls); for (let k = 0; k < (n || 0); k++) { const e = el("i", "rem"); e.style.left = (6 + (k * 41 + n * 13) % 88) + "%"; e.style.bottom = (-2 + (k * 17) % 26) + "%"; e.style.setProperty("--dx", ((k * 29) % 46 - 23) + "px"); e.style.animationDelay = (-(k * 1.37) % 6).toFixed(2) + "s"; s.append(e); } return s; };
+  const fig = (svg, label) => { const f = el("div", "fig"); f.setAttribute("role", "img"); f.setAttribute("aria-label", label); f.innerHTML = svg; return f; };
+  /* 1 · what red. is made of */
+  const fl = el("section", "rmade"), fb = rb("night rflame", 11); { const f = fig(RED_FLAME, "a flame: vanilla at the base, orange in the middle, red at the tips"); f.className = ""; fb.append(f); }
+  const txt = el("div", "rtx"), ol = el("ol", "three");
+  [["#B3202A", "red.", "modeling.", "the part you see first.", "r"], ["#D04A25", "orange.", "sundaze.", "the weekends, back in hospitality.", "o"], ["#FFF8BB", "vanilla.", "the post.", "every day, the base everything stands on.", "v"]].forEach(([c, n, w, t, part]) => {
     const li = el("li"), sw = el("span", "sw"), tx = el("span", "tx"); sw.style.background = c;
-    li.style.setProperty("--lc", c); li.style.setProperty("--lt", c === "#FFF8BB" ? "#1C1C14" : "#FFF8BB"); if (c === "#B3202A") li.style.setProperty("--lb", "#FFF8BB");
+    li.style.setProperty("--lc", c); li.style.setProperty("--lt", c === "#FFF8BB" ? "#1C1C14" : "#FFF8BB");
     const sm = el("small"); sm.append(el("span", "chw", n), " · " + c); tx.append(el("b", null, w), el("span", null, t), sm); li.append(sw, tx); ol.append(li);
+    /* point at (or tap) a colour: its part of the flame lights up */
+    li.onmouseenter = () => { fl.dataset.on = part; }; li.onmouseleave = () => { delete fl.dataset.on; };
+    li.onclick = () => { if (matchMedia("(hover: none)").matches) { if (fl.dataset.on === part) delete fl.dataset.on; else fl.dataset.on = part; } };
   });
-  txt.append(el("p", "k", "three colours, one fire."), h, ol); fl.append(fig, txt);
-  /* two years of MN.: MN. started on 01.01.25, red. starts on 01.01.27 */
-  const two = el("section", "two"), tl2 = el("span", "tyl", "years of "), td = el("span", "td");
-  tl2.append(el("span", "mnlogo", "MN."));
+  txt.append(el("p", "k", "three colours, one fire."), el("h3", null, "what red. is made of."), ol); fl.append(fb, txt);
+  /* 2 · two years of MN.: 01.01.25 to 01.01.27, in the ten chapter colours */
+  const two = rb("van rtwo"), big = el("div", "rbig" + (de ? " de" : "")); big.append(el("b", "tn", "2"), el("span", "ty", de ? "jahre" : "years of"), el("span", "mnlogo", "MN."));
+  const T0 = new Date(2025, 0, 1).getTime(), T1 = new Date(2027, 0, 1).getTime(), rest = Math.max(0, (T1 - Date.now()) / (T1 - T0) * 100), left = Math.ceil((T1 - new Date().setHours(0, 0, 0, 0)) / 864e5 - .1);
+  const fuse = el("div", "fuse"), seg = el("div", "fl2"), spark = el("b", "spark"); fuse.setAttribute("role", "img"); fuse.setAttribute("aria-label", "the two years as a line in the ten chapter colours"); fuse.style.setProperty("--rest", rest.toFixed(2) + "%");
+  TL.forEach(([id, from], i) => { if (id === "red") return; const a = Math.max(T0, new Date(from + "T00:00:00").getTime()), b = Math.min(T1, TL[i + 1] ? new Date(TL[i + 1][1] + "T00:00:00").getTime() : T1), s = el("i"); s.style.setProperty("--w", ((b - a) / 864e5).toFixed(0)); s.style.setProperty("--c", byId[id].bg); s.title = byId[id].label; seg.append(s); });
+  for (let k = 0; k < 6; k++) { const i = el("i"), w = -1.9 + k * .52; i.style.setProperty("--k", k); i.style.setProperty("--x", (Math.cos(w) * 34).toFixed(0) + "px"); i.style.setProperty("--y", (Math.sin(w) * 34).toFixed(0) + "px"); spark.append(i); }
+  fuse.append(seg, spark);
   const mnp = (a, b) => { const q = el("p"); q.append(a, el("span", "mnlogo", "MN."), b); return q; };   /* MN. in the logo font, also mid-sentence */
-  const DC = CHAPTERS.filter(c => c.id !== "red"); if (DC[0].id !== "ember") DC.reverse();   /* the ten chapters, ember. first, like the menu */
-  DC.forEach((c, i) => { const d = el("i"); d.style.background = c.bg; d.style.animationDelay = ((DC.length - 1 - i) * .12).toFixed(2) + "s"; td.append(d); });
-  two.append(el("p", "k", "the anniversary."), el("b", "tn", "2"), tl2, td, mnp("on 01.01.25, ", " started with a facebook page."), mnp("on 01.01.27, red. starts and ", " turns two."), el("p", "tdates", "01.01.25 – 01.01.27"));
-  /* the word */
-  const w = el("section", "word"); w.append(el("p", "k", "the motto."), el("b", null, "sprezzatura."), el("span", null, "making it look easy."));
-  /* the drink: aperol, lemon, ice, and the fire on top later */
-  const dk = el("section", "drink"), dfig = el("div", "fig"); dfig.setAttribute("role", "img"); dfig.setAttribute("aria-label", "a tall glass of aperol with ice and a lemon wheel on the rim"); dfig.innerHTML = RED_DRINK;
-  const dtx = el("div"), bits = el("ul", "bits");
-  [["#F4D03F", "lemon.", "italia and sprezzatura in a glass.  and water with lemon, every day."], ["#EAF4F7", "ice.", "on my face before going out.  in the glass, it makes you feel alive."], ["#E8742A", "fire.", "a flamed peel on top, it flashes over the drink."]].forEach(([c, n, t]) => {
-    const li = el("li"), sw = el("span", "sw"); sw.style.background = c; li.append(sw, el("b", null, n), el("span", null, t)); bits.append(li);
-  });
-  const rec = el("p", "rec"); rec.append(el("span", null, "6 cl aperol · half a lemon · ice ·"), " ", el("span", null, "water up to 0,5 l"));
-  const how = el("ol", "how"); ["fill a tall glass with big ice cubes.", "pour in 6 cl aperol.", "squeeze in half a lemon.", "top up with water to 0,5 l and stir once.", "cut a round piece of lemon peel, the size of a 2-euro coin.", "hold a lit lighter just above the glass.  warm the skin of the peel in the flame for a few seconds.", "peel on top, flame in the middle, drink below, skin facing the flame.  pinch the peel hard and fast.  the oil flashes through the flame onto the drink.", "rub the peel around the rim and drop it in."].forEach(t => how.append(el("li", null, t)));
-  const steps = el("details", "steps"), sum = el("summary", "k howk");   /* the steps fold away: tap "how to make it." to open them */
-  sum.append(el("span", null, "how to make it."), el("i", null, "↓")); steps.append(sum, how, el("p", "tip", "keep your face and hair back, and the bottle away from the flame.  try the peel over the sink first."));
-  dtx.append(el("p", "k", "the drink."), el("h3", null, "fuoco."), el("p", "sub", "italian for fire."), rec, bits, steps); dk.append(dfig, dtx);
-  /* the flower: the spider lily, higanbana */
-  const lf = el("section", "flower"), lfig = el("div", "fig"); lfig.setAttribute("role", "img"); lfig.setAttribute("aria-label", "red spider lilies: curled red petals and long stamens on a bare green stem"); lfig.innerHTML = RED_LILY;
-  const ltx = el("div"), lbits = el("ul", "bits");
-  [["#E0303A", "fire.", "it blooms when summer ends, and whole fields look like they're burning."], ["#6E8B3D", "goodbye.", "its flowers and leaves never meet.  one has to go so the other can come."], ["#FFF8BB", "the other shore.", "higanbana means the flower of the other shore.  the past stays on the other side."]].forEach(([c, n, t]) => {
-    const li = el("li"), sw = el("span", "sw"); sw.style.background = c; li.append(sw, el("b", null, n), el("span", null, t)); lbits.append(li);
-  });
-  ltx.append(el("p", "k", "the flower."), el("h3", null, "the spider lily."), el("p", "sub", "higanbana."), lbits); lf.append(lfig, ltx);
-  /* the bird: the phoenix, the ten chapters burn and red. rises */
-  const px = el("section", "phoenix"), pfig = el("div", "fig"); pfig.setAttribute("role", "img"); pfig.setAttribute("aria-label", "a phoenix with wings like flames, in dark red, orange and vanilla, above a little ash"); pfig.innerHTML = RED_PHOENIX;
-  const ptx = el("div"), pbits = el("ul", "bits");
-  [["#D04A25", "fire.", "when its time is over, it burns everything down.  on purpose."], ["#8A7F7A", "ashes.", "ten chapters stay behind.  nothing is lost, it's where everything comes from."], ["#FFF8BB", "rising.", "out of the ashes comes something new.  that's red."]].forEach(([c, n, t]) => {
-    const li = el("li"), sw = el("span", "sw"); sw.style.background = c; li.append(sw, el("b", null, n), el("span", null, t)); pbits.append(li);
-  });
-  ptx.append(el("p", "k", "the bird."), el("h3", null, "the phoenix."), el("p", "sub", "born from its own fire."), pbits); px.append(pfig, ptx);
-  /* the stone: the garnet, january's stone */
-  const gs = el("section", "garnet"), gfig = el("div", "fig"); gfig.setAttribute("role", "img"); gfig.setAttribute("aria-label", "a cut garnet, deep dark red, with a small vanilla sparkle"); gfig.innerHTML = RED_GARNET;
-  const gtx = el("div"), gbits = el("ul", "bits");
-  [["#7A0F1A", "january.", "red. starts on the first of january.  so does the garnet."], ["#2A0A0D", "staying power.", "a stone for loyalty and for keeping going.  two jobs and modeling, all year."], ["#C8364A", "the colour.", "darker than ruby, no pink.  the closest stone to my red."]].forEach(([c, n, t]) => {
-    const li = el("li"), sw = el("span", "sw"); sw.style.background = c; li.append(sw, el("b", null, n), el("span", null, t)); gbits.append(li);
-  });
-  gtx.append(el("p", "k", "the stone."), el("h3", null, "the garnet."), el("p", "sub", "january's stone."), gbits); gs.append(gfig, gtx);
-  /* the smile: why there wasn't one for so long */
-  const sm = el("section", "smile");
+  const ends = el("div", "rends"), p1 = mnp("on 01.01.25, ", " started with a facebook page."), p2 = mnp("on 01.01.27, red. starts and ", " turns two.");
+  if (left > 0) { const s = el("small", null, de ? "noch " + left + (left === 1 ? " tag." : " tage.") : left + (left === 1 ? " day to go." : " days to go.")); s.dataset.notr = ""; p2.append(s); }
+  ends.append(p1, p2); two.append(el("p", "k", "the anniversary."), big, fuse, ends);
+  /* 3 · the motto */
+  const w = rb("night rword", 9); w.append(el("p", "k", "the motto."), el("b", null, "sprezzatura."), el("span", null, "making it look easy."));
+  /* 4 · the four signs */
+  const sign = (cls, n, svg, label, k, name, sub, bits) => {
+    const s = rb("rs " + cls, n), hd = el("div", "hd"), bd = el("div", "bd"), ul = el("ul", "bits");
+    bits.forEach(([c, b, t]) => { const li = el("li"), sw = el("span", "sw"); sw.style.background = c; li.append(sw, el("b", null, b), el("span", null, t)); ul.append(li); });
+    hd.append(el("p", "k", k), el("h3", null, name), el("p", "sub", sub)); bd.append(ul); s.append(fig(svg, label), hd, bd); return s;
+  };
+  const px = sign("fire phoenix", 8, RED_PHOENIX, "a phoenix with wings like flames, in dark red, orange and vanilla, above a little ash", "the bird.", "the phoenix.", "born from its own fire.",
+    [["#D04A25", "fire.", "when its time is over, it burns everything down.  on purpose."], ["#8A7F7A", "ashes.", "ten chapters stay behind.  nothing is lost, it's where everything comes from."], ["#FFF8BB", "rising.", "out of the ashes comes something new.  that's red."]]);
+  const lf = sign("van lily", 0, RED_LILY, "red spider lilies: curled red petals and long stamens on a bare green stem", "the flower.", "the spider lily.", "higanbana.",
+    [["#E0303A", "fire.", "it blooms when summer ends, and whole fields look like they're burning."], ["#6E8B3D", "goodbye.", "its flowers and leaves never meet.  one has to go so the other can come."], ["#FFFFFF", "the other shore.", "higanbana means the flower of the other shore.  the past stays on the other side."]]);
+  const gs = sign("night garnet", 7, RED_GARNET, "a cut garnet, deep dark red, with a small vanilla sparkle", "the stone.", "the garnet.", "january's stone.",
+    [["#7A0F1A", "january.", "red. starts on the first of january.  so does the garnet."], ["#2A0A0D", "staying power.", "a stone for loyalty and for keeping going.  two jobs and modeling, all year."], ["#C8364A", "the colour.", "darker than ruby, no pink.  the closest stone to my red."]]);
+  const dk = sign("or drink", 0, RED_DRINK, "a tall glass of aperol with ice and a lemon wheel on the rim", "the drink.", "fuoco.", "italian for fire.",
+    [["#F4D03F", "lemon.", "italia and sprezzatura in a glass.  and water with lemon, every day."], ["#EAF4F7", "ice.", "on my face before going out.  in the glass, it makes you feel alive."], ["#B3202A", "fire.", "a flamed peel on top, it flashes over the drink."]]);
+  { const bd = dk.querySelector(".bd"), rec = el("p", "rec"); rec.append(el("span", null, "6 cl aperol · half a lemon · ice ·"), " ", el("span", null, "water up to 0,5 l"));
+    const how = el("ol", "how"); ["fill a tall glass with big ice cubes.", "pour in 6 cl aperol.", "squeeze in half a lemon.", "top up with water to 0,5 l and stir once.", "cut a round piece of lemon peel, the size of a 2-euro coin.", "hold a lit lighter just above the glass.  warm the skin of the peel in the flame for a few seconds.", "peel on top, flame in the middle, drink below, skin facing the flame.  pinch the peel hard and fast.  the oil flashes through the flame onto the drink.", "rub the peel around the rim and drop it in."].forEach(t => how.append(el("li", null, t)));
+    /* "how to make it." opens the recipe as a box of its own under the drink, so the stone next to it keeps its size */
+    const card = rb("or rcard"), b = el("button", "k howk"); b.type = "button"; b.setAttribute("aria-expanded", "false"); b.append(el("span", null, "how to make it."), el("i", null, "↓")); card.hidden = true;
+    card.append(el("p", "k", "how to make it."), how, el("p", "tip", "keep your face and hair back, and the bottle away from the flame.  try the peel over the sink first."));
+    b.onclick = () => { const open = card.hidden; card.hidden = !open; b.setAttribute("aria-expanded", String(open)); if (open && !calm() && card.animate) card.animate([{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" }); };
+    bd.prepend(rec); bd.append(b); dk.recipe = card; }
+  const sy = el("div", "rsym"); sy.append(px, lf, gs, dk, dk.recipe);
+  /* 5 · the smile: why there wasn't one for so long. A straight line, and then it smiles */
+  const sm = rb("van rsmile"), LINE = "M14 34 C 140 34 280 34 406 34", SMILE = "M14 14 C 110 118 310 118 406 14";
   sm.append(el("p", "k", "the smile."), el("h3", null, "you haven't seen me smile in a long time."));
-  /* the twelve months: filled in as they happen */
-  const tl = el("section"), ms = el("div", "months"), now = new Date();
+  { const f = el("div"); f.innerHTML = '<svg viewBox="0 0 420 104" aria-hidden="true"><path d="' + (calm() ? SMILE : LINE) + '" fill="none" stroke="#B3202A" stroke-width="11" stroke-linecap="round"><animate attributeName="d" begin="indefinite" dur="2.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .2 1" values="' + LINE + ";" + SMILE + '"/></path></svg>'; sm.append(f.firstChild); }
+  /* 6 · the four quarters: filled in as they happen */
+  const tl = el("section", "rtl"), ms = el("div", "months"), now = new Date();
   ms.setAttribute("aria-label", "four quarters of red.");
   for (let q = 1; q <= 4; q++) {   /* red. gets a recap every quarter, not every month */
     const d = el("div"), cv = el("span", "qcv"); cv.append(el("b", null, "Q" + q));   /* a number cover like 12, 11, 10 */
@@ -3495,7 +3546,17 @@ function renderChRed() {
     ms.append(d);
   }
   tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, el("p", "note", "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter."));
-  box.append(fl, two, w, px, lf, gs, dk, sm, tl);   /* the story: what red. is, why now, the feeling, what it leaves behind, what carries it, every day */
+  /* a few sparks rise behind the whole page. Small ones, each on its own: a phone hardly notices */
+  const sky = el("div", "rsky"); sky.setAttribute("aria-hidden", "true"); for (let k = 0; k < 12; k++) { const e = el("i"); e.style.left = (3 + k * 8.3 + (k % 3) * 2) + "%"; e.style.setProperty("--dx", ((k * 37) % 70 - 35) + "px"); e.style.animationDuration = (13 + (k * 5) % 11) + "s"; e.style.animationDelay = (-(k * 3.7) % 20).toFixed(1) + "s"; if (k % 3 === 0) e.className = "b"; sky.append(e); }
+  box.append(sky, fl, two, w, sy, sm, tl);   /* the story: what red. is, why now, the feeling, what it leaves behind, what carries it, every day, the smile, the year */
+  /* only what you see is moving; the smile starts when its box is in view */
+  if (window.IntersectionObserver) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("live", e.isIntersecting)), { rootMargin: "60px" });
+    box.querySelectorAll(".rb, .rtl").forEach(n => io.observe(n));
+    const an = sm.querySelector("animate"), go = () => { try { if (!calm()) an.beginElement(); } catch (e) {} };
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io2.disconnect(); setTimeout(go, 700); } }), { threshold: .55 });
+    io2.observe(sm); sm.onmouseenter = () => go();
+  } else box.querySelectorAll(".rb, .rtl").forEach(n => n.classList.add("live"));
   return 1;
 }
 
@@ -3781,7 +3842,7 @@ function renderMoods() {
     const inl = getComputedStyle(sp).display === "inline", over = () => { if (!inl) return sp.scrollWidth > sp.clientWidth + 1; const r = sp.getBoundingClientRect(); return r.right > line.getBoundingClientRect().right + 1 || r.bottom > w.getBoundingClientRect().bottom + 4; };
     for (let f = parseFloat(getComputedStyle(sp).fontSize); over() && f > 9; f -= .5) sp.style.fontSize = f + "px"; };   /* too long for the screen: the text gets a little smaller instead of a second line */
   [...CHAPTERS].reverse().forEach(c => {
-    const b = el("button"); b.type = "button"; b.style.setProperty("--c", c.bg); b.style.setProperty("--t", c.fg);
+    const b = el("button"); b.type = "button"; b.dataset.m = c.id; b.style.setProperty("--c", c.bg); b.style.setProperty("--t", c.fg);
     const w = el("span", "w", moodWord(c.id)); w.dataset.notr = "";
     b.append(el("i"), w); if (!n[c.id]) b.classList.add("none");   /* no counts on the moods */
     b.setAttribute("aria-pressed", String(moodPick === c.id)); b.title = moodLine(c.id);
@@ -3801,7 +3862,7 @@ function renderJournal() {
   renderMoods();
   JENTRIES.filter(j => !moodPick || jMoods(j).includes(moodPick)).forEach(j => {
     const b = el("button", "jentry");
-    { const mc = byId[j.chapter]; if (mc) { b.classList.add("mood"); if (mc.id === "white") b.classList.add("light"); if (mc.id === "vanilla") b.classList.add("van"); b.style.setProperty("--jb", mc.bg); b.style.setProperty("--jf", mc.fg); b.style.setProperty("--js", soften(mc.fg, .8));
+    { const mc = byId[j.chapter]; if (mc) { b.classList.add("mood"); if (mc.id === "white") b.classList.add("light"); if (mc.id === "vanilla") b.classList.add("van"); if (mc.id === "ember" && !jMoods(j)[1]) b.classList.add("em"); b.style.setProperty("--jb", mc.bg); b.style.setProperty("--jf", mc.fg); b.style.setProperty("--js", soften(mc.fg, .8));
       const mc2 = jMoods(j)[1] && byId[jMoods(j)[1]];
       if (mc2) { b.classList.add("duo"); if (mc2.id === "vanilla") b.classList.add("van2"); b.style.setProperty("--jb2", mc2.bg); const m2 = el("span", "mw mw2", moodWord(mc2.id)); m2.dataset.notr = ""; m2.setAttribute("aria-hidden", "true"); b.append(m2); }   /* two moods: the card fades from one colour into the other, a word on each side */
       const mw = el("span", "mw", moodWord(mc.id)); mw.dataset.notr = ""; mw.setAttribute("aria-hidden", "true"); b.append(mw); b.setAttribute("aria-label", moodWords(j) + " " + (j.title || "")); } }
@@ -3899,7 +3960,7 @@ function render() {
   $("wall").hidden = view !== "colours";
   if (view !== "colours") { $("chPosts").hidden = true; $("chRed").hidden = true; $("chRecaps").hidden = true; $("chTeasers").hidden = true; $("chTl").hidden = true; }
   if (view !== "colours") $("more").hidden = true;
-  updTop();
+  if (window.mnTop) mnTop();   /* the button back to the top (top.js) */
   if (window.mnNew && sets.loaded) mnNew(sets, view === "recaps" ? "more" : ["journal", "posts"].includes(view) ? view : null);
   /* sections without anything in them stay out of the menu until the first post */
   document.querySelector('.view[data-view="posts"]').hidden = sets.loaded && !sets.posts.length;   /* there from the start: it used to pop in and push the menu aside */
@@ -4003,7 +4064,7 @@ function openSet(s, nb) {
   { const ig = $("sIg"); ig.hidden = !s.by; if (!ig.firstChild) ig.innerHTML = MN_IGSVG; }   /* posts only */
   if (s.journal) { sc.hidden = true; $("sNum").textContent = (s.date || "") + "  ·  " + moodWords(s); }   /* a journal entry shows its mood, not a chapter */
   sh.classList.toggle("jsheet", !!s.journal); sh.dataset.mood = s.journal ? moodWords(s) : "";
-  { const m2 = s.journal && jMoods(s)[1] && byId[jMoods(s)[1]]; sh.classList.toggle("duo", !!m2); if (m2) sh.style.setProperty("--sbg2", m2.bg); else sh.style.removeProperty("--sbg2"); }   /* two moods: the page fades from one into the other */
+  { const m2 = s.journal && jMoods(s)[1] && byId[jMoods(s)[1]]; sh.classList.toggle("duo", !!m2); sh.classList.toggle("em", !!s.journal && s.chapter === "ember" && !m2); if (m2) sh.style.setProperty("--sbg2", m2.bg); else sh.style.removeProperty("--sbg2"); }   /* two moods: the page fades from one into the other */
   $("sBig").textContent = s.big || ""; $("sBig").hidden = !s.big;
   const isRecap = (sets.recaps || []).includes(s);   /* a recap shows its own title on the cover: no second one above it */
   $("sTitle").textContent = s.title || ""; $("sTitle").hidden = !s.title || isRecap;
@@ -4347,7 +4408,7 @@ const DE = {
   "every colour is a chapter of my life. tap one to step in.": "jede farbe ist ein kapitel meines lebens. tipp eine an und schau hinein.",
   "days of MN.": "tage MN.", "posts": "beiträge", "chapters": "kapitel", "photos": "fotos", "photographers": "fotografen", "times in print": "mal in der zeitung",
   "runway": "laufsteg", "runways": "laufstege", "next:": "als nächstes:",
-  "next": "als nächstes", "now": "jetzt", "· opening weekend": "· eröffnungswochenende", "now.": "jetzt.", "selected.": "ausgewählt.", "the chapters.": "die kapitel.", "the timeline.": "der zeitstrahl.",
+  "next": "als nächstes", "now": "jetzt", "now.": "jetzt.", "selected.": "ausgewählt.", "the chapters.": "die kapitel.", "the timeline.": "der zeitstrahl.",
   "every photo.": "alle fotos.", "shuffle.": "mischen.", "table": "tisch", "show more.": "mehr zeigen.", "show more": "mehr zeigen",
   "my year in colours. tap to play.": "mein jahr in farben. zum abspielen tippen.", "WRAPPED": "RÜCKBLICK",
   /* MN. wrapped, slide by slide */
@@ -4370,7 +4431,7 @@ const DE = {
   "a new colour": "eine neue farbe", "searching for vanilla": "auf der suche nach vanilla", "the end": "das ende",
   "love": "liebe", "the beginning": "der anfang", "my first photoshoot": "mein erstes fotoshooting", "my 22nd birthday": "mein 22. geburtstag",
   "instagram opened": "instagram eröffnet", "3 platzhirsch articles": "3 artikel im platzhirsch", "the first pictures": "die ersten bilder",
-  "with vanilla": "mit vanilla", "song": "lied", "soon": "bald", "highlight.": "highlight.", "walk through.": "durchgehen.", "florence": "florenz", "tuscany": "toskana", "rome": "rom", "vatican city": "vatikanstadt", "january.": "jänner.", "february.": "februar.", "march.": "märz.", "april.": "april.", "may.": "mai.", "june.": "juni.", "july.": "juli.", "august.": "august.", "september.": "september.", "october.": "oktober.", "november.": "november.", "december.": "dezember.", "more posts": "weitere posts",
+  "with vanilla": "mit vanilla", "song": "lied", "song of the year": "song des jahres", "soon": "bald", "highlight.": "highlight.", "walk through.": "durchgehen.", "florence": "florenz", "tuscany": "toskana", "rome": "rom", "vatican city": "vatikanstadt", "january.": "jänner.", "february.": "februar.", "march.": "märz.", "april.": "april.", "may.": "mai.", "june.": "juni.", "july.": "juli.", "august.": "august.", "september.": "september.", "october.": "oktober.", "november.": "november.", "december.": "dezember.", "more posts": "weitere posts",
   "tap to play via spotify · spotify sets cookies": "abspielen über spotify · spotify setzt cookies",
   "loads spotify · spotify sets cookies": "lädt spotify · spotify setzt cookies", "tap to see the cover": "tippen, um das cover zu sehen", "tap to play dear april": "tippen, um dear april abzuspielen", "close ×": "schließen ×", "play": "hören",
   "· s.Oliver fashion show at INTERSPORT Harms": "· s.Oliver Modenschau bei INTERSPORT Harms",
@@ -4450,10 +4511,10 @@ const DE_FAQ = [
   ["was heißt „i mog di“?", "<p>pinzgauerisch für „ich mag dich“, mit einer zweiten bedeutung.</p><p>„mog“ kommt aus der looksmaxxing-szene, wo „mogging“ heißt, besser auszusehen als jemand anderer. beim looksmaxxing geht es darum, das beste aus sich herauszuholen: haut, fitness, stil, schlaf, wie man auftritt. das hat mich inspiriert. ich vergleiche mich nicht mit anderen. der einzige, den ich „moggen“ will, ist der, der ich gestern war.</p><p>„i mog di“ heißt also beides: mag dich selbst, und arbeite weiter an dir. und wenn ich dabei jemandem mit seinen unsicherheiten helfen kann, umso besser.</p>"],
   ["ist modeln dein hauptberuf?", "<p>nein. ich arbeite vollzeit bei der österreichischen post ag, als stellvertretender standortleiter. MN. passiert davor, danach und dazwischen, und das gehört zur geschichte.</p>"],
   ["warum bist du im pinzgau?", "<p>mein bester freund sagt, ich gehöre in die stadt. vielleicht. aber ich mache gern etwas neues an einem ort, wo es sonst keiner macht.</p><p>das ist meine heimat. man braucht keine großstadt, um etwas anzufangen.</p>"],
-  ["warum ist dein instagram privat?", "<p>weil MN. noch ein geheimtipp ist. das profil bleibt privat bis 1.000 follower. wenn du diese seite gefunden hast, bist du früh dran.</p>"],
+  ["warum ist dein instagram privat?", "<p>weil MN. noch ein geheimtipp ist. an silvester wird das profil wieder öffentlich, kurz bevor red. beginnt. wenn du diese seite gefunden hast, bist du früh dran.</p>"],
   ["was sind deine ziele als model?", "<p>ende 2024 war ich single des monats im platzhirsch. als nächstes: model des monats.</p>"],
   ["wie kann man dich buchen?", "<p>shootings, kampagnen, modenschauen und kooperationen. schreib an <a href=\"#\" data-mail>booking<span>@</span>herrnindl.com</a> mit einer kurzen idee, datum und ort.</p><p>unbezahlte oder tfp-shootings? ja, wenn die fotografin oder der fotograf cool oder gut ist. schick mir deine arbeiten und deine idee.</p>"],
-  ["wie geht es mit MN. weiter?", "<p>red. läuft vom 01.01.27 bis 31.12.27, zwei jahre MN. und danach ist schon etwas in arbeit.</p>"]
+  ["wie geht es mit MN. weiter?", "<p>red. läuft vom 01.01.27 bis 31.12.27, zwei jahre MN.</p>"]
 ];
 const DE_RULES = [
   [/^then: (.+)$/, "damals: $1"], [/^now: (.+)$/, "jetzt: $1"], [/^(\d+) stories$/, "$1 storys"], [/^(\d+) photos$/, "$1 fotos"], [/^SHOW ALL (\d+)$/, "ALLE $1 ZEIGEN"], [/^show all (\d+)$/, "alle $1 zeigen"],
@@ -4699,6 +4760,12 @@ document.querySelectorAll(".site-lang button").forEach(b => b.onclick = () => se
 document.documentElement.lang = LANG;
 document.querySelectorAll(".site-lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === LANG)));
 bkLang = LANG; bkApply();
+/* faq 07: instagram goes public again on new year's eve. From 01.01.27 on, question and answer are in the past (delete this block and change the text if the plan changes) */
+{ const q = $("faqIg"); if (q && Date.now() >= Date.parse("2027-01-01T00:00:00+01:00")) {
+  q.querySelector("summary").textContent = "why was your instagram account private?";
+  q.querySelector(".a").innerHTML = "<p>because MN. was a geheimtipp, an insider tip. on new year's eve, right before red. started, it went public again. if you found this page before that, you were early.</p>";
+  DE_FAQ[6] = ["warum war dein instagram privat?", "<p>weil MN. ein geheimtipp war. an silvester, kurz bevor red. begann, wurde das profil wieder öffentlich. wenn du diese seite schon vorher gefunden hast, warst du früh dran.</p>"];
+} }
 trFaq(); sedLang(); trTree(document.body);
 
 render();
@@ -4746,6 +4813,7 @@ if (document.documentElement.classList.contains("welcome")) {
 <script src="new.js?v=20261128c"></script>
 <script src="fittabs.js?v=20261224a"></script>
 <script src="ember.js?v=20261223c"></script>
+<script src="top.js?v=20261228a"></script>
 <script src="tapfix.js?v=20261222a"></script>
 <script src="flag.js?v=20261224a"></script>
 </body>

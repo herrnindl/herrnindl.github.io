@@ -5,7 +5,7 @@ header.mn-head .mark { font-family: "Bodoni Moda", "Didot", "Bodoni 72", Georgia
 header.mn-head .hright { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
 header.mn-head .name { font-size: 10px; letter-spacing: .5em; color: var(--soft); white-space: nowrap; line-height: 1.45; }
 header.mn-head .back { line-height: 1.45; padding: 0; }
-@media (max-width: 420px) { header.mn-head .name { display: none; } }
+@media (max-width: 519px) { header.mn-head .name { display: none; } }   /* only where it fits, also on the biggest iphones */
 
 nav.mn-views { display: flex; gap: 18px; padding-block: 4px 0; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * max(18px, env(safe-area-inset-left, 0px))); padding-inline: max(18px, env(safe-area-inset-left, 0px)); font-size: 15px; line-height: 1.45;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }

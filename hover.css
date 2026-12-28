@@ -15,12 +15,23 @@
 :is(.wrapcard, .otd, .playcard, .hof button, .moregrid a, .jentry.mood, .stalbum a, .pmore, .hltile, .nametile, .tzmine, .sedprev, .answer, #v-home .card, .selgrid > button.all) {
   transition: scale .3s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1), opacity .45s ease, border-color .2s ease, box-shadow .3s ease, outline-color .2s ease, background-color .2s ease, filter .2s ease; }
 
-.topdot { transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1), scale .18s cubic-bezier(.2,.7,.2,1); }
+/* back to top (top.js): a dot that fills with the chapter colours as you scroll. On every page */
+.topdot { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 17; width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center;
+  background: conic-gradient(from -90deg, transparent calc(var(--p, 0) * 1turn), rgba(28,28,20,.14) 0), conic-gradient(from -90deg, #000 0 10%, #FFF 10% 20%, #91B2EB 20% 30%, #BAB6DE 30% 40%, #343A4E 40% 50%, #A9A9A9 50% 60%, #FFF8BB 60% 70%, #B8B05F 70% 80%, #B8C98B 80% 90%, #E9A283 90% 100%);   /* the ten colours, every chapter the same size (no red.) */
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1), scale .18s cubic-bezier(.2,.7,.2,1); }
+.topdot::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--fg); }
+.topdot span { position: relative; width: 15px; height: 15px; font-size: 0; background: var(--bg); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M12 21V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M12 21V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat; }   /* the arrow is drawn, so it sits in the middle on every phone */
+.topdot[hidden] { display: grid; opacity: 0; transform: scale(.4); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
+body.mini .topdot { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+.wrap > footer { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }   /* room for it at the end of a page, so it never sits on the last words */
+@media print { .topdot { display: none; } }
 
 @media (hover: hover) {
   /* outlined: fills with the text colour of the page */
   :is(.sound, .igbtn, .darkbtn.icon, .shufbtn, .rcpill, .sharebtn:not(.walkbtn), .song:not(.soon), .bcopy, .subnav:not(.moresub) button, .btn.ghost, .sedcard.ghost, .contact:not(.primary), .brands a, .tags a, .mclose):hover { background-color: var(--fg) !important; color: var(--bg) !important; border-color: var(--fg) !important; }
   .sound:hover b { color: inherit; }
+  .brands a.mix:hover { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; }
+  .brands a.mix:hover::after { background: currentColor; }
   .sheet :is(.x, .chlink, .sig2):hover { background: var(--sfg); color: var(--sbg); border-color: var(--sfg); opacity: 1; }
   .rclose:hover { background: var(--rf); color: var(--rb); }
   .choice:not(.right, .wrong, :disabled):hover { border-color: var(--fg); }
@@ -60,7 +71,7 @@
     :is(.btn:not(.ghost, :disabled), .walkbtn, .contact.primary, .sedcard:not(.ghost), .bsend button:not(.bcopy), .acts .home, .morelinks summary, .morelinks a, .story > summary, .donate, .bookfab, .mn-sub a:not([aria-current="page"]), .moresub a:not([aria-current="true"]), .sub a, .exchip):hover:not(:focus-visible) { outline: 2px solid var(--own); outline-offset: -1px; }
   }
   html:not(.dark) .seen a:hover { box-shadow: 0 0 0 3px #1C1C14; }
-  html.dark .seen a:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  html.dark .seen a:hover { box-shadow: 0 0 0 3px #FFF8BB; }
   .reveal-btn em { transition: box-shadow .22s cubic-bezier(.2,.7,.2,1); }
   .reveal-btn:hover em { box-shadow: 0 0 0 4px #FFF8BB; }
   html.dark .reveal-btn:hover em { box-shadow: 0 0 0 4px #1C1C14; }
@@ -83,7 +94,7 @@
   .wrap a:not([class], .brands a, .tags a):is([href*="instagram.com"], [href^="datenschutz"]):hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   summary:hover { cursor: pointer; }
   .press li.has:hover .read { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
-  .howk:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .howk:hover { box-shadow: inset 0 1px 0 #fff, 0 0 0 3px #FFF8BB, 0 8px 18px rgba(60,10,0,.3); }
 
   /* big cards: a touch closer. they grow around their middle, so the edge never slips away from the mouse */
   :is(.wrapcard, .otd, .playcard, .selgrid > button.all, #v-home .card):hover { scale: 1.015; }
@@ -105,12 +116,16 @@
   .tl .bar button:hover { scale: 1 1.4; }
 
   /* red. keeps its glass: the buttons get lighter instead */
-  body:has(#chRed:not([hidden])) :is(.lang, .sound, .igbtn, .darkbtn, .song, .chip):hover { filter: brightness(1.14); }
+  body:has(#chRed:not([hidden])) :is(.lang, .sound, .igbtn, .darkbtn, .song:not(.soon)):hover { filter: brightness(1.14); }
   body:has(#chRed:not([hidden])) :is(.sound, .igbtn, .darkbtn.icon, .song):hover { color: #FFF8BB !important; }
-  body:has(#chRed:not([hidden])) .chip:hover { background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 52%, rgba(0,0,0,.1)), var(--hc, #FFF8BB) !important; color: var(--ht, #B3202A) !important; filter: none; }   /* filled with the chapter colour, still glass */
-  body:has(#chRed:not([hidden])) .chip:hover::after { opacity: .35; }
+  /* the chapter row has its colours from the start there. Pointed at, a button goes dark by day and light at night, and its colour moves into the word, the dot and the line around it (28.12.2026) */
+  body:has(#chRed:not([hidden])) .chip:hover { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%), #1A0306 !important; color: var(--hd, #FFF8BB) !important; border-color: transparent !important; box-shadow: 0 0 0 2.5px var(--hd, #FFF8BB) !important; }
+  html.dark body:has(#chRed:not([hidden])) .chip:hover { background: linear-gradient(180deg, #ffffff, #fffdf0 55%, #fff6cf) !important; color: #1C1C14 !important; box-shadow: 0 0 0 2.5px var(--hc, #B3202A) !important; }
+  body:has(#chRed:not([hidden])) .chip:hover::after { opacity: .3; }
   body:has(#chRed:not([hidden])) .bookfab:hover { scale: 1.06; filter: brightness(1.04); }   /* its glass has its own shadow, so the whole button swells */
-  body:has(#chRed:not([hidden])) .chip:hover .sw { background: var(--ht, #B3202A) !important; }
+  body:has(#chRed:not([hidden])) .chip:hover .sw { background: var(--hd, #FFF8BB) !important; }
+  html.dark body:has(#chRed:not([hidden])) .chip:hover .sw { background: var(--hc, #B3202A) !important; }
+  html.dark body:has(#chRed:not([hidden])) .chip:is([data-c="white"], [data-c="vanilla"]):hover .sw { background: #1C1C14 !important; }
   body:has(#chRed:not([hidden])) .lang button[aria-pressed="false"]:hover { background: rgba(255,248,187,.22) !important; color: #FFF8BB !important; }
   body:has(#chRed:not([hidden])) .lang:has(button[aria-pressed="false"]:hover) button[aria-pressed="true"] { color: #B3202A; }
 }
@@ -121,5 +136,5 @@
 .btn:disabled:active { scale: none; }
 
 .wfilter { padding-block: 4px; }
-.chips { padding-block: 4px; margin-block: -4px; }   /* room for the ring around a button, so nothing is cut off */
+.chips { padding: 4px; margin: -4px; }   /* room for the ring around a button, so nothing is cut off */
 @media (prefers-reduced-motion: reduce) { :is(a, button, summary):is(:hover, :active) { scale: none !important; } }

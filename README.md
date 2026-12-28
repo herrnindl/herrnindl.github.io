@@ -31,7 +31,9 @@ New photos without a line still work, they are just cropped from the middle and 
 
 ## Small pages
 
-- `wardrobe.html` — brands per shoot in LOOKS at the top.
+- `wardrobe.html` — the brands of every outfit in OUTFITS at the top. "brands i've worn" takes its colours from there: worn in two chapters = two colours.
+  A brand worn in more chapters than the outfits show (the hidden hills watch) stands in `WORN`.
+- `top.js` — the round button back to the top. A new page only needs `<script src="top.js"></script>` at the end, the look is in `hover.css` (`.topdot`).
 - `ask.html` — your answers in ANSWERS at the top.
 - `ask.html` switches on when the worker address is set in `extra.js` (API) — the same worker as the guestbook (`cloudflare/guestbook-worker.js`).
 
@@ -57,6 +59,7 @@ This works by itself for every new text (journal, faq, captions). Line breaks yo
 
 What changes by itself, no work needed:
 - the current chapter everywhere ("now." in about, the "now" mark on the chapters line, the chapter that still grows), from the dates in `TL` in index.html. On 01.01.2027 that is red.
+- the line "now ember | sundaze | post." on the start page and in about. (`nowLine` in index.html), "4 days to go." on red., and faq 07: from 01.01.2027 it says instagram *was* private
 - days of MN., age on the sedcard, the year in every footer, which year MN. wrapped shows (December: this year, otherwise last year)
 - photographer numbers in about: chapter photos + every credited photo in posts, each photo counted once
 
@@ -74,4 +77,4 @@ What to add, from a fresh Instagram export (Settings → Your activity → Downl
 
 The little MN. in the browser tab and on the home screen: `python3 make_icons.py` draws every size on its own (favicon.ico, icon-*.png, app-*.png). After a change raise the `?v=` of the icons in the `<link rel="icon">` lines of every page and in `manifest.webmanifest`, otherwise browsers keep the old one.
 
-For red. on 01.01.2027 also: its song in `SONGS` (index.html), its photos in `photos/red/`, and remove `2026-10` – `2026-12` from `RECAP_SECRET` once those recaps are posted (posted recaps replace the "?" tiles by themselves).
+For red. on 01.01.2027 also: its song in `SONGS` (index.html; until then the page says "song of the year"), its photos in `photos/red/`, and remove `2026-10` – `2026-12` from `RECAP_SECRET` once those recaps are posted (posted recaps replace the "?" tiles by themselves).

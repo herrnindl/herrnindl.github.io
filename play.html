@@ -45,6 +45,7 @@ header { display: flex; justify-content: space-between; align-items: baseline; g
 .back { background: none; border: 0; font-size: 14px; color: var(--soft); padding: 6px 0; }
 .view { display: none; }
 .view.on { display: block; animation: fade .35s ease; }
+body:has(#v-dot.on) .topdot { display: none; }   /* catch the dot.: only one dot to catch */
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 h1 { font-weight: 800; font-size: clamp(56px, 13vw, 132px); letter-spacing: -.055em; line-height: .9; margin: clamp(44px, 8vw, 88px) 0 10px; }
 h2 { font-weight: 800; font-size: 34px; letter-spacing: -.045em; line-height: 1; margin: 22px 0 4px; }
@@ -687,6 +688,7 @@ fromHash();
 <script src="autolink.js?v=20261221d"></script>
 <script src="lang.js?v=20261223b"></script>
 <script src="fittabs.js?v=20261224a"></script>
+<script src="top.js?v=20261228a"></script>
 <script src="tapfix.js?v=20261222a"></script>
 </body>
 </html>

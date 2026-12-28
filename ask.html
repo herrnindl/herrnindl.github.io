@@ -35,8 +35,11 @@ LAUNCH-PREVIEW-->
 .qa .when { margin-top: 8px; }
 form { margin: 0 0 36px; }
 .ideas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-.ideas button { background: none; color: var(--fg); border: 1px solid var(--fg); border-radius: 999px; padding: 8px 14px; font: 800 14px/1.1 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; cursor: pointer; }
-.ideas button:hover { background: var(--fg); color: var(--bg); }
+.ideas button { --own: #FFF8BB; background: var(--own); color: #1C1C14; border: 1px solid transparent; border-radius: 999px; padding: 9px 15px; font: 800 14px/1.1 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; cursor: pointer; }
+.ideas button:nth-child(2) { --own: #B3202A; color: #FFF8BB; } .ideas button:nth-child(3) { --own: #FFFFFF; }   /* vanilla., red. and white., where the first pictures were taken */
+@media (hover: hover) { .ideas button:hover { box-shadow: 0 0 0 3px var(--own); } }
+#q { background: var(--fg); color: var(--bg); border-color: var(--fg); caret-color: var(--bg); }   /* the opposite of the page, like the boxes in stats. */
+#q::placeholder { color: color-mix(in srgb, var(--bg) 62%, transparent); }
 .count { text-align: right; }
 </style>
 <link rel="stylesheet" href="menu.css?v=20261224a">
@@ -94,6 +97,7 @@ $("f").onsubmit = async e => {
 <script src="autolink.js?v=20261221d"></script>
 <script src="lang.js?v=20261130a"></script>
 <script src="fittabs.js?v=20261224a"></script>
+<script src="top.js?v=20261228a"></script>
 <script src="tapfix.js?v=20261222a"></script>
 </body>
 </html>

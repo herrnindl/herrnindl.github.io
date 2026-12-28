@@ -44,7 +44,7 @@
   var V = ":is([style*='#FFF8BB' i],[style*='255, 248, 187']):not([style*='#B3202A' i],[style*='179, 32, 42'])", NOTDARK = ":not(:is(.wrapcard,.otd,.playcard,.moregrid,.seen,.itrio .istory,.mntile,.quote,.reddoor,.chred,.chip[aria-pressed='true'],.chip[aria-pressed='true'] *) *)";
   var vcss = document.createElement("style");
   vcss.textContent =
-    "html.onvan:not(.dark) :is(.chip:not([aria-pressed='true']) .sw,.hof button,.tl .bar button,.ticker .blk,.set,nav.mn-sub a,.moresub a,.chpill,.origins b i,.brands a,.wfilter button i,.dots i,.case .bar i,.exacts b,.rcpill b)" + V + NOTDARK +
+    "html.onvan:not(.dark) :is(.chip:not([aria-pressed='true']) .sw,.hof button,.tl .bar button,.ticker .blk,.set,nav.mn-sub a,.moresub a,.chpill,.origins b i,.brands a:not(.mix),.wfilter button i,.dots i,.exacts b,.rcpill b)" + V + NOTDARK +
     "{--c:#1C1C14!important;--t:#FFF8BB!important;--d:#FFF8BB!important;--pc:#1C1C14!important;--pt:#FFF8BB!important;background-color:#1C1C14!important;color:#FFF8BB!important}" +
     "html.onvan:not(.dark) .moods button" + V + "{--c:#1C1C14!important;--t:#FFF8BB!important}";
   document.head.appendChild(vcss);

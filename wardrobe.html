@@ -32,13 +32,15 @@ LAUNCH-PREVIEW-->
 .brands { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 26px; }
 .brands a, .tags a { color: inherit; text-decoration: none; }
 .brands a::after, .tags a::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: .35em; background: currentColor; opacity: .5; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8.5 8.3 1.7M3 1.5h5.5V7' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 8.5 8.3 1.7M3 1.5h5.5V7' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat; }
+.brands a.mix { background-image: var(--mt), var(--mb); -webkit-background-clip: text, border-box; background-clip: text, border-box; background-origin: border-box; color: transparent; }
+.brands a.mix::after { background: var(--ml); }
 .brands a, .tags a, .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
 /* the chapters as a filter: one tap shows only that chapter's outfits */
 .wrap > .wfilter { max-width: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 18px; padding: 2px 18px 4px; }
 .wfilter::-webkit-scrollbar { display: none; }
-html.dark .wfilter button i { box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 55%, transparent) !important; }
 .wfilter button { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 800 13px/1 Inter, sans-serif; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: background .2s ease, color .2s ease; }
-.wfilter button i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.wfilter button i { width: 11px; height: 11px; border-radius: 50%; }   /* plain dots, no ring and no shadow, like on the start page (28.12.2026) */
+html:not(.dark) .wfilter button[data-ch="white"] i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }   /* only white needs a fine edge on vanilla */
 .wfilter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 /* every outfit: a card tinted in its chapter's colour, a number, one big photo and two small ones */
 .wrap > #looks { max-width: none; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
@@ -118,6 +120,10 @@ const BRANDS = {
   "leder.ritsch": "https://www.ritsch.at/",
   "Schmuddelwedda": "https://www.instagram.com/schmuddelwedda_shop/",
 };
+/* Worn in more chapters than the outfits below show: all of them, oldest first. The button gets every colour. */
+const WORN = {
+  "Hidden Hills Watch": ["lavendel", "navy-blue", "grey", "vanilla", "vanilla-2", "ber", "ember"],
+};
 /* One entry per shoot ("chapter|photographer|date"), then one block per outfit: title, the photos (part of the file name),
    brands, and the story (blank line = new paragraph). Photos that match no outfit get a card of their own. */
 const OUTFITS = {
@@ -158,12 +164,12 @@ const OUTFITS = {
     { title: "the lavendel outfit", files: [""], brands: ["Cocoburry"], story: "when i ordered my first outfits from cocoburry, i first asked chatgpt which colours suit me best. this matters. i gave it the leather jacket photo, and it suggested lavendel, navy blue and a few other colours.\n\ni ordered this outfit and the navy blue pullover at the same time and wore both on the same shoot on 17.06.2025. this one became lavendel." },
   ],
   "baby-blue|@wekreat.studio|27.04.2025": [
-    { title: "the canadian tuxedo", files: [""], brands: [], story: "my first photoshoot far from home, at the wekreat studio in fürstenfeld. the studio closed on 19 november 2026, after four years.\n\nthey offered a free photoshoot for anyone who wanted to come, and about 80 people showed up. i needed some outfits, and someone gave me a few as a gift, including the canadian tuxedo. this person had a lot to do with where i am today and was the inspiration for the colour chapters. everything after that, i did myself." },
+    { title: "the canadian tuxedo", files: [""], brands: ["getdressedmittersill"], story: "my first photoshoot far from home, at the wekreat studio in fürstenfeld. the studio closed on 19 november 2026, after four years.\n\nthey offered a free photoshoot for anyone who wanted to come, and about 80 people showed up. i needed some outfits, and someone gave me a few as a gift, including the canadian tuxedo. this person had a lot to do with where i am today and was the inspiration for the colour chapters. everything after that, i did myself." },
   ],
 };
 /* Outfits whose photos are only in instagram posts (no chapter folder yet): the photos listed by hand, first one big. */
 const FROM_POSTS = [
-  { chapter: "ember", credit: "Marla Pilz @marlapilzphotos", date: "", title: "the blue flannel", brands: [],
+  { chapter: "ember", credit: "Marla Pilz @marlapilzphotos", date: "", title: "the blue flannel", brands: ["Only & Sons"],
     files: ["posts/2026-11-29/01", "posts/2026-11-04/01", "posts/2026-11-29/04"],
     story: "also a birthday present, from the same person as the white calvin klein shirt and the denim jacket. same story.\n\nthe photos stay, because i love them. the reason behind them is one i'd choose differently today." },
 ];
@@ -219,10 +225,16 @@ loadPhotos().then(list => {
     if ((cd.brands || []).length) { const tg = el("div", "tags"); cd.brands.slice().sort((a, b) => a.localeCompare(b, "de", { sensitivity: "base" })).forEach(b => { if (BRANDS[b]) { const a = el("a", null, b); a.href = BRANDS[b]; a.target = "_blank"; a.rel = "noopener"; tg.append(a); } else tg.append(el("span", null, b)); }); box.append(tg); }
     $("looks").append(box);
   });
-  /* brands i've worn: each pill in the colour of the chapter it was first worn in */
-  const firstCh = {};
-  cards.slice().reverse().forEach(cd => (cd.brands || []).forEach(b => { if (!firstCh[b]) firstCh[b] = cd.ps[0].chapter; }));
-  document.querySelectorAll("#brands a").forEach(a => { const c = byId[firstCh[a.textContent]]; if (!c) return; a.style.background = c.bg; a.style.color = c.fg; a.style.borderColor = "transparent"; a.style.boxShadow = "inset 0 0 0 1px rgba(0,0,0,.12)"; a.style.fontWeight = "500"; });
+  /* brands i've worn: each button in the colour of the chapter it was worn in. Worn in several chapters: all their colours side by side, newest first,
+     and the letters change with them (dark on a light colour, light on navy blue.) */
+  document.querySelectorAll("#brands a").forEach(a => {
+    const b = a.textContent, ids = new Set(WORN[b] || []); cards.forEach(cd => { if ((cd.brands || []).includes(b)) ids.add(cd.ps[0].chapter); });
+    const cs = ORDER.filter(id => ids.has(id)).map(id => byId[id]), n = cs.length; if (!n) return;
+    a.style.borderColor = "rgba(0,0,0,.12)"; a.style.fontWeight = "500";
+    if (n === 1) { a.style.background = cs[0].bg; a.style.color = cs[0].fg; return; }
+    const band = k => "linear-gradient(90deg, " + cs.map((c, i) => c[k] + " " + (i / n * 100).toFixed(2) + "% " + ((i + 1) / n * 100).toFixed(2) + "%").join(", ") + ")";
+    a.classList.add("mix"); a.style.setProperty("--mb", band("bg")); a.style.setProperty("--mt", band("fg")); a.style.setProperty("--ml", cs[n - 1].fg);
+  });
   /* the filter: all, then every chapter that has outfits, newest first */
   const f = $("wfilter"), looks = [...document.querySelectorAll(".look")];
   /* on a big screen, with an odd number of outfits: the last one is as wide as the page, its story open next to the photos (only under "all", never in a filtered chapter) */
@@ -245,6 +257,7 @@ loadPhotos().then(list => {
 <script src="autolink.js?v=20261221d"></script>
 <script src="lang.js?v=20261130a"></script>
 <script src="fittabs.js?v=20261224a"></script>
+<script src="top.js?v=20261228a"></script>
 <script src="tapfix.js?v=20261222a"></script>
 </body>
 </html>
