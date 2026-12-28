@@ -9,22 +9,15 @@
   POST → { q }          stores the question privately (key "ask"). Nothing is shown on the site
                         until Markus answers it himself in ask.html.
 
-  the leaderboard of "run, dot, run." (run.js)  path /run
-  GET  → { run: [{ n: "MN", d: 87, c: 9, h: 0, t: 1798400000000 }, …] }   letters, dots, chapter (0 origin. … 10 red.), hearts left, time
-  POST → { n, d, c, h, s, p }   s = seconds of the run, p = random id of the browser. One line per browser, only its best run.
-                                Returns the new list and t, the time of the own line. Only the first hundred are kept.
-
   To read or delete questions/messages: Cloudflare → Workers & Pages → KV → DOTS → key "ask".
-  To delete a line of the leaderboard:  Cloudflare → Workers & Pages → KV → DOTS → key "run" → edit the list.
 
-  Stored per dot: colour and time. Nothing else. Stored per line of the leaderboard: what stands above, no names, no IP.
+  Stored per dot: colour and time. Nothing else.
   The visitor's IP is only used as a one-way hash for 24 h to stop spam, then deleted automatically.
   To remove a dot: Cloudflare → Workers & Pages → KV → DOTS → key "all" → edit the list.
 */
 const ORIGINS = ["https://herrnindl.com", "https://www.herrnindl.com", "https://herrnindl.github.io"];
 const COLOURS = ["#000000", "#FFFFFF", "#91B2EB", "#BAB6DE", "#343A4E", "#A9A9A9", "#FFF8BB", "#B8B05F", "#B8C98B", "#E9A283"];
 const MAX = 3000;
-const NO = ["NS", "SS", "SA", "HJ", "KZ"];   /* letters nobody wants to see next to each other */
 const clean = (v, n) => String(v || "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
 export default {
@@ -59,22 +52,6 @@ export default {
       all.push({ q, t: Date.now() }); while (all.length > MAX) all.shift();
       await env.DOTS.put("ask", JSON.stringify(all));
       return json({ ok: true });
-    }
-
-    if (path === "/run") {
-      let run = JSON.parse((await env.DOTS.get("run")) || "[]");
-      const out = t => json({ run: run.map(({ n, d, c, h, t }) => ({ n, d, c, h, t })), t });
-      if (req.method === "GET") return out();
-      const n = String(body.n || ""), p = String(body.p || ""), whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, { d, c, h, s } = body;
-      if (!/^[A-Z]{2}$/.test(n) || NO.includes(n)) return json({ error: "letters" }, 400);
-      /* ten dots in a chapter, about 16 to 22 seconds each, hearts are only left at the very end */
-      if (!/^[a-z0-9]{12}$/.test(p) || !whole(c, 0, 10) || !whole(d, 1, (c + 1) * 10) || !whole(h, 0, c === 10 ? 2 : 0) || !whole(s, c * 16, 3600)) return json({ error: "run" }, 400);
-      if (!(await limit("run", 40))) return json({ error: "enough" }, 429);
-      const old = run.find(e => e.p === p), e = { n, d, c, h, t: Date.now(), p };
-      if (old && (old.d > d || (old.d === d && old.h >= h))) return out(old.t);
-      run = run.filter(q => q !== old).concat(e).sort((a, b) => b.d - a.d || b.h - a.h || a.t - b.t).slice(0, 100);
-      await env.DOTS.put("run", JSON.stringify(run));
-      return out(e.t);
     }
 
     const list = JSON.parse((await env.DOTS.get("all")) || "[]");

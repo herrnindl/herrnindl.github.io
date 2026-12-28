@@ -2,7 +2,7 @@
    The first visit shows no dots (everything is new then). Opening the tab removes its dot.
    play., glow up., wardrobe., ask me. have no dates, so bump MORE_NEW when you add something there. */
 (function () {
-  var MORE_NEW = "2026-12-28";   /* last time something new came to more. (play.: run, dot, run.) */
+  var MORE_NEW = "2026-11-21";   /* last time something new came to more. (wardrobe stories) */
   function latest(list) { return (list || []).reduce(function (m, x) { var id = String(x.id || "").slice(0, 10); return id > m ? id : m; }, ""); }
   window.mnNew = function (sets, here) {
     if (!sets) return;

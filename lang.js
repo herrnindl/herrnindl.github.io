@@ -21,9 +21,7 @@
     "wardrobe.": "outfits.", "glow up.": "glow-up.", "ask me.": "frag mich.", "leave a dot.": "gästebuch.", "MORE LINKS": "MEHR LINKS", "more links.": "mehr links.", "inactive.": "inaktiv.",
     "WHAT I WATCH": "WAS ICH SCHAUE", "WHAT I LISTEN TO": "WAS ICH HÖRE", "CLOTHES I SELL": "KLEIDUNG, DIE ICH VERKAUFE", "INACTIVE": "INAKTIV",
     /* play */
-    "six games. one story in colours.": "sechs spiele. eine geschichte in farben.",
-    "big games.": "große spiele.", "small games.": "kleine spiele.",
-    "run, dot, run.": "lauf, punkt, lauf.", "one dot. ten chapters. don't stop.": "ein punkt. zehn kapitel. nicht stehen bleiben.",
+    "five small games. one story in colours.": "fünf kleine spiele. eine geschichte in farben.",
     "the daily dot.": "der tägliche punkt.", "one photo a day. five tries. keep your streak.": "ein foto am tag. fünf versuche. halte deine serie.",
     "which chapter are you?": "welches kapitel bist du?", "five questions. one colour.": "fünf fragen. eine farbe.",
     "who's that chapter?": "welches kapitel ist das?", "guess the colour behind the photo.": "errate die farbe hinter dem foto.",
