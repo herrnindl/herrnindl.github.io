@@ -165,12 +165,13 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
     <button class="back" id="back" hidden>← play.</button>
   </header>
   <nav class="more" aria-label="more"><a href="play.html" aria-current="page">play.</a><a href="wardrobe.html">wardrobe.</a><a href="glowup.html">glow up.</a><a href="ask.html">ask me.</a><a href="dots.html">leave a dot.</a></nav>
-  <script src="new.js?v=20261128c"></script><script src="menu.js?v=20261224b"></script>
+  <script src="new.js?v=20261228a"></script><script src="menu.js?v=20261224b"></script>
 
   <!-- start -->
   <section class="view on" id="v-home">
     <h1>play.</h1>
-    <p class="sub">five small games. one story in colours.</p>
+    <p class="sub">six games. one story in colours.</p>
+    <button class="card" data-go="run"><b>run, dot, run.</b><span>one dot. ten chapters. don't stop.</span></button>
     <button class="card" data-go="daily"><b>the daily dot.</b><span>one photo a day. five tries. keep your streak.</span></button>
     <button class="card" data-go="quiz"><b>which chapter are you?</b><span>five questions. one colour.</span></button>
     <button class="card" data-go="chapter"><b>who's that chapter?</b><span>guess the colour behind the photo.</span></button>
@@ -318,7 +319,7 @@ const ready = fetch("photos.json", { cache: "no-cache" }).then(r => r.json()).th
 
 /* ---------- navigation ---------- */
 /* the film (film.js) only starts on the overview, never in the middle of a game */
-window.mnFilmBlock = () => !$("v-home").classList.contains("on");
+window.mnFilmBlock = () => !$("v-home").classList.contains("on") || !!(window.mnRun && mnRun.playing);
 /* the title lands and its dot drops in, like on the other small pages (extra.js) */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate) return;
@@ -332,6 +333,9 @@ window.mnFilmBlock = () => !$("v-home").classList.contains("on");
   }
 })();
 function go(name) {
+  const was = window.mnRun && mnRun.playing;
+  if (name === "run") { document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-home")); $("back").hidden = true; paint(); stopDot(); openRun(); return; }
+  if (was) { mnRun.close(); if (name === "home") { history.replaceState(null, "", location.pathname); mnRunTile(); return; } }   /* back to where you were on play. */
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + name));
   $("back").hidden = name === "home";
   paint(); stopDot();
@@ -341,10 +345,21 @@ function go(name) {
   if (name === "mix") ready.then(newMix);
   if (name === "dot") resetDot();
   history.replaceState(null, "", name === "home" ? location.pathname : "#" + name);
+  if (window.mnRunTile) mnRunTile();
   scrollTo(0, 0);
 }
-document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { if (b.dataset.go === "run") { runPushed = true; location.hash = "run"; } else go(b.dataset.go); });
 $("back").onclick = () => go("home");
+
+let runPushed = false, runFile = null;
+function loadRun() {
+  return runFile || (runFile = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "run.js?v=20261228a"; s.onload = ok; s.onerror = () => { runFile = null; s.remove(); no(); }; document.head.append(s); }));
+}
+function openRun() {
+  loadRun().then(() => { if (location.hash === "#run") mnRun.open({ onclose: () => { if (runPushed) { runPushed = false; history.back(); } else history.replaceState(null, "", location.pathname); mnRunTile(); } }); })
+    .catch(() => { history.replaceState(null, "", location.pathname); });
+}
+document.querySelector('[data-go="run"]').addEventListener("pointerdown", () => loadRun().catch(() => {}), { once: true });
 
 /* ---------- 1. who's that chapter? ---------- */
 let rounds = [], ri = 0, score = 0;
@@ -648,7 +663,10 @@ function showQuiz() {
 $("qz-again").onclick = startQuiz;
 
 
-const GAMES = ["daily", "quiz", "chapter", "mix", "dot"];
+/* ---------- 6. run, dot, run. ---------- */
+/* the jump and run fills the whole screen and lives in its own file (run.js), loaded only when someone wants to play.
+   it has its own step in the history: the back button closes it and you are on play. again */
+const GAMES = ["run", "daily", "quiz", "chapter", "mix", "dot"];
 const fromHash = () => { const h = location.hash.slice(1); go(GAMES.includes(h) ? h : "home"); };
 addEventListener("hashchange", fromHash);
 fromHash();
@@ -658,9 +676,29 @@ fromHash();
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const loadPhotos = () => ready.then(() => pool.filter(p => p.thumb || p.src));
   const cards = [...document.querySelectorAll("#v-home .card")];
-  const look = { daily: "vanilla", quiz: "lavendel", chapter: "navy-blue", mix: "ber", dot: "ember" };
+  const look = { run: "baby-blue", daily: "vanilla", quiz: "lavendel", chapter: "navy-blue", mix: "ber", dot: "ember" };
   cards.forEach((c, i) => { const k = byId[look[c.dataset.go]] || byId.vanilla; c.style.setProperty("--cb", k.bg); c.style.setProperty("--cf", k.fg); c.style.setProperty("--i", i); const tx = el("div"); while (c.firstChild) tx.append(c.firstChild); c.append(tx); });
   const add = (go, pv) => { const c = cards.find(x => x.dataset.go === go); if (c) { pv.setAttribute("aria-hidden", "true"); c.append(pv); } };
+  /* run, dot, run.: the dot of MN. on its way through the ten colours. it only runs while you can see it */
+  const rn = el("div", "pv"), rc = el("canvas"); rc.width = rc.height = 184; rc.style.cssText = "display:block;width:100%;height:100%"; rn.append(rc); add("run", rn);
+  (() => {
+    const x = rc.getContext("2d"), way = CHAPTERS.slice().reverse(), B = 62, G = 66; let seen = false, on = false;
+    const dot = (t, c, cut) => {   /* legs, a jump now and then, and the hair: long, and from vanilla. on combed back like in the first photo */
+      const j = (t % 2.4) / .62, up = j < 1 ? 26 * 4 * j * (1 - j) : 0, X = 44, Y = G - 20 - up; x.strokeStyle = x.fillStyle = c; x.lineCap = x.lineJoin = "round"; x.lineWidth = 2.9;
+      [0, 1].forEach(k => { const a = t * 21 + k * Math.PI, fx = up ? (k ? -9 : 9) : Math.cos(a) * 9, fy = up ? 16 : 19 - Math.max(0, -Math.sin(a)) * 8; x.beginPath(); x.moveTo(X + (k ? -2 : 2), Y + 8); x.lineTo(X + fx * .5 + 3, Y + (8 + fy) / 2); x.lineTo(X + fx, Y + fy); x.lineTo(X + fx + 4, Y + fy); x.stroke(); });
+      if (cut) [[7, -7, 2, -23, -21, -12], [4, -9, -8, -18, -23.5, -4], [-1, -9, -15, -9, -23, 3], [-5, -7, -14, 0, -21, 9]].forEach((q, k) => { const s = Math.sin(t * 13 + k * .8) * 1.3; x.beginPath(); x.moveTo(X + q[0], Y + q[1] - 2); x.quadraticCurveTo(X + q[2], Y + q[3] - 2, X + q[4], Y + q[5] + s); x.quadraticCurveTo(X + q[2] + 1, Y + q[3] + 7, X + q[0] - 4, Y + q[1] + 5); x.fill(); });
+      else for (let k = 0; k < 6; k++) { const s = Math.sin(t * 13 + k * .6) * 5, y = -9 + k * 3.4; x.beginPath(); x.moveTo(X - 4, Y + y - 2); x.quadraticCurveTo(X - 17, Y + y * 1.3 - 5 + s * .5 + up * .1, X - 31 + Math.abs(k - 2.5) * 2, Y + y * 1.9 + s + up * .25); x.quadraticCurveTo(X - 16, Y + y * 1.3 + 3 + s * .5, X - 4, Y + y + 4); x.fill(); }
+      x.beginPath(); x.arc(X, Y, 11.5, 0, 7); x.fill();
+    };
+    const draw = t => {
+      x.setTransform(2, 0, 0, 2, 0, 0); const o = t * 44, a = Math.floor(o / B);
+      for (let i = a; i <= a + 2; i++) { const c = way[i % way.length], X = Math.round((i * B - o) * 2) / 2; x.save(); x.beginPath(); x.rect(X, 0, B, 92); x.clip(); x.fillStyle = c.bg; x.fillRect(X, 0, B, 92); x.fillStyle = c.fg; x.fillRect(X, G, B, 30); dot(t, c.fg, /^(vanilla|ber|ember)/.test(c.id)); x.restore(); }
+    };
+    const loop = n => { if (!seen || document.hidden || !$("v-home").classList.contains("on") || (window.mnRun && mnRun.playing)) { on = false; return; } draw(n / 1000); requestAnimationFrame(loop); };
+    const wake = () => { if (!on && seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) { on = true; requestAnimationFrame(loop); } };
+    draw(3.1); new IntersectionObserver(e => { seen = e[0].isIntersecting; wake(); }).observe(rc);
+    document.addEventListener("visibilitychange", wake); window.mnRunTile = wake;
+  })();
   /* quiz: the colours */
   const dq = el("div", "pv dots"); CHAPTERS.filter(c => c.id !== "red").slice(0, 9).forEach((c, k) => { const d = el("i"); d.style.background = c.bg; d.style.setProperty("--k", k); dq.append(d); }); add("quiz", dq);
   /* mix: two halves that slowly find each other */
@@ -686,7 +724,7 @@ fromHash();
 <script src="egg.js?v=20261128c"></script>
 <script src="space.js?v=20261222a"></script>
 <script src="autolink.js?v=20261221d"></script>
-<script src="lang.js?v=20261223b"></script>
+<script src="lang.js?v=20261228a"></script>
 <script src="fittabs.js?v=20261224a"></script>
 <script src="top.js?v=20261228a"></script>
 <script src="tapfix.js?v=20261222a"></script>

@@ -33,6 +33,14 @@ New photos without a line still work, they are just cropped from the middle and 
 
 - `wardrobe.html` — the brands of every outfit in OUTFITS at the top. "brands i've worn" takes its colours from there: worn in two chapters = two colours.
   A brand worn in more chapters than the outfits show (the hidden hills watch) stands in `WORN`.
+- `run.js` — run, dot, run., the jump and run on `play.html`. `play.html#run` opens it right away. It is only loaded when someone wants to play.
+  "MN." is the whole run, all eleven chapters in one go, and every chapter can also be played on its own. Two hearts, ten dots in every chapter.
+  Every chapter is one line in `CH` (colours, speed, hair) and one world in `WORLD`: its rule, its background and `level`, the way with its ten dots.
+  Distances there are seconds of running. All ten dots can be caught in one go, so play a level once after changing it.
+  All words, english and german, stand at the top (`TX`, `WHY`), the music is written down in `SONG` (notes, no files).
+  The best results stay in the visitor's browser. Only the leaderboard sends something, and only after "send": two letters, dots, chapter, hearts, seconds and a random id.
+  It lives in the same worker as the guestbook (`cloudflare/guestbook-worker.js`, path `/run`). After a change there: Cloudflare → Workers & Pages → mn-dots → Edit code → paste the file → Deploy.
+  To delete a line: Cloudflare → Workers & Pages → KV → DOTS → key `run`. Without the worker the game still works, the list just says that it is resting.
 - `top.js` — the round button back to the top. A new page only needs `<script src="top.js"></script>` at the end, the look is in `hover.css` (`.topdot`).
 - `ask.html` — your answers in ANSWERS at the top.
 - `ask.html` switches on when the worker address is set in `extra.js` (API) — the same worker as the guestbook (`cloudflare/guestbook-worker.js`).
