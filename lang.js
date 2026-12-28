@@ -22,6 +22,7 @@
     "WHAT I WATCH": "WAS ICH SCHAUE", "WHAT I LISTEN TO": "WAS ICH HÖRE", "CLOTHES I SELL": "KLEIDUNG, DIE ICH VERKAUFE", "INACTIVE": "INAKTIV",
     /* play */
     "six games. one story in colours.": "sechs spiele. eine geschichte in farben.",
+    "big games.": "große spiele.", "small games.": "kleine spiele.",
     "run, dot, run.": "lauf, punkt, lauf.", "one dot. ten chapters. don't stop.": "ein punkt. zehn kapitel. nicht stehen bleiben.",
     "the daily dot.": "der tägliche punkt.", "one photo a day. five tries. keep your streak.": "ein foto am tag. fünf versuche. halte deine serie.",
     "which chapter are you?": "welches kapitel bist du?", "five questions. one colour.": "fünf fragen. eine farbe.",

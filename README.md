@@ -34,6 +34,7 @@ New photos without a line still work, they are just cropped from the middle and 
 - `wardrobe.html` — the brands of every outfit in OUTFITS at the top. "brands i've worn" takes its colours from there: worn in two chapters = two colours.
   A brand worn in more chapters than the outfits show (the hidden hills watch) stands in `WORN`.
 - `run.js` — run, dot, run., the jump and run on `play.html`. `play.html#run` opens it right away. It is only loaded when someone wants to play.
+  On `play.html` it stands under "big games.". A new big game gets its card there (`<div class="bigs">`), a new small one goes under "small games.".
   "MN." is the whole run, all eleven chapters in one go, and every chapter can also be played on its own. Two hearts, ten dots in every chapter.
   Every chapter is one line in `CH` (colours, speed, hair) and one world in `WORLD`: its rule, its background and `level`, the way with its ten dots.
   Distances there are seconds of running. All ten dots can be caught in one go, so play a level once after changing it.
