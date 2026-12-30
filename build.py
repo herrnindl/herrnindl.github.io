@@ -582,7 +582,42 @@ for _c in [r for r in _refs if r.endswith(".css") and os.path.exists(r)]:
 _start_kb = (len(_gz.compress(_ih.encode("utf-8"))) + sum(len(_gz.compress(open(r, "rb").read())) for r in _refs if os.path.exists(r))
              + sum(os.path.getsize(f) for f in _fonts if os.path.exists(f))) // 1024
 _games = len(re.findall(r'class="card" data-go=', open("play.html", encoding="utf-8").read()))
+# ---- views since opening day (stats.html), from Cloudflare Web Analytics ----
+# Cloudflare only keeps the days for a while, so the sum of all finished days is carried on: from views.json (the start)
+# or from the stats.json that is online now, whichever is newer. Without the secret CF_ANALYTICS_TOKEN the last number stays.
+def _views():
+    import urllib.request as _u
+    def get(url, data=None, head=None):
+        r = _u.Request(url, data=data, headers={"User-Agent": "mn-build", **(head or {})})
+        with _u.urlopen(r, timeout=20) as f: return json.load(f)
+    v = json.load(open("views.json", encoding="utf-8"))
+    v.setdefault("n", v["closed"])
+    token = os.environ.get("CF_ANALYTICS_TOKEN", "").strip()
+    if not token: print("views: no CF_ANALYTICS_TOKEN, last number stays")
+    if os.environ.get("GITHUB_ACTIONS"):
+        try:
+            old = get("https://herrnindl.com/stats.json").get("views") or {}
+            if old.get("through", "") >= v["through"]: v = {k: old[k] for k in ("closed", "through", "n")}
+        except Exception as e: print("views: online number not read:", e)
+    if token:
+        try:
+            today = _dt.datetime.now(_dt.timezone.utc).date().isoformat()   # Cloudflare counts days in UTC
+            q = """query($a: string!, $s: string!, $from: Date!, $to: Date!) { viewer { accounts(filter: {accountTag: $a}) {
+              rumPageloadEventsAdaptiveGroups(limit: 1000, filter: {siteTag: $s, date_gt: $from, date_leq: $to}) { count dimensions { date } } } } }"""
+            r = get("https://api.cloudflare.com/client/v4/graphql", json.dumps({"query": q, "variables": {
+                "a": "3996126240690d9ed632e7db1bcc07b6", "s": "22668430486b4eba8af84c4e3ce99b6c", "from": v["through"], "to": today}}).encode(),
+                {"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+            if r.get("errors"): raise RuntimeError(r["errors"][0].get("message"))
+            days = {g["dimensions"]["date"]: g["count"] for g in r["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]}
+            closed = v["closed"] + sum(n for d, n in days.items() if d < today)
+            yesterday = (_dt.date.fromisoformat(today) - _dt.timedelta(days=1)).isoformat()
+            v = {"closed": closed, "through": max(v["through"], yesterday), "n": max(v["n"], closed + days.get(today, 0))}
+        except Exception as e: print("views: Cloudflare not read, last number stays:", e)
+    return v
+try: views = _views()
+except Exception as e: views = None; print("views:", e)
 stats = {
+    "views": views,
     "updates": len(updates),
     "updates_since_launch": sum(1 for t, _ in updates if t.date() >= launch_day),
     "first_update": updates[0][0].isoformat() if updates else "",
@@ -599,7 +634,7 @@ stats = {
 }
 with open("stats.json", "w", encoding="utf-8") as f:
     json.dump(stats, f, ensure_ascii=False, indent=1)
-print(f"stats: {stats['updates']} updates, {len(changes)} changes")
+print(f"stats: {stats['updates']} updates, {len(changes)} changes, views {views}")
 
 
 # ---- launch day: from 01.12.2026 Google may list the site ----

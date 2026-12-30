@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "2 23 30 11 *"   # 01.12. 00:02 in Austria: launch day, opens the site for Google
+    - cron: "41 2 * * *"      # every night: the new number of views on stats.
 
 permissions:
   contents: read
@@ -27,6 +28,8 @@ jobs:
         with:
           fetch-depth: 0   # the whole history: stats.html counts every update
       - name: Build photo list
+        env:
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}   # Cloudflare, Account Analytics: Read. Only for the views on stats.
         run: python3 build.py
       # smaller photos and heavy videos, only in the published copy (GitHub allows 1 GB). If this ever fails, the site is published as it is.
       - uses: actions/cache@v4
