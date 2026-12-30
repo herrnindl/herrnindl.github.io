@@ -597,7 +597,7 @@ def _views():
     if os.environ.get("GITHUB_ACTIONS"):
         try:
             old = get("https://herrnindl.com/stats.json").get("views") or {}
-            if old.get("through", "") >= v["through"]: v = {k: old[k] for k in ("closed", "through", "n")}
+            if (old.get("through", ""), old.get("n", 0)) > (v["through"], v["n"]): v = {k: old[k] for k in ("closed", "through", "n")}
         except Exception as e: print("views: online number not read:", e)
     if token:
         try:
