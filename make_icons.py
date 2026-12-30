@@ -6,8 +6,9 @@ with each line exactly on the dots of the screen, and the smaller the size, the 
 python3 make_icons.py        (only needed when the logo changes; then raise the ?v= of the icons in the pages)
 
 favicon.ico                  the tab on computers: 16, 24, 32, 48 and 64 dots, each one drawn on its own
-icon-32/48/96/192.png        the tab on phones, google, bookmarks: the small drawing, sharp on every screen
-icon-180.png                 iPhone: home screen, favourites, share sheet (the fine drawing)
+icon-32/48.png               the tab, google: the small drawing, sharp on every screen
+icon-96/192.png              phones, bookmarks, browser shortcuts: more air, stronger thin lines, a bigger dot
+icon-180.png                 iPhone: home screen, favourites, share sheet (the same drawing as 96/192)
 app-192/icon-512/app-maskable-512.png   the installed app (manifest.webmanifest)
 """
 import io
@@ -75,10 +76,11 @@ def on48():
                 dot=(44, 31, 2.02))
 
 
-def true(px, width, thin):
+def true(px, width, thin, big=1):
     """The exact proportions of the logo on the website (the numbers are the font's own), `width` pixels wide.
-    thin = how thick the thin lines are (the font has 16, too fine for a small picture)."""
-    f = width / 3759; x = lambda u: (px - width) / 2 + (u - 43) * f; r = round
+    thin = how thick the thin lines are (the font has 16, too fine for a small picture).
+    big = how much bigger the dot is than in the logo: it grows up and to the right, from the same baseline."""
+    R = 137 * big; f = width / (3759 + 2 * (R - 137)); x = lambda u: (px - width) / 2 + (u - 43) * f; r = round
     n = 1711 + 120; dot = n + 1497 + 120   # 120 = the letter spacing of the logo (.06em)
     h = max(1, r(thin * f)); T, B = r(px / 2 - 750 * f), r(px / 2 + 750 * f)
     a, b = r(x(204) - h / 2), r(x(n + 251) - h / 2); s0 = r(x(1306)); e = r(x(n + 1245))
@@ -86,7 +88,7 @@ def true(px, width, thin):
                 M=dict(l=r(x(43)), hair=a, foot=(r(x(52)), r(x(365))), d0=a + .1, d1=x(429), a0=x(760), a1=x(778), t=h * 1.04,
                        s0=s0, s1=s0 + max(1, r(223 * f)), r=r(x(1669)), foot2=(r(x(1145)), r(x(1669)))),
                 N=dict(l=r(x(n + 43)), hair=b, foot=(r(x(n + 43)), r(x(n + 496))), d0=b + .1, d1=x(n + 517), r0=e - h * 1.02, r1=e, top=(r(x(n + 995)), r(x(n + 1455)))),
-                dot=(x(dot + 217), B - 117 * f, 137 * f))
+                dot=(x(dot + 80 + R), B - (R - 20) * f, R * f))
 
 
 def main():
@@ -98,10 +100,11 @@ def main():
         head += struct.pack("<BBBBHHII", n, n, 0, 0, 1, 32, len(f), at); at += len(f); body += f
     with open("favicon.ico", "wb") as f: f.write(head + body)
     ico[32].save("icon-32.png"); ico[48].save("icon-48.png")
-    tile(96, 48, on48()).save("icon-96.png"); tile(192, 48, on48()).save("icon-192.png")
-    tile(180, 180, true(180, 146, 50), 0).save("icon-180.png")
-    tile(192, 192, true(192, 154, 46), 0).save("app-192.png"); tile(512, 512, true(512, 410, 29), 0).save("icon-512.png")
-    tile(512, 512, true(512, 356, 29), 0).save("app-maskable-512.png")   # android cuts this one into a circle: the logo stays inside
+    # phones, bookmarks, shortcuts: the logo at about 73% of the tile, so it has air around it, with stronger thin lines and a bigger dot
+    tile(96, 96, true(96, 72, 80, 1.25)).save("icon-96.png"); tile(192, 192, true(192, 140, 80, 1.25)).save("icon-192.png")
+    tile(180, 180, true(180, 132, 80, 1.25), 0).save("icon-180.png")
+    tile(192, 192, true(192, 140, 80, 1.25), 0).save("app-192.png"); tile(512, 512, true(512, 374, 70, 1.25), 0).save("icon-512.png")
+    tile(512, 512, true(512, 350, 70, 1.25), 0).save("app-maskable-512.png")   # android cuts this one into a circle: the logo stays inside
 
 
 if __name__ == "__main__":
