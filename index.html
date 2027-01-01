@@ -2199,7 +2199,7 @@ function renderCardInner() {
   if ([].concat(SONGS[c.id] || []).some(x => x.id) && !soundOn) meta.append(el("span", "spotnote", "tap to play via spotify · spotify sets cookies"));
   const acts = el("div", "mact"); meta.append(acts);   /* recaps and walk through. always on their own line, under the song */
   { const rc = recapMonths().filter(r => r.chapter === c.id);   /* every month of the chapter, like the recaps at the end of the page: the ones out with their cover, the ones to come as their small number cover (ber.: 10 · 09, ember.: 12 · 11) */
-    if (rc.length) acts.append(rcPill(rc, () => c.id === "red" ? document.querySelector("#chRed .rtl .months") : $("chRecaps"), c)); }
+    if (rc.length) acts.append(rcPill(c.id === "red" ? rc.slice().reverse() : rc, () => c.id === "red" ? document.querySelector("#chRed .rtl .months") : $("chRecaps"), c)); }
   { const H = (sets.highlights || {})[c.id] || [];   /* the chapter's instagram highlight: every story, in the story player */
     const old = $("hlRing"); if (old) old.remove();
     if (H.length) {
