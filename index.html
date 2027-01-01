@@ -1330,17 +1330,17 @@ html:not(.dark) .moods button[data-m="ember"] { --c: #3A1E14 !important; --t: #E
 .rtl { margin-top: 30px; }
 .chred .months { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .chred .months div { display: grid; gap: 6px; align-content: start; min-width: 0; }
-.chred .months .qcv { --c: #B3202A; --n: #FFF8BB; container-type: inline-size; position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; display: grid; place-items: center; isolation: isolate;
+:is(.chred .months, .rq4) .qcv { --c: #B3202A; --n: #FFF8BB; container-type: inline-size; position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; display: grid; place-items: center; isolation: isolate;
   background: radial-gradient(90% 55% at 50% 112%, rgba(233,162,131,.55), rgba(233,162,131,0) 70%), radial-gradient(120% 80% at 50% -10%, color-mix(in srgb, var(--c) 70%, #fff) 0%, var(--c) 55%), linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 55%, #000));
   border: 1px solid rgba(255,248,187,.42);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -22px 34px rgba(0,0,0,.45), inset 0 10px 24px rgba(255,255,255,.08), 0 0 34px rgba(233,162,131,.22), 0 16px 34px rgba(0,0,0,.55); }   /* frutevil glass: gloss on top, ember light from below */
-.chred .months .qcv::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 52%; border-radius: 15px 15px 0 0; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.16) 55%, rgba(255,255,255,0)); -webkit-mask: radial-gradient(130% 100% at 50% 0%, #000 55%, transparent 100%); mask: radial-gradient(130% 100% at 50% 0%, #000 55%, transparent 100%); pointer-events: none; }   /* the shine has no edges: it fades out to the sides and down */
-.chred .months .qcv::after { content: ""; position: absolute; z-index: 2; left: 18%; right: 18%; bottom: 6px; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,220,190,.5), transparent); filter: blur(2px); pointer-events: none; }
-.chred .months .qcv b { position: relative; z-index: 1; font: 800 40cqw/.9 Inter, sans-serif; letter-spacing: -.04em; background: linear-gradient(180deg, color-mix(in srgb, var(--n) 55%, #fff) 0%, var(--n) 55%, color-mix(in srgb, var(--n) 75%, #000) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+:is(.chred .months, .rq4) .qcv::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 52%; border-radius: 15px 15px 0 0; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.16) 55%, rgba(255,255,255,0)); -webkit-mask: radial-gradient(130% 100% at 50% 0%, #000 55%, transparent 100%); mask: radial-gradient(130% 100% at 50% 0%, #000 55%, transparent 100%); pointer-events: none; }   /* the shine has no edges: it fades out to the sides and down */
+:is(.chred .months, .rq4) .qcv::after { content: ""; position: absolute; z-index: 2; left: 18%; right: 18%; bottom: 6px; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,220,190,.5), transparent); filter: blur(2px); pointer-events: none; }
+:is(.chred .months, .rq4) .qcv b { position: relative; z-index: 1; font: 800 40cqw/.9 Inter, sans-serif; letter-spacing: -.04em; background: linear-gradient(180deg, color-mix(in srgb, var(--n) 55%, #fff) 0%, var(--n) 55%, color-mix(in srgb, var(--n) 75%, #000) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--n) 45%, transparent)) drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
-.chred .months .qcv i { position: absolute; z-index: 0; width: 4px; height: 4px; border-radius: 50%; background: #ffb38a; box-shadow: 0 0 6px #ff8a5a; opacity: 0; animation: qember 5s linear infinite; }   /* embers rising, one more each quarter */
+:is(.chred .months, .rq4) .qcv i { position: absolute; z-index: 0; width: 4px; height: 4px; border-radius: 50%; background: #ffb38a; box-shadow: 0 0 6px #ff8a5a; opacity: 0; animation: qember 5s linear infinite; }   /* embers rising, one more each quarter */
 @keyframes qember { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translateY(-60cqw); } }
-@media (prefers-reduced-motion: reduce) { .chred .months .qcv i { animation: none; opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { :is(.chred .months, .rq4) .qcv i { animation: none; opacity: .7; } }
 .chred .note { font-size: 14px; opacity: .78; margin: 14px 0 0; }
 @media (min-width: 600px) { .chred .months { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 860px) {
@@ -1486,6 +1486,10 @@ html:not(.dark) .moods button[data-m="ember"] { --c: #3A1E14 !important; --t: #E
 .rcpill i { gap: 3px; margin-right: 2px; }   /* side by side, like small recap covers: every number stays readable */
 .rcpill img { width: 19px; height: 24px; object-fit: cover; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
 .rcpill b { display: grid; place-content: center; width: 19px; height: 24px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); font: 800 9px/1 Inter, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.04em; }
+.rq4 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 10px; }   /* recaps.: the four quarters of a year together, the same glass covers as on red. */
+@media (max-width: 600px) { .rq4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rq4 .set.qset { aspect-ratio: 3 / 4; border-radius: 16px; background: none; box-shadow: none; }
+.rq4 .qset .qcv { position: absolute; inset: 0; aspect-ratio: auto; }
 .rcpill b.qmini { position: relative; overflow: hidden; width: 21px; height: 27px; border-radius: 5px; color: var(--n); text-shadow: 0 0 4px color-mix(in srgb, var(--n) 45%, transparent);
   background: radial-gradient(90% 45% at 50% 108%, rgba(233,162,131,.6), rgba(233,162,131,0) 75%), linear-gradient(180deg, color-mix(in srgb, var(--c) 62%, #fff) 0%, var(--c) 52%, color-mix(in srgb, var(--c) 80%, #000) 100%);
   box-shadow: inset 0 0 0 1px rgba(255,248,187,.5), inset 0 1.5px 0 rgba(255,255,255,.5), 0 1px 4px rgba(0,0,0,.35); }   /* the glass covers of the timeline, small */
@@ -3278,10 +3282,16 @@ function exStar(b, p) { if (!p.ex) return; const s = el("span", "exs"); s.innerH
    red.'s second version is vanilla itself (Q2 and Q4), there the number is red, otherwise it couldn't be seen */
 const rcColours = (r, k) => r.dark ? [k.fg, k.fg === "#FFF8BB" ? k.bg : "#FFF8BB"] : [k.bg, k.fg];
 const RED_Q = [["#B3202A", "#FFF8BB"], ["#7E141C", "#FFF8BB"], ["#3E070C", "#E9A283"], ["#160203", "#FF5A4F"]];   /* Q1 to Q4 of red.: [glass, number], for the big covers and the small ones in the button */
+function redCover(q) {   /* one glass cover: the number, and embers rising, one more each quarter */
+  const cv = el("span", "qcv"); cv.append(el("b", null, "Q" + q));
+  cv.style.setProperty("--c", RED_Q[q - 1][0]); cv.style.setProperty("--n", RED_Q[q - 1][1]);
+  for (let k = 0; k < q + 1; k++) { const e = el("i"); e.style.left = (12 + (k * 37 + q * 19) % 76) + "%"; e.style.bottom = (6 + (k * 13) % 20) + "%"; e.style.animationDelay = (-(k * 1.7 + q * .6) % 5).toFixed(2) + "s"; cv.append(e); }
+  return cv;
+}
 /* the small "12 11 2 recaps ↓" pill: the month covers side by side, a tap scrolls to the recaps */
 function rcPill(rc, target, c) {
   const b = el("button", "rcpill"), i = el("i"); b.type = "button";
-  rc.slice(0, 3).forEach(r => { if (r.placeholder) { const k = r.look ? byId[r.look[0]] : (c || byId[r.chapter] || ALL), sw = el("b", null, r.number.slice(0, 2)); if (r.quarter && r.chapter === "red") { const q = RED_Q[r.quarter - 1]; sw.className = "qmini"; sw.style.setProperty("--c", q[0]); sw.style.setProperty("--n", q[1]); } else [sw.style.background, sw.style.color] = rcColours(r, k); i.append(sw); return; } const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); });
+  rc.slice(0, rc[0].quarter || c && c.id === "red" ? 4 : 3).forEach(r => { if (r.placeholder) { const k = r.look ? byId[r.look[0]] : (c || byId[r.chapter] || ALL), sw = el("b", null, r.number.slice(0, 2)); if (r.quarter && r.chapter === "red") { const q = RED_Q[r.quarter - 1]; sw.className = "qmini"; sw.style.setProperty("--c", q[0]); sw.style.setProperty("--n", q[1]); } else [sw.style.background, sw.style.color] = rcColours(r, k); i.append(sw); return; } const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); });
   b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓");
   b.onclick = () => { const t = target(); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); };
   return b;
@@ -3393,7 +3403,10 @@ function recapTile(r, small) {
     b.append(el("span", "qm", "?"));
     return b;
   }
-  if (r.placeholder) {
+  if (r.placeholder && r.quarter && r.chapter === "red") {   /* red.: the glass covers */
+    b = el("button", "set qset"); b.append(redCover(r.quarter)); b.setAttribute("aria-label", c.label + " " + r.number + " · soon"); b.onclick = e => enterChapter(c, e);
+    small = small || "glass";
+  } else if (r.placeholder) {
     const k = r.look ? byId[r.look[0]] : c;
     const [cb, ct] = rcColours(r, k); b = el("button", "set"); b.style.setProperty("--c", cb); b.style.setProperty("--t", ct); if (cb === "#FFF8BB") b.classList.add("light");
     const cv = el("div", "rcover"); cv.append(el("b", null, r.number.slice(0, 2)));   /* the cover is just the number: 12, 11, 10 (Q1 from red. on), like the recaps button */
@@ -3403,7 +3416,7 @@ function recapTile(r, small) {
   { const lk = r.placeholder && r.look ? r.look[0] : c.id; if (lk === "white" || lk === "vanilla") b.classList.add("light"); }   /* a pale cover gets a thin edge */
   if (!small) { const t = el("span", "rtag"); const d = el("i"); d.style.setProperty("--c", c.bg); t.append(d, c.label); b.append(t); }
   exStar(b, { ex: EX_RECAPS.has(r.id) });   /* exclusive recaps: the same little star as the photos */
-  if (r.placeholder && !small) {   /* not out yet: said under the cover, never on it */
+  if (r.placeholder && (!small || small === "glass")) {   /* not out yet: said under the cover, never on it */
     const w = el("div", "rwrap"); w.append(b, el("span", "rsoonc", r.number + " · " + (LANG === "de" ? "bald." : "soon."))); return w;
   }
   return b;
@@ -3541,10 +3554,7 @@ function renderChRed() {
   const tl = el("section", "rtl"), ms = el("div", "months"), now = new Date();
   ms.setAttribute("aria-label", "four quarters of red.");
   for (let q = 1; q <= 4; q++) {   /* red. gets a recap every quarter, not every month */
-    const d = el("div"), cv = el("span", "qcv"); cv.append(el("b", null, "Q" + q));   /* a number cover like 12, 11, 10 */
-    const QC = RED_Q[q - 1];   /* into the night: red gets darker, the number starts to glow */
-    cv.style.setProperty("--c", QC[0]); cv.style.setProperty("--n", QC[1]);
-    for (let k = 0; k < q + 1; k++) { const e = el("i"); e.style.left = (12 + (k * 37 + q * 19) % 76) + "%"; e.style.bottom = (6 + (k * 13) % 20) + "%"; e.style.animationDelay = (-(k * 1.7 + q * .6) % 5).toFixed(2) + "s"; cv.append(e); }
+    const d = el("div"), cv = redCover(q);   /* into the night: red gets darker, the number starts to glow */
     { const rc = sets.recaps.find(x => x.id === "2027-q" + q);   /* once a quarter's recap is out, its tile opens it */
       if (rc) { cv.setAttribute("role", "button"); cv.tabIndex = 0; cv.setAttribute("aria-label", "Q" + q); cv.style.cursor = "pointer"; cv.onclick = () => openSet(rc); cv.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSet(rc); } }; } }
     d.append(cv);
@@ -3789,7 +3799,12 @@ function renderRecaps() {
   const g = $("recapGrid"); g.textContent = "";
   $("empty").textContent = "No recaps yet.";
   $("empty").hidden = true;
-  recapMonths().forEach(r => g.append(recapTile(r)));
+  let q4 = null, qy = "";   /* the quarters of a year sit together in their own block, above the months */
+  recapMonths().forEach(r => {
+    if (!/-q\d$/.test(r.id)) { g.append(recapTile(r)); return; }
+    const y = r.id.slice(0, 4); if (y !== qy) { q4 = el("div", "rq4"); qy = y; g.append(q4); }
+    q4.append(recapTile(r));
+  });
 }
 
 /* Title with its last dot in a colour (added if the title has none). */
