@@ -169,3 +169,8 @@
 02.01.2027 | changed | the start page on big screens: "my life" and the photo are bigger, and the first screen ends with red. | die startseite auf großen bildschirmen: "my life" und das foto sind größer, und der erste bildschirm endet mit red.
 02.01.2027 | fixed | dark mode: the dots of navy blue. and origin. have a thin ring, so you can see them. | dunkel: die punkte von navy blue. und origin. haben einen dünnen ring, damit man sie sieht.
 02.01.2027 | changed | red.: a bigger first screen, and the same order as every chapter: posts, the timeline, the story, recaps. | red.: ein größerer erster bildschirm und dieselbe reihenfolge wie in jedem kapitel: beiträge, der zeitstrahl, die geschichte, rückblicke.
+02.01.2027 | changed | selected.: eight photos from ber. and vanilla. II first, then four from the chapters before. | ausgewählt.: zuerst acht fotos aus ber. und vanilla. II, dann vier aus den kapiteln davor.
+02.01.2027 | changed | the start page: red. has one door, at the top. | die startseite: red. hat eine tür, ganz oben.
+02.01.2027 | changed | play.: inside a game the tabs step aside, the game starts right under the menu. | spiele.: im spiel treten die tabs zur seite, das spiel beginnt direkt unter dem menü.
+02.01.2027 | fixed | the sound button stays on one line on phones. | der sound-knopf bleibt am handy in einer zeile.
+02.01.2027 | changed | booking: open for requests. | anfragen: offen für anfragen.

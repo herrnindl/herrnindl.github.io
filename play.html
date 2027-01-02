@@ -8,12 +8,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MN. — play.</title>
 <!--LAUNCH-PREVIEW link preview: build.py switches these on from 01.12.2026
-<meta name="description" content="Markus Nindl. Model from Pinzgau, Austria. MN.: my life in colours.">
+<meta name="description" content="Five small games made from Markus Nindl's photos. A new photo every day in the daily dot.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MN.">
 <meta property="og:title" content="MN. — play.">
-<meta property="og:description" content="Markus Nindl. Model from Pinzgau, Austria. MN.: my life in colours.">
+<meta property="og:description" content="Five small games made from Markus Nindl's photos. A new photo every day in the daily dot.">
 <meta property="og:url" content="https://herrnindl.com/play.html">
+<link rel="canonical" href="https://herrnindl.com/play.html">
 <meta property="og:image" content="https://herrnindl.com/launch/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -56,6 +57,7 @@ h1 + .sub { margin: 18px 0 clamp(28px, 5vw, 44px); font-size: clamp(20px, 3.4vw,
 #v-home .card { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; border: 0; background: var(--cb); color: var(--cf); padding: 16px 16px 16px 20px; min-height: 112px; overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease; animation: cardIn .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms); }
 #v-home .card span { color: inherit; opacity: .75; }
+html.ingame .mn-sub { display: none; }
 #v-home .card[data-go="daily"] { background: #1C1C14; color: #FFF8BB; }   /* the daily dot. is always the opposite of the page: dark on vanilla, */
 html.dark #v-home .card[data-go="daily"] { background: #FFF8BB; color: #1C1C14; }   /* vanilla in dark mode */
 @media (hover: hover) { #v-home .card:hover { box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 16px 30px -18px rgba(0,0,0,.5); } }
@@ -333,6 +335,7 @@ window.mnFilmBlock = () => !$("v-home").classList.contains("on");
 })();
 function go(name) {
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + name));
+  document.documentElement.classList.toggle("ingame", name !== "home");   /* inside a game the ten tabs step aside: the game starts right under the menu ("← play." leads back) */
   $("back").hidden = name === "home";
   paint(); stopDot();
   if (name === "chapter") ready.then(startChapter);

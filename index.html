@@ -13,6 +13,7 @@
 <meta property="og:title" content="MN.">
 <meta property="og:description" content="Markus Nindl. Model from Pinzgau, Austria. MN.: my life in colours.">
 <meta property="og:url" content="https://herrnindl.com/">
+<link rel="canonical" href="https://herrnindl.com/">
 <meta property="og:image" content="https://herrnindl.com/launch/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -984,7 +985,7 @@ html.wait :is(footer.mnf, #empty, #nextch), html.wait[data-view="chapter"] :is(#
 .sound { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; letter-spacing: .14em; color: var(--soft); }
 .site-lang { padding: 2px; }
 .site-lang button { font-size: 12px; line-height: 1; padding: 6px 10px; letter-spacing: .14em; }
-.hright .sound { line-height: 1; padding: 8px 12px; }   /* the language switch and sound: same height, one line */
+.hright .sound { line-height: 1; padding: 8px 12px; white-space: nowrap; }   /* the language switch and sound: same height, one line */
 .sound b { font-weight: 800; color: var(--fg); letter-spacing: .06em; }
 .sound[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .sound[aria-pressed="true"] b { color: var(--bg); }
@@ -1101,6 +1102,7 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
   .hof .ycards button { min-height: 104px; }
 }
 .hofhead { margin-top: 26px; font-size: 12px; font-weight: 400; letter-spacing: .24em; color: var(--soft); text-transform: uppercase; }
+.hofhead small { font-size: 11px; }   /* the small counts ("4 posts") stay readable */
 /* section heads: numbered like a magazine, one rhythm down the page */
 .hofhead.sec { display: flex; align-items: baseline; gap: 14px; margin: 72px 0 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .hofhead.sec b, .hofhead.sec h2 b { font-weight: 800; font-size: 12px; color: var(--fg); letter-spacing: .1em; }
@@ -1112,7 +1114,7 @@ body.burning { background: var(--burnbg, #1C1C14) !important; }
 /* 04 more.: every button in the chapter colour of its tab, the same by day and at night */
 .moregrid a { background: var(--pc); color: var(--pt); border-color: transparent; --soft: color-mix(in srgb, var(--pt) 78%, transparent); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
 html.onvan:not(.dark) .moregrid a[href="wardrobe.html"] { --pc: #1C1C14 !important; --pt: #FFF8BB !important; }   /* vanilla on the vanilla page takes its dark tone, like everywhere */
-.moregrid small { font-size: 10px; letter-spacing: .12em; color: var(--soft); }
+.moregrid small { font-size: 11px; letter-spacing: .12em; color: var(--soft); }
 .moregrid b { font-weight: 800; font-size: clamp(12px, 3.4vw, 17px); letter-spacing: -.04em; line-height: 1.05; }
 .moregrid b i { font-style: normal; color: inherit; }
 .moregrid span, .moregrid .mgdots { display: none; }
@@ -1755,7 +1757,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
     <h2>Berufserfahrung</h2>
     <div class="row"><div class="when">07/2022 – heute</div><div class="what"><a class="co" style="--c:#FFDC00;--t:#1C1C14" href="https://www.post.at/" target="_blank" rel="noopener">Österreichische Post AG<i aria-hidden="true"><svg class="arr" viewBox="0 0 10 10" width=".72em" height=".72em" aria-hidden="true"><path d="M1.5 8.5 8.3 1.7M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i></a><span>seit 11/2025 Stv. Standortleitung, Hollersbach, von Königsleiten bis Uttendorf</span>
     <ol class="cvsub" aria-label="daneben">
-      <li><span class="d">ab 12/2026</span><div><a class="co" style="--c:#D04A25;--t:#FFFFFF" href="https://sundaze.at" target="_blank" rel="noopener">Wildkogel Sundaze<i aria-hidden="true"><svg class="arr" viewBox="0 0 10 10" width=".72em" height=".72em" aria-hidden="true"><path d="M1.5 8.5 8.3 1.7M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i></a><span>Gastronomie · Nebenjob am Wochenende</span></div></li>
+      <li><span class="d">seit 12/2026</span><div><a class="co" style="--c:#D04A25;--t:#FFFFFF" href="https://sundaze.at" target="_blank" rel="noopener">Wildkogel Sundaze<i aria-hidden="true"><svg class="arr" viewBox="0 0 10 10" width=".72em" height=".72em" aria-hidden="true"><path d="M1.5 8.5 8.3 1.7M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i></a><span>Gastronomie · Nebenjob am Wochenende</span></div></li>
       <li><span class="d">06/2023 – 09/2023</span><div><a class="co" style="--c:#A4B244;--t:#1C1C14" href="https://www.rechtegg.com/" target="_blank" rel="noopener">Alpengasthof Rechtegg<i aria-hidden="true"><svg class="arr" viewBox="0 0 10 10" width=".72em" height=".72em" aria-hidden="true"><path d="M1.5 8.5 8.3 1.7M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i></a><span>Küchengehilfe, geringfügig · Neukirchen am Großvenediger</span></div></li>
       <li><span class="d">01/2023 – 04/2023</span><div><a class="co" style="--c:#FEDA32;--t:#1C1C14" href="https://sonnalm.net/en/" target="_blank" rel="noopener">Alpinlodge Sonnalm<i aria-hidden="true"><svg class="arr" viewBox="0 0 10 10" width=".72em" height=".72em" aria-hidden="true"><path d="M1.5 8.5 8.3 1.7M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i></a><span>Küchengehilfe, geringfügig · Jochberg</span>
         <ol class="cvsub" aria-label="daneben">
@@ -2914,7 +2916,7 @@ function renderHof() {
   g.textContent = "";
   const counts = {}; photos.forEach(p => counts[p.chapter] = (counts[p.chapter] || 0) + 1);
   const cur = nowId();
-  g.append(redDoor((LANG === "de" ? "nach den farben" : "after the colours") + " · 2027"));   /* red. is not a card among the others; its year sits in the door (a "2027" row label of its own looked like an empty row) */
+  /* red. is not a card among the others, and it already has its door at the top of the start page (under the colours): one door, not two (02.01.2027) */
   const rows = [["2026", ["ember", "ber", "vanilla-2", "vanilla", "grey"]], ["2024 \u2013 25", ["navy-blue", "lavendel", "baby-blue", "white", "origin"]]];
   const rowOf = {}; rows.forEach(([y, ids]) => { const r = el("div", "yrow"), cs = el("div", "ycards"); r.append(el("span", "ylab", y), cs); g.append(r); ids.forEach(id => rowOf[id] = cs); });
   [...CHAPTERS].reverse().filter(c => c.id !== "red").forEach(c => {
@@ -3152,10 +3154,10 @@ function renderTable() {
 
 /* ---------- booking: availability and rates (change them here) ---------- */
 const BOOKING = {
-  available: "open for bookings",
+  available: "open for requests",
   rates: [
     ["shootings & editorials", "on request"],
-    ["campaigns & commercial", "custom quote, incl. usage"],
+    ["campaigns & commercial", "on request"],
     ["fashion shows", "on request"],
     ["tfp", "with photographers whose work i love"],
   ],
@@ -3166,8 +3168,8 @@ const BK_DE = {
   intro: "shootings, kampagnen, modenschauen und kooperationen. schreib mir.",
   what: "WAS", when: "WANN", where: "WO", name: "DEIN NAME", who: "DU BIST", use: "NUTZUNG", budget: "BUDGET", mood: "MOODBOARD", idea: "IDEE",
   send: "mail schreiben.", copy: "text kopieren.", note: "öffnet deine mail-app, alles ist schon ausgefüllt.  keine mail-app? kopier den text.",
-  available: "offen für buchungen",
-  rates: [["shootings & editorials", "auf anfrage"], ["kampagnen & werbung", "individuelles angebot, inkl. nutzung"], ["modenschauen", "auf anfrage"], ["tfp", "mit fotograf:innen, deren arbeit ich liebe"]],
+  available: "offen für anfragen",
+  rates: [["shootings & editorials", "auf anfrage"], ["kampagnen & werbung", "auf anfrage"], ["modenschauen", "auf anfrage"], ["tfp", "mit fotograf:innen, deren arbeit ich liebe"]],
   ph: { bWhen: "datum oder monat", bWhere: "stadt oder ort", bName: "name · marke · @handle", bBudget: "rahmen oder tfp", bMood: "link (optional)", bIdea: "ein paar worte dazu" },
   opt: { "shooting": "shooting", "campaign": "kampagne", "fashion show": "modenschau", "collaboration": "kooperation", "something else": "etwas anderes", "a brand": "eine marke", "a photographer": "fotograf:in", "an agency": "eine agentur", "a magazine": "ein magazin", "someone else": "jemand anderes", "not sure yet": "noch offen", "social media": "social media", "website": "website", "print": "print", "campaign (all media)": "kampagne (alle medien)", "no commercial use (tfp)": "keine kommerzielle nutzung (tfp)" },
 };
