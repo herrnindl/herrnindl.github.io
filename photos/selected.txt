@@ -1,6 +1,7 @@
 # selected. — the photos that open the start page, best first.
 # One per line, as chapter/filename. The first one is the big photo at the top.
 # Change the order or swap photos any time; delete a line to remove it.
+vanilla-2/MP_2026_Brand-Shootings_Markus-Nindl_073.jpg
 ber/2026-07-08_156.jpg
 ber/MP_2026_Brand-Shootings_Markus-Nindl_054.jpg
 vanilla-2/2026-07-08_033.jpg
@@ -8,7 +9,6 @@ ber/2026-07-08_173.jpg
 vanilla-2/MP_2026_Brand-Shootings_Markus-Nindl_062.jpg
 ber/2026-07-08_154.jpg
 vanilla-2/2026-07-08_186.jpg
-vanilla-2/MP_2026_Brand-Shootings_Markus-Nindl_073.jpg
 white/250223-Studioportrait-alpindis.at-0292-Bearbeitet.jpg
 lavendel/2025-06-17_00050.jpg
 baby-blue/wekreat-05b.jpg
