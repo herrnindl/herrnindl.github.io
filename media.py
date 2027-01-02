@@ -2,11 +2,13 @@
 Runs on GitHub after shrink.py. The originals stay in the repo. Needs the secrets R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY.
 Only when every video is there and plays through the public address does the published copy switch over:
 index.html gets the address, and the videos are taken out of what GitHub publishes. If anything is wrong, all stays on GitHub.
-SWITCH = False: only upload and check, change nothing on the site."""
+SWITCH = False: only upload and check, change nothing on the site.
+02.01.2027: the page is ready for it (const MEDIA and clipSrc in index.html) and SWITCH is on. Nothing happens until the two
+secrets are in GitHub (Settings, Secrets and variables, Actions); from the first publish after that the clips move by themselves."""
 import hashlib, os, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-SWITCH = False
+SWITCH = True
 ACCOUNT, BUCKET, HOST = "3996126240690d9ed632e7db1bcc07b6", "mn-media", "https://media.herrnindl.com/"
 if os.environ.get("GITHUB_ACTIONS") != "true": sys.exit("only while publishing")
 key, secret = (os.environ.get(k, "").strip() for k in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"))
@@ -56,8 +58,11 @@ if bad: sys.exit(f"media: {len(bad)} videos don't answer at {HOST}, e.g. {bad[:3
 print("media: every video plays from", HOST)
 
 if SWITCH:
-    s = open("index.html", encoding="utf-8").read(); a = 'const MEDIA = "";'
-    if s.count(a) != 1: sys.exit("media: no place for the address in index.html")
-    open("index.html", "w", encoding="utf-8").write(s.replace(a, f'const MEDIA = "{HOST}";'))
+    import glob
+    a = 'const MEDIA = "";'
+    pages = [(p, open(p, encoding="utf-8").read()) for p in sorted(glob.glob("*.html"))]
+    pages = [(p, s) for p, s in pages if a in s]   # index.html and its copies with an address of their own (ember.html, about.html …, from build.py)
+    if not any(p == "index.html" for p, _ in pages) or any(s.count(a) != 1 for _, s in pages): sys.exit("media: no place for the address in index.html")
+    for p, s in pages: open(p, "w", encoding="utf-8").write(s.replace(a, f'const MEDIA = "{HOST}";'))
     for p in files: os.remove(p)
     print("media: switched")

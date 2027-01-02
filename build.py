@@ -658,6 +658,44 @@ if os.environ.get("GITHUB_ACTIONS") == "true" and datetime.datetime.now(datetime
         idx = idx[:a - len(tag)] + tag.replace(" hidden>", ' hidden data-src="cv.html">') + "\n  " + idx[z:]
         with open("index.html", "w", encoding="utf-8") as f:
             f.write(idx)
+    # every chapter and the main pages get an address of their own (ember.html, about.html …), so Google can list them
+    # one by one and a link to one of them shows its own title. Each is the start page itself, it only opens on that
+    # chapter (window.MN_START, read by curHash() in index.html). Only in what gets published, never in the repo.
+    with open("index.html", encoding="utf-8") as f:
+        idx = f.read()
+    OWN = {}
+    for m in re.finditer(r'\{ id: "([\w-]+)",\s+name: "([^"]+)",\s+(?:suffix: "([^"]*)",\s+)?bg: [^}]*?dates: "([^"]+)", line: "([^"]+)"(?:, place: "([^"]+)")?', idx):
+        cid, name, suffix, dates, line, place = m.groups()
+        label = name + "." + (suffix or "")
+        OWN[cid] = (label, f"{label} — {line}" + ("" if line[-1] in ".?!" else ".") + f" {dates}" + (f", {place}" if place else "") + ". A chapter of MN., the life of Markus Nindl in colours: photos, posts and stories.")
+    OWN.update({
+        "about": ("about.", "Who Markus Nindl is: a model from Pinzgau, Austria. The photographers, the brands he wore, the press and the places so far."),
+        "faq": ("faq.", "Questions and answers about MN.: the colour chapters, “i mog di”, modeling next to a full-time job, and why Pinzgau."),
+        "sedcard": ("sedcard.", "The sedcard of Markus Nindl: height, measurements, hair and eyes, with the PDF in English and German."),
+        "booking": ("booking.", "Get in touch with Markus Nindl for shootings, campaigns, fashion shows and collaborations."),
+        "posts": ("posts.", "Every Instagram post of Markus Nindl, straight from the grid and sorted into its colour chapter."),
+    })
+    _esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    made = 0
+    if len(OWN) >= 16 and not any(os.path.exists(k + ".html") for k in OWN):
+        for key, (label, desc) in OWN.items():
+            h, url = idx, f"https://herrnindl.com/{key}.html"
+            swaps = [('<title>MN. — Markus Nindl</title>', f'<title>MN. — {_esc(label)}</title>'),
+                     ('<meta name="description" content="Markus Nindl. Model from Pinzgau, Austria. MN.: my life in colours.">', f'<meta name="description" content="{_esc(desc)}">'),
+                     ('<meta property="og:title" content="MN.">', f'<meta property="og:title" content="MN. — {_esc(label)}">'),
+                     ('<meta property="og:description" content="Markus Nindl. Model from Pinzgau, Austria. MN.: my life in colours.">', f'<meta property="og:description" content="{_esc(desc)}">'),
+                     ('<meta property="og:url" content="https://herrnindl.com/">', f'<meta property="og:url" content="{url}">'),
+                     ('<link rel="canonical" href="https://herrnindl.com/">', f'<link rel="canonical" href="{url}">'),
+                     ('<meta charset="utf-8">', f'<meta charset="utf-8">\n<script>window.MN_START = "{key}";</script>')]
+            if os.path.exists(f"launch/og-{key}.jpg"):   # a chapter: its link preview in its own colour (make_og.py)
+                swaps.append(('<meta property="og:image" content="https://herrnindl.com/launch/og-image-v2.jpg">', f'<meta property="og:image" content="https://herrnindl.com/launch/og-{key}.jpg">'))
+            if any(h.count(a) != 1 for a, _ in swaps):
+                print("own pages: index.html changed, not written:", [a[:40] for a, _ in swaps if h.count(a) != 1]); made = 0; break
+            for a, b in swaps: h = h.replace(a, b)
+            with open(key + ".html", "w", encoding="utf-8") as f:
+                f.write(h)
+            made += 1
+    print("own pages:", made)
     public = []
     for page in sorted(glob.glob("*.html")):
         if page == "cv.html":

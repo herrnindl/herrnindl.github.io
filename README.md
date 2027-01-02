@@ -44,6 +44,23 @@ File names are the moment the story went up (`2026-04-15_144121.jpg`), so they s
 Updated on the 1st of every month from a fresh Instagram export; put the 1st of that month in `highlights/info.txt` (`updated: 01.01.27`), never the day of the export: posts. shows this date as "last updated".
 Trips take their stories from here: `stories: vanilla 2026-04-15_144121 – 2026-04-23_173007` in the trip's info.txt.
 
+## An address for every chapter (for Google and for links)
+
+While publishing, `build.py` writes a copy of the start page for every chapter and for about, faq, sedcard, booking and posts:
+`herrnindl.com/ember.html`, `herrnindl.com/about.html` … Each opens on its chapter, has its own title and description, and is in `sitemap.xml`.
+Nothing to do by hand, the files are never in the repo. A chapter's link preview is `launch/og-<chapter>.jpg`; after a chapter's
+name, dates, line or colour changed, run `python3 make_og.py` (see the top of that file).
+
+## Videos on Cloudflare (media.py)
+
+The clips are meant to live on Cloudflare (bucket `mn-media`, `media.herrnindl.com`), so they don't count towards GitHub's 1 GB.
+Everything is ready and switched on; it starts by itself on the first publish after the two secrets `R2_ACCESS_KEY_ID` and
+`R2_SECRET_ACCESS_KEY` are in GitHub (Settings → Secrets and variables → Actions). Until then the clips stay on GitHub, as before.
+
+## ask me. (ask.html)
+
+Answers are in `ANSWERS` at the top of the script in `ask.html`, newest first; the German text of an answer goes into `lang.js` ("english": "deutsch").
+
 ## Sedcard (sedcard/)
 
 `sedcard/index.html` is the sedcard as an A4 page (numbers, photos, colours).

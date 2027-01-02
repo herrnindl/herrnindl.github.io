@@ -50,6 +50,9 @@
     "i read every question and answer the best ones here.": "ich lese jede frage und beantworte die besten hier.", "send.": "senden.",
     "only your question is saved, no name, no e-mail. details in the": "gespeichert wird nur deine frage, kein name, keine e-mail. mehr dazu im",
     "your question …": "deine frage …", "opens soon.": "öffnet bald.", "ASK ME THINGS LIKE": "FRAG MICH ZUM BEISPIEL", "why colours?": "warum farben?", "what is red.?": "was ist red.?", "how did you start modeling?": "wie hast du mit dem modeln angefangen?",
+    "the fire after the ten colours. modeling, sundaze and the post, all in one year. out of the ashes comes something new. that's red.": "das feuer nach den zehn farben. modeln, sundaze und die post, alles in einem jahr. aus der asche kommt etwas neues. das ist red.",
+    "i didn't start because i thought i was perfect. i started because i wasn't sure of myself, and i wanted to change that.": "ich habe nicht angefangen, weil ich mich perfekt fand. ich habe angefangen, weil ich mir nicht sicher war und das ändern wollte.",
+    "every chapter of my life gets a colour. each one is a time, a place and a version of me, from origin. to now. the colours tell the story, so you don't need me to explain every detail.": "jedes kapitel meines lebens bekommt eine farbe. jede steht für eine zeit, einen ort und eine version von mir, von origin. bis heute. die farben erzählen die geschichte, also muss ich nicht jedes detail erklären.",
     "ANSWERED": "BEANTWORTET", "no answers yet. be the first.": "noch keine antworten. sei die erste person.",
     /* leave a dot */
     "pick the chapter that feels like you.": "such dir das kapitel aus, das sich nach dir anfühlt.", "one dot a day. no name, no text.": "ein punkt am tag. kein name, kein text.",

@@ -1626,7 +1626,7 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
   <nav class="subnav moresub" id="moreSub" aria-label="more" hidden></nav>
 
   <section class="card" aria-live="polite">
-    <figure class="cardhero" id="cardHero" hidden><button type="button" aria-label="open the photo"><img alt="Markus Nindl" decoding="async"></button></figure>
+    <figure class="cardhero" id="cardHero" hidden><button type="button" aria-label="open the photo"><img alt="Markus Nindl" decoding="async" fetchpriority="high"></button></figure>
     <div class="dates" id="dates"></div>
     <h1 id="title"></h1>
     <p class="line" id="line"></p>
@@ -1994,6 +1994,10 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
 </div>
 
 <script>
+/* Where the video clips live. Empty: next to the page (GitHub). media.py fills in the Cloudflare address while publishing,
+   once every clip is there and plays (see media.py). Photos and posters always stay next to the page. */
+const MEDIA = "";
+const clipSrc = s => MEDIA && /\.(mp4|webm)$/i.test(s) && !/^(https?:)?\/\//.test(s) ? MEDIA + s : s;
 /* Order, words, dates and places follow the final "my life in colours." video. */
 const CHAPTERS = [
   { id: "origin",    name: "origin",     bg: "#000000", fg: "#FFFFFF", dates: "26.08.24 – 02.03.25", line: "my 22nd birthday", place: "pinzgau",
@@ -2052,8 +2056,12 @@ const VIEWS = ["colours", "recaps", "posts", "exclusives", "journal", ...Object.
    a star in the corner wherever they show, and their own recaps. section at the bottom of exclusives. */
 const EX_RECAPS = new Set(["2026-10", "2026-11", "2026-12"]);
 let photos = [], sets = { recaps: [], posts: [], journal: [] }, view = "colours", filter = "all", list = [], idx = -1;
+/* A chapter or page with an address of its own (ember.html, about.html …, written by build.py for Google): the same page,
+   it only opens on that chapter. curHash() is the hash, or on such an address without a hash, the chapter it stands for. */
+const START = (window.MN_START && String(window.MN_START)) || "", START_AT = location.pathname;
+const curHash = () => location.hash.slice(1) || (START && location.pathname === START_AT ? START : "");
 (function readHash() {
-  const h = location.hash.slice(1);
+  const h = curHash();
   if (VIEWS.includes(h)) view = h;
   else if (byId[h]) filter = h;
 })();
@@ -3208,7 +3216,7 @@ function makeTile(it) {
   const p = it.p, b = el("button", "tile"); b.dataset.k = p.src;
   const tag = () => { if (filter === "all") { const t = el("span", "tag"); t.append(sw(byId[p.chapter]), el("span", null, byId[p.chapter].label)); b.append(t); } };
   if (p.video) {
-    const v = el("video"); v.src = p.src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm(); v.preload = "metadata"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-label", byId[p.chapter].label + " video");
+    const v = el("video"); v.src = clipSrc(p.src); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm(); v.preload = "metadata"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-label", byId[p.chapter].label + " video");
     b.append(v); b.onclick = () => { v.paused ? v.play() : v.pause(); }; tag(); exStar(b, p);
     return [b, 1.25];
   }
@@ -3322,7 +3330,7 @@ function exGrid(L, c) {
   const g = el("div", "exgrid"), still = L.filter(x => !x.video);
   const tile = p => {
     const b = el("button", "extile"); b.type = "button"; b.dataset.k = p.src;
-    if (p.video) { const v = el("video"); v.src = p.src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm(); v.preload = "metadata"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); b.append(v); b.onclick = () => { v.paused ? v.play() : v.pause(); }; }
+    if (p.video) { const v = el("video"); v.src = clipSrc(p.src); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm(); v.preload = "metadata"; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); b.append(v); b.onclick = () => { v.paused ? v.play() : v.pause(); }; }
     else { const img = el("img"); setImg(img, p, "(max-width: 600px) 50vw, 33vw"); img.alt = p.caption || (c.label + " photo"); b.append(img); b.onclick = () => open(still, still.indexOf(p), img); }
     exStar(b, p); return b;
   };
@@ -3724,7 +3732,7 @@ function openTrip(t) {
   const own = t.place && t.place !== (t.title || "").replace(/\.$/, "") ? t.place : "";
   if (own || t.credit) { const pl = el("div", "place", [own, t.credit ? "photos " + t.credit : ""].filter(Boolean).join(" · ")); $("sTitle").after(pl); pl.dataset.trip = 1; }
   t.photos.forEach(p => {
-    if (p.video) { const v = el("video", "clip"); v.src = p.src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "metadata"; if (p.poster) v.poster = p.poster; v.setAttribute("aria-label", "clip"); const w = el("div"); w.append(v); box.append(w); return; }   /* clips from the posts: silent and looping, like on the wall */
+    if (p.video) { const v = el("video", "clip"); v.src = clipSrc(p.src); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "metadata"; if (p.poster) v.poster = p.poster; v.setAttribute("aria-label", "clip"); const w = el("div"); w.append(v); box.append(w); return; }   /* clips from the posts: silent and looping, like on the wall */
     const i = items.findIndex(x => x.src === p.src), b = el("button"), im = el("img"); im.src = p.thumb2 || p.src; im.loading = "lazy"; im.alt = (t.title || "") + " " + (i + 1); b.append(im); b.onclick = () => open(items, i, im); box.append(b); });
   const ex = $("sExtra");
   if (!t.stories.length) return;
@@ -3783,7 +3791,7 @@ function openStories(t, start) {
       const c2 = el("div", "sptxt"); c2.style.background = s.bg || c.bg; c2.style.color = s.fg || c.fg;
       c2.append(el("small", null, s.kicker || ""), el("b", null, s.text), el("span", null, s.sub || "")); m.append(c2); done = 0; t0 = performance.now();
     } else if (s.video) {
-      vid = el("video"); vid.src = s.src; vid.playsInline = true; vid.muted = !soundOn; if (s.poster) vid.poster = s.poster;   /* sound off: the clips stay silent too */
+      vid = el("video"); vid.src = clipSrc(s.src); vid.playsInline = true; vid.muted = !soundOn; if (s.poster) vid.poster = s.poster;   /* sound off: the clips stay silent too */
       vid.onended = () => go(1); m.append(vid); vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
     } else { const im = el("img"); im.src = s.thumb2 || s.src; im.alt = "story " + (i + 1); m.append(im); done = 0; t0 = performance.now(); }
     if (s.cap) m.append(el("p", "spcap", s.cap));
@@ -3996,6 +4004,8 @@ function renderPosts() {
 }
 
 function render() {
+  { const t = view !== "colours" ? view + "." : (filter !== "all" && byId[filter] ? byId[filter].label : "");
+    document.title = t ? "MN. \u2014 " + t : "MN. \u2014 Markus Nindl"; }   /* the tab says where you are, like the small pages ("MN. — play.") */
   document.documentElement.dataset.view = view === "colours" ? (filter === "all" ? "home" : "chapter") : "page";   /* css: every page header spaced like play. */
   document.querySelectorAll(".view").forEach(v => v.setAttribute("aria-current", String(v.dataset.group ? GROUP_OF[view] === v.dataset.group : v.dataset.view === view)));
   $("moreTab").setAttribute("aria-current", String(IN_MORE.includes(view)));
@@ -4043,8 +4053,8 @@ const hashNow = () => view !== "colours" ? view : (filter !== "all" ? filter : "
 const layerOpen = () => ["lb", "sheet", "sp"].some(id => $(id) && !$(id).hidden) || !!document.querySelector(".room, .wrapped, .egg");
 let returning = 0;
 function updateHash() {
-  const h = hashNow(), url = h ? "#" + h : location.pathname;
-  if (h === location.hash.slice(1)) return;
+  const h = hashNow(), url = h ? "#" + h : (START ? "./" : location.pathname);   /* from a chapter's own address, "all" leads home */
+  if (h === curHash()) return;
   try { history.replaceState({ y: Math.round(scrollY) }, ""); history.pushState({ y: 0 }, "", url); }
   catch (e) { history.replaceState(null, "", url); }   /* the browser allows only so many steps in a short time */
 }
@@ -4059,8 +4069,9 @@ function select(id) { view = "colours"; filter = id; updateHash(); render(); }
 document.querySelectorAll(".view:not(.vjump)").forEach(v => v.onclick = e => { if (v.dataset.view === view || (v.dataset.view === "colours" && view === "colours" && filter === "all")) return; swap(() => { view = v.dataset.view; if (view === "colours") filter = "all"; updateHash(); render(); }, e); v.scrollIntoView({ inline: "nearest", block: "nearest" }); });
 $("home").onclick = e => { e.preventDefault(); if (view === "colours" && filter === "all") { window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); return; } swap(() => select("all"), e); };
 window.addEventListener("hashchange", goHash);
+if (START) window.addEventListener("popstate", () => setTimeout(() => { if (!returning && curHash() !== hashNow()) goHash(); }, 0));   /* back to a chapter's own address (ember.html): the path changes, not the hash */
 function goHash() {
-  const h = location.hash.slice(1), y = history.state && history.state.y;
+  const h = curHash(), y = history.state && history.state.y;
   if (returning || h === hashNow()) return;
   if (h && h !== "lock" && !VIEWS.includes(h) && !byId[h] && document.getElementById(h)) return;   /* "skip to the photos": only a spot on the page, not a page of its own */
   if (!$("sheet").hidden) closeSet(); if (!$("lb").hidden) $("lb").hidden = true;
@@ -4077,7 +4088,7 @@ function goHash() {
   else window.scrollTo({ top: 0, left: 0, behavior: "instant" });   /* a link opens a page or a chapter at the top. #about, #faq … are also ids on the page: the browser would jump past the title */
 }
 /* a link straight to herrnindl.com/#about (or #faq, #booking …) opens at the top, with the title, not halfway down at the section */
-if (VIEWS.includes(location.hash.slice(1))) { try { history.scrollRestoration = "manual"; } catch (e) {} const top = () => window.scrollTo(0, 0); requestAnimationFrame(top); window.addEventListener("load", () => setTimeout(top, 0), { once: true }); }
+if (VIEWS.includes(curHash())) { try { history.scrollRestoration = "manual"; } catch (e) {} const top = () => window.scrollTo(0, 0); requestAnimationFrame(top); window.addEventListener("load", () => setTimeout(top, 0), { once: true }); }
 
 /* A recap or post opens as a full-screen sheet in its chapter's colour. */
 /* @names in captions link to their instagram. These stay plain text, never a link: */
@@ -4119,7 +4130,7 @@ function openSet(s, nb) {
   const isV = src => /\.(mp4|webm)$/i.test(src);
   const items = s.images.filter(src => !isV(src)).map(src => ({ src, chapter: s.chapter, caption: s.title || "", credit: (s.by && s.by[src]) || s.credit || "", date: s.by ? (s.shot && s.shot[src]) || (s.date || "").replace(/\.(\d\d)$/, ".20$1") : "" }));
   s.images.forEach(src => {
-    if (isV(src)) { const v = el("video"); v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "metadata"; v.poster = "thumbs/" + src.replace(/\.[^.]+$/, "") + "-poster.webp"; box.append(v); return; }   /* clips: silent and looping */
+    if (isV(src)) { const v = el("video"); v.src = clipSrc(src); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "metadata"; v.poster = "thumbs/" + src.replace(/\.[^.]+$/, "") + "-poster.webp"; box.append(v); return; }   /* clips: silent and looping */
     const i = items.findIndex(x => x.src === src), b = el("button"); const img = el("img"); img.src = src; img.loading = "lazy"; img.alt = s.title || s.caption || "";
     b.append(img); b.onclick = () => open(items, i); box.append(b);
     if (s.by && items[i].credit && (!items[i + 1] || items[i + 1].credit !== items[i].credit)) {   /* who took it: once under the photos of the same photographer */

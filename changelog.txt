@@ -174,3 +174,6 @@
 02.01.2027 | changed | play.: inside a game the tabs step aside, the game starts right under the menu. | spiele.: im spiel treten die tabs zur seite, das spiel beginnt direkt unter dem menü.
 02.01.2027 | fixed | the sound button stays on one line on phones. | der sound-knopf bleibt am handy in einer zeile.
 02.01.2027 | changed | booking: open for requests. | anfragen: offen für anfragen.
+02.01.2027 | added | every chapter has an address of its own, like herrnindl.com/ember.html, and a link preview in its colour. | jedes kapitel hat eine eigene adresse, zum beispiel herrnindl.com/ember.html, und eine link-vorschau in seiner farbe.
+02.01.2027 | added | ask me.: the first three answers. | frag mich.: die ersten drei antworten.
+02.01.2027 | changed | the tab in the browser says where you are. | der tab im browser zeigt, wo du gerade bist.
