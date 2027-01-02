@@ -1251,7 +1251,8 @@ html:not(.dark) .moods button[data-m="ember"] { --c: #3A1E14 !important; --t: #E
 .rmade .rtx { align-self: center; min-width: 0; }
 .chred .three { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
 .chred .three li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; border-radius: 14px; background: var(--lc); color: var(--lt); transition: scale .3s cubic-bezier(.2,.7,.2,1); }   /* each card in its own colour: red., orange, vanilla */
-.chred .three .sw { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--lt); }
+.chred .three .sw { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px var(--lt); display: grid; place-items: center; color: var(--lt); }
+.chred .three .sw svg { display: block; width: 24px; height: 24px; }
 .chred .three b { display: block; font-size: 22px; letter-spacing: -.04em; font-weight: 800; }
 .chred .three .tx > span { display: block; opacity: .85; }
 .chred .three small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .08em; opacity: .65; font-variant-numeric: tabular-nums; }
@@ -1333,8 +1334,18 @@ html:not(.dark) .moods button[data-m="ember"] { --c: #3A1E14 !important; --t: #E
 .rsmile { text-align: center; padding-bottom: clamp(26px, 3.4vw, 44px); }
 .rsmile h3 { max-width: 15em; margin-inline: auto; font-size: clamp(34px, 8.8vw, 76px); }
 .rsmile svg { display: block; width: min(420px, 72%); margin: 22px auto 0; overflow: visible; }
+/* the first screen of red.: the name as big as the screen allows, and it ends right below the chapter row (109 = menu, 55 = chapters, 28 = space) */
+@media (min-width: 900px) {
+  body:has(#chRed:not([hidden])) .card { display: flex; flex-direction: column; justify-content: center; padding-block: 28px; min-height: min(100svh - 192px, 900px); }
+  body:has(#chRed:not([hidden])) .card h1 { font-size: clamp(132px, min(17vw, 30svh), 300px); }
+  body:has(#chRed:not([hidden])) .hlring { top: 0; bottom: 0; height: fit-content; margin-block: auto; }
+  body:has(#chRed:not([hidden])) .hlr { width: clamp(168px, 24svh, 250px); height: clamp(168px, 24svh, 250px); }
+}
 /* 6 · the four quarters */
 .rtl { margin-top: 30px; }
+.rtl .hofhead { margin-top: 0; }
+.rtl .hofhead small { opacity: .6; letter-spacing: .04em; text-transform: none; }
+body:has(#chRed:not([hidden])) .chtl .t { padding-left: 6px; }   /* the j of january. hangs to the left, into the dot */
 .chred .months { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .chred .months div { display: grid; gap: 6px; align-content: start; min-width: 0; }
 :is(.chred .months, .rq4) .qcv { --c: #B3202A; --n: #FFF8BB; container-type: inline-size; position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; display: grid; place-items: center; isolation: isolate;
@@ -1640,12 +1651,12 @@ body:has(#chRed:not([hidden])) .topdot span{z-index:2;background:#B3202A}
   <div class="hof" id="hof" hidden></div>
   <div class="ticker" id="ticker" hidden aria-hidden="true"></div>
   <div class="hofhead sec whead" id="wallHead" hidden><h2><b>03</b>every photo.</h2><span class="wtools"><span class="sizes" id="sizes" role="group" aria-label="photo size"><button type="button" data-s="s" aria-label="small photos">S</button><button type="button" data-s="m" aria-label="medium photos">M</button><button type="button" data-s="l" aria-label="large photos">L</button><button type="button" data-s="1" aria-label="one photo at a time">1</button><button type="button" data-s="t" class="tbl" aria-label="table: prints to drag around">table</button></span><button class="shufbtn" id="shuf" type="button">shuffle.</button></span></div>
-  <div class="chred" id="chRed" hidden></div>
   <div class="chrow" id="chRow"><div class="chrecaps chteasers" id="chTeasers" hidden></div></div>
   <div class="chrecaps chposts" id="chPosts" hidden></div>
   <div class="wallbox"><div class="mnback" aria-hidden="true"><span>MN.</span></div><div class="wall" id="wall"></div></div>
   <div class="more" id="more" hidden></div>
   <div class="chtl" id="chTl" hidden></div>
+  <div class="chred" id="chRed" hidden></div>
   <div class="chrecaps endrecaps" id="chRecaps" hidden></div>
   <h2 class="hofhead sec" id="gbHead" hidden><b>04</b>more.</h2>
   <nav class="moregrid" id="gb" aria-label="More pages" hidden>
@@ -3298,7 +3309,8 @@ function redCover(q) {   /* one glass cover: the number, and embers rising, one 
 function rcPill(rc, target, c) {
   const b = el("button", "rcpill"), i = el("i"); b.type = "button";
   rc.slice(0, rc[0].quarter || c && c.id === "red" ? 4 : 3).forEach(r => { if (r.placeholder) { const k = r.look ? byId[r.look[0]] : (c || byId[r.chapter] || ALL), sw = el("b", null, r.number.slice(0, 2)); if (r.quarter && r.chapter === "red") { const q = RED_Q[r.quarter - 1]; sw.className = "qmini"; sw.style.setProperty("--c", q[0]); sw.style.setProperty("--n", q[1]); } else [sw.style.background, sw.style.color] = rcColours(r, k); i.append(sw); return; } const im = el("img"); im.src = r.thumb || r.cover; im.alt = ""; i.append(im); });
-  b.append(i, rc.length + (rc.length > 1 ? " recaps" : " recap") + " ↓");
+  const out = rc.filter(r => !r.placeholder).length;   /* only the ones that are out are counted */
+  b.append(i, out ? out + (out > 1 ? " recaps" : " recap") + " ↓" : "recaps ↓");
   b.onclick = () => { const t = target(); if (t && !t.hidden) t.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); };
   return b;
 }
@@ -3509,7 +3521,8 @@ function renderChRed() {
   const fl = el("section", "rmade"), fb = rb("night rflame", 11); { const f = fig(RED_FLAME, "a flame: vanilla at the base, orange in the middle, red at the tips"); f.className = ""; fb.append(f); }
   const txt = el("div", "rtx"), ol = el("ol", "three");
   [["#B3202A", "red.", "modeling.", "the part you see first.", "r"], ["#D04A25", "orange.", "sundaze.", "the weekends, back in hospitality.", "o"], ["#FFF8BB", "vanilla.", "the post.", "every day, the base everything stands on.", "v"]].forEach(([c, n, w, t, part]) => {
-    const li = el("li"), sw = el("span", "sw"), tx = el("span", "tx"); sw.style.background = c;
+    const li = el("li"), sw = el("span", "sw"), tx = el("span", "tx"); sw.style.background = c; sw.setAttribute("aria-hidden", "true");
+    sw.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">' + { r: '<path d="M4 8h3.300l1.500-2.500h6.400L16.700 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.400"/>', o: '<path d="M7 3.500h10l-.6 5.200a4.430 4.430 0 0 1-8.800 0z"/><path d="M12 12.700v7.300M8.500 20h7M7.400 7.300h9.200"/>', v: '<rect x="3" y="5.500" width="18" height="13" rx="1.200"/><path d="M3.600 6.300 12 13l8.400-6.700"/>' }[part] + "</svg>";   /* a camera, a glass, a letter */
     li.style.setProperty("--lc", c); li.style.setProperty("--lt", c === "#FFF8BB" ? "#1C1C14" : "#FFF8BB");
     const sm = el("small"); sm.append(el("span", "chw", n), " · " + c); tx.append(el("b", null, w), el("span", null, t), sm); li.append(sw, tx); ol.append(li);
     /* point at (or tap) a colour: its part of the flame lights up */
@@ -3539,11 +3552,11 @@ function renderChRed() {
   const px = sign("fire phoenix", 8, RED_PHOENIX, "a phoenix with wings like flames, in dark red, orange and vanilla, above a little ash", "the bird.", "the phoenix.", "born from its own fire.",
     [["#D04A25", "fire.", "when its time is over, it burns everything down.  on purpose."], ["#8A7F7A", "ashes.", "ten chapters stay behind.  nothing is lost, it's where everything comes from."], ["#FFF8BB", "rising.", "out of the ashes comes something new.  that's red."]]);
   const lf = sign("van lily", 0, RED_LILY, "red spider lilies: curled red petals and long stamens on a bare green stem", "the flower.", "the spider lily.", "higanbana.",
-    [["#E0303A", "fire.", "it blooms when summer ends, and whole fields look like they're burning."], ["#6E8B3D", "goodbye.", "its flowers and leaves never meet.  one has to go so the other can come."], ["#FFFFFF", "the other shore.", "higanbana means the flower of the other shore.  the past stays on the other side."]]);
+    [["#E0303A", "summer's end.", "it blooms when summer ends, and whole fields look like they're burning."], ["#6E8B3D", "goodbye.", "its flowers and leaves never meet.  one has to go so the other can come."], ["#FFFFFF", "the other shore.", "higanbana means the flower of the other shore.  the past stays on the other side."]]);
   const gs = sign("night garnet", 7, RED_GARNET, "a cut garnet, deep dark red, with a small vanilla sparkle", "the stone.", "the garnet.", "january's stone.",
     [["#7A0F1A", "january.", "red. starts on the first of january.  so does the garnet."], ["#2A0A0D", "staying power.", "a stone for loyalty and for keeping going.  two jobs and modeling, all year."], ["#C8364A", "the colour.", "darker than ruby, no pink.  the closest stone to my red."]]);
   const dk = sign("or drink", 0, RED_DRINK, "a tall glass of aperol with ice and a lemon wheel on the rim", "the drink.", "fuoco.", "italian for fire.",
-    [["#F4D03F", "lemon.", "italia and sprezzatura in a glass.  and water with lemon, every day."], ["#EAF4F7", "ice.", "on my face before going out.  in the glass, it makes you feel alive."], ["#B3202A", "fire.", "a flamed peel on top, it flashes over the drink."]]);
+    [["#F4D03F", "lemon.", "italia and sprezzatura in a glass.  and water with lemon, every day."], ["#EAF4F7", "ice.", "on my face before going out.  in the glass, it makes you feel alive."], ["#B3202A", "the peel.", "a flamed peel on top, it flashes over the drink."]]);
   { const bd = dk.querySelector(".bd"), rec = el("p", "rec"); rec.append(el("span", null, "6 cl aperol · half a lemon · ice ·"), " ", el("span", null, "water up to 0,5 l"));
     const how = el("ol", "how"); ["fill a tall glass with big ice cubes.", "pour in 6 cl aperol.", "squeeze in half a lemon.", "top up with water to 0,5 l and stir once.", "cut a round piece of lemon peel, the size of a 2-euro coin.", "hold a lit lighter just above the glass.  warm the skin of the peel in the flame for a few seconds.", "peel on top, flame in the middle, drink below, skin facing the flame.  pinch the peel hard and fast.  the oil flashes through the flame onto the drink.", "rub the peel around the rim and drop it in."].forEach(t => how.append(el("li", null, t)));
     /* "how to make it." opens the recipe as a box of its own under the drink, so the stone next to it keeps its size */
@@ -3556,7 +3569,7 @@ function renderChRed() {
   const sm = rb("van rsmile"), LINE = "M14 34 C 140 34 280 34 406 34", SMILE = "M14 14 C 110 118 310 118 406 14";
   sm.append(el("p", "k", "the smile."), el("h3", null, "you haven't seen me smile in a long time."));
   { const f = el("div"); f.innerHTML = '<svg viewBox="0 0 420 104" aria-hidden="true"><path d="' + (calm() ? SMILE : LINE) + '" fill="none" stroke="#B3202A" stroke-width="11" stroke-linecap="round"><animate attributeName="d" begin="indefinite" dur="2.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .2 1" values="' + LINE + ";" + SMILE + '"/></path></svg>'; sm.append(f.firstChild); }
-  /* 6 · the four quarters: filled in as they happen */
+  /* 6 · recaps.: the four quarters, filled in as they happen */
   const tl = el("section", "rtl"), ms = el("div", "months"), now = new Date();
   ms.setAttribute("aria-label", "four quarters of red.");
   for (let q = 1; q <= 4; q++) {   /* red. gets a recap every quarter, not every month */
@@ -3567,7 +3580,8 @@ function renderChRed() {
     if (now >= new Date(2027, q * 3 - 3, 1)) d.classList.add("on");
     ms.append(d);
   }
-  tl.append(el("p", "k", "01.01. – 31.12.27 · two years of MN."), el("h3", null, "the timeline."), ms, el("p", "note", "one recap every quarter.  trips, posts and stories fill in as they happen, like in every other chapter."));
+  const out = sets.recaps.filter(x => /^2027-q/.test(x.id)).length, rh = el("div", "hofhead"); rh.append("recaps.", el("small", null, "  " + (out ? out + " / 4" : "soon")));
+  tl.append(rh, ms, el("p", "note", "one recap every quarter."));   /* at the very end, like the recaps of every other chapter */
   /* a few sparks rise behind the whole page. Small ones, each on its own: a phone hardly notices */
   const sky = el("div", "rsky"); sky.setAttribute("aria-hidden", "true"); for (let k = 0; k < 12; k++) { const e = el("i"); e.style.left = (3 + k * 8.3 + (k % 3) * 2) + "%"; e.style.setProperty("--dx", ((k * 37) % 70 - 35) + "px"); e.style.animationDuration = (13 + (k * 5) % 11) + "s"; e.style.animationDelay = (-(k * 3.7) % 20).toFixed(1) + "s"; if (k % 3 === 0) e.className = "b"; sky.append(e); }
   box.append(sky, fl, two, w, sy, sm, tl);   /* the story: what red. is, why now, the feeling, what it leaves behind, what carries it, every day, the smile, the year */
@@ -3609,6 +3623,7 @@ function monthEntries(c, trips) {
 function renderChTimeline() {
   const box = $("chTl"); box.textContent = ""; box.classList.remove("anim");
   const cur = view === "colours" && byId[filter];
+  if (cur) $(cur.id === "red" ? "chPosts" : "more").after(box);   /* red.: posts., the timeline., then the rest (02.01.2027) */
   const real = cur ? (sets.trips || []).filter(t => t.chapter === cur.id) : [];
   const trips = cur ? real.concat(monthEntries(cur, real)).sort((a, b) => b.day.localeCompare(a.day)) : [];   /* every chapter: its trips, and month by month the rest */
   box.hidden = !trips.length; if (!trips.length) return 0;
@@ -4471,7 +4486,7 @@ const DE = {
   "the weekends, back in hospitality.": "die wochenenden, zurück in der gastronomie.", "every day, the base everything stands on.": "jeden tag, das fundament, auf dem alles steht.",
   "the motto.": "das motto.", "making it look easy.": "es leicht aussehen lassen.",
   "the drink.": "der drink.", "italian for fire.": "italienisch für feuer.", "6 cl aperol · half a lemon · ice ·": "6 cl aperol · eine halbe zitrone · eis ·", "water up to 0,5 l": "mit wasser auf 0,5 l",
-  "lemon.": "zitrone.", "ice.": "eis.", "fire.": "feuer.",
+  "lemon.": "zitrone.", "ice.": "eis.", "fire.": "feuer.", "summer's end.": "ende des sommers.", "the peel.": "die schale.", "one recap every quarter.": "ein rückblick pro quartal.", "recaps ↓": "rückblicke ↓",
   "the bird.": "der vogel.", "the phoenix.": "der phönix.", "born from its own fire.": "geboren aus dem eigenen feuer.", "ashes.": "asche.", "rising.": "aufsteigen.",
   "when its time is over, it burns everything down.  on purpose.": "wenn seine zeit vorbei ist, brennt er alles nieder.  mit absicht.",
   "ten chapters stay behind.  nothing is lost, it's where everything comes from.": "zehn kapitel bleiben zurück.  nichts ist verloren, alles kommt von dort.",
