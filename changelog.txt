@@ -177,3 +177,4 @@
 02.01.2027 | added | every chapter has an address of its own, like herrnindl.com/ember.html, and a link preview in its colour. | jedes kapitel hat eine eigene adresse, zum beispiel herrnindl.com/ember.html, und eine link-vorschau in seiner farbe.
 02.01.2027 | added | ask me.: the first three answers. | frag mich.: die ersten drei antworten.
 02.01.2027 | changed | the tab in the browser says where you are. | der tab im browser zeigt, wo du gerade bist.
+02.01.2027 | added | ember.: december, 17 stories. | ember.: der dezember, 17 storys.
