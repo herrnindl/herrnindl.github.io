@@ -166,3 +166,5 @@
 01.01.2027 | added | red. is here. the launch of the new chapter, two years after MN. began. | red. ist da. der start des neuen kapitels, zwei jahre nach dem beginn von MN.
 02.01.2027 | added | red.: the first three stories, from launch day. | red.: die ersten drei storys, vom starttag.
 02.01.2027 | added | the sound button is now on every page under more., from wardrobe. to stats. | der sound-knopf ist jetzt auf jeder seite unter mehr., von outfits. bis statistik.
+02.01.2027 | changed | the start page on big screens: "my life" and the photo are bigger, and the first screen ends with red. | die startseite auf großen bildschirmen: "my life" und das foto sind größer, und der erste bildschirm endet mit red.
+02.01.2027 | fixed | dark mode: the dots of navy blue. and origin. have a thin ring, so you can see them. | dunkel: die punkte von navy blue. und origin. haben einen dünnen ring, damit man sie sieht.

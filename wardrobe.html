@@ -41,6 +41,7 @@ LAUNCH-PREVIEW-->
 .wfilter button { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 800 13px/1 Inter, sans-serif; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .wfilter button i { width: 11px; height: 11px; border-radius: 50%; }   /* plain dots, no ring and no shadow, like on the start page (28.12.2026) */
 html:not(.dark) .wfilter button[data-ch="white"] i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }   /* only white needs a fine edge on vanilla */
+html.dark .wfilter button:is([data-ch="navy-blue"], [data-ch="origin"]):not([aria-pressed="true"]) i { box-shadow: inset 0 0 0 1px rgba(255,248,187,.55); }   /* dark mode: a thin ring, like on the start page */
 .wfilter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 /* every outfit: a card tinted in its chapter's colour, a number, one big photo and two small ones */
 .wrap > #looks { max-width: none; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }

@@ -97,8 +97,13 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
 /* the first photo: the same tilt and light as the selected. photos (no zoom) */
 .card:has(.cardhero:not([hidden])) { padding-top: 14px; }
 @media (min-width: 900px) {
-  .card:has(.cardhero:not([hidden])) { position: relative; padding-top: clamp(44px, 8vw, 88px); min-height: calc(min(32vw, 420px) * 1.25 + 40px); }
-  .cardhero { position: absolute; z-index: 1; right: 0; top: 28px; width: min(32vw, 420px); margin: 0; }   /* on top: the title and the line under it are as wide as the page and lay over the photo, so a click on the face did nothing */
+  /* the first screen ends right below the red. door: the photo takes the height that is left (--ph), never smaller than 420 x 525.
+     258px = everything from the photo's bottom edge to the end of the screen: 38 space, 55 chapters, 14, 123 red., 28 space. On very tall screens the rest goes under red., so "selected." always starts after the first scroll (02.01.2027) */
+  :root { --ph: max(min(40vw, 525px), min(100svh - var(--herotop, 137px) - 258px, 50vw, 750px)); }
+  .card:has(.cardhero:not([hidden])) { position: relative; display: flex; flex-direction: column; justify-content: center; padding-block: 28px 38px; min-height: calc(var(--ph) + 66px); }
+  .card:has(.cardhero:not([hidden])) h1 { font-size: clamp(120px, 13.5vw, 176px); }   /* "my life" a good deal bigger, so it meets the photo */
+  @media (min-width: 1200px) and (orientation: landscape) { #redDoorHome { margin-bottom: max(0px, 100svh - var(--herotop, 137px) - var(--ph) - 258px); } }   /* not on upright screens, the gap would be too big there */
+  .cardhero { position: absolute; z-index: 1; right: 0; top: 28px; width: calc(var(--ph) * .8); margin: 0; }   /* on top: the title and the line under it are as wide as the page and lay over the photo, so a click on the face did nothing */
   .cardhero button { height: auto; aspect-ratio: 4 / 5; }
 }
 .card h1 { margin: 0; font-weight: 800; font-size: clamp(56px, 13vw, 132px); line-height: .9; letter-spacing: -.055em; text-wrap: balance; }
@@ -127,6 +132,7 @@ html[data-view="page"] .duo, html[data-view="page"] #chRow, html[data-view="page
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .sw { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
 html.dark .sw, .chip:not([data-c="white"]) .sw { box-shadow: none; }   /* plain dots, no ring and no shadow; only white. keeps a fine edge on a light page */
+html.dark .chip:is([data-c="navy-blue"], [data-c="origin"]):not([aria-pressed="true"], :hover) .sw { box-shadow: inset 0 0 0 1px rgba(255,248,187,.55); }   /* dark mode: the two dark dots get a thin vanilla ring, they disappeared (02.01.2027) */
 .chip[aria-pressed="true"] .sw { background: var(--bg); box-shadow: none; }   /* the open chapter: its dot takes the page colour, so it never disappears in its own button */
 .count { font-size: 12px; opacity: .6; }
 
@@ -1036,7 +1042,7 @@ a.reddoor .go { font: 600 14px/1.35 Inter, sans-serif; text-align: right; }
 a.reddoor .go i { font-style: normal; display: inline-block; transition: transform .25s ease; }
 @media (hover: hover) { .reddoor::after { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(75% 130% at 50% 108%, rgba(233,130,70,.75), rgba(208,74,37,0) 74%); opacity: 0; transition: opacity .35s ease; } .reddoor:hover::after { opacity: 1; } .reddoor:hover .go i { transform: translateX(6px); } }   /* the door stays where it is, the fire behind it gets brighter */
 .reddoor:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-#redDoorHome { margin: 14px 0 0; }
+#redDoorHome { margin-top: 14px; }
 .hof > .reddoor { margin-bottom: 6px; }
 /* 700 days of MN. (01.–07.12.26) */
 .s700 { text-align: center; padding: clamp(18px, 5vw, 40px) 16px clamp(16px, 4vw, 28px); margin: 14px 0 0; border: 1px solid var(--line); border-radius: 6px; }
@@ -1387,7 +1393,7 @@ html:not(.dark) .moods button[data-m="ember"] { --c: #3A1E14 !important; --t: #E
 .sig .d2 { animation-delay: 3.1s; }
 @keyframes sigPen { to { stroke-dashoffset: 0; } }
 @keyframes sigDot { from { transform: scale(0); } to { transform: scale(1); } }
-.player .sig { margin-top: 8px; }
+.player .sig { margin-top: 28px; }   /* room to breathe between the sentences and the signature */
 .sig-about { width: 200px; margin-top: 4px; }
 @media (min-width: 900px) { .about.panel > .sig-about { grid-column: 1; } }
 @media (prefers-reduced-motion: reduce) { .sig path { animation: none; stroke-dashoffset: 0; transform: none; } }
@@ -2114,7 +2120,7 @@ function setLine(e, text, wait) {
 function heroShow(H) {
   const h = $("cardHero"), btn = h.querySelector("button"); btn.textContent = ""; let k = 0;
   const imgs = H.map((p, n) => { const im = el("img"); im.alt = "Markus Nindl"; im.decoding = "async"; facePos(im, p);
-    if (p.thumb && p.thumb2) { im.srcset = p.thumb + " 600w, " + p.thumb2 + " 1200w"; im.sizes = "(max-width: 900px) 100vw, 420px"; }
+    if (p.thumb && p.thumb2) { im.srcset = p.thumb + " 600w, " + p.thumb2 + " 1200w"; im.sizes = "(max-width: 900px) 100vw, 600px"; }
     if (n === 0) { im.loading = "eager"; im.fetchPriority = "high"; im.className = "on"; } else im.loading = "lazy";
     im.src = p.thumb2 || p.src; btn.append(im); return im; });
   btn.onclick = () => open(H, k, imgs[k]);
