@@ -101,7 +101,8 @@ header { display: flex; align-items: baseline; justify-content: space-between; g
      258px = everything from the photo's bottom edge to the end of the screen: 38 space, 55 chapters, 14, 123 red., 28 space. On very tall screens the rest goes under red., so "selected." always starts after the first scroll (02.01.2027) */
   :root { --ph: max(min(40vw, 525px), min(100svh - var(--herotop, 137px) - 258px, 50vw, 750px)); }
   .card:has(.cardhero:not([hidden])) { position: relative; display: flex; flex-direction: column; justify-content: center; padding-block: 28px 38px; min-height: calc(var(--ph) + 66px); }
-  .card:has(.cardhero:not([hidden])) h1 { font-size: clamp(120px, 13.5vw, 176px); }   /* "my life" a good deal bigger, so it meets the photo */
+  .card:has(.cardhero:not([hidden])) h1 { font-size: min(clamp(120px, 13.5vw, 176px), (min(100vw - 52px, 1200px) - var(--ph) * .8 - 40px) / var(--tw, 2.85)); white-space: nowrap; }   /* "my life" a good deal bigger, but never into the photo (--tw: how wide the words are, in em) */
+  html[lang="de"] { --tw: 4.75; }   /* "mein leben" is longer */
   @media (min-width: 1200px) and (orientation: landscape) { #redDoorHome { margin-bottom: max(0px, 100svh - var(--herotop, 137px) - var(--ph) - 258px); } }   /* not on upright screens, the gap would be too big there */
   .cardhero { position: absolute; z-index: 1; right: 0; top: 28px; width: calc(var(--ph) * .8); margin: 0; }   /* on top: the title and the line under it are as wide as the page and lay over the photo, so a click on the face did nothing */
   .cardhero button { height: auto; aspect-ratio: 4 / 5; }
