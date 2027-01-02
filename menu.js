@@ -24,6 +24,13 @@
     var right = document.createElement("span"); right.className = "hright";
     var back = head.querySelector(".back"); if (back) right.appendChild(back);
     var nm = document.createElement("span"); nm.className = "name"; nm.innerHTML = "M A R K U S&nbsp;&nbsp;N I N D L"; right.appendChild(nm);
+    /* sound on / off, the same switch as on the start page (same setting, remembered on this device). lang.js puts en | de in front of it, dark.js adds instagram and the light switch behind it */
+    var snd = document.createElement("button"), sb = document.createElement("b"), sOn = false; try { sOn = localStorage.getItem("mn-sound") === "1"; } catch (e) {}
+    var showSound = function () { snd.setAttribute("aria-pressed", String(sOn)); sb.textContent = de ? (sOn ? "an" : "aus") : (sOn ? "on" : "off"); };
+    snd.type = "button"; snd.className = "sound"; snd.id = "sound"; snd.title = "Sound on or off"; snd.dataset.notr = "";
+    snd.append("sound ", sb); showSound();
+    snd.onclick = function () { sOn = !sOn; try { sOn ? localStorage.setItem("mn-sound", "1") : localStorage.removeItem("mn-sound"); } catch (e) {} showSound(); };
+    right.appendChild(snd);
     head.appendChild(right);
   }
 

@@ -163,3 +163,6 @@
 28.12.2026 | changed | red. is new: solid boxes instead of empty glass, the two years of MN. as a line in ten colours, a flame that answers, and a smile. | red. ist neu: volle kästen statt leerem glas, die zwei jahre MN. als linie in zehn farben, eine flamme, die antwortet, und ein lächeln.
 30.12.2026 | added | stats.: how often the site has been viewed since opening day. | statistik: wie oft die seite seit der eröffnung aufgerufen wurde.
 30.12.2026 | changed | the little MN. on phones: more air around it, stronger lines and a bigger dot. | das kleine MN. am handy: mehr luft rundherum, kräftigere linien und ein größerer punkt.
+01.01.2027 | added | red. is here. the launch of the new chapter, two years after MN. began. | red. ist da. der start des neuen kapitels, zwei jahre nach dem beginn von MN.
+02.01.2027 | added | red.: the first three stories, from launch day. | red.: die ersten drei storys, vom starttag.
+02.01.2027 | added | the sound button is now on every page under more., from wardrobe. to stats. | der sound-knopf ist jetzt auf jeder seite unter mehr., von outfits. bis statistik.
